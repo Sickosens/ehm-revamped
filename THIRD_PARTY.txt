@@ -1,0 +1,31 @@
+EHM Revamped: what comes from others
+
+FONT
+Saira Condensed Bold, Copyright 2016 The Saira Project Authors
+(omnibus.type@gmail.com), with reserved font name "Saira". SIL Open Font License,
+Version 1.1. The font is used unchanged. The full licence is installed with it:
+data\fonts\SairaCondensed-LICENSE.txt in the folder of the game.
+
+FACTS
+The .csv files hold facts about hockey: captains, coaches, records, retired numbers,
+rivalries, families in hockey. They were put together from public pages, which are
+named in the files or in their first lines, among them:
+- Wikipedia (en.wikipedia.org), text under Creative Commons Attribution-ShareAlike 4.0,
+  https://creativecommons.org/licenses/by-sa/4.0/
+- hockey-reference.com, records.nhl.com, nhl.com, eliteprospects.com, nhlcoaches.com,
+  dailyfaceoff.com, chl.ca
+- capwages.com, puckpedia.com and prohockeyrumors.com for the clauses of NHL contracts
+  (ehm_modern_clauses.csv holds only facts: player, contract, kind of clause, years)
+- Daily Faceoff, The Hockey News and TSN for the order of the 2027 draft prospects (a mean
+  of the three)
+- Tax Foundation and KPMG for tax rates
+None of them has checked or approved this mod.
+
+NAMES
+Names of leagues, clubs, trophies and people belong to their owners and are used only
+to name them. The media outlets, their opinions, the player agents and the children of
+players in a career are made up. What players, coaches and managers "say" in the game
+is written by the mod and is not a quotation.
+
+Drawings, trophies, the look "Rinkside" and all texts were made for this mod. No logo, no
+photo and no file of the game is in the download.

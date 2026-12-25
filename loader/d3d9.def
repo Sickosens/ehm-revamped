@@ -1,0 +1,17 @@
+LIBRARY d3d9
+EXPORTS
+  Direct3DCreate9=p0
+  Direct3DCreate9Ex=p1
+  Direct3DShaderValidatorCreate9=p2
+  PSGPError=p3
+  PSGPSampleTexture=p4
+  D3DPERF_BeginEvent=p5
+  D3DPERF_EndEvent=p6
+  D3DPERF_GetStatus=p7
+  D3DPERF_QueryRepeatFrame=p8
+  D3DPERF_SetMarker=p9
+  D3DPERF_SetOptions=p10
+  D3DPERF_SetRegion=p11
+  DebugSetLevel=p12
+  DebugSetMute=p13
+  Direct3D9EnableMaximizedWindowedModeShim=p14

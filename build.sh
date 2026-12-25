@@ -1,0 +1,8 @@
+#!/bin/sh
+# Builds both files from this folder. Needs Python 3 and the Zig compiler as a Python package:  pip install ziglang
+set -e
+cd "$(dirname "$0")"; mkdir -p out
+INC=$(python3 -c "import ziglang,os;print(os.path.dirname(ziglang.__file__)+'/lib/libc/include/any-windows-any')")
+python3 -m ziglang cc -target x86-windows-gnu -DMOD_PUBLIC -shared -O2 -w -s -o out/ehm_modern.dll src/ehm_modern.c src/heat.c
+(cd loader && python3 -m ziglang cc -target x86-windows-gnu -shared -Os -fno-builtin -fno-sanitize=all -fno-stack-protector -nostdlib -isystem "$INC" -s -o ../out/d3d9.dll d3d9.c d3d9.def -lkernel32 -luser32)
+ls -l out

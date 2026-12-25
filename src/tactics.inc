@@ -1,0 +1,68 @@
+/* tactics.inc: even-strength systems in the match (notes: out/TACTICS2_MAP.md). The engine's six system bytes of a unit only decide which table of places its men get (tacboard.inc). Here:
+     - our own systems are written into that table; the engine then moves the men as always
+     - plans: up to five saved tactics and rules for when they count (lead or behind late, three goals either way, on the road). Changed at a line change, only units 0..3 and the two 4 on 4 units
+     - AI clubs: coach, style and roster choose the systems, and other ones late in a close game. The six bytes an AI club gets from the engine are close to random (TACTICS_MAP 2)
+   Everything lives in the live team of one match. No dice of the match are used; what counts is found again from the score and the clock, so a match that is played again is the same.
+   ini [tactics] enabled=1 ai=1 plans=1 log=1 */
+#define TC_BD 16                     /* a system number from here on = our board number + 16 */
+#define TC_MAX (TC_BD + TBM_N)
+enum { TCR_LEAD, TCR_TRAIL, TCR_UP, TCR_DOWN, TCR_ROAD, TCR_N };
+typedef struct { unsigned char s[TCG_N]; signed char sl[10]; } tcln_t;
+typedef struct { unsigned char used, pad[3]; char name[20]; tcln_t l[4]; } tcpl_t;
+#define TC_PLANS 5
+typedef struct { int club, day; unsigned char own[4][TCG_N], was[4][TCG_N], rule[8]; tcpl_t p[TC_PLANS]; } tccl_t;      /* own: our system in this line's place (0 = the engine's), was: the engine's byte when it was chosen. If the old screen changes that byte, the old screen counts */
+static const unsigned char TC_AT[TCG_N] = { 3, 4, 5, 0, 1, 2 };
+typedef struct { unsigned char ok, human, rule; tcln_t base[4], cur[4]; unsigned sig; const tccl_t* set; float fit[4], bal[4]; } tcsd_t;      /* fit: how each line suits its systems; bal: what its systems were worth in the test games, taken off again */
+typedef struct { unsigned char* eng; int key[4], t; unsigned used; tcsd_t s[2]; } tcg2_t; static tcg2_t g_tcm[4]; static unsigned g_tcm_n;
+static int g_tc_on, g_tc_ai = 1, g_tc_plans = 1, g_tc_log = 1; static struct { double n, wr, rule[TCR_N]; } g_tct;
+/* ---- the table of places ---- */
+static unsigned char g_tc_scr[0x22400];
+static void tc_places(unsigned char* e, unsigned char* T) { typedef void (__fastcall *g1_fn)(void*, void*); typedef void (__thiscall *g2_fn)(void*, void*); unsigned char* S = g_tc_scr; memcpy(S, T + 0x4C188, 0x778); ((g1_fn)VA(0xAFDCA0))(S, 0); ((g2_fn)VA(0xB04860))(S, e + 0x1808); for (int w = 0; w < 2; w++) { int o = w ? 0x13378 : 0x4378; memcpy(T + 0x4C188 + o + 2 * 120 * 8, S + o + 2 * 120 * 8, 20 * 120 * 8); memcpy(T + 0x4C188 + o + 56 * 120 * 8, S + o + 56 * 120 * 8, 8 * 120 * 8); } }
+static unsigned tc_hash(const void* p, int n, unsigned h) { const unsigned char* q = p; while (n--) h = (h ^ *q++) * 16777619u; return h; }
+/* what the table says now for a few places: the engine makes it anew at some moments of a match, then ours has to go in again */
+static unsigned tc_mark(const unsigned char* T) { unsigned h = 2166136261u; for (int u = 0; u < 4; u++) for (int r = 0; r < 5; r += 2) for (int z = 1; z < 24; z += 4) h = tc_hash(T + 0x50500 + 8 * (((2 + 5 * u + r) * 24 + z) * 5 + 1), 8, h); return h; }
+/* what the old screen shows for a system of ours */
+static int tc_near(int v) { return v < TC_BD ? v : v == TC_BD + TBF_113 ? 2 : v == TC_BD + TBD_OVER ? 2 : 0; }
+static void tc_worth(unsigned char* T, tcsd_t* s);
+static void tc_write(unsigned char* e, unsigned char* T, tcsd_t* s) { for (int u = 0; u < 14; u++) { if (u > 3 && u < 12) continue; const tcln_t* L = &s->cur[u < 4 ? u : 0]; unsigned char* U = T + 0x4C740 + u * 0x20; for (int g = 0; g < TCG_N; g++) U[0x12 + TC_AT[g]] = (unsigned char)tc_near(L->s[g]); if (s->human) memcpy(U + 8, L->sl, 10); }
+    tc_places(e, T); for (int u = 0; u < 4; u++) for (int g = 0; g < TCG_N; g++) { int v = s->cur[u].s[g]; if (v >= TC_BD && v < TC_MAX) tb_write(T, 2 + 5 * u, v - TC_BD); } s->sig = tc_mark(T); tc_worth(T, s); g_tct.wr++; }
+/* ---- which plan counts now ---- */
+static int tc_rule(const unsigned char* e, const unsigned char* T, const unsigned char* O) { int per = e[0x1739], min = e[0x1735], d = T[0x4C154] - O[0x4C154]; if (per == 3 && min >= 10) { if (d == 1 || d == 2) return TCR_LEAD; if (d == -1 || d == -2) return TCR_TRAIL; } if (per >= 2 && per <= 3) { if (d >= 3) return TCR_UP; if (d <= -3) return TCR_DOWN; } return -1; }
+/* ---- a match ---- */
+static int tc_ishuman(int cid); static const tccl_t* tc_club(unsigned char* e, int side, int cid); static void tc_ai(unsigned char* e, int side, int cid, tcln_t* L); static void tc_aichange(unsigned char* e, int side, int cid, int rule, const tcln_t* base, tcln_t* cur);
+static void tc_ident(unsigned char* e, int* k) { unsigned char* fx = *(unsigned char**)(e + 0x17BC); k[0] = *(int*)(e + 0x17D0); k[1] = fx ? *(int*)(fx + 0x18) : 0; for (int i = 0; i < 2; i++) k[2 + i] = *(int*)(*(unsigned char**)(e + 0x24F8 + 4 * i) + 0x4C110); }
+static tcg2_t* tc_get(unsigned char* e, int make) { tcg2_t *g = 0, *o = &g_tcm[0]; for (int i = 0; i < 4; i++) { if (g_tcm[i].used && g_tcm[i].eng == e) { g = &g_tcm[i]; break; } if (g_tcm[i].used < o->used) o = &g_tcm[i]; } if (!make) return g; int k[4], t = *(int*)(e + 0x1730); tc_ident(e, k); if (!g || memcmp(k, g->key, sizeof k) || t < g->t) { if (!g) g = o; memset(g, 0, sizeof *g); g->eng = e; memcpy(g->key, k, sizeof k); } g->t = t; g->used = ++g_tcm_n; return g; }
+static void tc_begin(tcg2_t* g, int side) { unsigned char *e = g->eng, *T = *(unsigned char**)(e + 0x24F8 + 4 * side); tcsd_t* s = &g->s[side]; s->ok = 1; s->human = T[0x4C152] != 0 || tc_ishuman(g->key[2 + side]); s->rule = 255; int cid = g->key[2 + side]; for (int u = 0; u < 4; u++) { unsigned char* U = T + 0x4C740 + u * 0x20; for (int q = 0; q < TCG_N; q++) s->base[u].s[q] = U[0x12 + TC_AT[q]]; memcpy(s->base[u].sl, U + 8, 10); }
+    s->set = tc_club(e, side, cid); if (s->set) { s->human = 1; for (int u = 0; u < 4; u++) for (int q = 0; q < TCG_N; q++) if (s->set->own[u][q] && s->set->was[u][q] == s->base[u].s[q]) s->base[u].s[q] = s->set->own[u][q]; } else if (!s->human && g_tc_ai) tc_ai(e, side, cid, s->base); memcpy(s->cur, s->base, sizeof s->cur); g_tct.n++; }
+/* the manager changes something on the game's own tactics tab during the match: the engine writes it into the unit. It counts from then on, in place of ours */
+static int tc_adopt(const unsigned char* T, tcsd_t* s) { int c = 0; for (int u = 0; u < 4; u++) { const unsigned char* U = T + 0x4C740 + u * 0x20; for (int g = 0; g < TCG_N; g++) { int v = U[0x12 + TC_AT[g]]; if (v != tc_near(s->cur[u].s[g]) && v < 8) { s->cur[u].s[g] = s->base[u].s[g] = (unsigned char)v; c = 1; } } for (int k = 0; k < 10; k++) { signed char v = (signed char)U[8 + k]; if (v != s->cur[u].sl[k] && v >= -2 && v <= 2) { s->cur[u].sl[k] = s->base[u].sl[k] = v; c = 1; } } } return c; }
+static void tc_tick(unsigned char* e, int side) { if (e[0x2600]) return; tcg2_t* g = tc_get(e, 1); tcsd_t* s = &g->s[side]; unsigned char *T = *(unsigned char**)(e + 0x24F8 + 4 * side), *O = *(unsigned char**)(e + 0x24F8 + 4 * (side ^ 1)); int first = !s->ok; if (first) tc_begin(g, side); else if (s->human && tc_adopt(T, s)) first = 1; int r = tc_rule(e, T, O), now = r < 0 ? 254 : r;
+    if (now != s->rule) { s->rule = (unsigned char)now; tcln_t was[4]; memcpy(was, s->cur, sizeof was); memcpy(s->cur, s->base, sizeof s->cur); if (s->set) { if (g_tc_plans) { int p = side && s->set->rule[TCR_ROAD] ? s->set->rule[TCR_ROAD] : 0; if (r >= 0 && s->set->rule[r]) p = s->set->rule[r]; if (p > 0 && p <= TC_PLANS && s->set->p[p - 1].used) memcpy(s->cur, s->set->p[p - 1].l, sizeof s->cur); } } else if (!s->human && g_tc_ai) tc_aichange(e, side, g->key[2 + side], r, s->base, s->cur); if (r >= 0 && memcmp(was, s->cur, sizeof was)) g_tct.rule[r]++; if (memcmp(was, s->cur, sizeof was)) first = 1; }
+    if (first || s->sig != tc_mark(T)) tc_write(e, T, s); }
+typedef unsigned (__thiscall *tc_line_fn)(unsigned char*, int); static tc_line_fn g_tc_l1, g_tc_l2;
+static void tc_line(unsigned char* co) { unsigned char* e = *(unsigned char**)(co + 0x24); if (e && co[0x668] < 2) tc_tick(e, co[0x668]); }
+static unsigned __fastcall tc_line1(unsigned char* co, void* x, int a) { (void)x; unsigned r = g_tc_l1(co, a); tc_line(co); return r; } static unsigned __fastcall tc_line2(unsigned char* co, void* x, int a) { (void)x; unsigned r = g_tc_l2(co, a); tc_line(co); return r; }
+static void* tc_chain(unsigned va, void* to, const char* what) { unsigned char* a = VA(va); DWORD old; if (a[0] != 0xE8) { logf_("tactics: %s (0x%X) is not a call, skipped", what, va); return 0; } void* cur = a + 5 + *(int*)(a + 1); if (cur == to || !readable(cur, 16) || !VirtualProtect(a, 5, PAGE_EXECUTE_READWRITE, &old)) return 0; *(int*)(a + 1) = (int)((unsigned char*)to - (a + 5)); VirtualProtect(a, 5, old, &old); FlushInstructionCache(GetCurrentProcess(), a, 5); return cur; }
+/* ---- the quality of a chance at 5 on 5 (goalie roll, like matchup.inc): a line that suits its systems finishes a little better and gives up a little less. Attack minus defense, so both together change nothing in the league.
+   The second part takes back what a system is worth by itself in the test games, so that no choice is the best for everybody ---- */
+static float g_tc_kf = .030f, g_tc_kb = .22f, g_tc_kc = .030f;
+/* n goals a game too good: so much harder is a shot, so much easier one against (from the tests f8 and f9) */
+static float tc_back(float n) { return g_tc_kb * n + g_tc_kc * n * (n < 0 ? -n : n); }
+typedef unsigned (__thiscall *tc_roll_fn)(void*, int, int); static tc_roll_fn g_tc_ra, g_tc_rb;
+#ifdef TCU_TEST
+static double g_tcn[8];
+#define TC_CNT(i, v) (g_tcn[i] += (v))
+#else
+#define TC_CNT(i, v) ((void)0)
+#endif
+static int tc_diff(unsigned char* gk, int diff) { TC_CNT(0, 1); if (diff <= 0 || !gk || !(gk[0x66A] & 1) || gk[0x664] > 1) return diff; unsigned char* e = *(unsigned char**)(gk + 0x24); if (!e || e[0x2600]) return diff; tcg2_t* g = tc_get(e, 0); if (!g) return diff; int ty = *(int*)(e + 0xAE8), d = gk[0x664], a = d ^ 1; if (ty < 405 || ty > 414 || !g->s[0].ok || !g->s[1].ok) return diff; unsigned char *A = *(unsigned char**)(e + 0x24F8 + 4 * a), *D = *(unsigned char**)(e + 0x24F8 + 4 * d); int ua = (signed char)A[0x695], ud = (signed char)D[0x695]; if (A[4] != 6 || D[4] != 6 || ua < 0 || ua > 3 || ud < 0 || ud > 3) return diff;
+    float L = g_tc_kf * (g->s[a].fit[ua] - g->s[d].fit[ud]) - tc_back(g->s[a].bal[ua] - g->s[d].bal[ud]); TC_CNT(1, 1); TC_CNT(2, fabs(L)); if (L > 1) L = 1; if (L < -1) L = -1; int n = (int)(diff * exp(1.4 * L) + .5); return n > 30000 ? diff > 30000 ? diff : 30000 : n < 1 ? 1 : n; }
+__attribute__((force_align_arg_pointer)) static unsigned __fastcall tc_roll_a(unsigned char* pl, void* x, int skill, int diff) { (void)x; return g_tc_ra(pl, skill, tc_diff(pl, diff)); } __attribute__((force_align_arg_pointer)) static unsigned __fastcall tc_roll_b(unsigned char* pl, void* x, int skill, int diff) { (void)x; return g_tc_rb(pl, skill, tc_diff(pl, diff)); }
+/* ---- who gets the puck in their end (0xB33052, the engine's score of a pass): every way to attack has its own men. low = below the dots near the boards, slot = in front of the net ---- */
+typedef unsigned (__thiscall *tc_ps_fn)(void*, void*, int); static tc_ps_fn g_tc_ps;
+static const float TC_PASS[6][5] = { /* defenseman, low at the boards, slot, center behind the net or from there to the slot, others */
+  { .64f, .9f, 2.1f, 1.2f, 1 }, { .55f, 2.5f, .9f, 1.2f, 1.2f }, { .7f, 1, 1.2f, 3.2f, 1 }, { 1.5f, 1, 1.6f, 1, .8f }, { 2.6f, 1, .9f, 1, .8f }, { 1, 1, 1, 1, 1 } };
+static float tc_pfac(unsigned char* e, const unsigned char* pl, const unsigned char* mate) { int sd = pl[0x664] & 1; tcg2_t* g = tc_get(e, 0); if (!g || !g->s[sd].ok) return 1; unsigned char* T = *(unsigned char**)(e + 0x24F8 + 4 * sd); int u = (signed char)T[0x695]; if (u < 0 || u > 3) return 1; int v = g->s[sd].cur[u].s[TCG_OZ], k = v == 1 ? 0 : v >= TC_BD + TBO_CYCLE && v <= TC_BD + TBO_POINT ? v - TC_BD - TBO_CYCLE + 1 : -1; if (k < 0) return 1; int right = (sd == 0) ^ (e[0x173A] != 0), px = *(int*)(e + 0x1FD0), bl = *(int*)(e + (right ? 0x1844 : 0x1840)); if (right ? px < bl : px > bl) return 1;
+    int net = *(int*)(e + (right ? 0x183C : 0x1838)), mx = *(const int*)(mate + 0x10), my = *(const int*)(mate + 0x14) - *(int*)(e + 0x181C), dx = right ? net - mx : mx - net, ay = my < 0 ? -my : my, pd = right ? net - *(const int*)(pl + 0x10) : *(const int*)(pl + 0x10) - net; const float* f = TC_PASS[k]; if (*(const short*)(mate + 0x66A) & 2) return f[0]; if (dx < 0 || (pd < 0 && ay < 220 && dx < 350)) return f[3]; if (dx < 350 && ay < 220) return f[2]; if (dx < 260) return f[1]; return f[4]; }
+__attribute__((force_align_arg_pointer)) static unsigned __fastcall tc_pscore(unsigned char* pl, void* x, unsigned char* mate, int a2) { (void)x; unsigned r = g_tc_ps(pl, mate, a2); short v = (short)(r & 0xFFFF); if (v <= 0 || !mate || pl[0x664] > 1) return r; unsigned char* e = *(unsigned char**)(pl + 0x24); if (!e || e[0x2600]) return r; float k = tc_pfac(e, pl, mate); if (k == 1) return r; int n = (int)(v * k); if (n > 30000) n = 30000; return (r & 0xFFFF0000u) | (unsigned)(n & 0xFFFF); }
+static void tc_hooks(void) { if (!(g_tc_l1 = (tc_line_fn)tc_chain(0xADC72F, (void*)tc_line1, "line change A")) || !(g_tc_l2 = (tc_line_fn)tc_chain(0xADC73E, (void*)tc_line2, "line change B"))) return; g_tc_ps = (tc_ps_fn)tc_chain(0xB33052, (void*)tc_pscore, "pass target"); g_tc_ra = (tc_roll_fn)tc_chain(0xAE4E70, (void*)tc_roll_a, "goalie roll A"); g_tc_rb = (tc_roll_fn)tc_chain(0xAE5954, (void*)tc_roll_b, "goalie roll B"); g_tc_on = 1; }

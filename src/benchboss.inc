@@ -1,0 +1,12 @@
+/* ---- who stands behind the bench of a club led by a human (found by players): by his job, not by his fame ----
+   An AI club's bench boss is its head coach (0xAECC0F: club +0xA4). For a human's club the engine asks 0x6F0DE0 instead, "somebody of the staff": the one with the highest reputation (+0x2C -> +0x12), whatever his job is, so a
+   famous assistant or scout ran the games, his attributes and tactics counted and the head coach stood aside. The same function names the man who signs, trades and changes the roster while the manager is on holiday.
+   Here: the bench (and with it the line-up of the game, 0xAED700) belongs to the head coach, the office to the assistant general manager (+0xA0). Only without one of these the engine chooses as before. A manager who coaches himself is not asked for here.
+   [coach] bench_by_job=1 */
+typedef unsigned char* (__fastcall *bb_fn)(void*, int); static int g_bb_told[2];
+static unsigned char* bb_job(unsigned char* club, int off, int all, const char* what) { unsigned char *was = ((bb_fn)VA(0x6F0DE0))(club, all), *P = club && readable(club, 0x258) ? *(unsigned char**)(club + off) : 0; if (!P || !readable(P, 0x84) || !*(void**)(P + 0x2C)) return was;
+    int b = off == 0xA4, *t = &g_bb_told[b]; if (g_log && (b || P != was) && *t < (b ? 60 : 12)) { ++*t; fprintf(g_log, "BENCHBOSS club=%d %s: %d by his job, the engine wanted %d by reputation%s\n", *(int*)(club + 8), what, *(int*)(P + 8), was ? *(int*)(was + 8) : -1, P == was ? " (the same man)" : ""); } return P; }
+static unsigned char* __fastcall __attribute__((force_align_arg_pointer)) bb_bench(unsigned char* club, int all) { return bb_job(club, 0xA4, all & 255, "bench"); }
+static unsigned char* __fastcall __attribute__((force_align_arg_pointer)) bb_office(unsigned char* club, int all) { return bb_job(club, 0xA0, all & 255, "office"); }
+static void benchboss_install(void) { if (!g_ini[0] || !GetPrivateProfileIntA("coach", "bench_by_job", 1, g_ini)) { logf_("bench boss by job: off"); return; } unsigned char* b = (unsigned char*)g_exe_base; int n = patch_call(b, 0x6ECBF3, 0x2F0DE0, (void*)bb_bench, "bench boss is the head coach (0xAECBF3)");
+    static const unsigned O[8] = { 0x2B769A, 0x3705BA, 0x37624F, 0x3A46F0, 0x38C816, 0x37A141, 0x351EA1, 0x35D9E4 }; for (int i = 0; i < 8; i++) n += patch_call(b, O[i], 0x2F0DE0, (void*)bb_office, "office by the assistant GM"); logf_("bench boss by job: %d of 9 places", n); }
