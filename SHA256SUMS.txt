@@ -1,14 +1,14 @@
-# SHA-256 of every file in the package EHM_Revamped_2.73. d3d9.dll and ehm_modern.dll are built from this source with build.sh.
+# SHA-256 of every file in the package EHM_Revamped_2.74. d3d9.dll and ehm_modern.dll are built from this source with build.sh.
 a802d79263538c548af799836cbe61f6b69e73fbba355e641dd64230649adbf0  Install.bat
 fe69e14d2e0cecbec841e7147d144b35af12d05f6fa08eaf2570b8c185738c2e  Mod on or off.bat
-fdaca6df0bd26d7f8d7015c14704e4b1f76846186bd792fe8a430e7e7868be35  README.txt
+13ea0353613ad7285141c825dfccd10d66d4aceb600af8d4ec8e28c2b20b0566  README.txt
 8d9eafdd74e48c2e386226a78a133d870163032ad1ca030b9f7cb5f258b5aaac  THIRD_PARTY.txt
 7795ca5dd3914d05e5b111f40313469847daccda898eace2d2b97f8cae93c0f8  Uninstall.bat
 ea8d2da7a435ea271f52860835ee9acbc2aa353f74dee9458a7dfa52c2e10be4  files/Installer.ps1
-bb3fb579ceb11d57382286d7e91729b377ad2b416861416f428705d327036cb0  files/files.txt
+fbb4e81486b6582e31d233ad0dfd972ca5cb46e733891402d312dc5c0499ace1  files/files.txt
 09b05add3264bceb20747983eb5a8355bc8d9c032a43d9594ebf976d6bcf0136  files/mod/commentary_lines.txt
 eb9a72e5e27286d22c4629985cc01b4c53dd1b5d4e0e1b44c3a9c12eea218c47  files/mod/d3d9.dll
-6117422d9af318b26e94b0f783724866390ad20055df6df0686b336e3811fe2c  files/mod/ehm_modern.dll
+38b9184002c40288b7f94cf29a0f8952f2902476eb7de51dd564172f6f1bde2a  files/mod/ehm_modern.dll
 ca347fc4dc7abf4f4e745bfc658010fa72468cef1b01cdc91259a898b540ba5b  files/mod/ehm_modern.ini
 b51b4b34384e6943d2e11d3e1210b7e2a3f5402e61c3dd022b8a2db5f382cbc6  files/mod/ehm_modern_captains.csv
 432c933745acdd9b8e836f7b9798435036a34d48854225d6b656d57a75b1b333  files/mod/ehm_modern_clauses.csv

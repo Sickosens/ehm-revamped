@@ -6,19 +6,19 @@ Nobody can prove that a program is safe. These steps let you check it without tr
     sh build.sh
     sha256sum out/ehm_modern.dll out/d3d9.dll
 
-Expected for 2.73 (also in SHA256SUMS.txt):
+Expected for 2.74 (also in SHA256SUMS.txt):
 
 | File | SHA-256 |
 |---|---|
-| `ehm_modern.dll` | `6117422d9af318b26e94b0f783724866390ad20055df6df0686b336e3811fe2c` |
+| `ehm_modern.dll` | `38b9184002c40288b7f94cf29a0f8952f2902476eb7de51dd564172f6f1bde2a` |
 | `d3d9.dll` | `eb9a72e5e27286d22c4629985cc01b4c53dd1b5d4e0e1b44c3a9c12eea218c47` |
 
 Two builds in two different folders with separate compiler caches gave exactly these files. Both were made on the same Linux machine. A build on Windows, on another computer or with another compiler version has not been compared yet. **If yours differs, please say so and name your system and `python3 -m ziglang version`.**
 
-The version checked here is 2.73. For the release the same is done again with the released version, by somebody outside the project.
+The version checked here is 2.74. For the release the same is done again with the released version, by somebody outside the project.
 
 ## 2. Compare a download
-`SHA256SUMS.txt` lists every file of the 2.73 package. Windows: `certutil -hashfile FILE SHA256`.
+`SHA256SUMS.txt` lists every file of the 2.74 package. Windows: `certutil -hashfile FILE SHA256`.
 
 ## 3. Look at the rest
 - installer: `installer/Installer.ps1` is plain text. `Installer.ps1 -CheckOnly` only shows what it would do; to see whether Windows allows writing there it makes and deletes one empty file in the game folder.

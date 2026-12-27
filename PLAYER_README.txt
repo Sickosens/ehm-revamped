@@ -1,6 +1,6 @@
 EHM REVAMPED
 An unofficial, free fan mod for Eastside Hockey Manager 1.5.0 (Steam, Windows).
-Version 2.73.
+Version 2.74.
 
 NOTICE
 EHM Revamped is an unofficial fan mod. It is free. It is not affiliated with or
@@ -46,7 +46,7 @@ signed. An antivirus program can warn about the small file d3d9.dll or about the
 files, because mods work in a similar way to things it watches for. Leave your antivirus
 on. If it stops a file, tell Celtic (see below) what it says.
 
-NEW 2.73, OFF, REMOVE
+NEW 2.74, OFF, REMOVE
 - A newer version: extract it and start its Install.bat. The settings you have changed
   stay, and so do your careers. Lists you have edited (the ehm_modern_*.csv files) stay
   too; a newer one is put beside yours with .new at the end of its name.
