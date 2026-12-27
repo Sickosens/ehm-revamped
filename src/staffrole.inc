@@ -38,7 +38,7 @@ const char* sr_name(int r) { return r >= 0 && r < SR_N ? SR_NAMES[r] : "Assistan
 static int sr_sync(int* day);
 /* the screens ask this first. A save was loaded and no day has passed yet: read its file now, else they show the roles of the career before it, or none */
 int sr_on(void) { if (g_sr_on && g_sr_sg != g_sf_gen) { int d; sr_sync(&d); } return g_sr_on; }
-static int sr_person(unsigned char* P) { if (!P || (unsigned)(uintptr_t)P < 0x10000 || !readable(P, 0x84)) return 0; unsigned char* nd = *(unsigned char**)(P + 0x2C); return nd && readable(nd, 0x40); }
+static int sr_person(unsigned char* P) { if (!P || (unsigned)(uintptr_t)P < 0x10000 || !readable(P, 0x84)) return 0; unsigned char* nd = *(unsigned char**)(P + 0x2C); return nd && readable(nd, 0x30); }
 static unsigned char* sr_clubof(unsigned char* P) { unsigned char* c = *(unsigned char**)(P + 0x34); return c && readable(c, 0x260) ? c : 0; }
 static int sr_clubok(unsigned char* c) { return c && (unsigned)(uintptr_t)c >= 0x10000 && readable(c, 0x260); }
 /* the man behind the bench: a human who coaches himself is his club's GM */

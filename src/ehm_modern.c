@@ -108,10 +108,10 @@ static void* g_pm_pl[MAXPM]; static unsigned* g_pm_st[MAXPM]; static int g_pm_n;
 static int readable(const void* p, unsigned n);
 static unsigned* rp_staff(void* pl);   /* replay.inc: the men of the match in progress; the ring below forgets after some 100 games */
 static unsigned* staff_of(void* pl) { unsigned* own = rp_staff(pl); if (own) return own; int n = g_pm_n < MAXPM ? g_pm_n : MAXPM; for (int k = 1; k <= n; k++) { int i = (g_pm_n - k) & (MAXPM - 1); if (g_pm_pl[i] == pl) return g_pm_st[i]; } return 0; }   /* newest first; the list is a ring and is never wiped, because several games are set up before the first one ends */
-static int person_id(void* pl) { unsigned* st = staff_of(pl); return readable(st, 0x90) ? (int)st[2] : -1; }
-static int club_id(void* pl) { unsigned* st = staff_of(pl); if (!readable(st, 0x90)) return -1; unsigned* cl = (unsigned*)st[13]; return readable(cl, 16) ? (int)cl[2] : -1; }
+static int person_id(void* pl) { unsigned* st = staff_of(pl); return readable(st, 0x84) ? (int)st[2] : -1; }
+static int club_id(void* pl) { unsigned* st = staff_of(pl); if (!readable(st, 0x84)) return -1; unsigned* cl = (unsigned*)st[13]; return readable(cl, 16) ? (int)cl[2] : -1; }
 static int game_day(void* eng) { if (!readable(eng, 0x2600)) return 0; unsigned short d = *(unsigned short*)((char*)eng + 0x17d0), y = *(unsigned short*)((char*)eng + 0x17d2); return (y >= 1990 && y < 2200 && d < 367) ? y * 365 + d : 0; }
-static float grudge_of(void* pl) { unsigned char* st = (unsigned char*)staff_of(pl); if (!readable(st, 0x90)) return 1.0f;   /* personality bytes 1-20, aggression from the in-game skill */
+static float grudge_of(void* pl) { unsigned char* st = (unsigned char*)staff_of(pl); if (!readable(st, 0x84)) return 1.0f;   /* personality bytes 1-20, aggression from the in-game skill */
     int aggr = *(short*)((char*)pl + 0x710) / 20 - 5; return heat_grudge_factor(st[0x7E], aggr, st[0x7D], st[0x7F]); }
 static void anger_add(void* eng, int team, int d) { if (team < 0 || team > 1 || !readable(eng, 0x2600)) return; signed char* rec = *(signed char**)((char*)eng + 0x24f8 + 4 * team); if (!readable(rec, 32)) return;
     int v = rec[13] + d; if (v > 22) v = 22; if (v < -20) v = -20; rec[13] = (signed char)v; }
@@ -139,7 +139,7 @@ static void league_fight_defaults(int uid, short* will, short* cool, short* chal
     case 11001: case 11003: case 11014: case 11009: case 11010: case 11011: case 11015: case 11019: case 11027: w = 125; c = 90; h = 112; break; case 11029: case 11131: case 11012: case 11021: case 11022: case 11023: case 11132: case 11133: w = 25; c = 100; h = 100; break; default: return; }
     if (*will < 0) *will = (short)w; if (*cool < 0) *cool = (short)c; if (*chal < 0) *chal = (short)h; }
 /* ---- which save is loaded: watch the game opening *.sav files, keep one set of files per save ---- */
-#define EHM_VER "2.63"          /* the one place for the version: log and start screen */
+#define EHM_VER "2.73"          /* the one place for the version: log and start screen */
 #define MOD_NAME "EHM Revamped"  /* the one place for the name the player sees: start screen, options, menus, messages. The files keep their names (ehm_modern...), careers are tied to them */
 #include "genuine.h"
 #define MOD_LOG MOD_NAME " v"
@@ -213,7 +213,7 @@ static int g_hit_floor = 35, g_hit_full = 75; static unsigned g_hit_hist[21], g_
 /* own dice for the two scorers below: no other part of the mod sees different numbers because of them */
 static unsigned g_sc_rng = 0x2545F491; static int sc_dice(void) { g_sc_rng ^= g_sc_rng << 13; g_sc_rng ^= g_sc_rng >> 17; g_sc_rng ^= g_sc_rng << 5; return (int)((g_sc_rng >> 7) % 1000); }
 static int g_hit_stick = 450, g_blk_on, g_blk_lo = 20, g_blk_hi = 80, g_blk_min = 40; static int pl_pos(void* pl);
-static unsigned char* sc_man(void* pl) { unsigned* st = pl ? staff_of(pl) : 0; if (!readable(st, 0x90)) return 0; unsigned char* pd = (unsigned char*)st[9]; return readable(pd, 0x68) ? pd : 0; }
+static unsigned char* sc_man(void* pl) { unsigned* st = pl ? staff_of(pl) : 0; if (!readable(st, 0x84)) return 0; unsigned char* pd = (unsigned char*)st[9]; return readable(pd, 0x68) ? pd : 0; }
 /* a poke check in which the bodies meet (action 500) is never a hit for the engine. For a man who plays the body it often is one: from 50 on, 45% at 70, 90% at most. The career of v1.98 had 18.4 hits a team and game, falling with the
    years; the NHL has 22 to 23.5 */
 static int hit_stick(int action) { if (action != 500 || g_hit_stick <= 0) return 0; unsigned char* pd = sc_man(g_hit_att); if (!pd) return 0; int s = (pd[57] * 60 + pd[41] * 25 + pd[75] * 15) / 100, p = g_hit_stick * (s - 50) / 20; return p > 0 && sc_dice() < (p > 2 * g_hit_stick ? 2 * g_hit_stick : p); }
@@ -226,7 +226,7 @@ __attribute__((naked)) static void blk_wrap(void) { __asm__ volatile("pushal\n\t
 static char __cdecl __attribute__((used)) hitq_c(int action) { char r = g_hitq_orig(action); if (g_hit_credit >= 100) return r; if (!r) return (char)hit_stick(action);
     /* how physical is he? Hitting, Aggression and Strength from his database record (0-100 each). A banger's contact is a hit; a finesse player's bump usually is not.
        Below hit_floor almost nothing counts, at hit_full and above everything does, with a curve in between (NHL regulars sit around 55-70, so a straight line thins nobody). */
-    int s = 50; unsigned* st = g_hit_att ? staff_of(g_hit_att) : 0; if (readable(st, 0x90)) { unsigned char* pd = (unsigned char*)st[9]; if (readable(pd, 0x68)) s = (pd[57] * 60 + pd[41] * 25 + pd[75] * 15) / 100; }
+    int s = 50; unsigned* st = g_hit_att ? staff_of(g_hit_att) : 0; if (readable(st, 0x84)) { unsigned char* pd = (unsigned char*)st[9]; if (readable(pd, 0x68)) s = (pd[57] * 60 + pd[41] * 25 + pd[75] * 15) / 100; }
     if (s > 100) s = 100; g_hit_hist[s / 5]++;
     int p = 100;
     if (s < g_hit_full) { int span = g_hit_full - g_hit_floor; int x = s - g_hit_floor; if (x < 0) x = 0; int lin = x * 1000 / (span > 0 ? span : 1);   /* 0..1000 */
@@ -454,7 +454,7 @@ static unsigned tac_word(void* team) { unsigned char side = *((unsigned char*)te
     char* tac = *(char**)((char*)eng + 0x24f8 + 4 * side); if (!readable(tac + 0x4c700, 0x20)) return 0xffffffffu; return *(unsigned*)(tac + 0x4c710); }
 static unsigned g_pick_hist[16]; static int g_pk_rest = 0, g_pk_ca = 185, g_pk_gap = 15; static unsigned g_pk_seen, g_pk_star, g_pk_swaps; static int pl_ca(void* pl, int* pa); static int pl_pos(void* pl); static unsigned* staff_of(void* pl);
 /* is this forward an offensive star a coach keeps off the penalty kill? High CA, and far better with the puck than without it (database attributes, 0-100). */
-static int pk_off_star(void* q) { if (!q || pl_pos(q) != 0) return 0; unsigned* st = staff_of(q); if (!readable(st, 0x90)) return 0; unsigned char* pd = (unsigned char*)st[9]; if (!readable(pd, 0x68)) return 0;
+static int pk_off_star(void* q) { if (!q || pl_pos(q) != 0) return 0; unsigned* st = staff_of(q); if (!readable(st, 0x84)) return 0; unsigned char* pd = (unsigned char*)st[9]; if (!readable(pd, 0x68)) return 0;
     if (*(short*)(pd + 12) < g_pk_ca) return 0; int off = ((signed char)pd[65] + (signed char)pd[78] + (signed char)pd[80]) / 3, def = ((signed char)pd[68] + (signed char)pd[47]) / 2; return off - def >= g_pk_gap; }
 static int pk_unit_star(void* eng, int side, int unit) { static const unsigned char F[2][4] = { { 42, 43, 44, 45 }, { 46, 47, 48, 49 } }; unsigned char* rec = *(unsigned char**)((char*)eng + 0x24f8 + 4 * side); if (!readable(rec + 0x4c200, 0x60)) return -1;
     int n = 0; for (int k = 0; k < 4; k++) { int idx = (signed char)rec[0x4c206 + F[unit][k]]; if (idx < 0 || idx > 63) continue; if (pk_off_star(roster_at(eng, side, idx))) n++; } return n; }
@@ -594,13 +594,13 @@ static int g_ret_hit = 170, g_big_hit = 100, g_ret_hit_look = 40; static unsigne
 static volatile unsigned char* g_drop_byte; static int g_fresh_drop = 70; static unsigned g_drop_used;   /* the engine drops 35% of would-be fight starts at random (rand(200) < 70 at 0xB3275D); a player answering an incident is not that easily put off */
 static void* g_offf_pl; static short g_offf_orig, g_offf_set; static unsigned g_offf_n;
 static int g_star_ca = 160, g_answer_bell = 60, g_resp_scrum = 100; static unsigned g_bell_ok, g_resp_scrums; static void *g_bell_tg, *g_bell_pl; static unsigned g_bell_at; static void* g_inc_act_pl; static void* g_inc_vic_pl;
-static int pl_ca(void* pl, int* pa) { unsigned* st = staff_of(pl); if (pa) *pa = 0; if (!readable(st, 0x90)) return 0; unsigned char* pd = (unsigned char*)st[9]; if (!readable(pd, 0x68)) return 0; if (pa) *pa = *(short*)(pd + 14); return *(short*)(pd + 12); }
+static int pl_ca(void* pl, int* pa) { unsigned* st = staff_of(pl); if (pa) *pa = 0; if (!readable(st, 0x84)) return 0; unsigned char* pd = (unsigned char*)st[9]; if (!readable(pd, 0x68)) return 0; if (pa) *pa = *(short*)(pd + 14); return *(short*)(pd + 12); }
 static int pl_protected(void* pl) { int pa, ca = pl_ca(pl, &pa); return ca >= g_star_ca || (pa >= 140 && pa - ca >= 20); }   /* a star, or a young player with a lot still to come */
 static unsigned level_lift(const inc_t* r, unsigned age) { if (!r) return (unsigned)(age < 300 ? g_ret_now : g_ret_later);
     switch (r->kind) { case 0: return (unsigned)g_ret_hit; case 1: return (unsigned)(g_ret_hit * 3 / 2); case 3: return (unsigned)((age < 300 ? g_ret_now : g_ret_later) * 5 / 3); default: return (unsigned)(age < 300 ? g_ret_now : g_ret_later); } }
 static void respond_scrum(void* eng, void* actor, void* victim, int level); static float dy_scrum_k(void* eng);   /* dirty.inc: league, playoffs, a lost game */
 /* research: where shots and goals come from, by position (forward / defenceman) and distance (engine units, same scale as the shot-choice code at 0xB18730: 66 = in close, 330 = around the point) */
-static int pl_pos(void* q) { unsigned* st = q ? staff_of(q) : 0; if (!readable(st, 0x90)) return -1; unsigned char* pd = (unsigned char*)st[9]; if (!readable(pd, 0x68)) return -1;
+static int pl_pos(void* q) { unsigned* st = q ? staff_of(q) : 0; if (!readable(st, 0x84)) return -1; unsigned char* pd = (unsigned char*)st[9]; if (!readable(pd, 0x68)) return -1;
     int d = pd[32] > pd[33] ? pd[32] : pd[33], f = pd[34]; if (pd[35] > f) f = pd[35]; if (pd[36] > f) f = pd[36]; return pd[31] >= 15 ? 2 : d > f ? 1 : 0; }
 static unsigned g_ss_shots[2][8], g_ss_goals[2][8], g_ss_type[2][16], g_ss_gtype[2][16], g_ss_tip[2], g_ss_games, g_ss_gx_logged; static void* g_ss_last; static int g_ss_dist = -1, g_ss_type_last, g_ss_pos = -1;
 static int g_raw_pend, g_raw_x, g_raw_y, g_raw_h, g_raw_d, g_raw_e, g_raw_t, g_raw_gx, g_raw_pos, g_raw_spd; static unsigned g_raw_n;   /* research: raw shot geometry with its outcome */
@@ -750,7 +750,7 @@ static unsigned __fastcall roll2_wrap(void* pl, void* edx_unused, int skill, int
             double dx = gx - PI(sh, 0x10), dy = gy - PI(sh, 0x14); dist = (int)sqrt(dx * dx + dy * dy); scr = count_screens(eng, sh, gx, gy);
             if (g_far_cap > 0 && dist > g_screen_far && skill > g_far_cap) { skill = g_far_cap + (skill - g_far_cap) / 8; g_capped++; }   /* the engine gives the goalie more and more time the farther out the shot is, to the point where shots from the point were stopped 99.8% of the time */
             if (type == 412 && g_defl_diff > 0 && dist <= 330 && diff < 500) {   /* a tip in front: the engine hands the goalie a near-zero difficulty, so 29,000 deflections a season produced about a dozen goals. Give the redirect a real difficulty, driven by the tipper's Deflections attribute. */
-                int a = 50; unsigned* st = staff_of(sh); if (readable(st, 0x90)) { unsigned char* pd = (unsigned char*)st[9]; if (readable(pd, 0x68)) { a = pd[50]; if (a <= 20) a *= 5; } }
+                int a = 50; unsigned* st = staff_of(sh); if (readable(st, 0x84)) { unsigned char* pd = (unsigned char*)st[9]; if (readable(pd, 0x68)) { a = pd[50]; if (a <= 20) a *= 5; } }
                 diff = g_defl_diff * (50 + a) / 100 * (int)(60 + rnd(81)) / 100;
                 if (g_defl_skill > 600 && skill >= 5000) skill = 600 + (int)rnd((unsigned)(g_defl_skill - 600));
                 g_defl_fix++; }
@@ -791,7 +791,7 @@ static void ca_watch(unsigned char* pd) {   /* research for raising the ability 
     unsigned h = ((unsigned)pd >> 3) & (CAN - 1); short ca = *(short*)(pd + 12), pa = *(short*)(pd + 14);
     if (g_ca_pd[h] == pd) { if ((g_ca_v[h] != ca || g_ca_pa[h] != pa) && g_log && g_res && g_ca_logged < 20000) { g_ca_logged++; fprintf(g_log, "CACHG pd=%p ca=%d->%d pa=%d->%d\n", (void*)pd, g_ca_v[h], ca, g_ca_pa[h], pa); } }
     g_ca_pd[h] = pd; g_ca_v[h] = ca; g_ca_pa[h] = pa; }
-static void star_note(void* pl, unsigned* st) { if (!g_star_on || !readable(st, 0x90)) return; unsigned char* pd = (unsigned char*)st[9]; if (!readable(pd, 0x68)) return; ca_watch(pd);
+static void star_note(void* pl, unsigned* st) { if (!g_star_on || !readable(st, 0x84)) return; unsigned char* pd = (unsigned char*)st[9]; if (!readable(pd, 0x68)) return; ca_watch(pd);
     int ca = *(short*)(pd + 12), k = 0; int dd = pd[32] > pd[33] ? pd[32] : pd[33], ff = pd[34]; if (pd[35] > ff) ff = pd[35]; if (pd[36] > ff) ff = pd[36]; int pv = (dd > ff && g_star_pivot_d > 0) ? g_star_pivot_d : g_star_pivot;
     if (pd[31] >= 15) k = 0; else if (ca > pv && pv < 200) { int c = ca > 200 ? 200 : ca; k = g_star_max * 1000 * (c - pv) / (100 * (200 - pv)); k = gen_k(k, pd, dd > ff); }
     unsigned h = ((unsigned)pl >> 4) & (STARN - 1); int kd = 0; if (g_dramp_max > 0 && dd > ff && pd[31] < 15 && ca > g_dramp_from) { int c = ca > g_dramp_to ? g_dramp_to : ca; kd = g_dramp_max * 10 * (c - g_dramp_from) / (g_dramp_to - g_dramp_from); }
@@ -854,6 +854,7 @@ int adv_active(void); void adv_rating(unsigned char* eng);
 #include "speed_eval.inc"
 #include "speed_staff.inc"
 #include "speed_parent.inc"
+#include "speed_july.inc"
 #include "speed_fixt.inc"
 #include "speed_squad.inc"
 #include "cfgnames.inc"
@@ -1133,6 +1134,7 @@ void tactics_open(void);
 #include "sitout.inc"   /* after awayhelp.inc, officemail.inc */
 #include "qol5.inc"   /* after sitout.inc, broadcast.inc, askmail.inc, talkprice.inc */
 #include "rosterkeep.inc"   /* after awayhelp.inc, uicap.inc, roster.inc */
+#include "juniorcut.inc"   /* after rosterkeep.inc, goodmen.inc */
 #include "staffneed.inc"   /* after awayhelp.inc, nets.inc, youngkeep.inc, deskmail.inc */
 #include "staffend.inc"   /* after awayhelp.inc, farmstaff.inc, talks.inc, payoffer.inc, limit50.inc: staff contracts that end */
 #include "qol10.inc"   /* after intl18.inc: arenas of the lower divisions, why Continue is grey */
@@ -1190,7 +1192,7 @@ __attribute__((force_align_arg_pointer)) static void __cdecl observer(int id, un
         if (!g_game_detailed && !g_rx_active && (ev == 8164 || ev == 8157 || ev == 8158 || ev == 8159)) qg_goal((unsigned char*)a[1], ev, a);   /* a goal in a quick-simulated game */
         if (ev == 8343 && !g_game_detailed && !g_rx_active) qg_game_end((unsigned char*)a[1]);
         if (ev == 8164 && g_log && g_res && g_touch_orig && (void*)a[1] == g_touch_eng && g_game_detailed) { char buf[160]; int n = 0; unsigned sc = ((int)a[3] & 1) * 64 + ((int)a[2] & 63);   /* research: the puck's path before a goal, to see why second assists are short */
-            for (unsigned i = 0; i < g_touch_n && n < 150; i++) { char pos = '?'; if (i < 6) { void* q = player_at((void*)a[1], g_touch_seq[i] >> 6, g_touch_seq[i] & 63); unsigned* st = q ? staff_of(q) : 0; if (readable(st, 0x90)) { unsigned char* pd = (unsigned char*)st[9]; if (readable(pd, 0x68)) { int d = pd[32] > pd[33] ? pd[32] : pd[33], f = pd[34]; if (pd[35] > f) f = pd[35]; if (pd[36] > f) f = pd[36]; pos = pd[31] >= 15 ? 'g' : d > f ? 'd' : 'f'; } } } 
+            for (unsigned i = 0; i < g_touch_n && n < 150; i++) { char pos = '?'; if (i < 6) { void* q = player_at((void*)a[1], g_touch_seq[i] >> 6, g_touch_seq[i] & 63); unsigned* st = q ? staff_of(q) : 0; if (readable(st, 0x84)) { unsigned char* pd = (unsigned char*)st[9]; if (readable(pd, 0x68)) { int d = pd[32] > pd[33] ? pd[32] : pd[33], f = pd[34]; if (pd[35] > f) f = pd[35]; if (pd[36] > f) f = pd[36]; pos = pd[31] >= 15 ? 'g' : d > f ? 'd' : 'f'; } } } 
                 n += sprintf(buf + n, "%c%c%u ", (g_touch_seq[i] >> 6) == (sc >> 6) ? 't' : 'o', pos, g_touch_seq[i] & 63); }
             fprintf(g_log, "GOALPATH scorer=%u a1=%d a2=%d seq=%s\n", sc & 63, (int)a[4] & 0xff, (int)a[6] & 0xff, buf); }
         if ((ev == 8109 || ev == 8159) && g_game_detailed && readable((void*)a[1], 0x2600)) { unsigned char* e = (unsigned char*)a[1]; if (ev == 8159) g_en_goals++; else g_pulls++;
@@ -1253,8 +1255,8 @@ __attribute__((force_align_arg_pointer)) static void __cdecl observer(int id, un
                 unsigned char* e8 = (unsigned char*)eng; fprintf(g_log, "DATESCAN eng");
                 for (int o = 0; o + 4 <= 0x2600; o += 2) { unsigned short d = *(unsigned short*)(e8 + o), y = *(unsigned short*)(e8 + o + 2); if (y >= 2020 && y <= 2100 && d < 367) fprintf(g_log, " +%x=%u/%u", o, d, y); if (d >= 2020 && d <= 2100 && y < 367) fprintf(g_log, " +%x=y%u/d%u", o, d, y); }
                 fputc('\n', g_log);
-                unsigned* st0 = (unsigned*)g_cur_roster[0]; if (g_cur_n && readable(st0, 0x90)) { unsigned* cl = (unsigned*)st0[13]; if (readable(cl, 0x80)) { fprintf(g_log, "CLUBREC %08x", (unsigned)cl); for (int i = 0; i < 32; i++) fprintf(g_log, " %08x", cl[i]); fputc('\n', g_log); } } }
-            for (int i = 0; i < g_cur_n && i < 160; i += 13) { unsigned* st = (unsigned*)g_cur_roster[i]; if (!readable(st, 0x90)) continue;
+                unsigned* st0 = (unsigned*)g_cur_roster[0]; if (g_cur_n && readable(st0, 0x84)) { unsigned* cl = (unsigned*)st0[13]; if (readable(cl, 0x80)) { fprintf(g_log, "CLUBREC %08x", (unsigned)cl); for (int i = 0; i < 32; i++) fprintf(g_log, " %08x", cl[i]); fputc('\n', g_log); } } }
+            for (int i = 0; i < g_cur_n && i < 160; i += 13) { unsigned* st = (unsigned*)g_cur_roster[i]; if (!readable(st, 0x84)) continue;
                 fprintf(g_log, "STAFFID i=%d st=%08x id=%u", i, (unsigned)st, st[2]); for (int k = 7; k < 20; k++) fprintf(g_log, " %08x", st[k]); fputc('\n', g_log); }
         }
         if (g_wide_sh && g_wide_eng == eng) { int e = ev - 8000;
@@ -1293,8 +1295,8 @@ __attribute__((force_align_arg_pointer)) static void __cdecl observer(int id, un
         if ((ev == 8043 || ev == 8044) && g_big_hit > 0 && g_heat_on && g_game_detailed && readable(eng, 0x2600)) {   /* some hits are big ones: decided by the hitter (Hitting, Aggression, Strength) against the man he hits (Strength). The game has "crunching bodycheck" lines (events 41 / 42) it never uses; they are used for these. */
             void* hb = player_at(eng, (int)a[3] & 0xff, (int)a[2]); void* ho = player_at(eng, (int)a[5] & 0xff, (int)a[4]);
             if (hb && ho && PB(hb, 0x664) != PB(ho, 0x664)) { int sc = 50, vs = 50; unsigned* st = staff_of(hb); unsigned* sv = staff_of(ho);
-                if (readable(st, 0x90)) { unsigned char* pd = (unsigned char*)st[9]; if (readable(pd, 0x68)) sc = (pd[57] * 60 + pd[41] * 25 + pd[75] * 15) / 100; }
-                if (readable(sv, 0x90)) { unsigned char* pd = (unsigned char*)sv[9]; if (readable(pd, 0x68)) vs = pd[75]; }
+                if (readable(st, 0x84)) { unsigned char* pd = (unsigned char*)st[9]; if (readable(pd, 0x68)) sc = (pd[57] * 60 + pd[41] * 25 + pd[75] * 15) / 100; }
+                if (readable(sv, 0x84)) { unsigned char* pd = (unsigned char*)sv[9]; if (readable(pd, 0x68)) vs = pd[75]; }
                 int edge = sc + (sc - vs) / 4; int per1000 = ev == 8043 ? (edge - 45) * 12 : (edge - 55) / 2; if (per1000 < (ev == 8043 ? 30 : 0)) per1000 = ev == 8043 ? 30 : 0; if (per1000 > 400) per1000 = 400; per1000 = per1000 * g_big_hit / 100;
                 if ((int)rnd(1000) < per1000) { a[0] = ev == 8043 ? 8041 : 8042; g_big_hits++; if (g_hl_hit) mark_highlight(eng, 1, 3000);
                     int prot = pl_protected(ho), day = game_day(eng); inc_add_k(eng, person_id(hb), club_id(hb), club_id(ho), prot ? 1 : 0); { inc_t* fr = inc_rec(eng, person_id(hb), club_id(ho)); if (fr) fr->vic = person_id(ho); }
@@ -1525,7 +1527,7 @@ __attribute__((force_align_arg_pointer)) static void __cdecl observer(int id, un
                     if (di == 13 || di == 15 || di == 17 || di == 19 || di == 21 || di == 22 || di == 24) sp = fd; }
                 int nv = g_skill_center + (v - g_skill_center) * sp / 100;
                 if (g_role_spread > 0 && readable((void*)(ctx[3] + 0xc), 1)) { int idx = *(signed char*)(ctx[3] + 0xc);   /* shooter-or-passer balance: a forward's shooting skills are pulled part of the way toward his own passing skill, so the choice to shoot or pass depends less on which of the two the database rated higher */
-                    if ((idx == 3 || idx == 4 || idx == 5 || idx == 8) && pl_pos(pl) == 0) { unsigned* st = staff_of(pl); unsigned char* pd = readable(st, 0x90) ? (unsigned char*)st[9] : 0;
+                    if ((idx == 3 || idx == 4 || idx == 5 || idx == 8) && pl_pos(pl) == 0) { unsigned* st = staff_of(pl); unsigned char* pd = readable(st, 0x84) ? (unsigned char*)st[9] : 0;
                         if (readable(pd, 0x68)) { int ps = (signed char)pd[65]; if (ps >= 20 && ps <= 100) { int P = ps * 4 + 100; P = g_skill_center + (P - g_skill_center) * g_skill_spread / 100; nv += (P - nv) * g_role_spread / 100; } } } }
                 if (nv < 50) nv = 50; ctx[7] = (ctx[7] & 0xffff0000u) | (unsigned)nv; g_skill_n++; } } }
         break; }
@@ -1568,7 +1570,7 @@ __attribute__((force_align_arg_pointer)) static void __cdecl observer(int id, un
         int miss_far = 0; if (g_miss_far > 0 && goalie_on(eng, (PB(sh, 0x664) & 1) ^ 1)) { int side = eng[0x173a] ? (PB(sh, 0x664) != 0) : !PB(sh, 0x664);   /* never at an empty net */ double dx = (double)(*(int*)(eng + 0x1838 + 4 * side) - PI(sh, 0x10)), dy = (double)(*(int*)(eng + 0x181c) - PI(sh, 0x14)); if (dx * dx + dy * dy >= (double)g_far_dist * g_far_dist) miss_far = g_miss_far; }
         if (!g_miss_pct && !miss_far) break; if (!(type >= 405 && type <= 408) && type != 413 && type != 414) break;
         g_shot_n++; int attr = 50; unsigned* st = staff_of(sh);
-        if (readable(st, 0x90)) { unsigned char* pd = (unsigned char*)st[9]; if (readable(pd, 0x68)) attr = pd[(type == 405 || type == 413 || type == 414) ? 72 : 80]; }
+        if (readable(st, 0x84)) { unsigned char* pd = (unsigned char*)st[9]; if (readable(pd, 0x68)) attr = pd[(type == 405 || type == 413 || type == 414) ? 72 : 80]; }
         if (attr > 100) attr = 100;
         unsigned chance = (unsigned)((g_miss_pct + miss_far) * (100 + g_miss_skew - attr * 2 * g_miss_skew / 100)); if (miss_far) g_far_missed++; chance = chance * lgx_miss(eng) / 100;        /* in 1/10000: base% x (1+skew .. 1-skew); skew 60 made stars shoot 18-22% */
         if (rnd(10000) >= chance) break;
@@ -1924,8 +1926,9 @@ BOOL WINAPI DllMain(HINSTANCE hi, DWORD reason, LPVOID r) {
     qol10_install();
     reset_install();   /* after roster_install and speed_squad_install */
     draftmen_install(); draftage_install();   /* after draftrec_install */
-    headline_install(); playui_install(); boardgoal_install(); tank_install(); gamewords_install(); askpaid_install(); farmsend_install(); payoffer_install(); staff2_install(); repu_install(); wtg_install(); wire_install(); eurodeal_install(); goodmen_install(); euromoney_install(); talkprice_install(); future_install(); handtest2_install(); handtest3_install(); ohlfix_install(); tradefeel_install(); rfatrade_install(); hurtval_install(); startrade_install(); junior3_install(); awayhelp_install(); rosterkeep_install();
+    headline_install(); playui_install(); boardgoal_install(); tank_install(); gamewords_install(); askpaid_install(); farmsend_install(); juniorcut_install(); payoffer_install(); staff2_install(); repu_install(); wtg_install(); wire_install(); eurodeal_install(); goodmen_install(); euromoney_install(); talkprice_install(); future_install(); handtest2_install(); handtest3_install(); ohlfix_install(); tradefeel_install(); rfatrade_install(); hurtval_install(); startrade_install(); junior3_install(); awayhelp_install(); rosterkeep_install();
     handtest4_install(); officemail_install(); { void sitout_install(void); sitout_install(); } { void qol5_install(void); qol5_install(); } { staffend_install(); } { void staffneed_install(void); staffneed_install(); } cc_install(); g_uo_lt = GetPrivateProfileIntA("ui", "ltir_text", 1, g_ini) != 0; g_qm_on = GetPrivateProfileIntA("qol", "roster_notes", 1, g_ini) != 0;
+    speed_july_install();
     speed_files_install();   /* last of all: it goes in front of whatever stands at these calls by now */
     speed_inline_install();   /* and this one looks at what is left of the engine's own small calls */
     return TRUE;

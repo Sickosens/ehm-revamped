@@ -25,7 +25,7 @@ static void cuu_cup(double cx, double foot, double h, int al) { const pcim_t* m 
 static void cuu_free(void) { for (int i = 0; i < 5; i++) free(g_cup_pic.m[i].px); memset(&g_cup_pic, 0, sizeof g_cup_pic); g_cup_pk = -1; }
 
 /* ================= pieces ================= */
-static int cuu_pid(const cupm_t* m) { unsigned char* P = find_by_id(9, m->pid); return P && readable(P, 0x90) && *(short*)(P + 0x52) == m->born ? m->pid : -1; }      /* his number may be somebody else's by now */
+static int cuu_pid(const cupm_t* m) { unsigned char* P = find_by_id(9, m->pid); return P && readable(P, 0x84) && *(short*)(P + 0x52) == m->born ? m->pid : -1; }      /* his number may be somebody else's by now */
 static const char* cuu_role(const cup_t* e, const cupm_t* m) { static const char* const R[8] = { "Forward", "Defenseman", "Goalie", "Head coach", "Assistant coach", "General manager", "Owner", "Medical staff" }; static const char* const PO[7] = { "", "Goalie", "Left defense", "Right defense", "Left wing", "Center", "Right wing" }; (void)e; if (m->role <= CUL_G && !(m->fl & (CUF_CAPT | CUF_ALT)) && m->pos >= 1 && m->pos <= 6) return PO[m->pos]; return m->fl & CUF_CAPT ? "Captain" : m->fl & CUF_ALT ? "Alternate captain" : R[m->role & 7]; }
 static void cuu_btn(int x, int y, int w, int h, const char* s, int k, int v, int on, unsigned c1, unsigned ink) { int hot = cuu_zone(x, y, w, h, k, v); tv_rect(x, y, w, h, on ? c1 : hot ? 0x3A4753 : 0x242E38, 255); tv_text(TV_BOLD, h * 46 / 100, x + w / 2, y + h * 66 / 100, on ? ink : 0xFFFFFF, 255, TV_MID, w - 12, s); }
 static void cuu_season(const cup_t* e, char* o, int cap) { snprintf(o, cap, "%d-%02d", e->season, (e->season + 1) % 100); }

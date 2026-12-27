@@ -1,34 +1,34 @@
 # Real captains and alternates of 2026-27, and former NHL captains. Read once when a new career starts in that season. Nothing here is written into a database.
-# C captain, A alternate (in the order of the source; the game has room for two), V no captain: kind,league number,club,name,born,source,confidence
+# C captain, A alternate (in the order of the source; the game has room for two), V no captain: kind,league number,club,name,born,source,confidence,captain since (NHL: year of the first season or part of one)
 # N national team, U its under 20 team: kind,nation,C or A,name,born,source,confidence      F former NHL captain: F,club,name,born,first season,last season (2015 = 2015-16),source
-C,11000,Anaheim Ducks,Mikael Granlund,1992,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Anaheim Ducks,Mikael Granlund,1992,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2026
 A,11000,Anaheim Ducks,Leo Carlsson,2004,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Anaheim Ducks,Jackson LaCombe,2001,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Anaheim Ducks,Alex Killorn,1989,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Anaheim Ducks,Troy Terry,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Boston Bruins,David Pastrnak,1996,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Boston Bruins,David Pastrnak,1996,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2026
 A,11000,Boston Bruins,Charlie McAvoy,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Boston Bruins,Hampus Lindholm,1994,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Boston Bruins,Tanner Jeannot,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Buffalo Sabres,Rasmus Dahlin,2000,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Buffalo Sabres,Rasmus Dahlin,2000,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2024
 A,11000,Buffalo Sabres,Mattias Samuelsson,2000,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Buffalo Sabres,Tage Thompson,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Calgary Flames,Mikael Backlund,1989,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Calgary Flames,Mikael Backlund,1989,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2023
 A,11000,Calgary Flames,Jonathan Huberdeau,1993,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Calgary Flames,Zach Whitecloud,1996,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Carolina Hurricanes,Jordan Staal,1988,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Carolina Hurricanes,Jordan Staal,1988,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2020
 A,11000,Carolina Hurricanes,Jaccob Slavin,1994,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Carolina Hurricanes,Sebastian Aho,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Carolina Hurricanes,Jordan Martinook,1992,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Chicago Blackhawks,Connor Bedard,2005,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Chicago Blackhawks,Connor Bedard,2005,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2026
 A,11000,Chicago Blackhawks,Tyler Bertuzzi,1995,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Chicago Blackhawks,Patrick Kane,1988,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Colorado Avalanche,Gabriel Landeskog,1992,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Colorado Avalanche,Gabriel Landeskog,1992,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2012
 A,11000,Colorado Avalanche,Nathan MacKinnon,1995,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Colorado Avalanche,Cale Makar,1998,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 V,11000,Columbus Blue Jackets,,0,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Columbus Blue Jackets,Zach Werenski,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Dallas Stars,Jamie Benn,1989,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Dallas Stars,Jamie Benn,1989,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2013
 A,11000,Dallas Stars,Tyler Seguin,1992,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Dallas Stars,Esa Lindell,1994,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Dallas Stars,Miro Heiskanen,1999,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
@@ -36,72 +36,72 @@ A,11000,Dallas Stars,Roope Hintz,1996,Wikipedia current captains Dec 7 2026 + re
 V,11000,Detroit Red Wings,,0,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Detroit Red Wings,Lucas Raymond,2002,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Detroit Red Wings,Moritz Seider,2001,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Edmonton Oilers,Connor McDavid,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Edmonton Oilers,Connor McDavid,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2016
 A,11000,Edmonton Oilers,Leon Draisaitl,1995,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Edmonton Oilers,Ryan Nugent-Hopkins,1993,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Edmonton Oilers,Evan Bouchard,1999,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Edmonton Oilers,Zach Hyman,1992,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Florida Panthers,Aleksander Barkov,1995,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Florida Panthers,Aleksander Barkov,1995,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2018
 A,11000,Florida Panthers,Aaron Ekblad,1996,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Florida Panthers,Matthew Tkachuk,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Los Angeles Kings,Drew Doughty,1989,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Los Angeles Kings,Drew Doughty,1989,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2026
 A,11000,Los Angeles Kings,Mikey Anderson,1999,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Los Angeles Kings,Adrian Kempe,1996,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Los Angeles Kings,Artemi Panarin,1991,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Minnesota Wild,Jared Spurgeon,1989,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Minnesota Wild,Jared Spurgeon,1989,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2021
 A,11000,Minnesota Wild,Marcus Foligno,1991,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Minnesota Wild,Kirill Kaprizov,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Montreal Canadiens,Nick Suzuki,1999,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Montreal Canadiens,Nick Suzuki,1999,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2022
 A,11000,Montreal Canadiens,Mike Matheson,1994,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Montreal Canadiens,Josh Anderson,1994,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Nashville Predators,Roman Josi,1990,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Nashville Predators,Roman Josi,1990,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2017
 A,11000,Nashville Predators,Ryan O'Reilly,1991,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Nashville Predators,Filip Forsberg,1994,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Nashville Predators,Steven Stamkos,1990,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Nashville Predators,Jack Drury,2000,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,New Jersey Devils,Nico Hischier,1999,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,New Jersey Devils,Nico Hischier,1999,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2021
 A,11000,New Jersey Devils,Jack Hughes,2001,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,New Jersey Devils,Jesper Bratt,1998,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,New York Islanders,Bo Horvat,1995,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,New York Islanders,Bo Horvat,1995,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2026
 A,11000,New York Islanders,Kyle Palmieri,1991,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,New York Islanders,Ryan Pulock,1994,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,New York Islanders,Matthew Schaefer,2007,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,New York Islanders,Brayden Schenn,1991,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,New York Rangers,J.T. Miller,1993,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,New York Rangers,J.T. Miller,1993,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2025
 A,11000,New York Rangers,Mika Zibanejad,1993,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,New York Rangers,Adam Fox,1998,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Ottawa Senators,Thomas Chabot,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Ottawa Senators,Thomas Chabot,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2026
 A,11000,Ottawa Senators,Claude Giroux,1988,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Ottawa Senators,Jake Sanderson,2002,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Ottawa Senators,Tim Stutzle,2002,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Philadelphia Flyers,Sean Couturier,1992,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Philadelphia Flyers,Sean Couturier,1992,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2024
 A,11000,Philadelphia Flyers,Travis Konecny,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Philadelphia Flyers,Travis Sanheim,1996,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Pittsburgh Penguins,Sidney Crosby,1987,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Pittsburgh Penguins,Sidney Crosby,1987,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2007
 A,11000,Pittsburgh Penguins,Yevgeni Malkin,1986,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Pittsburgh Penguins,Kris Letang,1987,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,San Jose Sharks,Macklin Celebrini,2006,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,San Jose Sharks,Macklin Celebrini,2006,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2026
 A,11000,San Jose Sharks,Barclay Goodrow,1993,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,San Jose Sharks,Tyler Toffoli,1992,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,San Jose Sharks,Alexander Wennberg,1994,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,San Jose Sharks,Darnell Nurse,1995,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Seattle Kraken,Jordan Eberle,1990,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Seattle Kraken,Jordan Eberle,1990,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2024
 A,11000,Seattle Kraken,Adam Larsson,1992,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Seattle Kraken,Matty Beniers,2002,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Seattle Kraken,Vince Dunn,1996,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Seattle Kraken,Brandon Montour,1994,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,St. Louis Blues,Robert Thomas,1999,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,St. Louis Blues,Robert Thomas,1999,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2026
 A,11000,St. Louis Blues,Colton Parayko,1993,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,St. Louis Blues,Jake Neighbours,2002,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,St. Louis Blues,Philip Broberg,2001,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,St. Louis Blues,Dylan Holloway,2001,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Tampa Bay Lightning,Victor Hedman,1990,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Tampa Bay Lightning,Victor Hedman,1990,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2024
 A,11000,Tampa Bay Lightning,Nikita Kucherov,1993,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Tampa Bay Lightning,Ryan McDonagh,1989,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Toronto Maple Leafs,Auston Matthews,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Toronto Maple Leafs,Auston Matthews,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2024
 A,11000,Toronto Maple Leafs,Morgan Rielly,1994,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Toronto Maple Leafs,John Tavares,1990,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Utah Mammoth,Clayton Keller,1998,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Utah Mammoth,Clayton Keller,1998,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2024
 A,11000,Utah Mammoth,Lawson Crouse,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Utah Mammoth,Mikhail Sergachev,1998,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 V,11000,Vancouver Canucks,,0,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
@@ -111,15 +111,15 @@ A,11000,Vancouver Canucks,Brock Boeser,1997,Wikipedia current captains Dec 7 202
 A,11000,Vancouver Canucks,Zeev Buium,2005,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Vancouver Canucks,Linus Karlsson,1999,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Vancouver Canucks,Drew O'Connor,1998,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Vegas Golden Knights,Mark Stone,1992,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Vegas Golden Knights,Mark Stone,1992,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2021
 A,11000,Vegas Golden Knights,Jack Eichel,1996,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Vegas Golden Knights,William Karlsson,1993,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Vegas Golden Knights,Alex Pietrangelo,1990,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Washington Capitals,Alexander Ovechkin,1985,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Washington Capitals,Alexander Ovechkin,1985,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2010
 A,11000,Washington Capitals,Tom Wilson,1994,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Washington Capitals,Dylan Strome,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Washington Capitals,Matt Roy,1995,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
-C,11000,Winnipeg Jets,Adam Lowry,1993,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Winnipeg Jets,Adam Lowry,1993,Wikipedia current captains Dec 7 2026 + records.nhl.com,high,2023
 A,11000,Winnipeg Jets,Josh Morrissey,1995,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 A,11000,Winnipeg Jets,Mark Scheifele,1993,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
 C,11004,Abbotsford Canucks,Chase Wouters,2000,eliteprospects.com captaincy 2026-27,medium

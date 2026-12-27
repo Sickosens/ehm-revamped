@@ -85,7 +85,7 @@ function Steam-Libraries {
         if (-not $s -or -not (Test-Path -LiteralPath $s)) { continue }
         $libs += $s
         $vdf = Join-Path (Join-Path $s "steamapps") "libraryfolders.vdf"
-        if (Test-Path -LiteralPath $vdf) { foreach ($m in [regex]::Matches((Get-Content -LiteralPath $vdf -Raw), '"path"\s+"([^"]+)"')) { $libs += $m.Groups[1].Value.Replace('\\', '\') } }
+        if (Test-Path -LiteralPath $vdf) { foreach ($m in [regex]::Matches((Get-Content -LiteralPath $vdf -Raw -Encoding UTF8), '"path"\s+"([^"]+)"')) { $libs += $m.Groups[1].Value.Replace('\\', '\') } }
     }
     $out = @(); foreach ($l in $libs) { $f = [System.IO.Path]::GetFullPath($l).TrimEnd('\', '/'); if ([System.IO.Directory]::Exists($f) -and $out -notcontains $f) { $out += $f } }     # a library on a drive that is not there any more is left out (Join-Path would stop)
     return ,$out
@@ -94,7 +94,7 @@ function Find-Game($libs) {
     if ($GameFolder) { return $GameFolder }
     foreach ($l in $libs) {
         $apps = Join-Path $l "steamapps"; $acf = Join-Path $apps "appmanifest_$AppId.acf"; $dir = "Eastside Hockey Manager"
-        if (Test-Path -LiteralPath $acf) { $m = [regex]::Match((Get-Content -LiteralPath $acf -Raw), '"installdir"\s+"([^"]+)"'); if ($m.Success) { $dir = $m.Groups[1].Value } }
+        if (Test-Path -LiteralPath $acf) { $m = [regex]::Match((Get-Content -LiteralPath $acf -Raw -Encoding UTF8), '"installdir"\s+"([^"]+)"'); if ($m.Success) { $dir = $m.Groups[1].Value } }
         $g = Join-Path (Join-Path $apps "common") $dir
         if (Test-Path -LiteralPath (Join-Path $g "ehm.exe")) { return $g }
     }
@@ -230,6 +230,10 @@ function Read-Marker($g) {
 }
 # d3d9.dll is also the name that ReShade and similar tools use: only a file that is really ours is renewed or removed.
 function Is-Ours($f) { return ([System.Text.Encoding]::GetEncoding(28591).GetString([System.IO.File]::ReadAllBytes($f)) -replace "`0", "").Contains("The file ehm_modern.dll of EHM Revamped") }
+# A file goes first under another name into the folder and takes its place only when it is complete, so a broken-off installation leaves no half file. A read-only mark, for example of a downloaded file, is taken off.
+function Unlock($f) { if (Test-Path -LiteralPath $f) { $i = Get-Item -LiteralPath $f -Force; if ($i.IsReadOnly) { $i.IsReadOnly = $false } } }
+function Swap($part, $to) { Unlock $part; Unlock $to; if (Test-Path -LiteralPath $to) { [System.IO.File]::Delete($to) }; [System.IO.File]::Move($part, $to) }
+function Put($from, $to) { $part = $to + ".part"; Unlock $part; [System.IO.File]::Copy($from, $part, $true); Swap $part $to }
 function Can-Write($g) {
     $t = Join-Path $g ("ehm_revamped_test_" + [guid]::NewGuid().ToString("N") + ".tmp")
     try { [System.IO.File]::WriteAllText($t, "x"); [System.IO.File]::Delete($t); return $true } catch { return $false }
@@ -254,7 +258,7 @@ function Make-Text($g, $out) {
         if ($at.ContainsKey($i)) { foreach ($l in $at[$i]) { $r.Add($l) } }
         if ($i -lt $old.Length) { $r.Add($old[$i]) }
     }
-    [System.IO.File]::WriteAllBytes($out, $enc.GetBytes([string]::Join("`r`n", $r.ToArray())))
+    Unlock $out; [System.IO.File]::WriteAllBytes($out, $enc.GetBytes([string]::Join("`r`n", $r.ToArray())))
     if ((Sha $out) -ne $want) { Remove-Item -LiteralPath $out; return $false }
     return $true
 }
@@ -271,23 +275,30 @@ function Read-Ini($file) {
 function Update-Ini($g) {
     $new = Join-Path $Mod "ehm_modern.ini"; $now = Join-Path $g "ehm_modern.ini"; $was = Join-Path $g "ehm_modern_delivered.ini"; $n = 0
     if ((Test-Path -LiteralPath $now) -and (Test-Path -LiteralPath $was)) {
-        $a = Read-Ini $now; $b = Read-Ini $was; $sec = ""; $out = @()
+        $a = Read-Ini $now; $b = Read-Ini $was; $c = Read-Ini $new; $sec = ""; $out = @(); $more = @{}
+        foreach ($k in @($a.Keys)) {                          # what the mod itself or the player has added and no delivered file holds, for example the choice of the classic pages
+            if ($b.ContainsKey($k) -or $c.ContainsKey($k) -or $k -notmatch '^([^|]+)\|(.+)$') { continue }
+            $s = $Matches[1]; $v = $Matches[2] + "=" + $a[$k]; if (-not $more.ContainsKey($s)) { $more[$s] = @() }; $more[$s] += $v
+        }
         foreach ($l in (Get-Content -LiteralPath $new)) {
-            if ($l -match '^\s*\[(.+?)\]') { $sec = $Matches[1] }
+            if ($l -match '^\s*\[(.+?)\]') { $sec = $Matches[1]; $out += $l; if ($more.ContainsKey($sec)) { $out += $more[$sec]; $more.Remove($sec) }; continue }
             elseif ($l -match '^([^;=\s][^=]*)=(.*)$') {
                 $name = $Matches[1]; $k = "$sec|$name"
                 if ($a.ContainsKey($k) -and $b.ContainsKey($k) -and $a[$k] -ne $b[$k]) { $l = "$name=" + $a[$k]; $n++ }
             }
             $out += $l
         }
-        Set-Content -LiteralPath $now -Value $out -Encoding ASCII
-    } else { Copy-Item -LiteralPath $new -Destination $now -Force }
-    Copy-Item -LiteralPath $new -Destination $was -Force
+        foreach ($s in @($more.Keys)) { $out += ""; $out += ("[" + $s + "]"); $out += $more[$s] }
+        Set-Content -LiteralPath ($now + ".part") -Value $out -Encoding Default -Force; Swap ($now + ".part") $now      # Default = as Get-Content has read it and as the game reads it
+    } else { Put $new $now }
+    Put $new $was
     return $n
 }
 # lists of the mod (csv, cfg) that are not as this installer has put them there: the player has edited them, for example with the EHM Revamped Editor
 function Own-Lists($g, $had) {
-    foreach ($n in @($had.Keys)) { if ($n -match '^ehm_modern_.+\.(csv|cfg)$' -and $n -ne "ehm_modern_events.cfg") { $f = Join-Path $g $n; if ((Test-Path -LiteralPath $f) -and (Sha $f) -ne $had[$n]) { $n } } }
+    foreach ($n in @($had.Keys)) { if ($n -match '^ehm_modern_.+\.(csv|cfg)$' -and $n -ne "ehm_modern_events.cfg") {
+        $f = Join-Path $g $n; $m = Join-Path $Mod $n; if (-not (Test-Path -LiteralPath $f)) { continue }; $x = Sha $f
+        if ($x -ne $had[$n] -and -not ((Test-Path -LiteralPath $m) -and (Sha $m) -eq $x)) { $n } } }      # the same as in this package: put there by an update that was broken off, not edited
 }
 function Career-Files($folder) { return @(Get-ChildItem -LiteralPath $folder -File | Where-Object { $_.Name -match '^ehm_.+_.+\.dat$' }) }
 function Career-Folder { return (Join-Path (Docs) "EHM Revamped career files") }
@@ -322,26 +333,26 @@ function Install-Mod {
     $mine0 = @(Own-Lists $g $had)
     foreach ($n in $names) { $list += ($(if ($mine0 -contains $n) { $had[$n] } else { Sha (Join-Path $Mod $n) }) + "  " + $n) }      # an edited list keeps the sum of the delivered one, so that it is still known as edited
     foreach ($n in @("ehm_modern_events.cfg", "ehm_modern_delivered.ini")) { $list += (("0" * 64) + "  " + $n) }
-    Set-Content -LiteralPath (Join-Path $g $Marker) -Value $list -Encoding ASCII      # first, so that a broken-off installation can be repeated or removed
+    $mk = Join-Path $g $Marker; Set-Content -LiteralPath ($mk + ".part") -Value $list -Encoding ASCII -Force; Swap ($mk + ".part") $mk      # first, so that a broken-off installation can be repeated or removed
     $mine = @(Own-Lists $g $had)
     foreach ($n in $names) {
         if ($n -eq "ehm_modern.ini" -or $n -eq "commentary_lines.txt" -or $n -eq "d3d9.dll") { continue }
         if ($mine -contains $n) {                              # a list he has edited stays; the new one lies beside it
-            if ((Sha (Join-Path $Mod $n)) -ne $had[$n]) { Copy-Item -LiteralPath (Join-Path $Mod $n) -Destination (Join-Path $g ($n + ".new")) -Force }
+            if ((Sha (Join-Path $Mod $n)) -ne $had[$n]) { Put (Join-Path $Mod $n) (Join-Path $g ($n + ".new")) }
             continue
         }
-        Copy-Item -LiteralPath (Join-Path $Mod $n) -Destination (Join-Path $g $n) -Force
+        Put (Join-Path $Mod $n) (Join-Path $g $n)
         if ((Sha (Join-Path $g $n)) -ne (Sha (Join-Path $Mod $n))) { Stop-Here "This file could not be copied: $n. Start Install.bat again." }
     }
     if ($mine.Count) { Say "Lists you have edited yourself stay as they are: $($mine -join ', '). Where this version brings a newer one, it lies beside yours with .new at the end." }
     $kept = Update-Ini $g; if ($kept) { Say "Your own settings kept: $kept" }
     if (-not (Make-Text $g (Join-Path $g "ehm_modern_events.cfg"))) { Say "The commentary file of your game was changed by you or by another mod, so the extra commentary is left out. Everything else works." }
     $c = Career-Folder
-    if (Test-Path -LiteralPath $c) { $k = 0; foreach ($f in @(Career-Files $c)) { $t = Join-Path $g $f.Name; if (-not (Test-Path -LiteralPath $t)) { Copy-Item -LiteralPath $f.FullName -Destination $t; $k++ } }; if ($k) { Say "Career files of an earlier installation put back: $k" } }
+    if (Test-Path -LiteralPath $c) { $k = 0; foreach ($f in @(Career-Files $c)) { $t = Join-Path $g $f.Name; if (-not (Test-Path -LiteralPath $t)) { Put $f.FullName $t; $k++ } }; if ($k) { Say "Career files of an earlier installation put back: $k" } }
     if ($db) { try { Db-Copy $g $db[0] $db[1] } catch { Say "Database: not copied ($($_.Exception.Message)). The mod itself is not affected." } }
     Unpack-Pak $g "ehm_modern_skin.pak" "data\skins\rinkside\version.txt" $false "The new look"
     Unpack-Pak $g "ehm_modern_trophies.pak" "modern_trophies\version.txt" $true "Trophy pictures"
-    Copy-Item -LiteralPath (Join-Path $Mod "d3d9.dll") -Destination (Join-Path $g "d3d9.dll") -Force      # last: from now on the mod is on
+    Put (Join-Path $Mod "d3d9.dll") (Join-Path $g "d3d9.dll")      # last: from now on the mod is on
     Say ""; Say "Done. Start Eastside Hockey Manager in your Steam library, as always."
     Say "Then choose the new look: Preferences, Display, Skins, Rinkside."
     Say "To play without the mod: 'Mod on or off.bat'. To remove it: Uninstall.bat. Questions: direct message to Celtic on the EHM community Discord."
@@ -393,7 +404,7 @@ function Switch-Mod {
     if (Game-Running) { Stop-Here "Eastside Hockey Manager is running. Close it first." }
     $on = (Read-Ini $ini)["mod|enabled"] -ne "0"; $sec = ""; $out = @()
     foreach ($l in (Get-Content -LiteralPath $ini)) { if ($l -match '^\s*\[(.+?)\]') { $sec = $Matches[1] } elseif ($sec -eq "mod" -and $l -match '^enabled=') { $l = "enabled=" + $(if ($on) { "0" } else { "1" }) }; $out += $l }
-    Set-Content -LiteralPath $ini -Value $out -Encoding ASCII
+    Set-Content -LiteralPath ($ini + ".part") -Value $out -Encoding Default -Force; Swap ($ini + ".part") $ini
     if ($on) { Say "The mod is now OFF. The game starts as it came from Steam. Careers started with the mod are best left alone until it is on again." } else { Say "The mod is now ON." }
 }
 
@@ -407,13 +418,14 @@ function Uninstall-Mod {
     $skin = Yes (Ask "Is the skin in Preferences, Display set to Traditional or another one than Rinkside? With n the files of Rinkside stay, so that the game finds them. (y/n)" "n")
     $c = @(Career-Files $g)
     if ($c.Count) { $to = Career-Folder; if (-not (Test-Path -LiteralPath $to)) { New-Item -ItemType Directory -Path $to | Out-Null }
-        foreach ($f in $c) { Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $to $f.Name) -Force; if ((Sha $f.FullName) -eq (Sha (Join-Path $to $f.Name))) { Remove-Item -LiteralPath $f.FullName } }
+        foreach ($f in $c) { Copy-Item -LiteralPath $f.FullName -Destination (Join-Path $to $f.Name) -Force; if ((Sha $f.FullName) -eq (Sha (Join-Path $to $f.Name))) { Remove-Item -LiteralPath $f.FullName -Force } }
         Say "What the mod remembers of your careers: $($c.Count) files moved to $to" }
     $e = @(Own-Lists $g $had) + @(Get-ChildItem -LiteralPath $g -File | Where-Object { $_.Name -match '^ehm_modern.*\.bak$' -or $_.Name -match '^ehm_modern_situations\.csv$' } | ForEach-Object { $_.Name })
     if ($e.Count) { $to = Join-Path (Career-Folder) ("lists " + (Get-Date -Format "yyyy-MM-dd HHmmss")); New-Item -ItemType Directory -Path $to -Force | Out-Null
         foreach ($k in $e) { $f = Join-Path $g $k; if (Test-Path -LiteralPath $f) { Copy-Item -LiteralPath $f -Destination (Join-Path $to $k); if ((Sha $f) -eq (Sha (Join-Path $to $k))) { Remove-Item -LiteralPath $f -Force } } }
         Say "Lists you have edited and their backups: moved to $to" }
     foreach ($k in @(Get-ChildItem -LiteralPath $g -File | Where-Object { $_.Name -match '^ehm_modern_.+\.(csv|cfg)\.new$' })) { Remove-Item -LiteralPath $k.FullName -Force }
+    foreach ($k in @(Get-ChildItem -LiteralPath $g -File | Where-Object { $_.Name -match '^(ehm_modern.*|ehm_revamped_files\.txt|commentary_lines\.txt|d3d9\.dll|ehm_.+\.dat)\.part$' })) { Remove-Item -LiteralPath $k.FullName -Force }      # left by a broken-off installation
     Remove-Trophies $g
     $n = 0
     foreach ($k in @($had.Keys) + @("ehm_modern.log", "ehm_modern_prev.log", "ehm_modern_second.log", "ehm_modern_crash.txt", "ehm_modern_crash_tail.txt", "ehm_modern_loader.txt")) {
@@ -427,7 +439,8 @@ function Uninstall-Mod {
         foreach ($k in $SkinOwn) { $f = Join-Path $g $k; if (Test-Path -LiteralPath $f) { Remove-Item -LiteralPath $f -Force; $n++ } } }
     Db-Remove $g
     Remove-Item -LiteralPath (Join-Path $g $Marker) -Force
-    Check-Exe $g; Say "Done, $n files removed. The game is as it was before."
+    try { Check-Exe $g; Say "Done, $n files removed. The game is as it was before." }
+    catch { Say "Done, $n files removed. The ehm.exe is not the original 1.5.0 any more, for example because Steam has changed the version; this script has not touched it." }
 }
 
 try { if ($Uninstall) { Uninstall-Mod } elseif ($Switch) { Switch-Mod } else { Install-Mod }; exit 0 }

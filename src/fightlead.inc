@@ -7,7 +7,7 @@
    [highlights] fight_lead=1   [fights] answer=1.   Needs fightfear.inc (fightfear1.diff) before it; fe_t stands at inc_t. */
 #include "view2d_api.h"
 static int person_age(unsigned char* p);
-static int fe_age(void* pl) { unsigned* st = staff_of(pl); return readable(st, 0x90) ? person_age((unsigned char*)st) : 27; }
+static int fe_age(void* pl) { unsigned* st = staff_of(pl); return readable(st, 0x84) ? person_age((unsigned char*)st) : 27; }
 static int g_fe_on = 1, g_fe_ans = 1, g_fe_log; static unsigned g_fe_n[8];   /* 0 one clip, 1 clip of its own, 2 scrum, 3 faceoff, 4 earlier game, 5 nothing, 6 looks left to another man, 7 looks taken */
 /* a clip from s to t. What it touches becomes part of it */
 static void fe_clip(unsigned char* e, int s, int t, int type) { if (!readable(e, 0x2A00) || *(int*)(e + 0x2998) < 0 || e[0x2600] || *(int*)(e + 0x299C)) return; if (s < 0) s = 0; if (t < s) return; int n = *(int*)(e + 0x2994), *L = *(int**)(e + 0x2990);

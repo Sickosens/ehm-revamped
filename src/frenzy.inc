@@ -5,7 +5,7 @@
    +0xD7 word expiry year. [free_agency] frenzy_news=1 */
 static int g_fz_on = 1, g_fz_last = -1, g_fz_gen; static int g_seed_done, g_seed_on = 1;
 /* letters above 0xFF (Czech, Slovak, Polish, Latvian ...): the plain letter instead of a question mark */
-static char fold_ch(unsigned short ch) { static const char T[] = "AaAaAaCcCcCcCcDdDdEeEeEeEeEeGgGgGgGgHhHhIiIiIiIiIiIiJjKkkLlLlLlLlLlNnNnNnnNnOoOoOoOoRrRrRrSsSsSsSsTtTtTtUuUuUuUuUuUuWwYyYZzZzZzs"; return ch < 0x100 ? (char)ch : ch < 0x180 ? T[ch - 0x100] : '?'; }
+static char fold_ch(unsigned short ch) { static const char T[] = "AaAaAaCcCcCcCcDdDdEeEeEeEeEeGgGgGgGgHhHhIiIiIiIiIiIiJjKkkLlLlLlLlLlNnNnNnnNnOoOoOoOoRrRrRrSsSsSsSsTtTtTtUuUuUuUuUuUuWwYyYZzZzZzs"; return ch < 0x100 ? (char)ch : ch < 0x180 ? T[ch - 0x100] : ch >= 0x218 && ch <= 0x21B ? "SsTt"[ch - 0x218] : ch == 0x2018 || ch == 0x2019 ? '\'' : ch == 0x2013 || ch == 0x2014 ? '-' : '?'; }
 static void nm_who(unsigned char* P, char* o, int cap);   /* handtest2.inc: "Elias Pettersson (D, 22)" when the league has two of that name */
 static void name_ascii(unsigned char* P, char* out, int cap) { int n = 0; out[0] = 0;
     for (int k = 0; k < 2 && P; k++) { unsigned char* r = *(unsigned char**)(P + 0x48 + 4 * k); if (!r || !readable(r, 0x14)) continue; unsigned char* t = *(unsigned char**)(r + 0x10); if (!t || !readable(t, 4)) continue;

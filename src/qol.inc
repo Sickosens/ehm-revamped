@@ -23,7 +23,7 @@ static int qi_cmp(const void* x, const void* y) { const qi_t *a = x, *b = y; if 
 static const char* qi_when(int due, char* o, int cap) { if (due <= 0) snprintf(o, cap, "today"); else if (due == 1) snprintf(o, cap, "tomorrow"); else snprintf(o, cap, "in %d days", due); return o; }
 
 /* his name for our own texts: letters up to 0xFF as they are (Stützle), others as '?' */
-static void qc_name(unsigned char* P, char* o, int cap) { WCHAR w[PC_TX] = { 0 }; int i = 0; pcd_pname(P, w, PC_TX); for (; w[i] && i < cap - 1; i++) o[i] = w[i] < 256 ? (char)w[i] : '?'; o[i] = 0; }
+static void qc_name(unsigned char* P, char* o, int cap) { WCHAR w[PC_TX] = { 0 }; int i = 0; pcd_pname(P, w, PC_TX); for (; w[i] && i < cap - 1; i++) o[i] = fold_ch(w[i]); o[i] = 0; }
 
 /* his next game that counts within a week: days until then, -1 none (0xBB9D70, as uh_next) */
 static int qc_game(unsigned char* club, int today, void** comp) { int doy, yr, lp, id = *(int*)(club + 8), best = -1; *comp = 0; cur_date(&doy, &yr, &lp); void* fm = *(void**)VA(0xFD7E54); if (!fm || !readable(fm, 16) || doy < 0 || doy > 366 || yr < 1950 || yr > 2200) return -1;

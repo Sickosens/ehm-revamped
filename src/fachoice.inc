@@ -69,7 +69,8 @@ static double pc_pull(unsigned char* P, unsigned char* club, int years, int clau
     int mk = pc_market(club); if (mk >= 0 && g_pc_net > 0) { q.tax = (1 - g_pc_mk[mk].tax / 100) / g_pc_net - 1; q.size = (g_pc_mk[mk].size - 3) / 2; if (g_pc_mk[mk].media <= 0) g_pc_mk[mk].media = q.club_nat == 2 ? (g_pc_mk[mk].size >= 4 ? 5 : g_pc_mk[mk].size + 0.5f) : 0.8f * g_pc_mk[mk].size; }   /* a hockey town in Canada: more microphones than its size says */
     typedef char (__fastcall *pref_fn)(void*, void*); q.coach = g_pc_staff;
     q.like = (((pref_fn)VA(0x9F1BC0))(P, club) ? 0.06 : 0) - (((pref_fn)VA(0x9F1B90))(P, club) ? 0.25 : 0) + 0.02 * pc_cl(style_player(club, P, 0), -1, 1) + 0.0006 * ag_rel(P, club);
-    if (*(unsigned char**)(P + 0x34) == club) { q.own = (P[0x7B] - 10) * 0.007 + 0.02; mi_t* m = mi_live() && g_mi_con ? mi_get(pid, rl_key(P)) : 0; if (m && m->stage) q.own -= m->stage == MS_TRADE ? 0.15 : 0.0008 * m->g; }
+    if (*(unsigned char**)(P + 0x34) == club) { q.own = (P[0x7B] - 10) * 0.007 + 0.02; { double cpt_ten(unsigned char*, unsigned char*); q.own += .025 * cpt_ten(P, club); } mi_t* m = mi_live() && g_mi_con ? mi_get(pid, rl_key(P)) : 0; if (m && m->stage) q.own -= m->stage == MS_TRADE ? 0.15 : 0.0008 * m->g; }
+    else if (!*(void**)(P + 0x34)) { double cpt_ten(unsigned char*, unsigned char*); double t = cpt_ten(P, club); if (t > 0) q.own = (P[0x7B] - 10) * 0.007 + 0.02 + .04 * t; }      /* his contract has just run out and he was the captain here */
     wtg_fill(P, club, &q, mk >= 0 ? g_pc_mk[mk].media : 0); return pc_math(&q, c) - tnk_pull(club); }
 /* the same without an offer, remembered for the day */
 static struct { int pid, cid, day; float v; } g_pc_m[16384];

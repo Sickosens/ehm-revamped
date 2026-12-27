@@ -75,7 +75,7 @@ static void statlog_install(void) { if (g_ini[0]) g_s2_on = GetPrivateProfileInt
    The man with the puck picks the highest of six scores (0xB39A1C: si = shoot). star_shoot_pct raises that score for good forwards and lowers it a little for the fourth line;
    star_finish_cut takes the same share off how hard their shots are to stop, so they shoot more and score the same. Weight: CA 155 = 0, 195 = 1, 131 and under = -0.6.
    Defencemen: weight 0..1 from Slapshot, Wristshot, Off The Puck and Deking (64 = 0, 90 = 1). d_shoot_pct raises their shoot score, d_finish_pct how hard their shots are to stop: a third of it for every man, up to one and a half times for the best. */
-static int g_s2_shoot, g_s2_cut, g_s2_dshoot, g_s2_fcut, g_s2_gv, g_s2_tk, g_s2_tkeep = 100; static unsigned char* s2_pd(void* pl) { unsigned* st = staff_of(pl); if (!readable(st, 0x90)) return 0; unsigned char* pd = (unsigned char*)st[9]; return readable(pd, 0x68) ? pd : 0; }
+static int g_s2_shoot, g_s2_cut, g_s2_dshoot, g_s2_fcut, g_s2_gv, g_s2_tk, g_s2_tkeep = 100; static unsigned char* s2_pd(void* pl) { unsigned* st = staff_of(pl); if (!readable(st, 0x84)) return 0; unsigned char* pd = (unsigned char*)st[9]; return readable(pd, 0x68) ? pd : 0; }
 static int s2_w(void* pl) { unsigned char* pd = s2_pd(pl); if (!pd) return 0;   /* per mille */
     if (pl_pos(pl) == 1) { int w = ((pd[80] + pd[72] + pd[61] + pd[51]) * 10 / 4 - 640) * 1000 / 260; return w < 0 ? 0 : w > 1000 ? 1000 : w; }
     int w = (*(short*)(pd + 12) - 155) * 25; return w < -600 ? -600 : w > 1000 ? 1000 : w; }

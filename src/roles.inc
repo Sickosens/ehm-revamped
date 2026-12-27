@@ -197,7 +197,7 @@ __attribute__((naked)) static void roles_stub(void) { __asm__ volatile(
     "movdqu 0(%%esp),%%xmm0\n\t movdqu 16(%%esp),%%xmm1\n\t movdqu 32(%%esp),%%xmm2\n\t movdqu 48(%%esp),%%xmm3\n\t movdqu 64(%%esp),%%xmm4\n\t movdqu 80(%%esp),%%xmm5\n\t movdqu 96(%%esp),%%xmm6\n\t movdqu 112(%%esp),%%xmm7\n\t"
     "movl %%ebp,%%esp\n\t popfl\n\t popal\n\t pushl $0\n\t pushl 0x2c(%%esp)\n\t jmp *%0\n\t" :: "m"(g_role_back)); }
 /* a man whose job it is: he may start a fight without a reason */
-static int fight_starter(void* pl) { unsigned* st = staff_of(pl); unsigned char* pd = st && readable(st, 0x90) ? (unsigned char*)st[9] : 0; if (!pd || !readable(pd, 0x68)) return 1; int t = role_nat(pd); return t < 0 || t == 17 || role_fam(t) == RF_ENF; }
+static int fight_starter(void* pl) { unsigned* st = staff_of(pl); unsigned char* pd = st && readable(st, 0x84) ? (unsigned char*)st[9] : 0; if (!pd || !readable(pd, 0x68)) return 1; int t = role_nat(pd); return t < 0 || t == 17 || role_fam(t) == RF_ENF; }
 static void roles_install(void) { if (!g_ini[0] || !(g_role_on = GetPrivateProfileIntA("roles", "enabled", 1, g_ini))) { g_role_on = 0; logf_("player roles: stock"); return; }
     g_role_fmin = GetPrivateProfileIntA("roles", "fight_min", 58, g_ini); if (g_role_fmin < 20 || g_role_fmin > 101) g_role_fmin = 58;   /* grinders and power forwards below this are not allowed to fight */
     g_role_fights = GetPrivateProfileIntA("roles", "enforcers_encouraged", 0, g_ini) != 0;

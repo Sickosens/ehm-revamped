@@ -96,7 +96,7 @@ static float dy_strict(void* e) { pctx_t* c = pest_ctx(e); return c ? c->strict 
 /* how much of this a man has in him tonight. About 1 on average; the clean half of the league 0.1 to 0.5, the worst few 4 and more. All from in-match values */
 static float dy_dirt(unsigned char* p) { float d = 0.42f * a20(p, 0x706) + 0.20f * (1 - a20(p, 0x71A)) + 0.18f * a20(p, 0x710) + 0.12f * (1 - a20(p, 0x714)) + 0.08f * a20(p, 0x712), x = d / 0.50f; return dy_c(x * x * x * x, 0.02f, 5.5f); }
 static float dy_heat(unsigned char* p) { float d = 0.34f * a20(p, 0x710) + 0.30f * (1 - a20(p, 0x714)) + 0.20f * (1 - a20(p, 0x71A)) + 0.16f * a20(p, 0x706), x = d / 0.50f; return dy_c(x * x * x * x, 0.02f, 5.5f); }
-static int dy_quick(unsigned char* p) { unsigned* st = staff_of(p); if (!readable(st, 0x90)) return 50; unsigned char* pd = (unsigned char*)st[9]; return readable(pd, 0x68) ? (pd[64] * 2 + pd[42] + pd[39]) / 4 : 50; }
+static int dy_quick(unsigned char* p) { unsigned* st = staff_of(p); if (!readable(st, 0x84)) return 50; unsigned char* pd = (unsigned char*)st[9]; return readable(pd, 0x68) ? (pd[64] * 2 + pd[42] + pd[39]) / 4 : 50; }
 static int dy_behind(unsigned char* e, int sd) { return pest_score_of(e, sd ^ 1) - pest_score_of(e, sd); }
 /* the moment: score and clock, history, legs, the league, playoffs */
 static float dy_moment(dyc_t* c, unsigned char* off, unsigned char* vic, int whistle) { unsigned char* e = c->eng; int sd = off[0x664] & 1, dn = dy_behind(e, sd), per = e[0x1739]; float m = c->L * g_dy_pct / 100.0f; if (per >= 3) m *= dn >= 4 ? 1.7f : dn == 3 ? 1.4f : dn <= -3 ? 0.8f : (e[0x1735] >= 15 && dn <= 1 && dn >= -1) ? 0.6f : 1;   /* a close game in the last minutes: nobody wants to be the one in the box */

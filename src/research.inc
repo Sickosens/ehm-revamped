@@ -30,7 +30,7 @@ static void rs_build(unsigned char* eng) { rc_flush();   /* the ring holds playe
     for (int k = 1; k <= n && g_rs_n < RSMAX; k++) { int i = (g_pm_n - k) & (MAXPM - 1); void* pl = g_pm_pl[i]; unsigned* st = g_pm_st[i];
         if (!pl || !rs_mine(eng, pl) || !readable(pl, 0x810) || *(unsigned char**)((char*)pl + 0x24) != eng) continue;
         if (rs_find(pl) >= 0) continue;
-        if (!readable(st, 0x90)) continue;
+        if (!readable(st, 0x84)) continue;
         unsigned char* pd = (unsigned char*)st[9]; if (!readable(pd, 0x68)) continue;
         rs_t* r = &g_rs[g_rs_n]; r->pl = pl; r->st = st; r->id = (int)st[2];
         { unsigned* cl = (unsigned*)st[13]; r->club = readable(cl, 16) ? (int)cl[2] : -1; }
@@ -134,7 +134,7 @@ static unsigned g_qs_ev[4], g_qs_d;
 static void qg_goal(unsigned char* eng, int ev, unsigned* a) { if (!g_log || !g_qg_on || !readable(eng, 0x2600)) return;
     int sd = (int)a[3] & 1, ix[3] = { (int)a[2] & 0xff, (int)a[4] & 0xff, (int)a[6] & 0xff }, id[3] = { -1, -1, -1 };
     short* cp = *(short**)(eng + 0x17bc); int comp = readable(cp, 0x80) ? cp[0] : -1;
-    for (int k = 0; k < 3; k++) { void* q = ix[k] < 64 ? player_at(eng, sd, ix[k]) : 0; unsigned* st = q ? staff_of(q) : 0; if (!readable(st, 0x90)) continue; id[k] = (int)st[2];
+    for (int k = 0; k < 3; k++) { void* q = ix[k] < 64 ? player_at(eng, sd, ix[k]) : 0; unsigned* st = q ? staff_of(q) : 0; if (!readable(st, 0x84)) continue; id[k] = (int)st[2];
         if (id[k] >= 0 && id[k] < (1 << 17) && !(g_qp_seen[id[k] >> 3] & (1 << (id[k] & 7)))) { unsigned char* pd = (unsigned char*)st[9]; if (!readable(pd, 0x68)) continue; g_qp_seen[id[k] >> 3] |= (unsigned char)(1 << (id[k] & 7));
             if (g_verbose) fprintf(g_log, "QP id=%d ca=%d pa=%d pos=%d by=%d cl=%d", id[k], *(short*)(pd + 12), *(short*)(pd + 14), pl_pos(q), *(unsigned short*)((char*)st + 0x52), club_id(q)), log_name(st), fputc('\n', g_log); } }
     g_qs_ev[ev == 8157 ? 1 : ev == 8158 ? 2 : ev == 8159 ? 3 : 0]++; { void* q0 = ix[0] < 64 ? player_at(eng, sd, ix[0]) : 0; if (q0 && pl_pos(q0) == 1) g_qs_d++; }
@@ -186,7 +186,7 @@ static void rx_game_end(unsigned char* eng) { if (!g_rx_active) return; if (eng 
                 r->sog[0], r->sog[1], r->sog[2], r->sog[3], r->sog[4], r->sog[5], r->g[0], r->g[1], r->g[2], r->g[3], r->g[4], r->g[5], r->a1[0], r->a1[1], r->a1[2], r->a1[3], r->a1[4], r->a1[5],
                 r->a2[0], r->a2[1], r->a2[2], r->a2[3], r->a2[4], r->a2[5], r->gf[0], r->gf[1], r->gf[2], r->gf[3], r->gf[4], r->gf[5], r->ga[0], r->ga[1], r->ga[2], r->ga[3], r->ga[4], r->ga[5], r->touch, r->lt[0], r->lt[1], r->lt[2], r->lt[3]);
             for (int o = 0x760; o < 0x798; o++) fprintf(g_log, "%02x", PB(r->pl, o)); fputc('\n', g_log);
-            if (r->id >= 0 && r->id < (1 << 17) && !(g_pl_seen[r->id >> 3] & (1 << (r->id & 7))) && readable(r->st, 0x90)) { unsigned char* pd = (unsigned char*)r->st[9];
+            if (r->id >= 0 && r->id < (1 << 17) && !(g_pl_seen[r->id >> 3] & (1 << (r->id & 7))) && readable(r->st, 0x84)) { unsigned char* pd = (unsigned char*)r->st[9];
                 if (readable(pd, 0x68)) { g_pl_seen[r->id >> 3] |= (unsigned char)(1 << (r->id & 7)); fprintf(g_log, "PL id=%d ca=%d pa=%d pos=%d cl=%d by=%d", r->id, r->ca, r->pa, r->pos, r->club, *(unsigned short*)((char*)r->st + 0x52)); log_name(r->st); fprintf(g_log, " pd=");
                     for (int o = 0; o < 0x68; o++) fprintf(g_log, "%02x", pd[o]); fprintf(g_log, " st="); for (int o = 0; o < 0x90; o++) fprintf(g_log, "%02x", ((unsigned char*)r->st)[o]);
                     fprintf(g_log, " sk="); for (int o = 0x6f0; o < 0x830; o += 2) fprintf(g_log, "%d,", *(short*)((char*)r->pl + o)); fputc('\n', g_log); } } }

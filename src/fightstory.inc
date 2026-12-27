@@ -35,14 +35,14 @@ static int fl_put(unsigned* a, const char* pool, void* p1, void* p2) { const flp
     a[2] = PB(p1, 0x665); a[3] = PB(p1, 0x664); a[4] = PB(p2, 0x665); a[5] = PB(p2, 0x664); a[7] = a[3]; fl_log(q, v, p1, p2); return 1; }
 static void fl_stock(unsigned* a, int id, int v, void* p1, void* p2) { a[0] = 8000 + id; g_ovr_id = 8000 + id; g_ovr_variant = v; g_ovr_engine_owned = 1; a[2] = PB(p1, 0x665); a[3] = PB(p1, 0x664); a[4] = PB(p2, 0x665); a[5] = PB(p2, 0x664); a[7] = a[3]; }
 static void fl_drop(unsigned* a) { a[0] = 0; if (g_ovr_engine_owned) { g_ovr_engine_owned = 0; g_ovr_id = g_ovr_variant = -1; } }   /* the engine's own way out of add_event: an id under 8000. A line chosen for it must not wait for the next event */
-static int fl_age(void* pl) { unsigned* st = staff_of(pl); return readable(st, 0x90) ? person_age((unsigned char*)st) : 27; }
+static int fl_age(void* pl) { unsigned* st = staff_of(pl); return readable(st, 0x84) ? person_age((unsigned char*)st) : 27; }
 static int fl_star(void* pl) { return pl_ca(pl, 0) >= g_star_ca; }
 static int fl_score(void* e, int sd) { return pest_score_of((unsigned char*)e, sd & 1); }
 static int fl_stage(unsigned char* e) { unsigned char* fx = *(unsigned char**)(e + 0x17bc); if (!fx) fx = rp_fixture(e); int st = readable(fx, 0x26) ? *(short*)(fx + 0x24) : 0; return st > 0 && (e[0x17b2] >= 10 || !(e[0x17b8] & 0x40)); }
 /* fights this season before tonight; -1 = not to be said (playoffs, preseason, no record) */
-static int fl_season(void* pl) { unsigned char* e = *(unsigned char**)((char*)pl + 0x24); unsigned* st = staff_of(pl); int doy = *(unsigned short*)(e + 0x17d0); if (!readable(st, 0x90) || fl_stage(e) || (doy >= 180 && doy < 274)) return -1;
+static int fl_season(void* pl) { unsigned char* e = *(unsigned char**)((char*)pl + 0x24); unsigned* st = staff_of(pl); int doy = *(unsigned short*)(e + 0x17d0); if (!readable(st, 0x84) || fl_stage(e) || (doy >= 180 && doy < 274)) return -1;
     unsigned char* r = season_rec((unsigned char*)st); return r && readable(r, 0x58) && r[0xC] >= 1 && r[0xC] <= 90 && r[0x54] <= 60 ? r[0x54] : -1; }
-static int fl_games(void* pl) { unsigned* st = staff_of(pl); unsigned char* r = readable(st, 0x90) ? season_rec((unsigned char*)st) : 0; return r && readable(r, 0x58) ? r[0xC] : 0; }
+static int fl_games(void* pl) { unsigned* st = staff_of(pl); unsigned char* r = readable(st, 0x84) ? season_rec((unsigned char*)st) : 0; return r && readable(r, 0x58) ? r[0xC] : 0; }
 static flinc_t* fl_inc_of(void* who, int team, int kind) { int n = g_fl.ninc < 16 ? (int)g_fl.ninc : 16; flinc_t* b = 0; for (int i = 0; i < n; i++) { flinc_t* r = &g_fl.inc[i]; if (r->a == who && r->kind == kind && (!r->v || PB(r->v, 0x664) == team) && (!b || r->at > b->at)) b = r; } return b; }
 static void fl_inc_add(void* a, void* v, int kind) { if (!readable(a, 0x800) || (v && !readable(v, 0x800))) return; flinc_t* r = &g_fl.inc[g_fl.ninc ? (g_fl.ninc - 1) & 15 : 0]; if (g_fl.ninc && r->a == a && r->v == v && r->kind == kind && g_game_events - r->at < 40) return; r = &g_fl.inc[g_fl.ninc++ & 15]; r->a = a; r->v = v; r->kind = (unsigned char)kind; r->at = g_game_events; r->t = fe_now(*(void**)((char*)a + 0x24)); }
 /* what is remembered from earlier games: the heaviest thing between them. *off = the man who has to answer */
@@ -76,7 +76,7 @@ static void fl_why(void* eng, void* a, void* b, flwhy_t* w) { memset(w, 0, sizeo
 #undef FLC
     int r = (int)fl_rnd((unsigned)tot); for (int i = 0; i < n; i++) if ((r -= c[i].w) < 0) { w->pool = c[i].p; w->p1 = c[i].x; w->p2 = c[i].y; return; } }
 /* who fights and who has won, on the ice too: the words of the commentary are gone after a moment */
-static void fl_last(void* pl, char* o, int cap) { char n[64] = ""; unsigned* st = staff_of(pl); if (readable(st, 0x90)) name_ascii((unsigned char*)st, n, sizeof n); char* k = strrchr(n, ' '); snprintf(o, cap, "%s", k ? k + 1 : n); }
+static void fl_last(void* pl, char* o, int cap) { char n[64] = ""; unsigned* st = staff_of(pl); if (readable(st, 0x84)) name_ascii((unsigned char*)st, n, sizeof n); char* k = strrchr(n, ' '); snprintf(o, cap, "%s", k ? k + 1 : n); }
 static void fl_sign(void* eng, void* a, void* b, int how) { if (!g_v2_on || !v2_seen((unsigned char*)eng)) return; char x[24], y[24], s[56]; fl_last(a, x, 13); fl_last(b, y, 13); int k = v2_ix(a), j = v2_ix(b); if (!x[0] || !y[0] || k < 0 || j < 0) return;
     snprintf(s, sizeof s, how == 0 ? "%.10s vs %.10s" : how == 1 ? "%.10s beats %.10s" : "%.9s, %.9s: even", x, y); s[23] = 0; v2_label(-1, (g_v2.m[k].x + g_v2.m[j].x) / 2, (g_v2.m[k].y + g_v2.m[j].y) / 2 - 60, s, how ? 5000 : 4200); }
 /* A finished game that is opened again is played again by the engine. When it does not come out as the same match (the career has moved on, the program was started anew), a penalty can fall that never was. The record of the

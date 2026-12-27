@@ -11,7 +11,11 @@
 | Mod off (the plain game starts), mod on again | done |
 | Uninstall: game folder and `data\skins` as before, career files moved to Documents, saves untouched | done |
 | Install again: career files put back, new look there at the first start | done |
-| Seasons on the Steam version | an OHL career from August 2026 into 2028, five games played by hand, the rest on vacation; an NHL career to December 2026. No crash. **Not** several full seasons played by hand |
+| Seasons on the Steam version, played by hand and on vacation | OHL (Ottawa) from August 2026 to the playoffs of 2028, 6 games by hand; SHL (Frölunda) one whole season and the summer after it, August 2026 to September 2027, 3 games by hand; NHL (Ottawa) to December 2026. **Not** several full seasons with every game played |
+| Crashes seen there on December 27 | one, in a development version between 2.63 and 2.72 (a speed-up that read past the end of a staff record). It was never in a version published here and is fixed |
+| Memory test: guard pages around the memory blocks of the game, random clicks, days of November and February | done in a test program; it found one real fault (a click on a name on the history, previous drafts and recap pages), fixed and tried by hand |
+| League rules: 3 overage players and 25 men in the OHL, also after a vacation | done |
+| Captains: years with the C count for loyalty and influence | read and tested for some days only. **Not** shown over several seasons |
 | Steam's "Verify integrity" with the mod in the folder | **not done** |
 | A clean PC that never had the mod | **not done** |
 
