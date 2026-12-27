@@ -1,0 +1,61 @@
+/* Sim speed, part "staff": the target search 0x775DC0 when a club looks for a coach, a scout or a man for the office. log of v2.01: 190 to 530 such searches a day, 1.5 us for each of about 10,500 men,
+   6 to 9 s of a June, July or August day and 1 to 3 s of a day in season. Nearly every man was taken through all of the engine's code, 0x776AA5..0x778AEA, valued by the engine (0x70D000) and by staff.inc, and then dropped
+   because his value is below what the club asks or 10,000 below the best man so far.
+   As in speed_eval.inc the engine's way for one man is followed here in C, same tests, same factors, the engine's own functions for the big questions, and only a man who is certain to be dropped is left out.
+   Everybody else goes to the engine's untouched code and gets the value that was just worked out (0x7783E5).
+   - For staff no random number is drawn on that way, as long as he does not count as a foreigner in the search (+0x27 is 0 for staff). The few calls that write something: a right that has run out (such a man goes to the engine, as
+     before), 0x7B56D0 with a deal of his on (the engine too) and the shared "last contract" 0xFA2530, which is written here as well.
+   - staff.inc refuses many men for reasons that have nothing to do with the engine's score (their club is in its play-offs, they may not leave, he was dismissed here ...). That is asked first now (g_st_pb), and the engine's score,
+     which only reads (languages, attributes, reputation), is not worked out for them.
+   Not touched: clubs led by a human, needs with a player's kind. ini [speed] staff=1, 0 = the engine does everybody */
+static int g_sfs_best, g_sfs_on; static unsigned g_sfs_cut, g_sfs_pre, g_sfs_ask, g_sfs_hit, g_sfs_eng[10]; static const void *g_sfs_p, *g_sfs_club, *g_sfs_boss; static int g_sfs_job, g_sfs_v;
+typedef int (__fastcall *sfs_fn)(void*, void*, const void*, const void*, const void*, int); static sfs_fn g_sfs_next;   /* what the engine calls at 0x7783E5: 0x70D000, or the mod's wrapper for national teams in front of it (ssc_wrap) */
+static int __fastcall sfs_score(void* m, void* edx, const void* p, const void* club, const void* boss, int job) { int hit = g_sfs_p && g_sfs_p == p && g_sfs_club == club && g_sfs_boss == boss && g_sfs_job == job; g_sfs_p = 0; if (hit) { g_sfs_hit++; return g_sfs_v; } return g_sfs_next(m, edx, p, club, boss, job); }
+/* 0x710510: is he on the list of the staff manager (+8)? It was walked for every man; here its people are noted once a search (nothing changes while a search goes through the men). [speed] staff_best=1 */
+static unsigned g_sfs_lb[16384], g_sfs_lg; static int g_sfs_li[4096], g_sfs_ln;
+static int sfs_listed(void* cm, const unsigned char* p, int id) { if (!g_sfs_best || !g_stc_on) return ((int (__fastcall*)(const void*, void*, const void*))VA(0x710510))(cm, 0, p) & 255;
+    if (g_sfs_lg != g_stc_gen) { for (int i = 0; i < g_sfs_ln; i++) g_sfs_lb[g_sfs_li[i] >> 5] = 0; g_sfs_ln = 0; g_sfs_lg = g_stc_gen; const int* L = *(const int**)((char*)cm + 8); int n = L[0], k = 0; for (const int* nd = (const int*)L[1]; nd && nd[0] && k < n; nd = (const int*)nd[2], k++) { int q = SH_I(nd[0], 8); if (q < 0 || q >= 16384 * 32) continue; if (g_sfs_ln >= 4096) { g_sfs_ln = -1; break; } g_sfs_li[g_sfs_ln++] = q; g_sfs_lb[q >> 5] |= 1u << (q & 31); }
+        if (g_sfs_ln < 0) { memset(g_sfs_lb, 0, sizeof g_sfs_lb); return ((int (__fastcall*)(const void*, void*, const void*))VA(0x710510))(cm, 0, p) & 255; } }
+    if (g_sfs_ln < 0 || id < 0 || id >= 16384 * 32) return ((int (__fastcall*)(const void*, void*, const void*))VA(0x710510))(cm, 0, p) & 255; return g_sfs_lb[id >> 5] >> (id & 31) & 1; }
+#define SFS_ENG(k) do { g_sfs_eng[k]++; return 0; } while (0)
+/* He is good enough to be looked at. From 0x778AF0 on the engine only reads for staff: far better than asked for while the club has men enough (0x778B0C) or too dear (0x7792B3): dropped. Then one random number (0 to 4: his value times .98 to 1.02,
+   0x779538); not better than the best man so far, or he would not come (0x77F2B0, which only reads, under 3.15): one more number (0 to 14, used for players only, 0x779CBE) and he is dropped. All of that is done here with the same numbers in the
+   same order. Whoever becomes the new best man goes to the engine, and the generator is put back first, so that it draws the same number again. Nearly half of all men went the long way: dropped before is only who is 10,000 below the best,
+   and most posts are at clubs whose values are a few thousand. [speed] staff_best=1 */
+static unsigned g_sfs_nb; typedef int (__fastcall *sfs_rnd_fn)(int);
+static int sfs_val(int S, int n) { static const double c = 0.01; int r; __asm__ volatile("cvtsi2ss %1,%%xmm0\n\t cvtps2pd %%xmm0,%%xmm0\n\t mulsd %3,%%xmm0\n\t cvtpd2ps %%xmm0,%%xmm1\n\t cvtsi2ss %2,%%xmm0\n\t mulss %%xmm1,%%xmm0\n\t cvttss2si %%xmm0,%0" : "=r"(r) : "r"(n), "r"(S), "m"(c) : "xmm0", "xmm1"); return r; }
+static double sfs_come(const void* m, const void* p, const void* club, int job) { struct { const void *p, *club; int job; void* fn; double r; } a = { p, club, job, VA(0x77F2B0), 0 }; const void* t = m; __asm__ volatile("pushl $0\n\t pushl 8(%%esi)\n\t pushl $1\n\t pushl 4(%%esi)\n\t pushl (%%esi)\n\t call *12(%%esi)\n\t movsd %%xmm0,16(%%esi)" : "+c"(t) : "S"(&a) : "eax", "edx", "memory", "cc", "xmm0", "xmm1", "xmm2", "xmm3", "xmm4", "xmm5", "xmm6", "xmm7"); return a.r; }
+static int sfs_best(const unsigned char* p, const unsigned char* con, const unsigned char* need, const unsigned char* club, const unsigned char* f, int S, int k) { int top = SH_I(f, 0x9C); if (k != 2 && k != 4 && S - 1500 > top && !f[0x1D] && top > 14000 && (signed char)sx_ask(g_vq_squad, club, 0, 0, 0) > 0xF) return 1;
+    int best = SH_I(f, 0x64), lim = SH_I(f, 0x74), *rn = (int*)VA(0x170E330), was = *rn, pay = con && !f[0x60] && club_by_index(SH_I(con, 4)) ? SH_I(p, 0x14) : 0; if (was < 2) return 0; if (lim != -1 && pay > lim) return 1;
+    if (sfs_val(S, 98 + ((sfs_rnd_fn)VA(0xC62100))(5)) > best && !(sfs_come(SH_P(f, 0x14), p, club, need[0]) < 3.15)) { *rn = was; return 0; } ((sfs_rnd_fn)VA(0xC62100))(15); g_sfs_nb++; return 1; }
+/* 1 = certain to be dropped, 0 = the engine. He has passed the tests of ix_staff and has no right that has run out */
+static int sfs_out(const unsigned char* p, const unsigned char* need, const unsigned char* club, const unsigned char* fl, int lim, unsigned char* f) { int id = SH_I(p, 8), n14 = SH_I(need, 0x14), k = need[0x23] & 0x1E, mn = SH_I(f, 0x2C), job = need[0]; g_sfs_p = 0;
+    int col = f[0x1F] != 0; if (f[0x57]) SFS_ENG(1); if (f[0x27] || f[0x3D]) SFS_ENG(4); if (id >= lim || !*g_sn_tm) SFS_ENG(7); if ((need[0x23] & 1) || k == 8 || k == 0xA || k == 0xC) SFS_ENG(2); if (SH_P(*g_sn_tm, 0x998)[id * 10] & 2) SFS_ENG(3);
+    const unsigned char *own = SH_P(p, 0x34), *con = sx_contract(p, fl, lim); void* cm = *(void**)VA(0xFA255C); if (!cm) SFS_ENG(8);
+    if (sfs_listed(cm, p, id)) return 1;                               /* 0x776ABB */
+    if (own && !g_ix_gate && !st_gate((unsigned char*)p, (unsigned char*)club, (unsigned char*)need)) return 1;                          /* 0x776B89 */
+    if (con && (con[0xDA] & 0x3F) == 2) { if (g_ix_cost) SFS_ENG(5); unsigned char* c = club_by_index(SH_I(con, 4)); if (!c) SFS_ENG(5); stc_t* e = g_sfs_best ? stc_of(c) : 0; if (e && e->hum < 0) e->hum = (signed char)(club_human(c) != 0); if (e ? e->hum : club_human(c)) SFS_ENG(5); }      /* 0x776BB6: he costs nothing (sr_costw) */
+    if (0 > (SH_S(club, 0x240) + 500) * 10) SFS_ENG(6);
+    if (fl[id * 0x34 + 0x15] >= (col ? 4 : 9)) { *g_ix_mcon = (unsigned)con; return 1; }                                                             /* 0x77794B */
+    if (fl[id * 0x34 + 0x15] && (((vq_2_fn)VA(0x77AFC0))(SH_P(f, 0x14), 0, p, club) & 255)) { *g_ix_mcon = (unsigned)con; return 1; }     /* 0x777ABB */
+    sx_ctx x; memset(&x, 0, sizeof x); x.f = f; x.club = club; x.need = need; x.k = k; x.f59 = f[0x59] != 0; x.ja = f[0x2B] != 0;
+    if (mn > 0) { g_st_pb.have = 0; g_st_pb.on = 1; int r = st_score((unsigned char*)p, (unsigned char*)club, job, 1); g_st_pb.on = 0; if (r == -10000) { g_st_pb.have = 0; g_sfs_pre++; *g_ix_mcon = (unsigned)con; return 1; } }      /* whatever the engine's score is, his value is 0 or less, below the least the club asks */
+    const void* boss = SH_P(club, 0x9C); g_sfs_ask++; int v = g_sfs_next(cm, 0, p, club, boss, job), S = v; g_st_pb.have = 0; *g_ix_mcon = (unsigned)con;
+    if (S > 0 && col) { if (S < mn) { S = vq_mul(S, 1.25); if ((signed char)sx_ask(g_vq_squad, club, 0, 0, 0) < 0xF) S = vq_mul(S, 1.5); } }      /* 0x77884B */
+    else if (S > 0 && n14 == -1 && !own) S = vq_mul(S, 1.1);                                                                                 /* 0x778821 */
+    if (vq_low(&x, f, S, n14)) return 1;
+    if (g_sfs_best && S >= mn && !f[0x13]) { int r = sfs_best(p, con, need, club, f, S, k); if (r) return 1; }
+    g_sfs_p = p; g_sfs_club = club; g_sfs_boss = boss; g_sfs_job = job; g_sfs_v = v; g_sfs_eng[0]++; return 0; }
+/* the notes about clubs (staff.inc, stc_of) hold for one walk through the list: ix_staff counts them */
+static int sfs_ask(const unsigned char* p, const unsigned char* need, const unsigned char* club, const unsigned char* fl, int lim, unsigned char* f) { g_stc_on = 1; int r = sfs_out(p, need, club, fl, lim, f); g_stc_on = 0; return r; }
+static void sfs_daily(void) { if (!g_sfs_on) return; logf_("speed staff: %u men left out (%u of them before the engine's score), %u scores asked, to the engine %u with their score (%u used), for other reasons 1:%u 2:%u 3:%u 4:%u 5:%u 6:%u 7:%u 8:%u", g_sfs_cut, g_sfs_pre, g_sfs_ask, g_sfs_eng[0], g_sfs_hit, g_sfs_eng[1], g_sfs_eng[2], g_sfs_eng[3], g_sfs_eng[4], g_sfs_eng[5], g_sfs_eng[6], g_sfs_eng[7], g_sfs_eng[8]);
+    if (g_sfs_best) logf_("speed staff: %u of them not better than the best so far or not willing to come, without the engine", g_sfs_nb); g_sfs_nb = 0; g_sfs_cut = g_sfs_pre = g_sfs_ask = g_sfs_hit = 0; memset(g_sfs_eng, 0, sizeof g_sfs_eng); }
+/* called at the end of staffrole_install, when the places of staff.inc and staffrole.inc are filled */
+static void speed_staff_install(void) { if (!g_ini[0] || g_vq_on != 1 || !GetPrivateProfileIntA("speed", "staff", 1, g_ini)) { logf_("speed staff: off"); return; }
+    static const struct { unsigned va; unsigned char n, b[8]; } S[] = { { 0x776ABB, 1, { 0xE8 } }, { 0x776BFE, 5, { 0x05,0xF4,0x01,0,0 } }, { 0x776C12, 1, { 0xE9 } }, { 0x77794B, 5, { 0x80,0x7C,0x01,0x15,0x09 } }, { 0x777ABB, 1, { 0xE8 } }, { 0x777DDB, 2, { 0x0F,0x84 } }, { 0x7782AB, 7, { 0x8B,0xB4,0x24,0x7C,0x02,0,0 } }, { 0x7783D1, 3, { 0x0F,0xB6,0x06 } }, { 0x7786FF, 1, { 0xE8 } }, { 0x778740, 2, { 0x0F,0x85 } }, { 0x778740 + 0x10B, 2, { 0x85,0xC9 } }, { 0x778894, 2, { 0x7D,0x1F } }, { 0x778760, 5, { 0x80,0x7C,0x24,0x28,0 } }, { 0x77696D, 5, { 0xC6,0x44,0x24,0x27,0 } } };
+    for (unsigned i = 0; i < sizeof S / sizeof S[0]; i++) if (memcmp(VA(S[i].va), S[i].b, S[i].n)) { logf_("speed staff: off, bytes differ at 0x%X", S[i].va); return; }
+    unsigned char* t = VA(0x776B89); int rel; memcpy(&rel, t + 1, 4); if (t[0] != 0xE8 || (t + 5 + rel != (unsigned char*)st_gateA && t + 5 + rel != (unsigned char*)VA(0x6B53C0))) { logf_("speed staff: off, somebody else asks who may be approached"); return; }
+    t = VA(0x7783E5); memcpy(&rel, t + 1, 4); g_sfs_next = (sfs_fn)(t + 5 + rel); if (t[0] != 0xE8 || ((void*)g_sfs_next != (void*)ssc_wrap && (void*)g_sfs_next != VA(0x70D000))) { logf_("speed staff: off, somebody else values the staff"); return; }
+    static const unsigned char m1[10] = { 0xB9,5,0,0,0,0xE8,0xBE,0x8B,0x4E,0 }, m2[8] = { 0x3B,0x44,0x24,0x64,0x7F,0x16,0x84,0xDB }, m3[10] = { 0xB9,0x0F,0,0,0,0xE8,0x38,0x84,0x4E,0 }, m4[7] = { 0x8B,0x4C,0x24,0x74,0x83,0xF9,0xFF };
+    g_sfs_best = sh_on("staff_best") && !memcmp(VA(0x779538), m1, 10) && !memcmp(VA(0x779570), m2, 8) && !memcmp(VA(0x779CBE), m3, 10) && !memcmp(VA(0x7792B3), m4, 7);
+    rel = (int)((unsigned char*)sfs_score - (t + 5)); g_sfs_on = sh_write(t + 1, (unsigned char*)&rel, 4); logf_("speed staff: %s, the best so far %d", g_sfs_on ? "on" : "off", g_sfs_best); }

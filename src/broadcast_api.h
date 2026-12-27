@@ -62,7 +62,7 @@ extern int g_tv_on;                /* [broadcast] enabled */
 extern int g_tv_speed;             /* [broadcast] speed: 0 slow, 1 normal, 2 fast */
 
 /* ---- offers: nothing starts by itself. A gold button on the menu bar and a line in the league's menu, both only while the offer stands ---- */
-enum { TV_O_LOTTERY, TV_O_PREVIEW, TV_O_PICK, TV_O_AWARDS, TV_O_N };
+enum { TV_O_LOTTERY, TV_O_PREVIEW, TV_O_PICK, TV_O_AWARDS, TV_O_CUP, TV_O_N };
 typedef void (*tv_open_fn)(int slot, int val);
 void tv_offer(int slot, const char* label /* "Watch the Awards Show" */, tv_open_fn open, int val, int last_day /* day number as g_day, the offer ends after it */);
 void tv_offer_end(int slot);

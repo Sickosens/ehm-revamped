@@ -1,0 +1,21 @@
+/* ---- hurt men in trades, and which year's pick a club gives (P132, P133, out/TRADES18_MAP.md) ----
+   Linus Karlsson, free in summer, ankle, out from February 24 to the end of April 2028: nine offers in a day, four of them a second. Our desk prices (td_man_pts) never looked at an injury; the engine's price (0x9AB490) on the other hand is -10000 for everybody whose injury was one of more than 14 days (0x9AC606), a star signed for five years as well.
+   Now the days he is still out count against what is left of his contract. A man who is free in summer and not back two weeks before the playoffs: a late pick at most, from one club in fifteen; when his season is over, nearly nothing. A man with term, or with his rights to keep, loses a little.
+   [trades] hurt_value=1 pick_years=1. Log HURTVALUE, OPENOFFER. Include after rfatrade.inc */
+/* begin hurt_math */
+static int hv_sday(int doy) { return doy >= 250 ? doy - 365 : doy; }   /* days from New Year, the autumn is below 0; the regular season ends at about 105 */
+/* out: days he is still out. *mul: part of his value; returns the most he is worth in points, 0 = no such limit */
+static double hv_math(int out, int doy, int ending, int free_, double* mul) { *mul = 1; if (out < 8) return 0; int s = hv_sday(doy), back = s + out, season = s < 105; if (ending && free_ && season) { if (back > 150 || out > 150) return 1; if (back > 91) return 5; double m = (105.0 - back) / (105.0 - s); *mul = m < 0.4 ? 0.4 : m; return 0; } double m = 1 - out / 365.0 * (ending ? 0.8 : 0.35); *mul = m < (ending ? 0.7 : 0.8) ? (ending ? 0.7 : 0.8) : m; return 0; }
+/* end hurt_math */
+static int g_hv_on; typedef unsigned char* (__fastcall *hv_fn)(void*, void*, void*, int);
+static int hv_out(unsigned char* P) { void* im = *(void**)VA(0xF8CA34); unsigned char *e = im ? ((hv_fn)VA(0x4DDC10))(im, 0, P, 0) : 0, *d = VA(0xFDA046); if (!e || !readable(e, 0x34)) return 0; int n = *(short*)(e + 0x2A) - ((*(unsigned short*)(d + 2) - *(unsigned short*)(e + 0x26)) * 365 + *(unsigned short*)d - *(unsigned short*)(e + 0x24)); return n < 0 ? 0 : n > 400 ? 400 : n; }
+static double hv_look(unsigned char* P, double* mul) { *mul = 1; unsigned char *own = P && readable(P, 0x84) ? *(unsigned char**)(P + 0x34) : 0, *c = 0; if (!g_hv_on || !own || !readable(own, 0x258) || !club_is_nhl(own)) return 0; int out = hv_out(P); if (out < 8) return 0; int end = of_ending(P, own, &c); return hv_math(out, g_doy, end, end && of_ufa(P, own), mul); }
+/* td_man_pts (deadline.inc) */
+static double hv_pts(unsigned char* P, double v) { double m, top; if (!g_hv_on || v <= 0) return v; top = hv_look(P, &m); v *= m; return top > 0 && v > top ? top : v; }
+/* pv_wrap (retain.inc): what he is worth to a club that would get him */
+static int hv_price(unsigned char* P, unsigned char* C, int v) { if (!g_hv_on || v <= 0 || !C || *(unsigned char**)(P + 0x34) == C || !club_is_nhl(C)) return v; double m, top = hv_look(P, &m); if (m == 1 && top <= 0) return v; int w = (int)(v * m); if (top > 0 && w > top * ks_point()) w = (int)(top * ks_point()); static int n; if (g_log && n++ < 200) fprintf(g_log, "HURTVALUE pid=%d for=%d out %d days: %d -> %d\n", *(int*)(P + 8), *(int*)(C + 8), hv_out(P), v, w); return w; }
+/* 0x9AC5FD: the engine asks for the injury only to say no */
+__attribute__((force_align_arg_pointer)) static unsigned char* __fastcall hv_ask(void* im, void* edx, unsigned char* P, int x) { unsigned char *e = ((hv_fn)VA(0x4DDC10))(im, edx, P, x), *own = e && g_hv_on && P && readable(P, 0x84) ? *(unsigned char**)(P + 0x34) : 0; return own && readable(own, 0x258) && club_is_nhl(own) ? 0 : e; }
+/* the desk's answer to "offer to all" (tdm_build): -1 not such a man, 0 no interest, 1 a seventh or a sixth */
+static int hv_call(unsigned char* P, int cid) { double m, top = hv_look(P, &m); if (top <= 0) return -1; return top >= 4 && hash3((unsigned)cid, (unsigned)*(int*)(P + 8), (unsigned)g_season_year + 1320) % 100 < 7; }
+static void hurtval_install(void) { if (!g_ini[0]) return; g_hv_on = GetPrivateProfileIntA("trades", "hurt_value", 1, g_ini) != 0; g_py_on = GetPrivateProfileIntA("trades", "pick_years", 1, g_ini) != 0; if (g_hv_on && !patch_call((unsigned char*)g_exe_base, 0x5AC5FD, 0xDDC10, (void*)hv_ask, "a hurt man in a trade")) g_hv_on = 0; }

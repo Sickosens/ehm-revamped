@@ -22,11 +22,13 @@ static int rs_find(void* pl) { unsigned h = (((unsigned)pl >> 4) * 2654435761u) 
     return -1; }
 /* this game's players: everybody set up recently whose engine pointer (+0x24) is this game's engine. The set-up ring can hold other games' players too
    (the next game is often set up before this one ends), so membership is decided by the engine pointer, newest record first. */
+/* is this one of the match's own men (three goalies +0x1C, twenty skaters +0x20 of both teams)? The ring below also holds men of finished matches, whose memory is gone: the address alone decides, nothing of a stranger is read */
+static int rs_mine(unsigned char* eng, void* pl) { for (int s = 0; s < 2; s++) { unsigned char* t = *(unsigned char**)(eng + 0x24F8 + 4 * s); if (!t || !readable(t + 0x1C, 8)) continue; unsigned g = (unsigned)pl - *(unsigned*)(t + 0x1C), k = (unsigned)pl - *(unsigned*)(t + 0x20); if ((g < 3 * 0x810 && g % 0x810 == 0) || (k < 20 * 0x828 && k % 0x828 == 0)) return 1; } return 0; }
 static void rs_build(unsigned char* eng) { rc_flush();   /* the ring holds players of games that are gone: their memory may just have been given back (crash of v1.21) */
     memset(g_rxh_pl, 0, sizeof g_rxh_pl); memset(g_rxh_ix, 0, sizeof g_rxh_ix); memset(g_rs, 0, sizeof g_rs); g_rs_n = 0;
     int n = g_pm_n < MAXPM ? g_pm_n : MAXPM; if (n > 3000) n = 3000;
     for (int k = 1; k <= n && g_rs_n < RSMAX; k++) { int i = (g_pm_n - k) & (MAXPM - 1); void* pl = g_pm_pl[i]; unsigned* st = g_pm_st[i];
-        if (!pl || !readable(pl, 0x830) || *(unsigned char**)((char*)pl + 0x24) != eng) continue;
+        if (!pl || !rs_mine(eng, pl) || !readable(pl, 0x810) || *(unsigned char**)((char*)pl + 0x24) != eng) continue;
         if (rs_find(pl) >= 0) continue;
         if (!readable(st, 0x90)) continue;
         unsigned char* pd = (unsigned char*)st[9]; if (!readable(pd, 0x68)) continue;

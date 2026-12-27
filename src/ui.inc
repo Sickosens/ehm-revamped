@@ -22,12 +22,14 @@ static void ui_convert(unsigned char* c, int keep_state) { (void)keep_state; int
     c[0xCB] = 1; c[0xE1] = nmc ? 2 : 3; c[0xE9] = nmc ? 0 : lng ? 16 : 10; (void)h; c[0xF1] = c[0xF2] = c[0xF3] = 0; c[0xC8] = 0; c[0xCD] = 0; if (g_ui6) c[0xCE] = 0; }
 /* offer filed (human or AI): make the clause permanent */
 typedef void* (__fastcall *file_fn)(void*, void*, unsigned char*, int, int, int, int, int, int); static file_fn g_ui_file;
+/* the arbitrator's award (0x6B2F1C, filed in the name of the club on the day of the hearing) is no offer of the club: what the club has left must not cut it. July 2033: Jayden Dean, CA 171, worth 17M: award 7.78M, the club had no room, he got two years at 1.26M; twelve men like that in the hearing weeks of two summers */
+static int ui_award(unsigned char* rec, void* from) { if (from != (void*)VA(0x6B2F21)) return 0; static int nl; if (g_log && nl++ < 200) fprintf(g_log, "ARBAWARD pid=%d club_idx=%d %.2fM a year to %d\n", *(int*)rec, *(int*)(rec + 4), 52.0 * *(int*)(rec + 0x10) / 1e6, *(unsigned short*)(rec + 0xD7)); return 1; }
 static void* __fastcall ui_file(void* cm, void* edx, unsigned char* rec, int a2, int a3, int a4, int a5, int a6, int a7) {
     if (g_ui_on && rec && readable(rec, 0xF4) && ui_has(rec) && ui_is_nhl_contract(rec)) { ui_convert(rec, 0); g_ui_conv++;
         if (g_log) fprintf(g_log, "UICLAUSE pid=%d club_idx=%d kind=%s list=%d\n", *(int*)rec, *(int*)(rec + 4), rec[0xE1] == 2 ? "NMC" : "M-NTC", rec[0xE9]); }
     /* v0.97: most free-agent offers are filed straight from the clubs' shortlists (0x789F98), not through 0x6B7440, so the market ceiling and the
        negotiated clauses are applied here too, for every NHL AI offer (each is applied once: the clause checks the NTC flag, the ceiling is idempotent) */
-    if (rec && readable(rec, 0xF4) && plain_offer(a2) && (a4 & 0xFF) == 0xB) {   /* players only (job 0xB); staff contracts are never touched */ unsigned char* club = club_by_index(*(int*)(rec + 4)); unsigned char* P = club ? find_by_id(9, *(int*)rec) : 0;
+    if (rec && readable(rec, 0xF4) && plain_offer(a2) && (a4 & 0xFF) == 0xB && !ui_award(rec, __builtin_return_address(0))) {   /* players only (job 0xB); staff contracts are never touched */ unsigned char* club = club_by_index(*(int*)(rec + 4)); unsigned char* P = club ? find_by_id(9, *(int*)rec) : 0;
         if (P && club_is_nhl(club) && !club_human(club)) { if (g_aicl_pid == *(int*)(P + 8) && g_aicl_club == *(int*)(club + 8) && g_aicl_day == g_day_seq) ai_market_clamp(P, club, rec, 0); else ai_clause(P, club, rec, rec[0xFB]); }   /* the clause talk happens once per offer */
         else if (P && club_is_nhl(club) && rec[0xCB] == 1 && !(rec[0xE1] >= 1 && rec[0xE1] <= 3)) { rec[0xE1] = 1; rec[0xE9] = rec[0xF1] = rec[0xF2] = rec[0xF3] = 0; } }   /* the human ticked the plain No-Trade box: a full NTC */
     ag_filed(rec, a2, a4); return g_ui_file(cm, edx, rec, a2, a3, a4, a5, a6, a7); }

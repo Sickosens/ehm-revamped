@@ -6,19 +6,22 @@
       NHL-level players only now and then (25%). Call site 0x9A82A3 (AI offer to a free agent -> 0x6B7440). [free_agency] july1 / euro_realism */
 static int g_fa_july1 = 1, g_fa_euro = 1; static unsigned g_fa_veto, g_fa_allow, g_fa_dates;
 static void cur_date(int* doy, int* year, int* leap) { unsigned char* d = VA(0xFDA046); *doy = *(unsigned short*)d; *year = *(unsigned short*)(d + 2); *leap = d[4]; }
+static int fa_top(unsigned char* P), fa_free(unsigned char* P);   /* market.inc */
 __attribute__((used)) void __cdecl fa_date_adj(unsigned char* dt, int pidx) {
-    if (!g_fa_july1 || !dt) return; { unsigned char* P = find_by_id(9, pidx); if (!P || !readable(P, 0x80) || P[0x77] != 0xB) return; }   /* players only */ int doy, yr, lp; cur_date(&doy, &yr, &lp); if (yr < 1900 || yr > 2200) return; int j1 = 181 + (lp ? 1 : 0);
+    if (!g_fa_july1 || !dt) return; { unsigned char* P = find_by_id(9, pidx); if (!P || !readable(P, 0x80) || P[0x77] != 0xB) return; }   /* players only */ int doy, yr, lp; cur_date(&doy, &yr, &lp); if (yr < 1900 || yr > 2200) return; int j1 = 181 + (lp ? 1 : 0); { int tp_due(int); if (doy < 364 && tp_due(pidx)) { *(unsigned short*)dt = (unsigned short)(doy == j1 - 1 ? doy : doy + 1); *(unsigned short*)(dt + 2) = (unsigned short)yr; dt[4] = (unsigned char)(lp != 0); g_fa_dates++; return; } }   /* talkprice.inc: he got the price he had named */
     /* v0.94 before July 1 only his own club can offer (no_early_signing), and the NHL re-signing window ends June 30: a decision on a June offer that
        would fall on or after July 1 is brought forward to June 30, so he re-signs or walks to free agency, like real pending UFAs */
     if (doy >= j1 - 11 && doy < j1 - 1) { int d = *(unsigned short*)dt, y = *(unsigned short*)(dt + 2); if (y > yr || (y == yr && d >= j1)) { *(unsigned short*)dt = (unsigned short)(j1 - 1); *(unsigned short*)(dt + 2) = (unsigned short)yr; g_fa_dates++; } }
     else if (doy >= j1 && doy <= j1 + 2) { int d = *(unsigned short*)dt, y = *(unsigned short*)(dt + 2); if (y == yr && d > doy + 1) { *(unsigned short*)dt = (unsigned short)(doy + 1); g_fa_dates++; } }
+    else if (doy > j1 + 2 && doy <= j1 + 91 && *(unsigned short*)(dt + 2) == yr && *(unsigned short*)dt > doy + 2 && fa_top(find_by_id(9, pidx))) { *(unsigned short*)dt = (unsigned short)(doy + 2); g_fa_dates++; }   /* a good free agent answers within two days; every new offer started the engine's week again */
+    else if (doy > j1 + 2 && doy <= j1 + 13 && *(unsigned short*)(dt + 2) == yr && *(unsigned short*)dt > doy + 3 && fa_free(find_by_id(9, pidx))) { *(unsigned short*)dt = (unsigned short)(doy + 2 + (pidx * 7 + doy) % 3); g_fa_dates++; }   /* the first two weeks: 2 to 4 days. Nobody signed on July 5 and 6, all men with offers of July 3 and later waited the engine's week */
     else { int d = *(unsigned short*)dt, y = *(unsigned short*)(dt + 2); if (y == yr && d > doy + 2 && d < doy + 6) { double c = ag_c(find_by_id(9, pidx), AG_PAT); if (c > 0.25) (*(unsigned short*)dt)++; else if (c < -0.25) (*(unsigned short*)dt)--; } } }   /* 3 to 5 days away: a patient agent takes a day more, a quick one a day less */
 static unsigned char* g_fa_back;
 __attribute__((naked)) static void fa_date_stub(void) { __asm__ volatile(
     "pushal\n\t pushl 8(%%ebp)\n\t pushl %%esi\n\t call _fa_date_adj\n\t addl $8,%%esp\n\t popal\n\t movzwl 2(%%esi),%%eax\n\t cmpw %%ax,%%bx\n\t jmp *%0\n\t" :: "m"(g_fa_back)); }
 int mo_arb_wait(unsigned char* P, unsigned char* club);   /* money.inc */
-/* firstdeal.inc */ int f1d_stop(unsigned char* P, unsigned char* club); int f1d_want(unsigned char* P);
-/* youngkeep.inc */ int yk_stop(unsigned char* P, unsigned char* club, void* from); int yk_hold(unsigned char* P, unsigned char* rec); int yk_paths(void); double yk_raise(unsigned char* P, unsigned char* club); extern int g_yk_site;
+static int fa_entry(unsigned char* P, unsigned char* club); /* firstdeal.inc */ int f1d_stop(unsigned char* P, unsigned char* club); int f1d_want(unsigned char* P); /* limit50.inc */ int l50_stop(unsigned char* P, unsigned char* club); /* lastdeal.inc */ int ld_done(unsigned char* P, unsigned char* club);
+/* staffneed.inc */ int vs_stop(unsigned char* P, unsigned char* club, const char* w); /* youngkeep.inc */ int yk_stop(unsigned char* P, unsigned char* club, void* from); int yk_hold(unsigned char* P, unsigned char* rec); int yk_paths(void); double yk_raise(unsigned char* P, unsigned char* club); extern int g_yk_site;
 /* roots.inc */ int rt_stop(unsigned char* P, unsigned char* club); double rt_hold(unsigned char* P, unsigned char* rec); int rt_homeward(unsigned char* P, unsigned char* club); int rt_going(unsigned char* P); int rt_interest(unsigned char* P, unsigned char* club, double* x, unsigned* why); double rt_draft(unsigned char* P, unsigned char* club);
 static int nation_uid(void* nat) { return (nat && readable(nat, 0x10)) ? *(int*)((char*)nat + 0xC) : -1; }
 typedef char (__fastcall *faoffer_fn)(void*, void*, void*, void*, void*, int, int, int, int);
@@ -55,9 +58,12 @@ static unsigned char* rights_club(unsigned char* P, unsigned char* comp) { typed
 /* an NHL club does not give his first contract to a man of 20 who could not play in the ECHL yet, whatever he may become: 30 of 149 first deals of July 2027 went to men of ability 38 to 64 (the ECHL is at 80 to 84). His rights run on, or out */
 static int kid_early(unsigned char* P, unsigned char* club) { if (!readable(P, 0x84) || !readable(club, 0x258) || P[0x77] != 0xB || *(unsigned short*)(P + 0x6B) > 0x780 || *(unsigned char**)(P + 0x34) == club || !club_is_nhl(club) || club_run_by_human(club, 1)) return 0; unsigned char* pd = *(unsigned char**)(P + 0x24); int a = person_age(P); return pd && readable(pd, 0x60) && a >= 16 && a <= 23 && *(short*)(pd + 12) < g_nhl_lvl - (a <= 19 ? 92 : 84); }
 static char __fastcall mkoff_wrap(void* cm, void* edx, unsigned char* P, unsigned char* club, void* out, int tid, int mode, int dlo, int dhi) {
+    if (P && club && plain_offer(tid) && vs_stop(P, club, "offer")) return 0;   /* staffneed.inc: what the staff of a person on vacation signs */
     if (P && club && plain_offer(tid) && kid_early(P, club)) return 0;
     if (P && club && plain_offer(tid) && rt_stop(P, club)) return 0;   /* roots.inc: he does not leave home, or he is going home */
     if (P && club && plain_offer(tid) && mo_arb_wait(P, club)) return 0;   /* money.inc */
+    if (P && club && plain_offer(tid) && ld_done(P, club)) return 0;   /* lastdeal.inc: he stops after the season */
+    if (P && club && plain_offer(tid) && l50_stop(P, club)) return 0;   /* limit50.inc: 50 contracts */
     if (P && club && plain_offer(tid) && f1d_stop(P, club)) return 0;   /* firstdeal.inc: an AHL or ECHL club does not renew a man the NHL wants before July is half over */
     if (P && club && plain_offer(tid) && yk_stop(P, club, __builtin_return_address(0))) return 0;   /* youngkeep.inc: a club overseas and a man it does not get */
     if (P && club && readable(P, 0x80) && P[0x77] == 0xB && readable(club, 0x258) && club_is_nhl(club) && *(unsigned char**)(P + 0x34) != club && plain_offer(tid)) {
@@ -68,7 +74,7 @@ static char __fastcall mkoff_wrap(void* cm, void* edx, unsigned char* P, unsigne
             if (g_fa_rfa && rc && !g_ash_building && !club_run_by_human(club, 1)) {   /* RFA / unsigned pick of another NHL club: offer sheet only. 0x6B4460 returns a byte. */
                 typedef signed char (__fastcall *st_fn)(void*, void*, void*, void*); void* cm2 = *(void**)VA(0xFA252C); int st = cm2 ? ((st_fn)VA(0x6B4460))(cm2, 0, P, club) : -1;
                 if (st >= 2 && st <= 4) { g_fa_rfa_veto++; if (g_log && g_fa_rfa_veto < 300) fprintf(g_log, "RFAVETO pid=%d club=%d rights=%d status=%d\n", *(int*)(P + 8), *(int*)(club + 8), *(int*)(rc + 8), st); return 0; } } } }
-    if (P && club && plain_offer(tid) && readable(club, 0x258) && !club_run_by_human(club, 1) && (pc_no_offer(P, club) || star_no(P, club))) return 0;   /* an old or rebuilding club does not chase an expensive veteran; nobody calls a star without the money for him */
+    if (P && club && plain_offer(tid) && readable(club, 0x258) && !club_run_by_human(club, 1) && (pc_no_offer(P, club) || star_no(P, club)) && !(club_is_nhl(club) && fa_entry(P, club))) return 0;   /* an old or rebuilding club does not chase an expensive veteran; nobody calls a star without the money for him */
     if (g_fa_desire && P && club && tid == -1 && readable(P, 0x80) && P[0x77] == 0xB && readable(club, 0x258) && *(unsigned char**)(P + 0x34) != club && club_plan(club) && !club_run_by_human(club, 1)) {
         /* v0.93 AI desire (every league): contenders and clubs chasing a star pay a little more than his ask; bottom clubs do not outbid with money alone */
         union { double d; int i[2]; } u; u.i[0] = dlo; u.i[1] = dhi; double m = u.d; if (!(m > 0.5 && m < 2.0)) m = 1.0;
@@ -113,10 +119,11 @@ static double fa_pref(unsigned char* P, unsigned char* rec) {
     p += eg_fa(P, club);   /* what a human GM is known for (existinggm.inc) */
     p += rl_sign(P, club);   /* brothers, friends, a mentor, somebody he does not get along with */
     if (p < 0 && kc_say(P, club) > 0) p = 0;   /* he has decided to stay: from here it is the money */ if (p > 0.30) p = 0.30; if (p < -0.35) p = -0.35; return p; }
-static unsigned g_fa_prefA_calls; double g_fa_ratio; double fm_lift(unsigned char* P, unsigned char* rec, double ratio);   /* market.inc */ static double hf_answer(unsigned char* P, unsigned char* rec, double ratio, double p);   /* lowball.inc */ static double mo_gate(unsigned char* P, unsigned char* rec, double ratio); static int g_mo_on;   /* money.inc */
-__attribute__((used)) void __cdecl fa_prefA(unsigned char* P, unsigned char* rec) { double p = g_fa_pref ? fa_pref(P, rec) : 0; if (pc_active() && P && rec && readable(P, 0x80) && P[0x77] == 0xB) p = pc_gate(P, 0, p); double l_ = fm_lift(P, rec, g_fa_ratio); g_fa_mulA = (1.0 + p) * l_; { double hf_ = hf_answer(P, rec, g_fa_ratio, p); if (hf_ >= 0) g_fa_mulA = hf_ / g_fa_ratio; }   /* a person's club: the market price for these years, nothing else */ if (yk_hold(P, rec)) g_fa_mulA = 0;   /* youngkeep.inc: not overseas, not now; has the last word */ ag_judged(P, rec, g_fa_ratio); g_fa_pref_n++;
+double su_lift(void* rec, double ratio, double mul);   /* staffrole_ui.inc */ static unsigned g_fa_prefA_calls; double g_fa_ratio; double fm_lift(unsigned char* P, unsigned char* rec, double ratio);   /* market.inc */ static double hf_answer(unsigned char* P, unsigned char* rec, double ratio, double p); static void hf_final(unsigned char* P, unsigned char* rec, double r);   /* lowball.inc */ static double mo_gate(unsigned char* P, unsigned char* rec, double ratio); static int g_mo_on;   /* money.inc */
+double ep_answer(unsigned char* P, unsigned char* rec, double ratio); static double g_fa_addA;
+__attribute__((used)) void __cdecl fa_prefA(unsigned char* P, unsigned char* rec) { g_fa_addA = 0; double p = g_fa_pref ? fa_pref(P, rec) : 0; if (pc_active() && P && rec && readable(P, 0x80) && P[0x77] == 0xB) p = pc_gate(P, 0, p); double l_ = fm_lift(P, rec, g_fa_ratio); g_fa_mulA = (1.0 + p) * l_; { double hf_ = hf_answer(P, rec, g_fa_ratio, p); if (hf_ >= 0) g_fa_mulA = hf_ / g_fa_ratio; }   /* a person's club: the market price for these years, nothing else */ if (P && readable(P, 0x80) && P[0x77] != 0xB) g_fa_mulA = su_lift(rec, g_fa_ratio, g_fa_mulA); if (yk_hold(P, rec)) g_fa_mulA = 0;   /* youngkeep.inc: not overseas, not now; has the last word */ ag_judged(P, rec, g_fa_ratio); g_fa_pref_n++;
     { double rt_ = rt_hold(P, rec); if (rt_ < 0) { if (g_fa_ratio >= 0.75 && g_fa_ratio * g_fa_mulA < 1) g_fa_mulA = 1 / g_fa_ratio; } else if (rt_ < 1) g_fa_mulA *= rt_; }   /* roots.inc: home is worth a fair pay cut to him */
-    if (g_mo_on && g_fa_ratio > 0) { double mo_ = mo_gate(P, rec, g_fa_ratio); if (mo_ >= 0) g_fa_mulA = mo_ / g_fa_ratio; }
+    if (g_mo_on && g_fa_ratio > 0) { double mo_ = mo_gate(P, rec, g_fa_ratio); if (mo_ >= 0) g_fa_mulA = mo_ / g_fa_ratio; } if (P && rec && readable(P, 0x80) && P[0x77] == 0xB && g_fa_mulA > 0) { double ep_ = ep_answer(P, rec, g_fa_ratio); if (ep_ >= 0) { g_fa_mulA = 0; g_fa_addA = ep_; } }   /* eurodeal.inc: a person's club outside the NHL. The number itself, not a factor: the engine's own value of a cheap offer can be 0 or less */ if (P && rec && readable(P, 0x80) && P[0x77] == 0xB) hf_final(P, rec, g_fa_ratio * g_fa_mulA);
     if (g_log && ++g_fa_prefA_calls <= 5) { unsigned char* cl = (rec && readable(rec, 8)) ? club_by_index(*(int*)(rec + 4)) : 0; fprintf(g_log, "FAPREFDBG P=%p rec=%p idx=%d club=%p clubid=%d p=%.3f\n", (void*)P, (void*)rec, rec ? *(int*)(rec + 4) : -1, (void*)cl, (cl && readable(cl, 0xC)) ? *(int*)(cl + 8) : -1, p); }
     if (g_log && g_fa_pref_n < 800 && p != 0) fprintf(g_log, "FAPREF pid=%d club_idx=%d status=%d p=%.3f\n", *(int*)(P + 8), *(int*)(rec + 4), rec[0xFB], p); }
 /* players want term: the stock score ignores length (FA_DECISION_MAP 1.4), so the money term also gets a security bonus per year (prime-age players
@@ -131,7 +138,7 @@ static unsigned char *g_faA_back, *g_faB_back, *g_ftol;
 /* A: at 0x6B921E: xmm0 = ratio, EBX = person, EDI = pending record; flags live (je at 0x6B922A). frame after pushfl+pushal+128: +164 */
 __attribute__((naked)) static void faA_stub(void) { __asm__ volatile(
     "pushfl\n\t pushal\n\t" XSAVE "movsd %%xmm0,%2\n\t pushl %%edi\n\t pushl %%ebx\n\t call _fa_prefA\n\t addl $8,%%esp\n\t" XLOAD "popal\n\t"
-    "mulsd %0,%%xmm0\n\t movsd %%xmm0,0x5c(%%esp)\n\t movsd %%xmm0,0x44(%%esp)\n\t popfl\n\t jmp *%1\n\t" :: "m"(g_fa_mulA), "m"(g_faA_back), "m"(g_fa_ratio)); }
+    "mulsd %0,%%xmm0\n\t addsd %3,%%xmm0\n\t movsd %%xmm0,0x5c(%%esp)\n\t movsd %%xmm0,0x44(%%esp)\n\t popfl\n\t jmp *%1\n\t" :: "m"(g_fa_mulA), "m"(g_faA_back), "m"(g_fa_ratio), "m"(g_fa_addA)); }
 /* B: at 0x6B9924: xmm0 = AAV/D (money term), xmm1 = interest term, [esp+0x50] = record, EBX = person; then addsd + call ftol */
 __attribute__((naked)) static void faB_stub(void) { __asm__ volatile(
     "pushal\n\t" XSAVE "pushl 0xf0(%%esp)\n\t pushl %%ebx\n\t call _fa_prefB\n\t addl $8,%%esp\n\t" XLOAD "popal\n\t"
@@ -182,7 +189,7 @@ static void ai_market_clamp(unsigned char* P, unsigned char* club, unsigned char
     int own = *(unsigned char**)(P + 0x34) == club, age = person_age(P); unsigned char* oc_ = main_contract(P); int second = oc_ && oc_ != c && *(int*)(oc_ + 0x10) > 0; double share = market_value(P, cap) / cap * 100.0, dm = 1.0;
     if (g_cm_on) { plan_t* pt = club_plan(club); double a0 = office_offer_aav(P, club, c); int e0 = *(unsigned short*)(c + 0xD7);
         if (age <= 24 && a0 <= elc * 1.08 + 100000 && !(second && own && share > 2.0) && !(g_mo_on && !own && share >= 1.2 && !fa_entry(P, club) && mo_restricted(P, club))) { if (!own && !fa_entry(P, club)) fa_shorten(P, club, c, S, i0, cm_years(P, club, pt, share, age, own) + (doy < j1)); return; }   /* entry-level deals keep their own scale and length */
-        int y = cm_years(P, club, pt, share, age, own); if (g_mo_on) y = mo_years(P, club, share, age, y, own); if (!own && doy >= j1) y = star_years(P, club, share, age, y, share / 100.0 * cap); if (doy >= j1 || i0 > 1) cm_shape(c, S, i0, y); else { fa_shorten(P, club, c, S, i0, y + 1); y = 1; }   /* signed before July by another club: this season and what it would give him in summer. The engine's own length stayed until v1.98: six new seasons on top of the running one, seven in all, for a fringe man (Bryson Roberts, Charlie Sullivan, May and June 2032) */
+        int y = cm_years(P, club, pt, share, age, own); if (g_mo_on) { y = mo_years(P, club, share, age, y, own); if (g_mo_plan) y = mo_bridge(P, club, share / 100.0 * cap, own, y); if (g_mo_ahead && age >= 27) y = of_ahead_years(P, club, share, share / 100.0 * cap, y, i0 > 1 || doy < j1); } if (!own && doy >= j1) y = star_years(P, club, share, age, y, share / 100.0 * cap); if (!own && g_cm_vet && g_cm_age && age >= 36 && share < 4.5 && y > 1 && ro_group(*(unsigned char**)(P + 0x24)) > 0) y = 1; if (doy >= j1 || i0 > 1) cm_shape(c, S, i0, y); else { fa_shorten(P, club, c, S, i0, y + 1); y = 1; }   /* signed before July by another club: this season and what it would give him in summer. The engine's own length stayed until v1.98: six new seasons on top of the running one, seven in all, for a fringe man (Bryson Roberts, Charlie Sullivan, May and June 2032) */
         dm = cm_deal(P, club, pt, share, age, y, own); if (!own) dm *= star_soft(share); static int tl; if (g_log && e0 != *(unsigned short*)(c + 0xD7) && tl++ < 400) fprintf(g_log, "FATERM pid=%d club=%d age=%d share=%.1f end %d -> %d\n", *(int*)(P + 8), *(int*)(club + 8), age, share, e0, *(unsigned short*)(c + 0xD7)); }
     else /* term by age when the deal starts: nobody gives a 32-year-old six more years; a real star gets one extra. Lines +0x14.. are the seasons after the current wage */
     { int st = S + (doy < j1 ? 1 : 0), e = *(unsigned short*)(c + 0xD7), ag = person_age(P) + st - g_season_year, n = e - st, mx = ag >= 38 ? 1 : ag >= 36 ? 2 : ag >= 35 ? 2 : ag >= 34 ? 3 : ag >= 33 ? 4 : ag >= 32 ? 5 : ag >= 31 ? 6 : 8; if (ag >= 32 && ag < 38 && market_value(P, cap) > 0.075 * cap) mx++;
@@ -201,6 +208,7 @@ static void ai_market_clamp(unsigned char* P, unsigned char* club, unsigned char
     { double sl_ = own ? 0 : star_limit(P, club); if (sl_ > 0 && ceil_ > sl_) ceil_ = sl_ > mn ? sl_ : mn; }   /* a star: the money the club has, or the whole offer is lost */
     if (aav <= ceil_) return; double f = ceil_ / aav; for (int i = i0 > 1 ? i0 : 0; i < (i0 > 1 ? 11 : 12); i++) { int* w = (int*)(c + 0x10) + i; if (*w > 0) { int nw = (int)(*w * f); if (nw * 52 < mn) nw = mn / 52 + 1; *w = nw; } }
     g_mkt_n++; if (g_log && g_mkt_n < 400) fprintf(g_log, "FAVAL pid=%d club=%d age=%d bids=%d ask=%.2fM -> %.2fM (worth %.2fM)\n", *(int*)(P + 8), *(int*)(club + 8), person_age(P), bids, aav / 1e6, office_offer_aav(P, club, c) / 1e6, market_value(P, cap) / 1e6); }
+static int ic_star(unsigned char* P, unsigned char* club);   /* icons.inc */
 __attribute__((used)) void __cdecl ai_clause(unsigned char* P, unsigned char* club, unsigned char* c, int role) {
     if (!P || !club || !c || !readable(P, 0x80) || !readable(club, 0x258) || !readable(c, 0xF0) || !club_is_nhl(club) || club_run_by_human(club, *(unsigned char**)(P + 0x34) == club ? 0 : 1)) return;
     if (P[0x77] != 0xB) return; ai_market_clamp(P, club, c, 1); g_aicl_pid = *(int*)(P + 8); g_aicl_club = *(int*)(club + 8); g_aicl_day = g_day_seq;
@@ -241,7 +249,10 @@ __attribute__((used)) void __cdecl ai_clause(unsigned char* P, unsigned char* cl
     if (will < 0.05) will = 0.05; if (will > 1) will = 1;
     double pr = want * (0.35 + 0.65 * lev) * (0.3 + 0.7 * will) * 1.6; pr += ((int)(h % 21) - 10) * 0.004;      /* a little give and take at the table */
     int nmc_full = nnmc >= 4 + (fin <= 8 ? 1 : 0);                                                         /* expansion protection: NMCs stay few */
-    if (pr >= 0.80 && yon >= 2 && (sh >= 0.06 || (rep >= 8000 && sh >= 0.045)) && !nmc_full && !(af < 27 && sh < 0.095)) kind = 2;
+    /* the face of the franchise (one of the two biggest names here, one of the 25 of the league, paid like it) who stays gets the full no-move clause, however many the club has already. Connor McDavid had to do with a no-trade clause in
+       2027 because his club had four no-move clauses, and it had shrunk to 12 clubs when he was sold in 2033. Only a man who does not care for protection signs without */
+    int icon = own && kind == 0 && yon >= 2 && sh >= 0.095 && want >= 0.35 && ic_star(P, club); if (icon) kind = 2;
+    else if (pr >= 0.80 && yon >= 2 && (sh >= 0.06 || (rep >= 8000 && sh >= 0.045)) && !nmc_full && !(af < 27 && sh < 0.095)) kind = 2;
     else if (pr >= 0.62 && sh >= 0.035 && yon >= 2) kind = 1; else if (pr >= 0.22 && sh >= (own ? 0.02 : 0.025) && (yon >= 2 || sh >= 0.03)) kind = 3; else kind = 0;
     if (kind == 2 && yon < 2) kind = 1;
     if (!kind) { if (g_log && g_ai_clause_n < 400 && pr > 0.12) fprintf(g_log, "AICLAUSE none pid=%d club=%d age=%d want=%.2f lev=%.2f will=%.2f pr=%.2f\n", *(int*)(P + 8), *(int*)(club + 8), age, want, lev, will, pr); return; }
@@ -250,7 +261,7 @@ __attribute__((used)) void __cdecl ai_clause(unsigned char* P, unsigned char* cl
     c[0xF1] = (unsigned char)(on - 2000); c[0xF2] = 0; c[0xF3] = 0;
     /* long deals that run past 33 step down in the last years (NMC -> modified NTC, full NTC -> shorter list), like Kopitar / Doughty / Karlsson deals */
     /* the step-down is negotiated too: the club trades protection now for flexibility in his mid-30s */
-    if (kind <= 2 && yon >= 4 && age + y > 33) { int yrs = (age + y) - 33; int sd = lastS - (yrs >= 3 ? 2 : 1) + 1; if (will < 0.35) sd--; if (sd > on && sd <= lastS) {
+    if (kind <= 2 && yon >= 4 && age + y > 33) { int yrs = (age + y) - 33; int sd = lastS - (yrs >= 3 ? 2 : 1) + 1; if (will < 0.35) sd--; if (icon) sd = lastS;   /* and it holds until the last year */ if (sd > on && sd <= lastS) {
         c[0xF2] = (unsigned char)(sd - 2000); int n = (int)(kind == 2 ? 10 + pr * 10 : 6 + pr * 8); if (n > 20) n = 20; c[0xF3] = (unsigned char)n; } }
     g_ai_clause_n++; if (g_log && g_ai_clause_n < 400) fprintf(g_log, "AICLAUSE pid=%d club=%d age=%d rep=%d years=%d aav=%.0f share=%.3f own=%d bids=%d want=%.2f lev=%.2f will=%.2f pr=%.2f list=%d from=%d stepdown=%d/%d kind=%s\n", *(int*)(P + 8), *(int*)(club + 8), age, rep, y, aav, sh, own, bids, want, lev, will, pr, c[0xE9], on, c[0xF2] ? 2000 + c[0xF2] : 0, c[0xF3], kind == 2 ? "NMC" : kind == 1 ? "NTC" : "M-NTC"); }
 __attribute__((naked)) static void aicl_stub(void) { __asm__ volatile(

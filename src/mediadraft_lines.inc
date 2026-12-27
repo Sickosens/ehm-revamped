@@ -105,7 +105,7 @@ static const dl_line DL_L[] = {
 { DW_BAD, 2, 5, 127, "His own zone is a work in progress." },
 { DW_BAD, 2, 5, 127, "He gives forwards too much room off the rush." },
 { DW_BAD, 6, 6, 127, "He can be pushed off the puck." },
-{ DW_BAD, 6, 6, 127, "The hard areas are not his favourite place yet." },
+{ DW_BAD, 6, 6, 127, "The hard areas are not his favorite place yet." },
 { DW_BAD, 6, 7, 127, "Some nights you have to look for him." },
 { DW_BAD, 6, 7, 127, "We would like to see that effort every night." },
 { DW_BAD, 6, 8, 127, "At {H}, size is the easy question." },

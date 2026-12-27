@@ -1,0 +1,35 @@
+# Tax and size of each market for the free agents' choice. club name in the game, top rate of income tax in percent, size and noise of the market 1 (quiet) .. 5 (big).
+# US rates: Tax Foundation, combined top rates 2026. Canadian rates: KPMG, combined top marginal rates 2026. Size: judgement.
+Anaheim,50.3,3
+Boston,46.0,5
+Buffalo,51.8,3
+Calgary,48.0,4
+Carolina,41.0,2
+Chicago,42.0,4
+Colorado,41.4,3
+Columbus,42.8,2
+Dallas,37.0,3
+Detroit,43.7,4
+Edmonton,48.0,4
+Florida,37.0,2
+Los Angeles,50.3,4
+Minnesota,46.9,3
+Montreal,53.3,5
+Montréal,53.3,5
+Nashville,37.0,2
+New Jersey,47.8,2
+NY Islanders,51.8,3
+NY Rangers,51.8,5
+Ottawa,53.5,3
+Philadelphia,43.8,4
+Pittsburgh,43.8,3
+San Jose,50.3,2
+Seattle,37.0,3
+St. Louis,42.7,2
+Tampa Bay,37.0,2
+Toronto,53.5,5
+Utah,41.5,2
+Vancouver,53.5,4
+Vegas,37.0,3
+Washington,42.8,3
+Winnipeg,50.4,2

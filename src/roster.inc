@@ -6,10 +6,11 @@
      - a young goalie starts in the minors instead of sitting as the backup
      - a player with a no-move clause in force cannot be sent down
    [gm] smart_roster=1 */
+int wcc_stay(unsigned char* P);   /* waivercut.inc */
 static int g_ro_up[8], g_ro_nup, g_ro_all; int sep_camp_list(unsigned char* club, unsigned char** sb, int ns, unsigned char** pb, int np);   /* preseason.inc */ static unsigned char *g_cu_go, *g_cu_no;
 /* the engine only calls a 23-27 year-old up into slot 12+ when it is short at his position, and call-ups run before the removals: without this the
    youngster went down and nobody came up. 0x754390: ESI = person. */
-__attribute__((used)) int __cdecl ro_forced(unsigned char* P) { if (P && g_ro_all) return 1; if (P) for (int i = 0; i < g_ro_nup; i++) if (g_ro_up[i] == *(int*)(P + 8)) return 1; return 0; }
+__attribute__((used)) int __cdecl ro_forced(unsigned char* P) { if (P && g_ro_all) return !wcc_stay(P); if (P) for (int i = 0; i < g_ro_nup; i++) if (g_ro_up[i] == *(int*)(P + 8)) return 1; return 0; }
 __attribute__((naked)) static void callup_stub(void) { __asm__ volatile(
     "testb %%bl,%%bl\n\t jne 1f\n\t pushal\n\t pushl %%esi\n\t call _ro_forced\n\t addl $4,%%esp\n\t testl %%eax,%%eax\n\t popal\n\t jne 1f\n\t jmp *%1\n"
     "1:\n\t pushl $0\n\t jmp *%0\n\t" :: "m"(g_cu_go), "m"(g_cu_no)); }
@@ -31,11 +32,12 @@ static double ro_season(unsigned char* P, unsigned char* pd, unsigned char* club
     int ga = 0, gn = 0; double a = f && f != club ? ro_farm(P, pd, f, &ga) : 0; if (!ga) return p; unsigned char* r = season_rec(P); if (r) gn = r[0xC]; double w = gn / (gn + .5 * ga); return w * p + (1 - w) * a; }
 static double ro_value(unsigned char* P, unsigned char* club) { unsigned char* pd = *(unsigned char**)(P + 0x24); double v = *(short*)(pd + 12) * 0.5; unsigned char* c = main_contract(P);
     if (*(unsigned char**)(P + 0x38) == club) v += 1.5; if (*(unsigned char**)(P + 0x34) == club) v += ro_season(P, pd, club);
-    if (c && readable(c, 0xFC)) v += c[0xFB] == 1 ? 6 : c[0xFB] == 2 ? 3 : c[0xFB] == 7 ? -6 : 0; return v + camp_ro(P, club); }
+    if (c && readable(c, 0xFC)) v += c[0xFB] == 1 ? 6 : c[0xFB] == 2 ? 3 : c[0xFB] == 7 ? -6 : 0; { int reset_state(unsigned char*); if (reset_state(P) == 2) v += 4; }   /* just back from the farm with his game */ return v + camp_ro(P, club); }
+int reset_state(unsigned char* P); static void reset_review(unsigned char* club, unsigned char** sb, int ns, unsigned char** pb, int np, int* sg, double* sv, signed char* pg, double* pv);   /* reset.inc */
 static int ro_loaned(unsigned char* P) { typedef unsigned char* (__fastcall *ln_fn)(void*, void*, void*); unsigned char* c = ((ln_fn)VA(0x6BA570))(*(void**)VA(0xFA252C), 0, P); return c && readable(c, 0xDC) && (c[0xDA] & 0x3F) == 7; }
 __attribute__((used)) void __cdecl roster_review(unsigned char* club, unsigned char* parent, unsigned char*** sel, unsigned char*** pool, int t) {
     g_ro_nup = g_ro_all = g_wc_stn = 0; if (g_ro_on && t > 40 && t <= 60 && club && !parent && sel && pool && sel[0] && pool[0] && sel[1] - sel[0] >= t && pool[1] > pool[0] && pool[1] - pool[0] <= 300 && readable(sel[0], t * 4) && readable(pool[0], (int)(pool[1] - pool[0]) * 4)) { g_ro_all = sep_camp_list(club, sel[0], t, pool[0], (int)(pool[1] - pool[0])); return; }
-    if (!g_ro_on || !club || parent || club_human(club) || t < 15 || t > 30) return; unsigned char **sb = sel[0], **se = sel[1], **pb = pool[0], **pe = pool[1]; if (!sb || !pb || se < sb || pe < pb) return;
+    if (!g_ro_on || !club || parent || club_roster_human(club) || t < 15 || t > 30) return; unsigned char **sb = sel[0], **se = sel[1], **pb = pool[0], **pe = pool[1]; if (!sb || !pb || se < sb || pe < pb) return;
     int ns = (int)(se - sb), np = (int)(pe - pb); if (ns > t) ns = t; if (ns < 15 || np > 300 || !readable(sb, ns * 4) || !readable(pb, np * 4)) return; int nhl = club_is_nhl(club); plan_t* pl0 = club_plan(club); if (!pl0 || pl0->junior) return; if (!nhl) { typedef unsigned char* (__stdcall *af_fn)(void*, int); af_fn af = (af_fn)VA(0x6969A0); if (!af(club, 0) && !af(club, 1) && !af(club, 2)) return; } g_ro_calls++;   /* every senior league; junior clubs have no farm team */
     static double sv[64]; static int sg[64]; if (ns > 64) return; for (int i = 0; i < ns; i++) { unsigned char* P = sb[i]; if (!P || !readable(P, 0x80)) { sg[i] = -1; continue; } unsigned char* pd = *(unsigned char**)(P + 0x24); if (!pd || !readable(pd, 0x60)) { sg[i] = -1; continue; } sg[i] = ro_group(pd); sv[i] = ro_value(P, club); }
     static double pv[300]; static signed char pg[300]; for (int j = 0; j < np; j++) { pg[j] = -1; unsigned char* P = pb[j]; if (!P || !readable(P, 0x80) || P[0x77] != 0xB) continue; int in = 0; for (int i = 0; i < ns; i++) if (sb[i] == P) in = 1; if (in) continue;
@@ -50,7 +52,7 @@ __attribute__((used)) void __cdecl roster_review(unsigned char* club, unsigned c
         if (!farm_ok) g_ro_chl++; else if (sg[i] == 0) g_ro_goal++; else g_ro_dev++; swaps++;
         { static unsigned nl; if (g_log && nl < 250) { nl++; fprintf(g_log, "RSTR club=%d down pid=%d age=%d val=%.1f rank=%d %s up pid=%d age=%d val=%.1f window=%.2f\n", *(int*)(club + 8), *(int*)(P + 8), age, sv[i], rank + 1, farm_ok ? "AHL" : "junior", *(int*)(pb[bj] + 8), person_age(pb[bj]), pv[bj], win); } }
         if (g_ro_nup < 8) g_ro_up[g_ro_nup++] = *(int*)(pb[bj] + 8); sb[i] = pb[bj]; sv[i] = pv[bj]; pg[bj] = -1; }
-    camp_roster(club, sb, ns, pb, np, sg, sv, pg, pv); wc_review(club, sb, ns, pb, np, sg, sv, pg, pv); wc_bind(club, sb, ns, pb, np);
+    camp_roster(club, sb, ns, pb, np, sg, sv, pg, pv); wc_review(club, sb, ns, pb, np, sg, sv, pg, pv); reset_review(club, sb, ns, pb, np, sg, sv, pg, pv); wc_bind(club, sb, ns, pb, np);
     if (g_log && g_ro_calls % 500 == 0) fprintf(g_log, "RSTRSTAT calls=%u dev=%u junior=%u goalie=%u nmc=%u\n", g_ro_calls, g_ro_dev, g_ro_chl, g_ro_goal, g_ro_nmc); }
 /* 0x753FC8: [esp+0x10] club, [esp+0x418] parent, [esp+0xF8] selected vector, [esp+0xA8] pool vector, [esp+0x1C] t */
 __attribute__((naked)) static void roster_stub(void) { __asm__ volatile(

@@ -1,0 +1,493 @@
+# Real families. kind,name,born,name,born,bond,source. Matched by surname, first letter and full date of birth (or full name and year). father = the first is the father of the second;
+# a father without a date is not a person of this database and is only named on his son's page. bond 2 = they have said in public that they want to play together. Rows that match nobody are ignored.
+brother,Mikey Anderson,1999-05-25,Joey Anderson,1998-06-19,1,public reports
+brother,Morgan Barron,1998-12-02,Justin Barron,2001-11-15,1,public reports
+brother,Jordie Benn,1987-07-26,Jamie Benn,1989-07-18,1,public reports
+brother,Matt Benning,1994-05-25,Mike Benning,2002-01-05,1,public reports
+brother,Jesper Boqvist,1998-10-30,Adam Boqvist,2000-08-15,1,public reports
+brother,Sam Carrick,1992-02-04,Trevor Carrick,1994-07-04,1,public reports
+brother,Noah Cates,1999-02-05,Jackson Cates,1997-09-26,1,public reports
+brother,Brandt Clarke,2003-02-09,Graeme Clarke,2001-04-24,1,public reports
+brother,Kirby Dach,2001-01-21,Colton Dach,2003-01-04,1,public reports
+brother,William Eklund,2002-10-12,Victor Eklund,2006-10-03,1,public reports
+brother,Joel Eriksson Ek,1997-01-29,Olle Eriksson Ek,1999-06-22,1,public reports
+brother,Haydn Fleury,1996-07-08,Cale Fleury,1998-11-19,1,public reports
+brother,Nick Foligno,1987-10-31,Marcus Foligno,1991-08-10,1,public reports
+brother,Cal Foote,1998-12-13,Nolan Foote,2000-11-29,1,public reports
+brother,Liam Foudy,2000-02-04,Jean-Luc Foudy,2002-05-13,1,public reports
+brother,Jacob Gaucher,2001-03-09,Nathan Gaucher,2003-11-06,1,public reports
+brother,Cameron Gaunce,1990-03-19,Brendan Gaunce,1994-03-25,1,public reports
+brother,Morgan Geekie,1998-07-20,Conor Geekie,2004-05-05,1,public reports
+brother,Mikael Granlund,1992-02-26,Markus Granlund,1993-04-16,1,public reports
+brother,Justin Hryckowian,2001-02-23,Dylan Hryckowian,2004-05-19,1,public reports
+brother,Quinn Hughes,1999-10-14,Jack Hughes,2001-05-14,2,public reports
+brother,Quinn Hughes,1999-10-14,Luke Hughes,2003-09-09,2,public reports
+brother,Jack Hughes,2001-05-14,Luke Hughes,2003-09-09,2,public reports
+brother,Quinn Hutson,2002-01-01,Lane Hutson,2004-02-14,1,public reports
+brother,Quinn Hutson,2002-01-01,Cole Hutson,2006-06-28,1,public reports
+brother,Lane Hutson,2004-02-14,Cole Hutson,2006-06-28,1,public reports
+brother,David Jiricek,2003-11-28,Adam Jiricek,2006-06-28,1,public reports
+brother,Seth Jones,1994-10-03,Caleb Jones,1997-06-06,1,public reports
+brother,Mathieu Joseph,1997-02-09,Pierre-Olivier Joseph,1999-07-01,1,public reports
+brother,Mario Kempe,1988-09-19,Adrian Kempe,1996-09-13,1,public reports
+brother,John Leonard,1998-08-07,Ryan Leonard,2005-01-21,1,public reports
+brother,Charlie Lindgren,1993-12-18,Ryan Lindgren,1998-02-11,1,public reports
+brother,Cale Makar,1998-10-30,Taylor Makar,2001-03-13,1,public reports
+brother,Michael McLeod,1998-02-03,Ryan McLeod,1999-09-21,1,public reports
+brother,Jacob Middleton,1996-01-02,Keaton Middleton,1998-02-10,1,public reports
+brother,William Nylander,1996-05-01,Alexander Nylander,1998-03-02,1,public reports
+brother,Gustav Olofsson,1994-12-01,Fredrik Olofsson,1996-05-27,1,public reports
+brother,Cal O'Reilly,1986-09-30,Ryan O'Reilly,1991-02-07,1,public reports
+brother,Jacob Perreault,2002-04-15,Gabe Perreault,2005-05-07,1,public reports
+brother,Luke Philp,1995-11-06,Noah Philp,1998-08-31,1,public reports
+brother,Alexei Protas,2001-01-06,Ilya Protas,2006-07-18,1,public reports
+brother,Taylor Raddysh,1998-02-18,Darren Raddysh,1996-02-28,1,public reports
+brother,Aku Raty,2001-07-05,Aatu Raty,2002-11-14,1,public reports
+brother,Nick Robertson,2001-09-11,Jason Robertson,1999-07-22,1,public reports
+brother,Linus Sandin,1996-05-19,Rasmus Sandin,2000-03-07,1,public reports
+brother,Luke Schenn,1989-11-02,Brayden Schenn,1991-08-22,1,public reports
+brother,Owen Sillinger,1997-09-23,Cole Sillinger,2003-05-16,1,public reports
+brother,Owen Sillinger,1997-09-23,Lukas Sillinger,2000-09-14,1,public reports
+brother,Cole Sillinger,2003-05-16,Lukas Sillinger,2000-09-14,1,public reports
+brother,Jaccob Slavin,1994-05-01,Josiah Slavin,1998-12-31,1,public reports
+brother,Brendan Smith,1989-02-08,Reilly Smith,1991-04-01,1,public reports
+brother,Gemel Smith,1994-04-16,Givani Smith,1998-02-27,1,public reports
+brother,Arvid Soderblom,1999-08-19,Elmer Soderblom,2001-07-05,1,public reports
+brother,Eric Staal,1984-10-29,Marc Staal,1987-01-13,1,public reports
+brother,Eric Staal,1984-10-29,Jordan Staal,1988-09-10,1,public reports
+brother,Eric Staal,1984-10-29,Jared Staal,1990-08-21,1,public reports
+brother,Marc Staal,1987-01-13,Jordan Staal,1988-09-10,1,public reports
+brother,Marc Staal,1987-01-13,Jared Staal,1990-08-21,1,public reports
+brother,Jordan Staal,1988-09-10,Jared Staal,1990-08-21,1,public reports
+brother,Otto Stenberg,2005-05-29,Ivar Stenberg,2007-09-30,1,public reports
+brother,Riley Stillman,1998-03-09,Chase Stillman,2003-03-19,1,public reports
+brother,Michael Stone,1990-06-07,Mark Stone,1992-05-13,1,public reports
+brother,Ryan Strome,1993-07-11,Dylan Strome,1997-03-07,1,public reports
+brother,Ryan Strome,1993-07-11,Matthew Strome,1999-01-06,1,public reports
+brother,Dylan Strome,1997-03-07,Matthew Strome,1999-01-06,1,public reports
+brother,Nick Suzuki,1999-08-10,Ryan Suzuki,2001-05-28,1,public reports
+brother,Yevgeni Svechnikov,1996-10-31,Andrei Svechnikov,2000-03-26,1,public reports
+brother,Christopher Tanev,1989-12-20,Brandon Tanev,1991-12-30,1,public reports
+brother,Tage Thompson,1997-10-30,Tyce Thompson,1999-07-12,1,public reports
+brother,Matthew Tkachuk,1997-12-11,Brady Tkachuk,1999-09-16,2,public reports
+brother,James van Riemsdyk,1989-05-04,Trevor van Riemsdyk,1991-07-24,1,public reports
+brother,Tyler Wotherspoon,1993-03-12,Parker Wotherspoon,1997-08-24,1,public reports
+brother,Arber Xhekaj,2001-01-30,Florian Xhekaj,2004-06-27,1,public reports
+brother,Akito Hirose,1999-04-09,Taro Hirose,1996-06-30,1,public reports
+brother,James Hagens,2006-11-03,Michael Hagens,2005-02-18,1,public reports
+father,Peter Andersson,1965-08-29,Rasmus Andersson,1996-10-27,1,public reports
+father,Eric Beaudoin,,Cole Beaudoin,2006-04-24,1,public reports
+father,Brian Benning,,Matt Benning,1994-05-25,1,public reports
+father,Brian Benning,,Mike Benning,2002-01-05,1,public reports
+father,Jason Blake,,Jackson Blake,2003-08-03,1,public reports
+father,Brian Boucher,,Tyler Boucher,2003-01-16,1,public reports
+father,Rod Brind'Amour,1970-08-09,Skyler Brind'Amour,1999-07-27,1,public reports
+father,Robert Burakovsky,1966-11-24,Andre Burakovsky,1995-02-09,1,public reports
+father,Shawn Byram,,Bowen Byram,2001-06-13,1,public reports
+father,Jeff Chychrun,,Jakob Chychrun,1998-03-31,1,public reports
+father,Sylvain Couturier,1968-04-23,Sean Couturier,1992-12-07,1,public reports
+father,Louie DeBrusk,,Jake Debrusk,1996-10-17,1,public reports
+father,Shane Doan,1976-10-10,Josh Doan,2002-02-01,1,public reports
+father,Ted Donato,1969-04-28,Ryan Donato,1996-04-09,1,public reports
+father,Shean Donovan,1975-01-22,Jorian Donovan,2004-04-05,1,public reports
+father,Ted Drury,,Jack Drury,2000-02-03,1,public reports
+father,Jeff Finley,1967-04-14,Jack Finley,2002-09-02,1,public reports
+father,Tom Fitzgerald,1968-08-28,Casey Fitzgerald,1997-02-25,1,public reports
+father,Tom Fitzgerald,1968-08-28,Ryan Fitzgerald,1994-10-19,1,public reports
+father,Mike Foligno,,Nick Foligno,1987-10-31,1,public reports
+father,Mike Foligno,,Marcus Foligno,1991-08-10,1,public reports
+father,Adam Foote,1971-07-10,Cal Foote,1998-12-13,1,public reports
+father,Adam Foote,1971-07-10,Nolan Foote,2000-11-29,1,public reports
+father,Sean Gauthier,,Cutter Gauthier,2004-01-19,1,public reports
+father,Mark Greig,1970-01-25,Ridly Greig,2002-08-08,1,public reports
+father,John Gruden,1970-06-04,Jonathan Gruden,2000-05-04,1,public reports
+father,Todd Harkins,1968-10-08,Jansen Harkins,1997-05-23,1,public reports
+father,Sami Helenius,1974-01-22,Samuel Helenius,2002-11-26,1,public reports
+father,Bruce Holloway,,Dylan Holloway,2001-09-23,1,public reports
+father,Roger Johansson,,Albert Johansson,2001-01-04,1,public reports
+father,Craig Johnson,,Ryan Johnson,2001-07-24,1,public reports
+father,Brad Jones,,Max Jones,1998-02-17,1,public reports
+father,Sami Kapanen,1973-06-14,Kasperi Kapanen,1996-07-23,1,public reports
+father,Ed Kastelic,,Mark Kastelic,1999-03-11,1,public reports
+father,Mike Knuble,,Cole Knuble,2004-07-01,1,public reports
+father,Andrei Kovalenko,,Nikolai Kovalenko,1999-10-17,1,public reports
+father,Claude Lemieux,,Brendan Lemieux,1996-03-15,1,public reports
+father,Curtis Leschyshyn,1969-09-21,Jake Leschyshyn,1999-03-10,1,public reports
+father,Mikael Lindholm,1964-12-19,Elias Lindholm,1994-12-02,1,public reports
+father,Dave Lowry,1965-02-14,Adam Lowry,1993-03-29,1,public reports
+father,Paul MacDermid,,Kurtis MacDermid,1994-03-25,1,public reports
+father,John MacLean,,Kyle MacLean,1999-04-29,1,public reports
+father,David Mackey,,Connor Mackey,1996-09-12,1,public reports
+father,Dave Manson,1967-01-27,Josh Manson,1991-10-07,1,public reports
+father,Bryan Marchment,,Mason Marchment,1995-06-18,1,public reports
+father,Andrew McBain,,Jack McBain,2000-01-06,1,public reports
+father,Dale McTavish,1972-02-28,Mason McTavish,2003-01-30,1,public reports
+father,Gord Murphy,,Connor Murphy,1993-03-26,1,public reports
+father,Evgeny Namestnikov,,Vladislav Namestnikov,1992-11-22,1,public reports
+father,Dwayne Norris,,Josh Norris,1999-05-05,1,public reports
+father,Michael Nylander,,William Nylander,1996-05-01,1,public reports
+father,Michael Nylander,,Alexander Nylander,1998-03-02,1,public reports
+father,Myles O'Connor,,Logan O'Connor,1996-08-14,1,public reports
+father,Timo Parssinen,,Juuso Parssinen,2001-02-01,1,public reports
+father,Yanic Perreault,1971-04-04,Jacob Perreault,2002-04-15,1,public reports
+father,Yanic Perreault,1971-04-04,Gabe Perreault,2005-05-07,1,public reports
+father,Rich Pilon,,Garrett Pilon,1998-04-13,1,public reports
+father,Patrick Poulin,,Samuel Poulin,2001-02-25,1,public reports
+father,Keith Primeau,1971-11-24,Cayden Primeau,1999-08-11,1,public reports
+father,Paul Reinhart,,Sam Reinhart,1995-11-06,1,public reports
+father,Stephane Robidas,1977-03-03,Justin Robidas,2003-03-13,1,public reports
+father,Kjell Samuelsson,,Mattias Samuelsson,2000-03-14,1,public reports
+father,Geoff Sanderson,1972-02-01,Jake Sanderson,2002-07-08,1,public reports
+father,Mike Sillinger,,Owen Sillinger,1997-09-23,1,public reports
+father,Mike Sillinger,,Cole Sillinger,2003-05-16,1,public reports
+father,Mike Sillinger,,Lukas Sillinger,2000-09-14,1,public reports
+father,Dave Snuggerud,,Jimmy Snuggerud,2004-06-01,1,public reports
+father,Trevor Stienburg,1966-05-13,Matt Stienburg,2000-10-07,1,public reports
+father,Cory Stillman,1973-12-20,Riley Stillman,1998-03-09,1,public reports
+father,Cory Stillman,1973-12-20,Chase Stillman,2003-03-19,1,public reports
+father,Keith Tkachuk,1972-03-28,Matthew Tkachuk,1997-12-11,1,public reports
+father,Keith Tkachuk,1972-03-28,Brady Tkachuk,1999-09-16,1,public reports
+father,Brent Thompson,1971-01-09,Tage Thompson,1997-10-30,1,public reports
+father,Brent Thompson,1971-01-09,Tyce Thompson,1999-07-12,1,public reports
+father,Mark Tinordi,,Jarred Tinordi,1992-02-20,1,public reports
+father,Alfie Turcotte,,Alex Turcotte,2001-02-26,1,public reports
+father,Dixon Ward,,Taylor Ward,1998-03-31,1,public reports
+father,Craig Wolanin,,Christian Wolanin,1995-03-17,1,public reports
+father,Randy Wood,,Miles Wood,1995-09-13,1,public reports
+father,Juha Ylonen,,Jesse Ylonen,1999-10-03,1,public reports
+cousin,Ryan Donato,1996-04-09,John Farinacci,2001-02-14,1,public reports
+cousin,Nikolaj Ehlers,1996-02-14,Alexander True,1997-07-17,1,public reports
+cousin,Casey Fitzgerald,1997-02-25,Matthew Tkachuk,1997-12-11,1,public reports
+cousin,Casey Fitzgerald,1997-02-25,Brady Tkachuk,1999-09-16,1,public reports
+cousin,Bo Horvat,1995-04-05,Travis Konecny,1997-03-11,1,public reports
+cousin,Calle Jarnkrok,1991-09-25,Elias Lindholm,1994-12-02,1,public reports
+cousin,Kasperi Kapanen,1996-07-23,Oliver Kapanen,2003-07-29,1,public reports
+cousin,Marc-Edouard Vlasic,1987-03-30,Alex Vlasic,2001-06-05,1,public reports
+brother,Casey Fitzgerald,1997-02-25,Ryan Fitzgerald,1994-10-19,1,public reports
+cousin,Ryan Fitzgerald,1994-10-19,Matthew Tkachuk,1997-12-11,1,public reports
+cousin,Ryan Fitzgerald,1994-10-19,Brady Tkachuk,1999-09-16,1,public reports
+father,Sebastien Bordeleau,1975-02-15,Thomas Bordeleau,2002-01-03,1,Wikipedia list
+father,Scott Lachance,1972-10-22,Shane Lachance,2003-08-30,1,Wikipedia list
+father,Les Kuntar,,Trevor Kuntar,2001-06-20,1,Wikipedia list
+father,Jeff Mitchell,,Travis Mitchell,1999-11-25,1,Wikipedia list
+father,Jeff Serowik,,Noah Dobson,2000-01-07,1,Wikipedia list
+cousin,Alexander Wennberg,1994-09-22,Anton Johansson,2004-06-10,1,Wikipedia list
+cousin,Mitchell Stephens,1997-02-05,Owen Tippett,1999-02-16,1,Wikipedia list
+cousin,Owen Pickering,2004-01-27,Denton Mateychuk,2004-07-12,1,Wikipedia list
+cousin,Fabian Zetterlund,1999-08-25,Andre Lee,2000-07-26,1,Wikipedia list
+brother,Aiden Celebrini,2004-10-26,Macklin Celebrini,2006-06-13,1,NHL bloodlines 2024
+brother,Shai Buium,2003-03-26,Zeev Buium,2005-12-07,1,NHL bloodlines 2024
+brother,Jakub Kos,2003-05-30,Ondrej Kos,2006-03-07,1,NHL bloodlines 2024
+brother,Dyllan Gill,2004-06-07,Spencer Gill,2006-08-17,1,NHL bloodlines 2024
+brother,Jakub Galvas,1999-06-15,Tomas Galvas,2006-02-11,1,NHL bloodlines 2024
+brother,Stanislav Svozil,2003-01-17,David Svozil,2006-03-07,1,NHL bloodlines 2024
+brother,Luke Misa,2005-11-25,Michael Misa,2007-02-16,1,NHL bloodlines 2024
+brother,Ty Henricks,2005-06-28,Tanner Henricks,2006-07-25,1,NHL bloodlines 2024
+brother,Jeremie Poirier,2002-06-02,Justin Poirier,2006-09-04,1,NHL bloodlines 2024
+brother,Jordan Frasca,2001-07-05,Gabriel Frasca,2006-02-18,1,NHL bloodlines 2024
+brother,Jacob Frasca,2003-03-19,Gabriel Frasca,2006-02-18,1,NHL bloodlines 2024
+brother,Jordan Frasca,2001-07-05,Jacob Frasca,2003-03-19,1,NHL bloodlines 2024
+brother,Michal Teply,2001-05-27,Josef Teply,2006-02-08,1,NHL bloodlines 2024
+brother,Coulson Pitre,2004-12-13,Kaden Pitre,2006-02-08,1,NHL bloodlines 2024
+brother,Artem Shlaine,2002-03-07,Daniel Shlaine,2005-10-30,1,NHL bloodlines 2024
+brother,Tristan Allard,2002-06-23,Owen Allard,2004-01-13,1,NHL bloodlines 2024
+father,Jani Kiviharju,1974-12-26,Aron Kiviharju,2006-01-25,1,NHL bloodlines 2024
+father,Jarome Iginla,1977-07-01,Tij Iginla,2006-08-04,1,NHL bloodlines 2024
+father,Jarome Iginla,1977-07-01,Joe Iginla,2008-08-13,1,NHL bloodlines 2024
+brother,Tij Iginla,2006-08-04,Joe Iginla,2008-08-13,1,NHL bloodlines 2024
+father,Morgan Warren,,Keegan Warren,2005-10-06,1,NHL bloodlines 2024
+father,Byron Ritchie,,Ryder Ritchie,2006-08-03,1,NHL bloodlines 2024
+father,Jeff Heil,,Caleb Heil,2006-06-19,1,NHL bloodlines 2024
+father,Ilkka Pikkarainen,,Kasper Pikkarainen,2006-08-07,1,NHL bloodlines 2024
+father,Saku Koivu,,Aatos Koivu,2006-06-22,1,NHL bloodlines 2024
+father,Christian Berglund,1980-03-12,Jack Berglund,2006-04-10,1,NHL bloodlines 2024
+father,Mickey Elick,,Charlie Elick,2006-01-17,1,NHL bloodlines 2024
+father,Harry Mews,,Henry Mews,2006-03-09,1,NHL bloodlines 2024
+father,Derek Plante,1971-01-17,Max Plante,2006-02-20,1,NHL bloodlines 2024
+father,Derek Plante,1971-01-17,Zam Plante,2004-08-24,1,NHL bloodlines 2024
+father,Derek Plante,1971-01-17,Victor Plante,2008-03-10,1,NHL bloodlines 2024
+brother,Zam Plante,2004-08-24,Max Plante,2006-02-20,1,NHL bloodlines 2024
+brother,Max Plante,2006-02-20,Victor Plante,2008-03-10,1,NHL bloodlines 2024
+brother,Zam Plante,2004-08-24,Victor Plante,2008-03-10,1,NHL bloodlines 2024
+father,Jiri Fischer,1980-07-31,Lukas Fischer,2006-09-09,1,NHL bloodlines 2024
+father,Miroslav Satan,1974-10-22,Miroslav Satan,2006-03-02,1,NHL bloodlines 2024
+father,David Bernier,,Alexis Bernier,2006-06-21,1,NHL bloodlines 2024
+father,Brandon Pridham,1974-03-18,Jack Pridham,2005-10-08,1,NHL bloodlines 2024
+father,Robert Nordmark,1962-08-20,Eric Nordmark,2005-05-05,1,NHL bloodlines 2024
+father,Robert Nordmark,1962-08-20,Marcus Nordmark,2008-05-04,1,NHL bloodlines 2024
+brother,Eric Nordmark,2005-05-05,Marcus Nordmark,2008-05-04,1,NHL bloodlines 2024
+father,Mikael Samuelsson,1976-12-23,William Samuelsson,2005-09-27,1,NHL bloodlines 2024
+father,Quintin Laing,1979-06-08,Hunter Laing,2006-05-16,1,NHL bloodlines 2024
+father,Ryan Hughes,,Callum Hughes,2006-01-22,1,NHL bloodlines 2024
+father,Peter Roed,,Nolan Roed,2005-10-25,1,NHL bloodlines 2024
+father,Peter Roed,,Lleyton Roed,2002-08-08,1,NHL bloodlines 2024
+brother,Lleyton Roed,2002-08-08,Nolan Roed,2005-10-25,1,NHL bloodlines 2024
+father,Kyle McLaughlin,1976-01-06,Finn McLaughlin,2006-02-28,1,NHL bloodlines 2024
+father,Brian Swanson,,Mac Swanson,2006-01-10,1,NHL bloodlines 2024
+father,Brad Berry,1965-04-01,Bauer Berry,2005-10-31,1,NHL bloodlines 2024
+father,Ken Lovsin,,Simon Lovsin,2006-01-22,1,NHL bloodlines 2024
+father,Russ Hewson,,Easton Hewson,2005-07-08,1,NHL bloodlines 2024
+father,Martin Lapointe,1973-09-12,Noah Lapointe,2006-06-05,1,NHL bloodlines 2024
+father,Andy Paquette,,Charlie Paquette,2005-12-06,1,NHL bloodlines 2024
+father,Lance Ward,,Landen Ward,2006-04-19,1,NHL bloodlines 2024
+cousin,Ryan Nugent-Hopkins,1993-04-12,Carson Wetsch,2006-05-04,1,NHL bloodlines 2024
+cousin,Zach Benson,2005-05-12,Diego Buttazzoni,2006-01-13,1,NHL bloodlines 2024
+cousin,Dominic Toninato,1994-03-09,Brendan McMorrow,2006-03-27,1,NHL bloodlines 2024
+brother,Elliot Desnoyers,2002-01-21,Caleb Desnoyers,2007-04-11,1,NHL bloodlines 2025
+brother,Hunter Brzustewicz,2004-11-29,Henry Brzustewicz,2007-02-09,1,NHL bloodlines 2025
+brother,Andrej Nestrasil,1991-02-22,Vaclav Nestrasil,2007-04-06,1,NHL bloodlines 2025
+brother,Gracyn Sawchyn,2005-01-19,Lukas Sawchyn,2007-02-27,1,NHL bloodlines 2025
+brother,Tyler Peddle,2005-01-28,Brady Peddle,2007-05-23,1,NHL bloodlines 2025
+brother,Martin Misiak,2004-09-30,Alex Misiak,2007-06-22,1,NHL bloodlines 2025
+brother,Avery Hayes,2002-10-10,Gavin Hayes,2004-05-14,1,NHL bloodlines 2025
+brother,Avery Hayes,2002-10-10,Travis Hayes,2007-09-03,1,NHL bloodlines 2025
+brother,Gavin Hayes,2004-05-14,Travis Hayes,2007-09-03,1,NHL bloodlines 2025
+brother,Jett Woo,2000-07-27,Jonas Woo,2006-11-19,1,NHL bloodlines 2025
+father,Frank Ivankovic,,Jack Ivankovic,2007-05-22,1,NHL bloodlines 2025
+father,Mike Martone,,Porter Martone,2006-10-26,1,NHL bloodlines 2025
+father,Marcus Nilson,,Eric Nilson,2007-05-11,1,NHL bloodlines 2025
+father,Tomas Kucharcik,,Matous Jan Kucharcik,2007-02-03,1,NHL bloodlines 2025
+father,Jan Chovan,,Jan Chovan,2007-01-09,1,NHL bloodlines 2025
+father,Josef Boumedienne,1978-01-12,Sascha Boumedienne,2007-01-17,1,NHL bloodlines 2025
+father,Shawn Horcoff,1978-09-17,William Horcoff,2007-01-23,1,NHL bloodlines 2025
+father,Vernon Fiddler,,Blake Fiddler,2007-07-09,1,NHL bloodlines 2025
+father,Kyle Kettles,,Peyton Kettles,2007-09-01,1,NHL bloodlines 2025
+father,Eduard Lewandowski,1980-09-07,David Lewandowski,2007-02-20,1,NHL bloodlines 2025
+father,Eero Somervuori,1979-02-07,Jere Somervuori,2007-08-10,1,NHL bloodlines 2025
+father,Brad Peddle,1974-03-06,Tyler Peddle,2005-01-28,1,NHL bloodlines 2025
+father,Brad Peddle,1974-03-06,Brady Peddle,2007-05-23,1,NHL bloodlines 2025
+father,Richard Zemlicka,,Richard Zemlicka,2006-04-04,1,NHL bloodlines 2025
+father,Miroslav Zalesak,1980-01-02,Alex Zalesak,2006-10-30,1,NHL bloodlines 2025
+father,Thomas Vanek,1984-01-19,Blake Vanek,2007-08-16,1,NHL bloodlines 2025
+father,Brent Thurston,,Derek Thurston,2006-05-04,1,NHL bloodlines 2025
+father,Matt Cullen,1976-11-02,Brooks Cullen,2006-09-13,1,NHL bloodlines 2025
+father,Matt Cullen,1976-11-02,Wyatt Cullen,2008-09-08,1,NHL bloodlines 2025
+brother,Brooks Cullen,2006-09-13,Wyatt Cullen,2008-09-08,1,NHL bloodlines 2025
+father,Krys Barch,1980-03-26,Hayden Barch,2007-04-14,1,NHL bloodlines 2025
+father,Branko Radivojevic,1980-11-24,Luka Radivojevic,2007-01-03,1,NHL bloodlines 2025
+father,Andrew Allen,1976-08-02,Dryden Allen,2007-08-09,1,NHL bloodlines 2025
+father,Kevin Heise,,Max Heise,2006-02-26,1,NHL bloodlines 2025
+father,Craig Spada,,Grant Spada,2007-06-24,1,NHL bloodlines 2025
+father,Mark Cornforth,,Gavin Cornforth,2006-12-15,1,NHL bloodlines 2025
+cousin,Ben Chiarot,1991-05-09,Gabriel Chiarot,2006-09-17,1,NHL bloodlines 2025
+cousin,Logan Cooley,2004-05-04,L.J. Mooney,2007-03-08,1,NHL bloodlines 2025
+cousin,Jake Sanderson,2002-07-08,Sawyer Mayes,2007-01-08,1,NHL bloodlines 2025
+brother,Josh Lawrence,2002-01-28,Tynan Lawrence,2008-08-03,1,NHL legacy 2026
+brother,Emil Hemming,2006-06-27,Oscar Hemming,2008-08-13,1,NHL legacy 2026
+brother,Liam Ruck,2008-02-21,Markus Ruck,2008-02-21,2,NHL legacy 2026
+brother,Teddy Mutryn,2007-02-16,Casey Mutryn,2008-07-05,1,NHL legacy 2026
+brother,Simon Nemec,2004-02-15,Adam Nemec,2007-10-18,1,NHL legacy 2026
+brother,Dylan Roobroeck,2004-07-27,Ryan Roobroeck,2007-09-25,1,NHL legacy 2026
+brother,Collin Graf,2002-09-21,Justin Graf,2007-07-10,1,NHL legacy 2026
+brother,David Hrenak,1998-05-05,Samuel Hrenak,2008-03-19,1,NHL legacy 2026
+brother,Viggo Gustafsson,2006-09-11,Malte Gustafsson,2008-06-11,1,NHL legacy 2026
+brother,Jakub Brabenec,2003-09-11,Jan Brabenec,2007-10-02,1,NHL legacy 2026
+brother,Tuomas Uronen,2005-03-19,Anttoni Uronen,2008-06-24,1,NHL legacy 2026
+brother,Tuomas Uronen,2005-03-19,Eelis Uronen,2008-06-24,1,NHL legacy 2026
+brother,Milton Gastrin,2007-06-02,Malcom Gastrin,2008-08-19,1,NHL legacy 2026
+brother,Juuso Parssinen,2001-02-01,Jesse Parssinen,2007-10-15,1,NHL legacy 2026
+brother,Tomas Poletin,2007-04-30,Frantisek Poletin,2008-09-13,1,NHL legacy 2026
+father,Manny Malhotra,1980-05-18,Caleb Malhotra,2008-06-02,1,NHL legacy 2026
+father,Jonas Hemming,,Emil Hemming,2006-06-27,1,NHL legacy 2026
+father,Jonas Hemming,,Oscar Hemming,2008-08-13,1,NHL legacy 2026
+father,Pierre Dagenais,1978-03-04,Maddox Dagenais,2008-03-27,1,NHL legacy 2026
+father,Vladimir Dravecky,1985-06-03,Vladimir Dravecky,2007-12-19,1,NHL legacy 2026
+father,Jon Gustafsson,,Jake Gustafson,2008-04-03,1,NHL legacy 2026
+father,Jeff Ambrosio,,Lucas Ambrosio,2008-01-06,1,NHL legacy 2026
+father,Steve Kelly,,Bennett Kelly,2008-02-04,1,NHL legacy 2026
+father,Chris Bogas,,Nick Bogas,2008-07-23,1,NHL legacy 2026
+father,John Varga,1974-01-31,Kalder Varga,2008-06-24,1,NHL legacy 2026
+father,Brad Stuart,,Logan Stuart,2008-04-23,1,NHL legacy 2026
+father,Mark Kosick,,Noah Kosick,2008-08-18,1,NHL legacy 2026
+father,Cory Laylin,1970-01-24,Bode Laylin,2007-11-17,1,NHL legacy 2026
+father,Chris Dingman,,Sawyer Dingman,2008-09-11,1,NHL legacy 2026
+father,Bujar Amidovski,,Nathan Amidovski,2008-04-06,1,NHL legacy 2026
+father,Jarkko Piiparinen,,Juho Piiparinen,2008-08-10,1,NHL legacy 2026
+father,Arto Tukio,,Ossi Tukio,2007-11-03,1,NHL legacy 2026
+father,Vladimir Sapozhnikov,,Alexander Sapozhnikov,2007-01-17,1,NHL legacy 2026
+father,Jussi Tarvainen,,Joel Tarvainen,2008-04-06,1,NHL legacy 2026
+father,Arto Laatikainen,1980-05-24,Max Laatikainen,2008-09-14,1,NHL legacy 2026
+father,Tomi Kallio,1977-01-27,Wilmer Kallio,2008-01-14,1,NHL legacy 2026
+father,Timo Parssinen,,Jesse Parssinen,2007-10-15,1,NHL legacy 2026
+cousin,Kirby Dach,2001-01-21,Keaton Verhoeff,2008-06-19,1,NHL legacy 2026
+cousin,Colton Dach,2003-01-04,Keaton Verhoeff,2008-06-19,1,NHL legacy 2026
+cousin,Josh Lawrence,2002-01-28,Parker Vaughan,2008-03-06,1,NHL legacy 2026
+cousin,Parker Vaughan,2008-03-06,Tynan Lawrence,2008-08-03,1,NHL legacy 2026
+cousin,Erik Brannstrom,1999-09-02,Zigge Bratt,2008-05-13,1,NHL legacy 2026
+brother,Carter Savoie,2002-01-23,Matthew Savoie,2004-01-01,1,NHL.com 2022
+brother,Riley Hughes,2000-06-27,Jack Hughes,2003-11-02,1,NHL.com 2022
+brother,Jordan Kyrou,1998-05-05,Christian Kyrou,2003-09-16,1,NHL.com 2022
+brother,Simon Johansson,1999-06-14,Anton Johansson,2004-06-10,1,NHL.com 2022
+father,Niclas Havelid,1973-04-12,Mattias Havelid,2004-01-01,1,NHL.com 2022
+father,Kent Hughes,1970-01-21,Jack Hughes,2003-11-02,1,NHL.com 2022
+father,Kent Hughes,1970-01-21,Riley Hughes,2000-06-27,1,NHL.com 2022
+father,Jeremy Schaefer,,Reid Schaefer,2003-09-21,1,NHL.com 2022
+father,Mats Lindgren,,Mats Lindgren,2004-08-26,1,NHL.com 2022
+father,Lane MacDonald,,Ben MacDonald,2004-02-24,1,NHL.com 2022
+father,Jaroslav Spacek,1974-02-11,David Spacek,2003-02-18,1,NHL.com 2022
+father,Eric Healey,,Ryan Healey,2004-05-19,1,NHL.com 2022
+father,Curtis Brown,1976-02-12,Garrett Brown,2004-04-04,1,NHL.com 2022
+father,Martin Gendron,1974-02-15,Alexis Gendron,2003-12-30,1,NHL.com 2022
+father,Jon Sim,,Landon Sim,2004-07-17,1,NHL.com 2022
+father,Jon Sim,,Lane Sim,2007-05-09,1,NHL.com 2022
+brother,Landon Sim,2004-07-17,Lane Sim,2007-05-09,1,NHL.com 2022
+father,Radek Bonk,,Oliver Bonk,2005-01-09,1,theScore 2023
+father,Denis Gauthier,1976-10-01,Ethan Gauthier,2005-01-26,1,theScore 2023
+father,Ken Klee,1971-04-24,David Klee,2005-05-10,1,theScore 2023
+father,Darby Hendrickson,1972-08-28,Beckett Hendrickson,2005-06-24,1,theScore 2023
+brother,Neal Pionk,1995-07-29,Aaron Pionk,2003-01-16,1,theScore 2023
+brother,Francesco Pinelli,2003-04-11,Luca Pinelli,2005-04-05,1,theScore 2023
+brother,Casey Mittelstadt,1998-11-22,John Mittelstadt,2001-10-01,1,theScore 2023
+brother,Casey Mittelstadt,1998-11-22,Luke Mittelstadt,2003-01-22,1,theScore 2023
+brother,John Mittelstadt,2001-10-01,Luke Mittelstadt,2003-01-22,1,theScore 2023
+brother,Dawson Mercer,2001-10-27,Riley Mercer,2004-03-31,1,theScore 2023
+cousin,Julien Gauthier,1997-10-15,Ethan Gauthier,2005-01-26,1,theScore 2023
+brother,Alex Tuch,1996-05-10,Luke Tuch,2002-03-07,1,NHL bloodlines 2020
+brother,Lias Andersson,1998-10-13,Noah Andersson,2002-05-10,1,NHL bloodlines 2020
+father,Jussi Markkanen,,Juho Markkanen,2002-04-06,1,NHL bloodlines 2020
+father,Marek Malik,1975-06-24,Nick Malik,2002-04-26,1,NHL bloodlines 2020
+father,Martin Reichel,1973-11-07,Lukas Reichel,2002-05-17,1,NHL bloodlines 2020
+father,Martti Jarventie,,Roby Jarventie,2002-08-08,1,NHL bloodlines 2020
+father,Dick Tarnstrom,,Oliver Tarnstrom,2002-08-30,1,NHL bloodlines 2020
+father,Trevor Robins,,Tristen Robins,2001-11-15,1,NHL bloodlines 2020
+father,Brian Rolston,,Ryder Rolston,2001-10-31,1,NHL bloodlines 2020
+father,Jamie Langenbrunner,1975-07-24,Mason Langenbrunner,2002-09-14,1,NHL bloodlines 2020
+father,Marek Ivan,,Ivan Ivan,2002-08-20,1,NHL bloodlines 2020
+father,Doug Weight,1971-01-21,Danny Weight,2001-05-01,1,NHL bloodlines 2020
+father,Adrian Aucoin,,Kyle Aucoin,2002-07-02,1,NHL bloodlines 2020
+father,Francois Guay,,Patrick Guay,2002-04-29,1,NHL bloodlines 2020
+father,Jaroslav Svejkovsky,1976-10-01,Lukas Svejkovsky,2001-11-28,1,NHL bloodlines 2020
+father,Kris Draper,1971-05-24,Kienan Draper,2002-02-19,1,NHL bloodlines 2020
+father,Kerry Toporowski,,Luke Toporowski,2001-04-12,1,NHL bloodlines 2020
+father,David Karpa,,Zakary Karpa,2002-03-25,1,NHL bloodlines 2020
+father,Kris Miller,,Christian Miller,2001-10-15,1,NHL bloodlines 2020
+father,Vitali Chinakhov,,Yegor Chinakhov,2001-02-01,1,NHL bloodlines 2020
+father,Niklas Andersson,1971-05-20,Noah Andersson,2002-05-10,1,NHL bloodlines 2020
+father,Niklas Andersson,1971-05-20,Lias Andersson,1998-10-13,1,NHL bloodlines 2020
+cousin,Kale Clague,1998-06-05,Cross Hanas,2002-01-05,1,NHL bloodlines 2020
+brother,Julius Honka,1995-12-03,Anttoni Honka,2000-10-05,1,NHL bloodlines 2019
+brother,Aleksi Saarela,1997-01-07,Antti Saarela,2001-06-27,1,NHL bloodlines 2019
+brother,Jonny Brodzinski,1993-06-19,Bryce Brodzinski,2000-08-09,1,NHL bloodlines 2019
+brother,Kyle Olson,1999-03-22,Quinn Olson,2001-05-09,1,NHL bloodlines 2019
+brother,Max Gildon,1999-05-17,Michael Gildon,2001-06-21,1,NHL bloodlines 2019
+brother,Marcus Karlstrom,1995-01-06,David Karlstrom,2001-03-12,1,NHL bloodlines 2019
+father,Jim Hughes,,Quinn Hughes,1999-10-14,1,NHL bloodlines 2019
+father,Jim Hughes,,Jack Hughes,2001-05-14,1,NHL bloodlines 2019
+father,Jim Hughes,,Luke Hughes,2003-09-09,1,NHL bloodlines 2019
+father,Magnus Wernblom,,Lukas Wernblom,2000-07-22,1,NHL bloodlines 2019
+father,Jim Crozier,,Max Crozier,2000-04-19,1,NHL bloodlines 2019
+father,Lance Pitlick,,Rhett Pitlick,2001-02-07,1,NHL bloodlines 2019
+father,Wayne Primeau,1976-06-04,Mason Primeau,2001-07-28,1,NHL bloodlines 2019
+father,Jan Ludvig,1961-09-17,John Ludvig,2000-08-02,1,NHL bloodlines 2019
+father,Steve Staios,1973-07-28,Nathan Staios,2001-05-17,1,NHL bloodlines 2019
+father,Scott Young,1967-10-01,Tyler Young,2001-05-08,1,NHL bloodlines 2019
+father,Mike Blaisdell,,Harrison Blaisdell,2001-03-18,1,NHL bloodlines 2019
+father,Jason York,,Jack York,2000-09-17,1,NHL bloodlines 2019
+father,Andreas Johansson,1973-05-19,Wilson Johansson,2000-10-11,1,NHL bloodlines 2019
+cousin,Tyler Pitlick,1991-11-01,Rhett Pitlick,2001-02-07,1,NHL bloodlines 2019
+cousin,Fredrik Karlstrom,1998-01-12,David Karlstrom,2001-03-12,1,NHL bloodlines 2019
+father,Kimmo Kapanen,1974-09-12,Oliver Kapanen,2003-07-29,1,THW 2021
+brother,Peyton Krebs,2001-01-26,Dru Krebs,2003-02-16,1,THW 2021
+brother,Andrew Kuzma,2005-01-29,Robin Kuzma,2008-01-29,1,chl.ca 2025-26
+brother,Kevin He,2006-04-30,Eric He,2007-10-15,1,chl.ca 2025-26
+brother,Tristan Delisle,2007-05-15,Max Delisle,2009-07-06,1,chl.ca 2025-26
+brother,Conor Walton,2006-04-22,Kieron Walton,2006-04-22,1,chl.ca 2025-26
+brother,David Green,2006-08-13,Peter Green,2009-07-21,1,chl.ca 2025-26
+brother,Lirim Amidovski,2006-12-22,Nathan Amidovski,2008-04-06,1,chl.ca 2025-26
+brother,Dylan Edwards,2005-07-20,Kayden Edwards,2008-04-24,1,chl.ca 2025-26
+brother,Julian DeMiglio,2006-04-22,Lucas DeMiglio,2008-10-26,1,chl.ca 2025-26
+brother,Cameron Aucoin,2007-03-20,Kaden Aucoin,2009-08-14,1,chl.ca 2025-26
+brother,Hudson Chitaroni,2007-08-22,Brock Chitaroni,2009-01-27,1,chl.ca 2025-26
+brother,Joshua Colosimo,2006-01-13,Christian Colosimo,2008-12-01,1,chl.ca 2025-26
+brother,Noah Roberts,2005-12-02,Sam Roberts,2009-05-21,1,chl.ca 2025-26
+brother,Brandt Harper,2006-07-20,Levi Harper,2008-10-03,1,chl.ca 2025-26
+father,Gary Roberts,1966-05-23,Noah Roberts,2005-12-02,1,chl.ca 2025-26
+father,Gary Roberts,1966-05-23,Sam Roberts,2009-05-21,1,chl.ca 2025-26
+brother,Justin Cloutier,2005-06-20,Jacob Cloutier,2007-03-22,1,chl.ca 2023-24
+brother,Bryce McConnell-Barker,2004-06-04,Brodie McConnell-Barker,2006-01-31,1,chl.ca 2023-24
+brother,Jacob LeBlanc,2004-06-03,Andrew LeBlanc,2004-06-03,1,chl.ca 2023-24
+brother,Max McCue,2003-02-10,Sam McCue,2005-10-03,1,chl.ca 2023-24
+brother,Sawyer Boulton,2004-07-12,Ryder Boulton,2006-06-21,1,chl.ca 2023-24
+father,Eric Boulton,1976-08-17,Ryder Boulton,2006-06-21,1,chl.ca 2023-24
+father,Eric Boulton,1976-08-17,Sawyer Boulton,2004-07-12,1,chl.ca 2023-24
+father,Francois Beauchemin,1980-06-04,Samuel Beauchemin,2006-06-28,1,THN QMJHL
+father,Pascal Dupuis,1979-04-07,Kody Dupuis,2006-02-09,1,THN QMJHL
+father,Manny Fernandez,,Mathys Fernandez,2005-03-25,1,THN QMJHL
+father,David Desnoyers,,Elliot Desnoyers,2002-01-21,1,THN QMJHL
+father,David Desnoyers,,Caleb Desnoyers,2007-04-11,1,THN QMJHL
+father,Eric Landry,1975-01-20,Manix Landry,2002-11-23,1,THN QMJHL
+father,Eric Landry,1975-01-20,Lukas Landry,2005-05-17,1,THN QMJHL
+brother,Manix Landry,2002-11-23,Lukas Landry,2005-05-17,1,THN QMJHL
+father,Eric Lavigne,1972-11-14,Mael Lavigne,2005-02-11,1,THN QMJHL
+father,Eric Lecompte,,Nathan Lecompte,2007-01-19,1,THN QMJHL
+father,Rob Blake,1969-12-10,Jack Blake,2001-09-21,1,College Hockey Inc
+father,Jeff Brown,1966-04-30,Caden Brown,2005-03-22,1,College Hockey Inc
+father,Jeff Brown,1966-04-30,Logan Brown,1998-03-05,1,College Hockey Inc
+brother,Logan Brown,1998-03-05,Caden Brown,2005-03-22,1,College Hockey Inc
+father,Milan Hejduk,,David Hejduk,2004-01-03,1,College Hockey Inc
+father,Milan Hejduk,,Marek Hejduk,2004-01-03,1,College Hockey Inc
+brother,David Hejduk,2004-01-03,Marek Hejduk,2004-01-03,1,College Hockey Inc
+father,Jere Lehtinen,1973-06-24,Joel Lehtinen,2003-11-12,1,College Hockey Inc
+father,Brendan Morrison,,Brayden Morrison,2002-05-04,1,College Hockey Inc
+father,Scott Niedermayer,1973-08-31,Jackson Niedermayer,2001-03-11,1,College Hockey Inc
+father,Brian Rafalski,,Matthew Rafalski,2004-06-12,1,College Hockey Inc
+father,Darryl Sydor,1972-05-13,Dylan Sydor,2003-04-07,1,College Hockey Inc
+father,Mike Bales,1971-08-06,Alexander Bales,2006-07-06,1,College Hockey Inc
+father,Peter DeBoer,1968-06-13,Matt DeBoer,2002-09-02,1,College Hockey Inc
+father,Jeff Gorton,1968-06-06,Jack Gorton,2002-02-13,1,College Hockey Inc
+father,Eric Lacroix,,Max Lacroix,2003-12-13,1,College Hockey Inc
+father,Geoff Molson,1972-07-23,Tom Molson,2005-01-05,1,College Hockey Inc
+father,Nick Vachon,,Calvin Vachon,2005-07-19,1,College Hockey Inc
+brother,Jack Ahcan,1997-05-18,Grant Ahcan,2002-05-18,1,College Hockey Inc
+brother,Louie Belpedio,1996-05-14,Nic Belpedio,2001-10-09,1,College Hockey Inc
+brother,Jacob Bernard-Docker,2000-06-30,Seth Bernard-Docker,2001-10-30,1,College Hockey Inc
+brother,Brendan Brisson,2001-10-22,Jordan Brisson,2003-12-01,1,College Hockey Inc
+brother,Philip Broberg,2001-06-25,Marcus Broberg,2003-10-23,1,College Hockey Inc
+brother,Nick Cicek,2000-05-29,Michael Cicek,2004-01-26,1,College Hockey Inc
+brother,Dylan Duke,2003-03-04,Tyler Duke,2004-07-19,1,College Hockey Inc
+brother,Luca Fantilli,2002-12-30,Adam Fantilli,2004-10-12,1,College Hockey Inc
+brother,Casey Fitzgerald,1997-02-25,Brendan Fitzgerald,2003-03-06,1,College Hockey Inc
+brother,John Gibson,1993-07-14,Justin Gibson,2003-05-29,1,College Hockey Inc
+brother,Jet Greaves,2001-03-30,Kai Greaves,2003-03-04,1,College Hockey Inc
+brother,Sam Malinski,1998-07-27,Jack Malinski,2002-06-23,1,College Hockey Inc
+brother,Josh Nadeau,2003-10-22,Bradly Nadeau,2005-05-05,1,College Hockey Inc
+brother,Vladislav Namestnikov,1992-11-22,Max Namestnikov,2004-02-06,1,College Hockey Inc
+brother,Josh Norris,1999-05-05,Dalton Norris,2001-09-28,1,College Hockey Inc
+brother,Landon Slaggert,2002-06-25,Carter Slaggert,2005-03-04,1,College Hockey Inc
+cousin,Mirko Buttazzoni,2004-09-12,Zach Benson,2005-05-12,1,College Hockey Inc
+cousin,Connor Zary,2001-09-25,Josh Zary,2001-10-15,1,College Hockey Inc
+cousin,Matthew Tkachuk,1997-12-11,Jacob Oster,2004-03-26,1,College Hockey Inc
+cousin,Brady Tkachuk,1999-09-16,Jacob Oster,2004-03-26,1,College Hockey Inc
+brother,Blake Pietila,2000-01-27,Logan Pietila,2000-01-27,1,NHL.com NCAA 2023
+brother,Blake Pietila,2000-01-27,Chase Pietila,2004-03-03,1,NHL.com NCAA 2023
+brother,Logan Pietila,2000-01-27,Chase Pietila,2004-03-03,1,NHL.com NCAA 2023
+brother,Veeti Miettinen,2001-09-20,Verner Miettinen,2003-04-07,1,NHL.com NCAA 2023
+brother,Ben Poisson,1999-08-31,Nick Poisson,2001-08-15,1,NHL.com NCAA 2023
+brother,Max Dorrington,2001-08-30,Jackson Dorrington,2004-04-13,1,NHL.com NCAA 2024
+brother,Jimmy Dowd,2000-07-09,Anthony Dowd,2003-04-25,1,NHL.com NCAA 2024
+brother,Dylan Jackson,2001-09-06,Ty Jackson,2001-09-06,1,NHL.com NCAA 2024
+brother,Eamon Powell,2002-05-10,Seamus Powell,2004-04-26,1,NHL.com NCAA 2024
+brother,Ryan St. Louis,2003-06-13,Lucas St. Louis,2005-03-30,1,NHL.com NCAA 2024
+brother,Grant Slukynsky,2002-03-12,Hampton Slukynsky,2005-07-02,1,NHL.com NCAA 2024
+father,Tom Chorske,,Brett Chorske,2001-05-24,1,NHL.com NCAA fathers
+father,Tom Fitzgerald,1968-08-28,Brendan Fitzgerald,2003-03-06,1,NHL.com NCAA fathers
+father,Martin St. Louis,1975-06-18,Ryan St. Louis,2003-06-13,1,NHL.com NCAA fathers
+father,Martin St. Louis,1975-06-18,Lucas St. Louis,2005-03-30,1,NHL.com NCAA fathers
+father,Peter Draisaitl,1965-12-07,Leon Draisaitl,1995-10-27,1,Wikipedia player page
+father,Mike Guentzel,1962-08-23,Jake Guentzel,1994-10-06,1,Wikipedia player page
+father,Heinz Ehlers,1966-01-25,Nikolaj Ehlers,1996-02-14,1,Wikipedia player page
+father,Alexander Barkov,1965-04-26,Aleksander Barkov,1995-09-02,1,Wikipedia player page
+father,Olaf Eller,1960-06-13,Lars Eller,1989-05-08,1,Wikipedia player page
+brother,Ozzy Wiesblatt,2002-03-09,Oasiz Wiesblatt,2004-04-08,1,Wikipedia player page
+brother,Dakota Joshua,1996-05-15,Jagger Joshua,1999-03-29,1,Wikipedia player page
+brother,Sebastian Ehlers,1993-03-21,Nikolaj Ehlers,1996-02-14,1,Wikipedia player page
+brother,Lars Eller,1989-05-08,Mads Eller,1995-06-25,1,Wikipedia player page
+brother,Denton Mateychuk,2004-07-12,Crosby Mateychuk,2010-02-25,1,Elite Prospects
+brother,Denton Mateychuk,2004-07-12,Kasen Mateychuk,2007-01-06,1,Elite Prospects
+brother,Kasen Mateychuk,2007-01-06,Crosby Mateychuk,2010-02-25,1,Elite Prospects
+brother,Owen Pickering,2004-01-27,Graeme Pickering,2009-03-22,1,Elite Prospects
+cousin,Denton Mateychuk,2004-07-12,Graeme Pickering,2009-03-22,1,Elite Prospects
+cousin,Owen Pickering,2004-01-27,Crosby Mateychuk,2010-02-25,1,Elite Prospects
+cousin,Graeme Pickering,2009-03-22,Crosby Mateychuk,2010-02-25,1,Elite Prospects
+father,Pat Brisson,,Brendan Brisson,2001-10-22,1,NHL bloodlines 2020
+father,Pat Brisson,,Jordan Brisson,2003-12-01,1,NHL bloodlines 2020

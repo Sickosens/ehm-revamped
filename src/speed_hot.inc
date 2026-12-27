@@ -149,20 +149,31 @@ static void __cdecl sh_qsort(void* base, unsigned n, unsigned sz, void* cmp) { i
 
 /* ---- 6. 0x7508C0(club, number): is there an entry with this club and number? The number is in the entry itself, the club id two pointers away: number first. ---- */
 typedef char (__fastcall *sh_num_fn)(void*, void*, void*, int); static sh_num_fn g_sh_num; static void* g_sh_num_vt;
+static int rtn_ask(const unsigned char* club, int num, unsigned char** v, unsigned n);   /* speed_shirts.inc */
 static char __fastcall sh_number(void* t, void* edx, unsigned char* club, int num) { unsigned char* o = SH_P(*g_sh_db, 0x40); if (*(void**)o != g_sh_num_vt) return g_sh_num(t, edx, club, num);
-    char r = 0; if (club) { unsigned n; unsigned char** v = sh_vec(0x40, &n); int want = (unsigned char)num, id = SH_I(club, 8);
+    char r = 0; if (club) { unsigned n; unsigned char** v = sh_vec(0x40, &n); int want = (unsigned char)num, id = SH_I(club, 8), q = rtn_ask(club, want, v, n); if (q >= 0) r = (char)q; else
         for (unsigned i = 0; i < n; i++) { if (i + 12 < n) SH_PF(v[i + 12] + 0xC); unsigned char* e = v[i]; if (!e || (signed char)e[0x14] != want) continue; unsigned char* c = SH_P(e, 0xC); if (c && SH_I(c, 8) == id) { r = 1; break; } } }
     if (g_sh_verify) { sh_count(); if ((g_sh_num(t, edx, club, num) != 0) != r) sh_note("number", num & 255, r); }
     return r; }
 
 /* ---- 7. 0x7578F0(person): is he on an injured list? Entries of 12 bytes. As in the original the first person without a club that is met is taken off the list when the answer is no. ---- */
 typedef char (__fastcall *sh_inj_fn)(void*, void*, void*); static sh_inj_fn g_sh_inj, g_sh_inj_del;
+/* Two places ask this for man after man of a club: "is the line-up all right" (0x759320, at 0x759851 and 0x7598A5) and "make a new line-up" (0x752A50, at 0x753609 and, for the same man right after it, 0x753642). Each time the whole list was gone through
+   to look for somebody without a club. In the loop of 0x759320 nothing but questions is asked from its start (the call at 0x75968B, sji_new_stub) to its end, so once nobody without a club was found there is none until the next loop starts, and the ids seen
+   then (g_sji_bit; men can only be taken off meanwhile) say no at once for nearly everybody. In the other place "no" for a man means that the very next question about him is the same. [speed] squad_injured=1; squad_verify=1 = looked through all the same */
+SH_USED unsigned g_sji_clean; SH_USED void* g_sji_go; static int g_sji_on, g_sji_ver; static const void *g_sji_t, *g_sji_p; static unsigned g_sji_ra[4], g_sji_bit[256], g_sji_n, g_sji_bad;
+/* integer registers only, no call of memset: the engine's function leaves the xmm registers alone */
+static __attribute__((target("no-sse,no-sse2,no-mmx"), noinline)) void sji_note(const int* e, int n) { void* d = g_sji_bit; int c = 256; __asm__ volatile("rep stosl" : "+D"(d), "+c"(c) : "a"(0) : "memory", "cc"); for (int i = 0; i < n; i++) g_sji_bit[((unsigned)e[3 * i] >> 5) & 255] |= 1u << (e[3 * i] & 31); }
+__attribute__((naked)) static void sji_new_stub(void) { __asm__ volatile("movl $0,_g_sji_clean\n\t jmp *_g_sji_go"); }
 static char __fastcall sh_injured(void* t, void* edx, unsigned char* p) { if (!p) return g_sh_inj(t, edx, p);
-    int n = SH_I(t, 8), id = SH_I(p, 8); const int* e = *(const int**)t; char r = 0; for (int i = 0; i < n; i++) if (e[3 * i] == id) { r = 1; break; }
+    int n = SH_I(t, 8), id = SH_I(p, 8); const int* e = *(const int**)t; char r = 0; int in = 0, sure = 0; if (g_sji_on) { unsigned ra = (unsigned)(size_t)__builtin_return_address(0); if (ra == g_sji_ra[0] || ra == g_sji_ra[1]) { in = 1; sure = g_sji_clean && g_sji_t == t && !(g_sji_bit[((unsigned)id >> 5) & 255] >> (id & 31) & 1); } else if (ra == g_sji_ra[2]) in = 2; else if (ra == g_sji_ra[3]) sure = g_sji_p == p && g_sji_t == t; g_sji_p = 0; }
+    if (sure) { g_sji_n++; if (!g_sji_ver) return 0; }
+    for (int i = 0; i < n; i++) if (e[3 * i] == id) { r = 1; break; } if (sure && r && g_sji_bad++ < 20) sh_note("on the injured list after all", id, n);
     if (g_sh_verify) { char o = g_sh_inj(t, edx, p); sh_count(); if ((o != 0) != r) sh_note("injured", id, r); return o; }
-    if (r) return 1;
+    if (r) return 1; if (in == 1 && g_sji_clean && g_sji_t == t && !g_sji_ver) return 0;
     unsigned cnt; unsigned char** v = sh_vec(0x44, &cnt);
-    for (int i = 0; i < n; i++) { if (i + 8 < n && (unsigned)e[3 * (i + 8)] < cnt) SH_PF(v[e[3 * (i + 8)]] + 0x34); unsigned q = (unsigned)e[3 * i]; unsigned char* o = q < cnt ? v[q] : 0; if (o && !SH_P(o, 0x34)) { g_sh_inj_del(t, 0, o); break; } }
+    for (int i = 0; i < n; i++) { if (i + 8 < n && (unsigned)e[3 * (i + 8)] < cnt) SH_PF(v[e[3 * (i + 8)]] + 0x34); unsigned q = (unsigned)e[3 * i]; unsigned char* o = q < cnt ? v[q] : 0; if (o && !SH_P(o, 0x34)) { if ((sure || (in == 1 && g_sji_clean && g_sji_t == t)) && g_sji_bad++ < 20) sh_note("on the injured list without a club after all", (int)q, n); g_sh_inj_del(t, 0, o); g_sji_clean = 0; return 0; } }
+    if (in == 1 && !(g_sji_clean && g_sji_t == t)) { sji_note(e, n); g_sji_t = t; g_sji_clean = 1; } else if (in == 2) { g_sji_t = t; g_sji_clean = 0; g_sji_p = p; }
     return 0; }
 
 /* ---- installation: every place is compared with the bytes of the known exe first ---- */

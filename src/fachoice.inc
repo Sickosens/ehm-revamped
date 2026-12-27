@@ -55,6 +55,7 @@ static void pc_people(unsigned char* P, unsigned char* club, double* fam, double
 #endif
 static double pc_u(int a, int b, int c) { return (hash3((unsigned)a, (unsigned)b, (unsigned)c) & 4095) / 2047.5 - 1; }
 /* ---- everything about one man and one club. years 0 = what he would sign for; clause = kind in the offer ---- */
+static double tnk_pull(unsigned char* club);   /* tank.inc */
 static double pc_pull(unsigned char* P, unsigned char* club, int years, int clause, double* c, unsigned char** kin) { double cc[PM_N]; if (!c) c = cc; memset(c, 0, PM_N * sizeof *c); if (kin) *kin = 0; double* out = pc_out(club); unsigned char* pd = *(unsigned char**)(P + 0x24); if (!out || !pd || !readable(pd, 0x60)) return 0; pc_in_t q; memset(&q, 0, sizeof q); int pid = *(int*)(P + 8), cid = *(int*)(club + 8), g = ro_group(pd), ca = *(short*)(pd + 12); if (g < 0 || g > 2) return 0;
     q.share = cm_value_share(P); q.age = person_age(P); q.amb = P[0x79]; q.pres = P[0x7C]; q.years = years > 0 ? years : cm_term(q.share, q.age, 0.55); memcpy(q.out, out, sizeof q.out); q.clause = clause; q.agent = ag_c(P, AG_FIT); { mip_t t; mi_who(P, &t); int k = rl_key(P); mi_taste(&t, rl_u(pid, k, 501), rl_u(pid, k, 502), rl_u(pid, k, 503), &q.t_home, &q.t_win, &q.t_money); }
     /* the job: how many of its own are better, and who he would play with */
@@ -67,7 +68,7 @@ static double pc_pull(unsigned char* P, unsigned char* club, int years, int clau
     typedef char (__fastcall *pref_fn)(void*, void*); q.coach = g_pc_staff;
     q.like = (((pref_fn)VA(0x9F1BC0))(P, club) ? 0.06 : 0) - (((pref_fn)VA(0x9F1B90))(P, club) ? 0.25 : 0) + 0.02 * pc_cl(style_player(club, P, 0), -1, 1) + 0.0006 * ag_rel(P, club);
     if (*(unsigned char**)(P + 0x34) == club) { q.own = (P[0x7B] - 10) * 0.007 + 0.02; mi_t* m = mi_live() && g_mi_con ? mi_get(pid, rl_key(P)) : 0; if (m && m->stage) q.own -= m->stage == MS_TRADE ? 0.15 : 0.0008 * m->g; }
-    return pc_math(&q, c); }
+    return pc_math(&q, c) - tnk_pull(club); }
 /* the same without an offer, remembered for the day */
 static struct { int pid, cid, day; float v; } g_pc_m[16384];
 static double pc_pull_day(unsigned char* P, unsigned char* club) { int pid = *(int*)(P + 8), cid = *(int*)(club + 8); unsigned h = hash3((unsigned)pid, (unsigned)cid, 9) & 16383; if (g_pc_m[h].pid != pid || g_pc_m[h].cid != cid || g_pc_m[h].day != g_day_seq || !g_pc_m[h].day) { g_pc_m[h].v = (float)pc_pull(P, club, 0, 0, 0, 0); g_pc_m[h].pid = pid; g_pc_m[h].cid = cid; g_pc_m[h].day = g_day_seq; } return g_pc_m[h].v; }

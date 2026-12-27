@@ -85,8 +85,9 @@ int sr_title_text(unsigned char* P, char* out, int n, int brief) { if (n > 0) ou
 int sr_main_role(unsigned char* P) { if (!sr_on() || !su_person(P) || P[0x77] != 8) return -1; int i = su_posof(P), d = su_dutof(P); return i > 1 ? SU_POS[i] : d ? SU_DUT[d] : SU_POS[i]; }
 static int su_width(void) { int u = *(short*)VA(0xFEA26C); unsigned char* scr = u < 0 || u >= 30 ? 0 : *(unsigned char**)(VA(0xFDD934) + u * 0x690); return scr ? *(int*)(scr + 0x391944) : 1920; }
 /* the text is used as a format by the engine: it gets its own copy without markup characters */
-__attribute__((used)) const char* __cdecl su_push(unsigned char* P, int brief, const char* stock) { char t[64]; if (!g_su_on || !P || !su_person(P)) return stock; if (P[0x77] == 8) su_sync(P); if (sr_title_text(P, t, sizeof t, brief == 1) < 2) return stock;
-    if (brief == 2 && strlen(t) > 18 && su_width() < 1500) sr_title_text(P, t, sizeof t, 1);   /* narrow job column */
+static int sc2_text(unsigned char* P, const char* stock, char* o, int n, int brief), sc2_contract(int row, unsigned char* E, unsigned char* F);   /* scouting2.inc */
+__attribute__((used)) const char* __cdecl su_push(unsigned char* P, int brief, const char* stock) { char t[64]; if (!g_su_on || !P || !su_person(P)) return stock; if (P[0x77] == 8) su_sync(P); if (!dept_text(P, t, sizeof t, brief == 1) && !(brief && sc2_text(P, stock, t, sizeof t, su_width() < 1500)) && sr_title_text(P, t, sizeof t, brief == 1) < 2) return stock;
+    if (brief == 2 && strlen(t) > 18 && su_width() < 1500 && !dept_text(P, t, sizeof t, 1)) sr_title_text(P, t, sizeof t, 1);   /* narrow job column */
     char* d = g_su_txt[g_su_ti++ & 3]; int n = 0; for (const char* s = t; *s && n < 63; s++) if (*s != '%' && *s != '<' && *s != '{') d[n++] = *s; d[n] = 0; return d; }
 /* these replace the 5-byte "push text" of the inlined job name code: leave the text on the stack and go on (eax, ecx, edx are free there) */
 static const char *g_su_long, *g_su_brief, *g_su_head, *g_su_headb;
@@ -117,10 +118,11 @@ static int su_item(int menu, const char* text, int ev, int val, int mark, int va
 static int su_sub(int menu, const char* text) { int it = su_item(menu, text, 0, 0, 0, 0); return it == 0xFFFF ? -1 : (short)su_call(VA(0xC79140), it, 0, 0, 0); }
 /* jobs that clubs of this league do not have are not offered, unless he does one already */
 static int su_has(unsigned char* P, unsigned char* club, int r) { return sr_slots(club, r) > 0 || (su_club(P) == club && (sr_duties(P) >> r & 1)); }
-static void su_name(unsigned char* P, char* b, int n) { int a[2] = { n, 1 }; b[0] = 0; su_call(VA(0x9F0000), (int)P, (int)b, 2, a); b[n - 1] = 0; }
+/* the engine wants room for 100 letters or more, with less it puts up the error box "get_staff_name() : invalid parameters" (0x9F0046) */
+static void su_name(unsigned char* P, char* b, int n) { char t[204]; int a[2] = { 200, 1 }; memset(t, 0, sizeof t); if (n < 1) return; su_call(VA(0x9F0000), (int)P, (int)t, 2, a); t[200] = 0; snprintf(b, n, "%s", t); }
 static int su_line(char* b, int cap, unsigned char* P, unsigned char* club, int r) { char nm[200]; unsigned char* h = sr_coach(club, r); int k = rui_cat(b, 0, cap, su_label(r)); k = rui_cat(b, k, cap, "  -  "); k = rui_cat(b, k, cap, su_fit(sr_skill(P, r)));
     if (h == P || (su_club(P) == club && (sr_duties(P) >> r & 1))) return k; if (h && su_person(h)) { su_name(h, nm, sizeof nm); nm[40] = 0; k = rui_cat(b, k, cap, ", now "); return rui_cat(b, k, cap, nm); } return rui_cat(b, k, cap, ", vacant"); }
-__attribute__((used)) int __cdecl su_menu(int ret, unsigned char* P, int menu) { if (!g_su_on || (short)menu == -1 || !sr_on() || !su_person(P) || (P[0x77] != 8 && P[0x77] != 7)) return ret; unsigned char* club = su_mine(); if (!club || su_club(P) != club) return ret;
+__attribute__((used)) int __cdecl su_menu(int ret, unsigned char* P, int menu) { if (g_su_on && (short)menu != -1) { ret = afs_menu(ret, P, menu); int q = dept_menu(ret, P, menu); if (q >= 0) return q; } if (!g_su_on || (short)menu == -1 || !sr_on() || !su_person(P) || (P[0x77] != 8 && P[0x77] != 7)) return ret; unsigned char* club = su_mine(); if (!club || su_club(P) != club) return ret;
     su_sync(P); char b[160]; int m = sr_duties(P), pos = su_posof(P), asst = P[0x77] == 8, s; menu &= 0xFFFF; if (ret) su_call(VA(0xC79200), menu, 0, 0, 0);
 #ifdef SR_HAS_INTERIM
     if (sr_can_name_head(P)) su_item(menu, "Name Head Coach", SU_EV_ROLE, SU_V_HEAD, 0, (int)P); if (sr_interim(P)) su_item(menu, "End Interim", SU_EV_ROLE, SU_V_END, 0, (int)P);
@@ -131,10 +133,11 @@ __attribute__((used)) int __cdecl su_menu(int ret, unsigned char* P, int menu) {
 /* 0x534AA0: ecx = person, edx = action mask, (menu, no separators) on the stack, the caller cleans. Our lines follow the vanilla ones. */
 __attribute__((naked)) static void su_menu_stub(void) { __asm__ volatile("pushl %%edx\n\t pushl %%ecx\n\t pushl 16(%%esp)\n\t pushl 16(%%esp)\n\t call *%0\n\t addl $8,%%esp\n\t movzbl %%al,%%eax\n\t pushl 12(%%esp)\n\t pushl 4(%%esp)\n\t pushl %%eax\n\t call _su_menu\n\t addl $12,%%esp\n\t popl %%ecx\n\t popl %%edx\n\t ret\n\t" :: "m"(g_su_menu_t)); }
 /* ---- 3. contract offer ---- */
+static int su_choice(unsigned char* P, unsigned char* club, unsigned char* c); static int dept_tag(const unsigned char* c);
 static unsigned char* su_offer(void) {   /* the contract being written by this human: [human list][index] + 0x97980 */
     int u = *(short*)VA(0xFEA26C); if (u < 0 || u >= 30) return 0; unsigned char* me = *(unsigned char**)(VA(0xFDD90C) + u * 0x690); unsigned char* m = *(unsigned char**)VA(0xFA2554); if (!me || !m || !readable(m, 8)) return 0;
     int i = su_call(VA(0x6EEA40), (int)me, 0, 0, 0); if (i < 0 || i >= *(int*)(m + 4)) return 0; unsigned char* r = (*(unsigned char***)m)[i]; if (!r) return 0; r += 0x97980; return readable(r, 0xFC) ? r : 0; }
-static int su_wage(unsigned char* P, unsigned char* club, int r) { int w = sr_wage(P, club, r); unsigned char* d = (unsigned char*)su_data(0x32); if (d && readable(d, 0xFC) && *(int*)d == *(int*)(P + 8) && *(int*)(d + 0x10) > w && *(int*)(d + 0x10) < 2000000) w = *(int*)(d + 0x10);   /* never below what he asks for */
+static int su_wage(unsigned char* P, unsigned char* club, int r) { if (club != su_mine()) return afs_wage(P, club, r); int w = sr_wage(P, club, r); unsigned char* d = (unsigned char*)su_data(0x32); if (d && readable(d, 0xFC) && *(int*)d == *(int*)(P + 8) && *(int*)(d + 0x10) > w && *(int*)(d + 0x10) < 2000000) w = *(int*)(d + 0x10);   /* never below what he asks for */
     int top = su_data(0x3C) / 52; if (top > 0 && w > top) w = top; return w > 0 ? w : 0; }
 static void su_text(int tab, int col, int row, const char* s) { int a[10] = { tab, col, row, 2, 0, 1, 3, su_color(0xFD8CC8), (int)s, 0 }; su_call(VA(0xC70030), SU_SM, 0, 10, a); }
 static void su_para(int tab, int* row, const char* s) { int ct[2] = { 0, 0 }, t = (int)s; su_call(VA(0xC76060), (int)ct, 0, 1, &t); int w = su_call(VA(0x4E5A00), SU_SM, 0, 0, 0) - 0xC;
@@ -152,11 +155,11 @@ static void su_drop(int tab, int row, const char* head, unsigned char* P, unsign
         int k = !i || i == cur ? rui_cat(b, 0, sizeof b, !duty ? SU_LONG[i] : i > 4 ? SU_PAIR[i - 5] : SU_DUTY[i]) : r2 >= 0 ? su_line2(b, sizeof b, P, club, i) : su_line(b, sizeof b, P, club, r1); if (i == cur) sel = n; rui_str(&it[n].str, b, k); it[n].ev = SU_EV_OFFER; it[n++].val = (duty ? 0x200 : 0x100) | i; }
     int a[5] = { row, n, (int)it, sel, 0 }; su_call(VA(0xC7B6C0), tab, 1, 5, a); for (int i = 0; i < n; i++) su_call(VA(0x41E6D0), (int)&it[i].str, 0, 0, 0); }
 /* 0x5A4E13 in the "Basic" page 0x5A2830: E = its esp ([+0x18] contract, [+0x24] table, [+0xA0] job, [+0x12] seasons), F = its ebp ([+8] person); returns the next free row */
-__attribute__((used)) int __cdecl su_contract(int row, unsigned char* E, unsigned char* F) {
+__attribute__((used)) int __cdecl su_contract(int row, unsigned char* E, unsigned char* F) { if (g_su_on) { row = sc2_contract(row, E, F); row = afs_contract(row, E, F, 0); int q = dept_contract(row, E, F); if (q >= 0) return q; }
     if (!g_su_on || E[0xA0] != 8 || !sr_on()) return row; unsigned char *P = *(unsigned char**)(F + 8), *c = *(unsigned char**)(E + 0x18), *club = su_mine(); int tab = *(int*)(E + 0x24) & 0xFFFF;
     if (!club || !su_person(P) || !c || !readable(c, 0xFC) || *(int*)(c + 4) != *(int*)(club + 8) || su_data(0x30)) return row;
     int u = *(short*)VA(0xFEA26C); unsigned char* scr = *(unsigned char**)(VA(0xFDD934) + u * 0x690); int h = scr ? *(int*)(scr + 0x391948) : 0x300, room = (h - 1 - 0xCD) / 23 - row - ((signed char)E[0x12] + 6);   /* rows left for us once the wages, total and bonus are drawn */
-    if (room < 1) return row;
+    if (room < 1) return row; club = afs_target(P, club);
     int code = su_choice(P, club, c), pick = su_role(P, code); char b[200];
     su_drop(tab, row++, "Position", P, club, 0, code >> 4); if (room >= 2) su_drop(tab, row++, "Duties", P, club, 1, code & 15);
     if (pick < 0) return row;
@@ -165,24 +168,34 @@ __attribute__((used)) int __cdecl su_contract(int row, unsigned char* E, unsigne
         if (why[0]) { k = rui_cat(b, k, sizeof b, " "); rui_cat(b, k, sizeof b, why); } su_para(tab, &row, b); }
     return row; }
 __attribute__((naked)) static void su_con_stub(void) { __asm__ volatile("movl %%esp,%%ecx\n\t pushl %%ebp\n\t pushl %%ecx\n\t pushl %%eax\n\t call _su_contract\n\t addl $12,%%esp\n\t incl %%eax\n\t movl %%edi,%%ecx\n\t movl %%eax,0xc(%%esp)\n\t jmp *%0\n\t" :: "m"(g_su_con_back)); }
-static int su_pick(int v) { unsigned char *c = su_offer(), *club = su_mine(); unsigned char* P = c ? find_by_id(9, *(int*)c) : 0; if (!P || !club || *(int*)(c + 4) != *(int*)(club + 8) || (signed char)su_data(0x2C) != 8) return 0;
-    int code = su_choice(P, club, c), i = v & 0xFF; if ((v >> 8) == 1 && i < 6) code = i << 4 | (code & 15); else if ((v >> 8) == 2 && i < 9) code = (code & 0xF0) | i; else return 0; su_settag(c, code); su_note(*(int*)(P + 8)); int r = su_role(P, code);
+static int su_pick(int v) { if ((v >> 8) == 5) return afs_pick(v); if ((v >> 8) == 3 || (v >> 8) == 4) return dept_pick(v); unsigned char *c = su_offer(), *club = su_mine(); unsigned char* P = c ? find_by_id(9, *(int*)c) : 0; if (!P || !club || *(int*)(c + 4) != *(int*)(club + 8) || (signed char)su_data(0x2C) != 8) return 0;
+    club = afs_target(P, club); int code = su_choice(P, club, c), i = v & 0xFF; if ((v >> 8) == 1 && i < 6) code = i << 4 | (code & 15); else if ((v >> 8) == 2 && i < 9) code = (code & 0xF0) | i; else return 0; su_settag(c, code); su_note(*(int*)(P + 8)); int r = su_role(P, code);
     if (su_role_ok(r)) { int w = su_wage(P, club, r); if (w > 0) { *(int*)(c + 0x10) = w; for (int i = 0; i < 10; i++) if (!i || *(int*)(c + 0x14 + i * 4) > 0) *(int*)(c + 0x14 + i * 4) = w; } }   /* the engine's own "wage" handler writes the same fields */
     return 1; }
+/* the first line of the page: the engine's "has no interest in negotiating terms" (0x5A3BDD, made at 0x5A3BE7 for everybody without a demand it likes) stood over our own "He is interested in this role" (P113). With a role chosen our line under it says what he thinks. Same arguments as 0xC5E210: buffer, format, name */
+static void* __cdecl __attribute__((force_align_arg_pointer)) su_firstline(void* buf, const char* fmt, void* name) { typedef void* (__cdecl *say_fn)(void*, const char*, ...); if ((fmt == (const char*)VA(0xD76CD0) || fmt == (const char*)VA(0xD76AF4)) && g_su_on && sr_on()) { unsigned char *c = su_offer(), *club = su_mine(), *P = c ? find_by_id(9, *(int*)c) : 0; int job = (signed char)su_data(0x2C); if (P && club && su_person(P) && *(int*)(c + 4) == *(int*)(club + 8) && ((job == 9 && dept_tag(c) > 0) || (job == 8 && su_role_ok(su_role(P, su_choice(P, club, c)))))) fmt = "<%s - staff name> listens. What he thinks of the role you offer stands below."; }
+    return ((say_fn)VA(0xC5E210))(buf, fmt, name); }
 /* he answers an offer (0x6B7421): an offer that names a role must also interest him as a coach. If not, he sees it as a poor offer and the engine turns it down with its own news. */
 typedef void (__fastcall *su_eval_fn)(void*, void*, unsigned char*);
-static void __fastcall su_eval(void* cm, void* edx, unsigned char* P) { unsigned char* rec = 0; int keep[13], ids[2] = { 0, 0 };
+/* "He is interested in this role", his own number offered, and four days later he rejected without a word (Cervenka, P116): after our yes the engine still weighed the money and its own idea of the club (0x6B9478 and on: 95% of his demand, or 85% with an interest over 3.15). Now an offer that suits him and pays what the job is worth
+   counts as his full demand there; a better offer of another club still wins. Every no comes with a letter that says why. [staff_roles] keep_word=1. Log SRUI */
+static void so_send(unsigned char* h, unsigned char* P, const char* head, const char* body);   /* stories.inc */ static int g_su_word = 1; static void* g_su_good[8]; static int g_su_club; static int g_su_gn; static struct { int pid, cid, on; char nm[48], why[120]; } g_su_why;
+static void su_agrees(void* o) { if (g_su_word && g_su_gn < 8) g_su_good[g_su_gn++] = o, g_su_club = *(int*)((char*)o + 4); }
+static void su_no(unsigned char* P, unsigned char* club, const char* why) { if (!g_su_word || !P || !club) return; g_su_why.pid = *(int*)(P + 8); g_su_why.cid = *(int*)(club + 8); g_su_why.on = 1; snprintf(g_su_why.why, sizeof g_su_why.why, "%s", why && why[0] ? why : "He is not convinced yet."); g_su_why.nm[0] = 0; name_ascii(P, g_su_why.nm, sizeof g_su_why.nm); }
+double su_lift(void* rec, double ratio, double mul) {  for (int i = 0; i < g_su_gn; i++) if (g_su_good[i] == rec && fabs(ratio) > 1e-9 && ratio * mul < 1.02) { if (g_log && g_su_log++ < 200) fprintf(g_log, "SRUI keeps his word pid=%d club=%d: the engine had %.2f of his demand\n", *(int*)rec, *(int*)((char*)rec + 4), ratio * mul); return 1.02 / ratio; } return mul; }   /* fa.inc, fa_prefA */
+static void __fastcall su_eval(void* cm, void* edx, unsigned char* P) { g_su_gn = 0; g_su_why.on = 0; unsigned char* rec = 0; int keep[13], ids[2] = { 0, 0 };
     if (g_su_on && g_su_accept && sr_on() && su_person(P) && *(void**)(P + 0x2C)) for (int u = 0; u < 30 && !rec; u++) { unsigned char* me = *(unsigned char**)(VA(0xFDD90C) + u * 0x690); if (!me || !readable(me, 0x84)) continue; unsigned char* club = su_club(me);
         if (!club || !club_human(club) || *(unsigned char**)(club + 0x9C) != me) continue; ids[0] = *(int*)(P + 8); ids[1] = *(int*)(club + 8); unsigned char* o = (unsigned char*)su_call(VA(0x6B6390), (int)cm, 0, 2, ids);
-        if (!o || !readable(o, 0x11C) || o[0x10C] != 8) continue; int r = su_tag(o); if (r < 0) continue; su_note(ids[0]); r = su_role(P, r); if (!su_role_ok(r)) continue;
-        char why[120]; why[0] = 0; int pc = sr_accept(P, club, r, *(int*)(o + 0x10), why, sizeof why), roll = (int)(hash3((unsigned)ids[0], (unsigned)(ids[1] * 16 + r), *(unsigned*)VA(0xFDA046)) % 100), yes = pc >= 65 || roll < pc;
+        if (!o || !readable(o, 0x11C)) continue; if (dept_answer(P, club, o) == 0) { rec = o; memcpy(keep, o + 8, 52); for (int i = 0; i < 13; i++) *(int*)(o + 8 + i * 4) /= 10; } if (o[0x10C] != 8) continue; int r = su_tag(o); if (r < 0) continue; su_note(ids[0]); r = su_role(P, r); if (!su_role_ok(r)) continue;
+        char why[120]; why[0] = 0; int pc = sr_accept(P, club, r, *(int*)(o + 0x10), why, sizeof why), roll = (int)(hash3((unsigned)ids[0], (unsigned)(ids[1] * 16 + r), staff_ask()) % 100), yes = pc >= (g_su_word ? 60 : 65) || roll < pc; if (yes && pc >= 60 && *(int*)(o + 0x10) >= .97 * sr_wage(P, club, r)) su_agrees(o); if (!yes) su_no(P, club, why);
         if (g_log && g_su_log++ < 200) fprintf(g_log, "SRUI answer pid=%d club=%d role=%d chance=%d roll=%d -> %s\n", ids[0], ids[1], r, pc, roll, yes ? "engine decides" : "no");
         if (!yes) { rec = o; memcpy(keep, o + 8, 52); for (int i = 0; i < 13; i++) *(int*)(o + 8 + i * 4) /= 10; } }
-    ((su_eval_fn)VA(0x6B8A40))(cm, edx, P);
+    ((su_eval_fn)VA(0x6B8A40))(cm, edx, P); if (g_su_gn && !g_su_why.on) { int k_[2] = { *(int*)(P + 8), g_su_club }; unsigned char* o_ = (unsigned char*)su_call(VA(0x6B6390), (int)cm, 0, 2, k_); if (!o_ || (readable(o_, 0x11C) && o_[0xFC] == 1)) su_no(P, club_by_index(g_su_club), "He liked your offer, but another club made him a better one."); } g_su_gn = 0; dept_after();
+    if (g_su_why.on && g_su_why.nm[0]) { unsigned char *C = club_by_index(g_su_why.cid), *h = C ? *(unsigned char**)(C + 0x9C) : 0; char b[430]; snprintf(b, sizeof b, "%s has thought about your offer and says no. %s", g_su_why.nm, g_su_why.why); g_su_why.on = 0; if (h && readable(h, 0x84) && *(unsigned char**)(P + 0x34) != C) { so_send(h, 0, "Your job offer", b); if (g_log) fprintf(g_log, "SRUI letter: %s\n", b); } }
     if (rec && (unsigned char*)su_call(VA(0x6B6390), (int)cm, 0, 2, ids) == rec) memcpy(rec + 8, keep, 52); }
 /* ---- clicks: the common handler 0x8FDCA0 at the end of every screen's own one; ecx = item. -11 = draw the screen again ---- */
 typedef int (__fastcall *su_click_fn)(int, void*);
-static int su_duty(int ev, int i, unsigned char* P) { unsigned char* club = su_mine(); if (!club || !su_person(P) || su_club(P) != club || (P[0x77] != 8 && P[0x77] != 7)) return 0; int m = sr_duties(P), p = sr_primary(P), r;
+static int su_duty(int ev, int i, unsigned char* P) { if (i >= 128) return afs_click(i, P); if (i >= 32) return dept_click(ev, i, P); unsigned char* club = su_mine(); if (!club || !su_person(P) || su_club(P) != club || (P[0x77] != 8 && P[0x77] != 7)) return 0; int m = sr_duties(P), p = sr_primary(P), r;
 #ifdef SR_HAS_INTERIM
     if (ev == SU_EV_ROLE && i == SU_V_HEAD) return sr_can_name_head(P) ? sr_name_head(P) : 0; if (ev == SU_EV_ROLE && i == SU_V_END) return sr_interim(P) ? sr_interim_end(club) : 0;
 #endif
@@ -190,10 +203,10 @@ static int su_duty(int ev, int i, unsigned char* P) { unsigned char* club = su_m
     if (i < 1 || i > 4) return 0; r = SU_DUT[i]; if (!su_posidx(p)) p = P[0x77] == 8 ? SU_POS[su_posof(P)] : -1; if (m >> r & 1) { sr_assign(P, club, m & ~SR_BIT(r), p); return 1; } su_vacate(club, r, P); sr_assign(P, club, m | SR_BIT(r), p); return 1; }
 static int __fastcall su_click(int item, void* edx) { if (g_su_on && (short)item != -1) { int ev = su_call(VA(0xC6D720), SU_SM, 0, 1, &item) & 0xFFFF;
         if (ev == SU_EV_ROLE || ev == SU_EV_DUTY || ev == SU_EV_OFFER) { int v = su_call(VA(0xC70660), SU_SM, 0, 1, &item); if (sr_on()) { if (ev == SU_EV_OFFER) su_pick(v); else su_duty(ev, v, (unsigned char*)su_call(VA(0xC706A0), SU_SM, 0, 1, &item)); } return -11; } }
-    return ((su_click_fn)g_su_click_t)(item, edx); }
+    { int r = ((su_click_fn)g_su_click_t)(item, edx); dept_after(); return r; } }
 /* ---- 4. profile, table "Description" (0x510920): esi = table, edi = its last used row, ebp = person, E = its esp ([+0xEC] / [+0xF4] = top / bottom) ---- */
 static int cst_profile(unsigned char* P, int row, int rows, int tab); static int sct_profile(unsigned char* P, int row, int rows, int tab); static int cmi_profile(unsigned char* P, int row, int rows, int tab);   /* styles.inc, scouts.inc */
-__attribute__((used)) void __cdecl su_profile(unsigned char* P, int row, int tab, unsigned char* E) { if (!g_su_on || !su_person(P)) return; { int nr = (*(int*)(E + 0xF4) - *(int*)(E + 0xEC) - 0x23) / 23, j = P[0x77]; if (j == 9 || j == 15) { sct_profile(P, row + 2, nr, tab & 0xFFFF); return; } if (j == 5 || j == 7 || j == 16) row = cmi_profile(P, cst_profile(P, row + 2, nr, tab & 0xFFFF), nr, tab & 0xFFFF) - 2; } if (!sr_on()) return; unsigned char* np = *(unsigned char**)(P + 0x2C); if (!np || !readable(np, 0x30)) return;
+__attribute__((used)) void __cdecl su_profile(unsigned char* P, int row, int tab, unsigned char* E) { if (!g_su_on || !su_person(P)) return; { int nr = (*(int*)(E + 0xF4) - *(int*)(E + 0xEC) - 0x23) / 23, j = P[0x77]; if (j == 9 || j == 15 || j == 4) { int st, r = dept_profile(P, row + 2, nr, tab & 0xFFFF, &st); if (!st && j != 4) sct_profile(P, r, nr, tab & 0xFFFF); return; } if (j == 5 || j == 7 || j == 16) row = cmi_profile(P, cst_profile(P, row + 2, nr, tab & 0xFFFF), nr, tab & 0xFFFF) - 2; } if (!sr_on()) return; unsigned char* np = *(unsigned char**)(P + 0x2C); if (!np || !readable(np, 0x30)) return;
     unsigned char *club = su_club(P), *me = su_mine(); int job = club ? P[0x77] : np[0x16]; if (job != 7 && job != 8 && job != 12) return; int n = (*(int*)(E + 0xF4) - *(int*)(E + 0xEC) - 0x23) / 23; char b[200]; tab &= 0xFFFF; row += 2; if (club) su_sync(P);
     int m = club && (job == 7 || job == 8) ? sr_duties(P) & SU_CORE : 0, pos = club && job == 8 ? su_posof(P) : 0, best = 0; double s[SR_N]; for (int r = 0; r < SR_N; r++) { s[r] = sr_skill(P, r); if (s[r] > s[best]) best = r; }
     if ((m || pos || (club && su_interim(P))) && row < n) { int k = rui_cat(b, 0, 110, job == 7 ? su_interim(P) ? "Interim Head Coach" : "Head Coach" : SU_LONG[pos]), c = 0; for (int i = 1; i < 5; i++) if (m >> SU_DUT[i] & 1) { k = rui_cat(b, k, 110, c++ ? ", " : ": "); k = rui_cat(b, k, 110, SU_DUTY[i]); } su_text(tab, 0, row, "Position And Duties"); su_text(tab, 2, row++, b); }
@@ -228,4 +241,5 @@ static void staffrole_ui_install(void) {
     patch_call(e, 0x1114D3, 0x0E58F0, (void*)su_prof_stub, "staff profile description rows (0x5114D3)");
     unsigned char* a = VA(0x534AA0); if (!memcmp(a, s_menu, 6)) g_su_menu_t = detour(0x134AA0, s_menu, 6, (void*)su_menu_stub, "person menu 0x534AA0 (position, duties)");
     a = VA(0x5A4E13); DWORD old; if (!memcmp(a, s_con, 7) && VirtualProtect(a, 7, PAGE_EXECUTE_READWRITE, &old)) { a[0] = 0xE9; *(int*)(a + 1) = (int)((unsigned char*)su_con_stub - (a + 5)); a[5] = a[6] = 0x90; VirtualProtect(a, 7, old, &old); FlushInstructionCache(GetCurrentProcess(), a, 7); logf_("contract offer: coaching role rows (0x5A4E13): OK"); } else logf_("contract offer: coaching role rows: bytes differ, skipped");
+    g_su_word = GetPrivateProfileIntA("staff_roles", "keep_word", 1, g_ini) != 0; if (g_su_word) patch_call(e, 0x1A3BE7, 0x85E210, (void*)su_firstline, "first line of an offer to a coach or scout (0x5A3BE7)");
     if (g_su_accept) patch_call(e, 0x2B7421, 0x2B8A40, (void*)su_eval, "answer to an offer with a coaching role (0x6B7421)"); }

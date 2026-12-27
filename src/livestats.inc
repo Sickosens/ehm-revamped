@@ -24,7 +24,7 @@ typedef struct { const unsigned char* st; bxv_t v; int have; int zs[2][2]; int o
 /* the match of this screen: its record, the advanced numbers, zone starts while it is running */
 static int ls_read(lsd_t* d) { rc_age(); memset(d, 0, sizeof *d); unsigned char *obj = (unsigned char*)bx_get(0), *st, *eng = 0; if (obj) { if (!readable(obj, 0x68)) return 0; st = *(unsigned char**)(obj + 0x64); eng = *(unsigned char**)(obj + 0x5C); } else st = (unsigned char*)bx_get(0x20); if (!st || !readable(st, 0x17F0)) return 0;
     d->st = st; d->have = bx_view(st, eng, obj != 0, &d->v);
-    if (eng && g_sl_ready && g_sl_zone) { EnterCriticalSection(&g_sl_cs); for (int i = 0; i < 8; i++) if (g_sl_g[i].eng == eng && readable(eng, 0x2610) && g_sl_g[i].day == AI32(eng, 0x17D0)) { for (int s = 0; s < 2; s++) for (int k = 0; k < 24; k++) { d->zs[s][0] += g_sl_g[i].zs[s][k][0]; d->zs[s][1] += g_sl_g[i].zs[s][k][2]; } d->oz = 1; } LeaveCriticalSection(&g_sl_cs); }
+    if (eng && g_sl_ready && g_sl_zone) { EnterCriticalSection(&g_sl_cs); for (int i = 0; i < 8; i++) if (g_sl_g[i].eng == eng && readable(eng, 0x2610) && g_sl_g[i].day == AI32(eng, 0x17D0) && g_sl_g[i].t <= (unsigned)AI32(eng, 0x1730) + 2000u) { for (int s = 0; s < 2; s++) for (int k = 0; k < 24; k++) { d->zs[s][0] += g_sl_g[i].zs[s][k][0]; d->zs[s][1] += g_sl_g[i].zs[s][k][2]; } d->oz = 1; } LeaveCriticalSection(&g_sl_cs); }
     return 1; }
 static void ls_pct(char* o, double a, double b) { if (b > 0) bx_f(o, "%.1f%%", 100 * a / b); else strcpy(o, "-"); }
 static void ls_val(char* o, const lsd_t* d, int s, int k) { const unsigned char *t = d->st + 0x350 + s * 0xA50, *u = d->st + 0x350 + !s * 0xA50; const bxv_t* v = &d->v; strcpy(o, "-");

@@ -58,6 +58,7 @@ static void mm_place(int W, int H, int card) { mm_t* m = &g_mm; m->S = H / 1080.
 /* the game's buttons go to our places; the small yellow help of a button is not needed, its words are on the button. Returns which of ours the game has and allows */
 static void mm_move(unsigned char* s) { mm_t* m = &g_mm; int n = *(short*)(s + 0x3905B2); for (int i = 0; i < MM_N; i++) m->r[i].on = 0; for (int k = 0; k < n; k++) { unsigned char* q = s + 0x169930 + k * 0x468; int ev = *(int*)(q + 8) & 0xFFFF; if (!ev) continue; for (int i = 0; i < MM_N; i++) if (MMD[i].ev == ev) { mmr_t* r = &m->r[i]; int v[4] = { r->x0, r->y0, r->x1, r->y1 }; memcpy(q + 0x10, v, 16); q[0x8C] = 0; if (*(int*)(q + 0xC) & 2) r->on = 1; break; } } }
 static int mm_card(const unsigned char* s) { int n = *(short*)(s + 0x3905B2); for (int k = 0; k < n; k++) { const unsigned char* q = s + 0x169930 + k * 0x468; if ((*(int*)(q + 8) & 0xFFFF) == 3 && (*(int*)(q + 0xC) & 2)) return 1; } return 0; }
+static unsigned g_mm_mask; static unsigned mm_mask(const unsigned char* s) { unsigned v = (unsigned)mm_card(s) << 31; for (int i = 0; i < MM_N && i < 31; i++) if (g_mm.r[i].on) v |= 1u << i; return v; }
 
 /* ---- painting ---- */
 static void mm_art(const char* file, pcim_t* o, int w, int h) { char p[MAX_PATH + 80]; DWORD n = GetModuleFileNameA(NULL, p, MAX_PATH); if (!n || n >= MAX_PATH) return; while (n && p[n - 1] != '\\') n--; snprintf(p + n, 80, "data\\skins\\rinkside\\mainmenu\\%s", file); if (GetFileAttributesA(p) == INVALID_FILE_ATTRIBUTES) return; void* s = p; pcd_load(&s, o, w, h); }
@@ -91,6 +92,8 @@ static void __cdecl __attribute__((force_align_arg_pointer, used)) mm_present(un
     g_mm_tid = GetCurrentThreadId(); unsigned char* s = mm_screen(); int p, W, H;
     if (!s) { if (m->pic) mm_free(); mm_loaded(); return; } if (!g_ui_ok || !ui_is_rinkside() || !ui_surface(&p, &W, &H)) { if (m->pic) mm_free(); return; }
     int first = !m->on || W != m->W || H != m->H; mmf_t f = mm_font(); if (first && !mm_build(s)) { *f.slot = f.was; return; } mm_move(s);        /* the game may have made its buttons again */
+    /* the game switches its buttons on one after the other (after Cancel in New Career the picture was made while none was on, and stayed empty): when the set of buttons is another one, the picture is made again */
+    if (mm_mask(s) != g_mm_mask) { if (!first && !mm_build(s)) { *f.slot = f.was; return; } first = 1; g_mm_mask = mm_mask(s); }
     int mx = *(int*)VA(0xFD8ACC), my = *(int*)VA(0xFD8AC4), hot = -1; for (int i = 0; i < MM_N; i++) if (m->r[i].on && mx >= m->r[i].x0 && mx <= m->r[i].x1 && my >= m->r[i].y0 && my <= m->r[i].y1) hot = i;
     if (first || hot != m->hot || *VA(0xF7F9D2)) { m->hot = hot; unsigned* sf = ui_surface(&p, &W, &H); memcpy(sf, m->pic, p * H * 4); if (hot >= 0) mm_draw(hot, 1); *VA(0xF7F9D2) = 1; } *f.slot = f.was; }
 __attribute__((naked)) static void mm_stub(void) { __asm__ volatile("pushal\n\t pushl 32(%%esp)\n\t call mm_present\n\t addl $4,%%esp\n\t popal\n\t jmp *%0\n\t" :: "m"(g_mm_pres0)); }

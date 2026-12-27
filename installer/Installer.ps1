@@ -27,9 +27,8 @@ $AppId   = "301120"
 $ExeSize = 12959048
 $ExeSha  = "D62935F241959BBF6417D1A4A07C6748343138BD6B87793ECBFEC4298656509B"     # ehm.exe 1.5.0 as Steam delivers it
 $TextSha = "9B1BA0AFED4426A945366E3401A3EE283E7254C5EC3C8382924F1A68430B1385"     # its data\match events\events_eng.cfg
-$DbItem  = "1428241604"                                                           # Steam Workshop: xECK29x's Premier Pivot Database
-$DbSha   = "@DBSHA@"     # its database.db in the version that the lists of real contracts, captains and so on were made with
-$DbVer   = "@DBVER@"
+$DbSha   = "9FA6FC853E1F233DB06B8FDDFB206DFDA4908D1A7F76E09DFC68F6CC6D1CC2C9"     # to say which found database is the version the lists of the mod fit exactly
+$DbVer   = "11.2"
 $DbMark  = "ehm_revamped_database.txt"                                            # list of the database files this script has copied, with check sums
 $Marker  = "ehm_revamped_files.txt"                                               # list of what this script has added, with check sums
 $Package = Split-Path -Parent $PSScriptRoot
@@ -171,7 +170,7 @@ function Db-List($libs, $g) {
 function Db-Plan($libs, $g) {
     $all = Db-List $libs $g; $there = @(); Say "Databases:"
     foreach ($x in $all) {
-        $t = $(if ($x[3] -eq $DbSha) { "  (version $DbVer, the one the lists of the mod were made with)" } else { "" })
+        $t = $(if ($x[3] -eq $DbSha) { "  (version $DbVer, the one the lists of the mod fit exactly)" } else { "" })
         if ($x[1] -eq "game") { $there += $x[3]; Say ("  in the game:     " + $x[2] + $t) } else { Say ("  Steam Workshop:  item " + $x[2] + $t) }
     }
     $list = Join-Path $PSScriptRoot "database.txt"
@@ -181,12 +180,7 @@ function Db-Plan($libs, $g) {
         if ($there -contains (Sha (Join-Path $src "database.db"))) { Say "  The game has this database already."; return $null }
         return @($src, $name, "Copy the database of the package into the game, as a new one beside yours?", "y")
     }
-    foreach ($x in $all) { if ($x[1] -eq "workshop" -and $x[2] -eq $DbItem) {
-        if ($there -contains $x[3]) { Say "  The game has your Workshop database already."; return $null }
-        $day = (Get-Item -LiteralPath (Join-Path $x[0] "database.db")).LastWriteTime.ToString("yyyy-MM-dd")
-        return @($x[0], "Premier Pivot Database $day", "Your Workshop database is not in the game yet. Copy it there, as a new one beside yours?", "n")
-    } }
-    if (-not ($there -contains $DbSha)) { Say "  For the 2026-27 season subscribe to ""xECK29x's Premier Pivot Database"" in the Steam Workshop of the game, wait for the download, and start Install.bat again: it offers to copy it into the game. Other databases work too." }
+    if ($there.Count -eq 0) { Say "  None in the game besides its own. The mod works with any database; its lists of real people fit one of the 2026-27 season best." }
     return $null
 }
 function Db-Marker($g) {
@@ -321,6 +315,7 @@ function Install-Mod {
     if ($update) { Say "EHM Revamped is there already. Its files will be renewed. Careers and the settings you have changed stay." }
     else { Say "What happens now: $($names.Count + 3) files are added to the folder of the game. No file of the game is changed. The game puts the new look into data\skins\rinkside at its first start." }
     if ($CheckOnly) { Say "Check only: nothing was changed."; return }
+    Say "IMPORTANT: copy your saves (Documents\Sports Interactive\EHM\games) to a safe place first, and start a new career with the mod."
     if (-not (Yes (Ask "Go on? (y/n)" "y"))) { Say "Nothing was changed."; return }
     if ($db -and -not (Yes (Ask ($db[2] + " (y/n)") $db[3]))) { $db = $null }
     $list = @("EHM Revamped: files added by its installer, with check sums. Uninstall.bat needs this list.")

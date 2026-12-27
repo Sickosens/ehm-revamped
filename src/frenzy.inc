@@ -6,6 +6,7 @@
 static int g_fz_on = 1, g_fz_last = -1, g_fz_gen; static int g_seed_done, g_seed_on = 1;
 /* letters above 0xFF (Czech, Slovak, Polish, Latvian ...): the plain letter instead of a question mark */
 static char fold_ch(unsigned short ch) { static const char T[] = "AaAaAaCcCcCcCcDdDdEeEeEeEeEeGgGgGgGgHhHhIiIiIiIiIiIiJjKkkLlLlLlLlLlNnNnNnnNnOoOoOoOoRrRrRrSsSsSsSsTtTtTtUuUuUuUuUuUuWwYyYZzZzZzs"; return ch < 0x100 ? (char)ch : ch < 0x180 ? T[ch - 0x100] : '?'; }
+static void nm_who(unsigned char* P, char* o, int cap);   /* handtest2.inc: "Elias Pettersson (D, 22)" when the league has two of that name */
 static void name_ascii(unsigned char* P, char* out, int cap) { int n = 0; out[0] = 0;
     for (int k = 0; k < 2 && P; k++) { unsigned char* r = *(unsigned char**)(P + 0x48 + 4 * k); if (!r || !readable(r, 0x14)) continue; unsigned char* t = *(unsigned char**)(r + 0x10); if (!t || !readable(t, 4)) continue;
         int len = t[1]; if (len <= 0 || len > 40 || !readable(t, 4 + len * 2)) continue; if (k && n < cap - 1) out[n++] = ' ';
@@ -18,30 +19,37 @@ static void club_short(unsigned char* club, char* out, int cap) { out[0] = 0; if
     { static int once; if (!once && g_log) { once = 1; fprintf(g_log, "CLUBNAMES id=%d a=[%s] b=[%s] c=[%s] d=[%s]\n", *(int*)(club + 8), tmp[0], tmp[1], tmp[2], tmp[3]); } }
     int best = -1; for (int k = 0; k < 4; k++) if (len[k] >= 3 && len[k] <= 24 && (best < 0 || len[k] > len[best])) best = k; /* the longest name that still reads short */
     if (best >= 0) snprintf(out, cap, "%s", tmp[best]); }
-typedef struct { int pid, n, best_w, best_years, best_club, rep; } fz_t;
-static void send_insider(const char* who, const char* body);
+typedef struct { int pid, n, best_w, best_years, best_club, sheet, yes; double v; } fz_t;
+static void send_insider(const char* who, const char* body); static double cm_value_share(unsigned char* P); static int ev_free(unsigned char* P);
+/* the market of the day: unrestricted men without a club, the best first by what they are worth, with or without offers. A restricted man only when a club that does not hold his rights has signed him to an offer sheet: until v2.18 the offers of their own clubs counted, and four RFAs stood in the letter of July 1 2028.
+   An offer that was withdrawn (1) does not count, who has said yes (2) is not on the market any more */
+static int fz_cmp(const void* a, const void* b) { const fz_t *x = a, *y = b; return x->v != y->v ? x->v < y->v ? 1 : -1 : x->pid - y->pid; }
 static void frenzy_news(int day) {
     void* cm = *(void**)VA(0xFA252C); if (!cm || !readable((char*)cm + 0x44, 4)) return; unsigned char* lst = *(unsigned char**)((char*)cm + 0x44); if (!lst || !readable(lst, 12)) return;   /* [CM+0x44] -> list {count, head, tail} (0x6B5F4B) */
-    static fz_t F[400]; int nf = 0, cnt = *(int*)lst; unsigned char* node = *(unsigned char**)(lst + 4); int yr = *(unsigned short*)(VA(0xFDA046) + 2);
+    static fz_t F[1200]; int nf = 0, np = 0, cnt = *(int*)lst, yr = *(unsigned short*)(VA(0xFDA046) + 2); unsigned char** pv = tbl_vec(9, &np), *league = *(unsigned char**)VA(0xF7FA1C);
+    for (int i = 0; pv && i < np && nf < 1200; i++) { unsigned char* P = pv[i]; if (!P || !readable(P, 0x84) || P[0x77] != 0xB || !*(void**)(P + 0x24) || !readable(*(void**)(P + 0x24), 0x60) || *(short*)(*(unsigned char**)(P + 0x24) + 0xC) < 105 || !ev_free(P)) continue;
+        unsigned char* rc = rights_club(P, league); fz_t* f = &F[nf++]; memset(f, 0, sizeof *f); f->pid = *(int*)(P + 8); f->sheet = rc ? *(int*)(rc + 8) : -1; f->v = cm_value_share(P); }
+    unsigned char* node = *(unsigned char**)(lst + 4);
     for (int guard = 0; node && guard < cnt + 5 && guard < 20000 && readable(node, 0x10); guard++, node = *(unsigned char**)(node + 8)) {
-        unsigned char* r = *(unsigned char**)node; if (!r || !readable(r, 0x110)) continue; int pid = *(int*)r, cidx = *(int*)(r + 4), w = *(int*)(r + 0x10), yrs = *(unsigned short*)(r + 0xD7) - yr;
-        unsigned char* club = club_by_index(cidx); if (!club_is_nhl(club)) continue; int i; for (i = 0; i < nf && F[i].pid != pid; i++) ;
-        if (i == nf) { if (nf >= 400) continue; unsigned char* P = find_by_id(9, pid); if (!P || *(unsigned char**)(P + 0x34) == club) continue; /* own-club re-sign offers are not the market */
-            unsigned char* pd = *(unsigned char**)(P + 0x24); F[nf].pid = pid; F[nf].n = 0; F[nf].best_w = 0; F[nf].rep = (pd && readable(pd, 0x14)) ? *(short*)(pd + 0x12) : 0; nf++; }
+        unsigned char* r = *(unsigned char**)node; if (!r || !readable(r, 0x110) || r[0xFC] == 1) continue; int pid = *(int*)r, cidx = *(int*)(r + 4), w = *(int*)(r + 0x10), yrs = *(unsigned short*)(r + 0xD7) - yr;
+        unsigned char* club = club_by_index(cidx); if (!club_is_nhl(club)) continue; int i = 0; while (i < nf && F[i].pid != pid) i++; if (i == nf || F[i].sheet == *(int*)(club + 8)) continue; if (r[0xFC] == 2) F[i].yes = 1;
         F[i].n++; if (w > F[i].best_w) { F[i].best_w = w; F[i].best_years = yrs; F[i].best_club = *(int*)(club + 8); } }
-    for (int a = 0; a < nf; a++) for (int b = a + 1; b < nf; b++) if (F[b].rep > F[a].rep) { fz_t t = F[a]; F[a] = F[b]; F[b] = t; }
+    int k = 0; for (int i = 0; i < nf; i++) if (!F[i].yes && (F[i].sheet < 0 || F[i].n)) F[k++] = F[i]; nf = k; qsort(F, nf, sizeof *F, fz_cmp);
     char body[460]; int len = snprintf(body, sizeof body, "Free agency, day %d. Best players on the market:", day);
-    int shown = 0; for (int i = 0; i < nf && shown < 6 && len < (int)sizeof body - 80; i++) { unsigned char* P = find_by_id(9, F[i].pid); if (!P) continue; char nm[48]; name_ascii(P, nm, sizeof nm);
+    int shown = 0; for (int i = 0; i < nf && shown < 6 && len < (int)sizeof body - 100; i++) { unsigned char* P = find_by_id(9, F[i].pid); if (!P) continue; char nm[48]; name_ascii(P, nm, sizeof nm); if (!nm[0]) continue; const char* rs = F[i].sheet < 0 ? "" : ", restricted, offer sheet";
+        if (!F[i].n) { len += snprintf(body + len, sizeof body - len, " %s (%d) - no offer yet.", nm, real_age(P)); shown++; continue; }
         unsigned char* bc = find_by_id(6, F[i].best_club); char cn[48]; club_short(bc, cn, sizeof cn);
-        len += snprintf(body + len, sizeof body - len, " %s (%d) - %d club%s, top $%.1fM x %d%s%s.", nm, person_age(P), F[i].n, F[i].n == 1 ? "" : "s", F[i].best_w * 52 / 1e6, F[i].best_years < 1 ? 1 : F[i].best_years, cn[0] ? " from " : "", cn); shown++; }
-    if (!shown) len += snprintf(body + len, sizeof body - len, " no open offers right now.");
-    if (g_log) fprintf(g_log, "FRENZY day=%d players=%d offers=%d text=%s\n", day, nf, cnt, body);
+        len += snprintf(body + len, sizeof body - len, " %s (%d%s) - %d club%s, top $%.1fM x %d%s%s.", nm, real_age(P), rs, F[i].n, F[i].n == 1 ? "" : "s", F[i].best_w * 52 / 1e6, F[i].best_years < 1 ? 1 : F[i].best_years, cn[0] ? " from " : "", cn); shown++; }
+    if (!shown) len += snprintf(body + len, sizeof body - len, " nobody of note.");
+    if (g_log) { fprintf(g_log, "FRENZY day=%d players=%d offers=%d text=%s\n", day, nf, cnt, body); for (int i = 0; i < nf && i < 10; i++) fprintf(g_log, "FRENZY  pid=%d worth %.2f%% clubs=%d rights=%d\n", F[i].pid, F[i].v, F[i].n, F[i].sheet); }
     if (g_fz_on) send_insider("Free Agency Insider", body); }
-static void send_insider(const char* who, const char* body) { unsigned char* human = *(unsigned char**)VA(0xFDD90C); if (!human || !readable(human, 0x80)) return;
+static const char* so_the(const char* body);
+static const char* hl_who(const char* who, const char* body, int* open);   /* headline.inc: a real headline */
+static void send_insider(const char* who, const char* body) { body = so_the(body); int open; who = hl_who(who, body, &open); unsigned char* human = *(unsigned char**)VA(0xFDD90C); if (!human || !readable(human, 0x80)) return;
     static unsigned char item[0x400]; memset(item, 0, sizeof item);
     typedef void (__fastcall *ctor_fn)(void*, void*, int, int); typedef void (__fastcall *setd_fn)(void*, void*, int, int); typedef void (__fastcall *sets_fn)(void*, void*, int, const char*, short*); typedef void (__fastcall *add_fn)(void*, void*, void*, void*);
-    ((ctor_fn)VA(0x9139A0))(item, 0, 0x86, 0); ((setd_fn)VA(0x91E1C0))(item, 0, 0, *(int*)(human + 8)); ((setd_fn)VA(0x91E1C0))(item, 0, 1, 1); ((setd_fn)VA(0x91E1C0))(item, 0, 2, 0);
-    short nx = 7; ((sets_fn)VA(0x91E370))(item, 0, 7, who, &nx); ((setd_fn)VA(0x91E1C0))(item, 0, 6, nx); ((sets_fn)VA(0x91E370))(item, 0, nx, body, &nx);
+    ((ctor_fn)VA(0x9139A0))(item, 0, 0x86, 0); ((setd_fn)VA(0x91E1C0))(item, 0, 0, *(int*)(human + 8)); ((setd_fn)VA(0x91E1C0))(item, 0, 1, !open); ((setd_fn)VA(0x91E1C0))(item, 0, 2, 0);
+    short nx = 7; ((sets_fn)VA(0x91E370))(item, 0, 7, who, &nx); ((setd_fn)VA(0x91E1C0))(item, 0, 6, nx); body = nf_fit(body, nx); ((sets_fn)VA(0x91E370))(item, 0, nx, body, &nx);
     void* nm = *(void**)VA(0xFA256C); if (nm) ((add_fn)VA(0x738140))(nm, 0, item, human); }
 /* July 1: players with a modified NTC submit this year's exact list. The human gets one private message per player on his club naming the teams. */
 static int clause_now(unsigned char* P, unsigned char* c, int* n, int* keep); void rcl_tick(void); static int rcl_known(unsigned char* P);

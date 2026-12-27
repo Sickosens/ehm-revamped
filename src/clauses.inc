@@ -20,6 +20,8 @@ static double city_km(unsigned char* a, unsigned char* b) { if (!a || !b || !rea
 /* before the first day of a session the season is not known yet ("Existing GM" showed everybody as 27): then it is read from the date of the game, as events_day.inc does */
 static int season_now(void) { if (g_season_year > 1900 || !g_exe_base) return g_season_year; const unsigned char* d = (const unsigned char*)g_exe_base + 0xBDA046; int dy = *(const unsigned short*)d, yr = *(const unsigned short*)(d + 2); return yr < 1901 || yr > 2199 || dy > 366 ? 0 : dy >= 181 + (d[4] ? 1 : 0) ? yr : yr - 1; }
 static int person_age(unsigned char* p) { int y = *(unsigned short*)(p + 0x52), s = season_now(); return s > 1900 && y > 1900 ? s - y : 27; }
+/* the age on this day, for every text a person reads (P196). person_age is the age he reaches in the year the season began: rules and prices count with it */
+static int real_age(unsigned char* p) { int y = *(unsigned short*)(p + 0x52), d = *(unsigned short*)(p + 0x50), Y, D; if (!g_exe_base) return person_age(p); const unsigned char* q = (const unsigned char*)g_exe_base + 0xBDA046; D = *(const unsigned short*)q; Y = *(const unsigned short*)(q + 2); return y > 1900 && Y > y && Y < 2300 && d < 367 ? Y - y - (D < d) : person_age(p); }
 /* how much he would like playing for this club (higher = more willing) */
 static double club_affinity(unsigned char* P, unsigned char* club) {
     double a = 0; int pid = *(int*)(P + 8), cid = *(int*)(club + 8);
@@ -56,10 +58,10 @@ static int ntc_list(unsigned char* P, int n, unsigned char** out) {   /* the n c
     if (n > k) n = k; for (int i = 0; i < n; i++) out[i] = c[i]; return n; }
 static int ntc_blocked(unsigned char* P, unsigned char* dest, int n, double* aff) {   /* is dest on his submitted list? */
     if (aff) *aff = club_affinity(P, dest); unsigned char* L[40]; int k = ntc_list(P, n, L); for (int i = 0; i < k; i++) if (L[i] == dest) return 1; return 0; }
-static int g_rcl_dec; static int rcl_waive(unsigned char* P, unsigned char* dest, unsigned char* c, void* from);   /* realclauses.inc */
-static char __fastcall waive_wrap(void* tm, void* edx, unsigned char* P, unsigned char* dest) { void* from = __builtin_return_address(0);
+static int ic_man(unsigned char* P); static int g_rcl_dec; static int rcl_waive(unsigned char* P, unsigned char* dest, unsigned char* c, void* from);   /* realclauses.inc */
+static char __fastcall waive_wrap(void* tm, void* edx, unsigned char* P, unsigned char* dest) { void* from = __builtin_return_address(0); { int stx_says(void*, void*); if (stx_says(P, dest)) return 1; }   /* startrade.inc: on his list */
     cache_reset_now(); char orig = g_waive(tm, edx, P, dest); unsigned char* c;
-    if (!g_cl_on || !P || !dest || !readable(P, 0x80) || !readable(dest, 0x258) || !(c = main_contract(P)) || c[0xCB] != 1) return orig;
+    if (!g_cl_on || !P || !dest || !readable(P, 0x80) || !readable(dest, 0x258) || !(c = main_contract(P)) || (c[0xCB] != 1 && !ic_man(P))) return orig;
     if (g_rcl_dec) return (char)rcl_waive(P, dest, c, from);
     /* v0.94 clause timing: not in force before its first season (young player's long deal); NMC / NTC step down to a modified list in its last years */
     if (c[0xF1] && g_season_year > 1900 && g_season_year < 2000 + c[0xF1]) { if (g_log) fprintf(g_log, "NTCW pid=%d dest=%d clause starts %d -> not in force\n", *(int*)(P + 8), *(int*)(dest + 8), 2000 + c[0xF1]); return 1; }
@@ -128,26 +130,28 @@ static void media_ai_install(void) {
     logf_("patch AI media replies by GM style (0x7F9641, 0x80A3FC, 0x800A40): %d of 3", ok); }
 /* v0.89 a player who wants out and is not traded: every 14 days his happiness drops (complaints, effort), his morale slips; logged as HOLDOUT.
    Runs once per game day from the daily contract pass 0x6AEB40 (entry stub, arguments untouched). [clauses] holdout=1 */
-static int g_hold_on = 1, g_hold_end = 60; static unsigned g_hold_n; static int le_unhappy(unsigned char* P, unsigned char* club, int st, int why, float g);   /* live_edit.inc */
+static int g_hold_on = 1, g_hold_end = 60; static unsigned g_holdout_n; static int le_unhappy(unsigned char* P, unsigned char* club, int st, int why, float g);   /* live_edit.inc */
 #define HOLD_MAX 2048
 static int g_hold_pid[HOLD_MAX], g_hold_day[HOLD_MAX], g_hold_last[HOLD_MAX], g_hold_cnt;
 static int g_day_seq;   /* game days seen */
 void pc_daily(void); void reinjury_daily(void); void stories_daily(void); void intlev_daily(void); void dirty_daily(void); void minds_daily(void); void recap_daily(void); void photos_daily(void); void coachmind_daily(void);
-static int g_day_last = -1; void frenzy_reset(void); void roles_loaded(void); void roles_daily(void); void adv_loaded(void); void adv_daily(void); void pf_day_tick(void); void camp_loaded(void); void systems_loaded(void); void systems_daily(void); static void protect_daily(void); void camp_daily(void); void staffrole_ui_daily(void); void junior_daily(void); void develop_loaded(void); void develop_daily(void); void devpath_daily(void); void relations_daily(void); void newgen_daily(void); void office_daily(void); void ash_daily(void); void yk_daily(void); void f1d_daily(void); void fm_daily(void); void td_daily(void); void staffadvice_daily(void); void styles_daily(void); void scouts_daily(void); void clause_seed(void); void signed_scan(void);
+static int g_day_last = -1; void ld_daily(void); void frenzy_reset(void); void roles_loaded(void); void roles_daily(void); void adv_loaded(void); void adv_daily(void); void pf_day_tick(void); void camp_loaded(void); void systems_loaded(void); void systems_daily(void); static void protect_daily(void); void camp_daily(void); void staffrole_ui_daily(void); void junior_daily(void); void develop_loaded(void); void develop_daily(void); void devpath_daily(void); void relations_daily(void); void newgen_daily(void); void office_daily(void); void ash_daily(void); void yk_daily(void); void f1d_daily(void); void l50_daily(void); void fm_daily(void); void td_daily(void); void staffadvice_daily(void); void styles_daily(void); void scouts_daily(void); void depts_daily(void); void clause_seed(void); void signed_scan(void);
 void fin_daily(void); void wp_daily(void); void fin_reset(void); void frenzy_daily(void);
 void wv_reset(void);
 void cache_reset_now(void) { if (!g_cache_reset) return; wv_reset(); g_cache_reset = 0; rc_forget(); g_day_last = -1; fin_reset(); g_tl_n = 0; g_npend = 0; g_hold_cnt = 0; g_dbobj = 0; g_tbl_db = 0; g_nhl_n = 0; g_nhl_day = -1; g_plan_cache_reset = 1; if (g_log) fprintf(g_log, "CACHERESET\n"); }
 static void career_begin(void); void crashlog_daily(void); void top_daily(void); void statlog_daily(void); void usage_daily(void); void fightstat_daily(void);
 #include "speed_daily.inc"
 __attribute__((used)) void __cdecl daily_tick(void) { rc_forget();
-    career_begin();   /* a load, or a new career in the same session: savestate.inc */
+    career_poll();   /* a new career in the same session: known before the letters of yesterday go out, or the old career's waivers and offers would be told in the new one */
+    { void wire_tick(void); wire_tick(); }   /* wire.inc: yesterday's waivers in one message */
+    career_begin(); { void wa_tick(void); wa_tick(); }   /* awayhelp.inc */   /* a load, or a new career in the same session: savestate.inc */
     { unsigned char* d = VA(0xFDA046); int key = *(unsigned short*)(d + 2) * 400 + *(unsigned short*)d; if (key == g_day_last) return; g_day_last = key; }   /* the pass runs once per time slot (3 a day): act once per day */
     pf_day_tick(); crashlog_daily(); g_day_seq++; { void sit_daily(void); sit_daily(); } if (g_log) fflush(g_log); { unsigned char* d = VA(0xFDA046); int dy = *(unsigned short*)d, yr = *(unsigned short*)(d + 2); if (dy >= 0 && dy < 367 && yr > 1900 && yr < 2200) { g_doy = dy; g_season_year = dy >= 181 + (d[4] ? 1 : 0) ? yr : yr - 1; } }
-    fin_daily(); wp_daily(); clause_seed(); signed_scan(); frenzy_daily(); roles_daily(); adv_daily(); camp_daily(); systems_daily(); junior_daily(); develop_daily(); devpath_daily(); newgen_daily(); relations_daily(); staffrole_ui_daily(); staffrole_daily(); protect_daily(); office_daily(); fm_daily(); pc_daily(); td_daily(); ag_daily(); ash_daily(); yk_daily(); f1d_daily(); staffadvice_daily(); styles_daily(); scouts_daily(); { void managers_daily(void); managers_daily(); } top_daily(); statlog_daily(); usage_daily(); fightstat_daily();
+    fin_daily(); wp_daily(); clause_seed(); signed_scan(); frenzy_daily(); roles_daily(); adv_daily(); camp_daily(); systems_daily(); junior_daily(); develop_daily(); devpath_daily(); newgen_daily(); relations_daily(); staffrole_ui_daily(); staffrole_daily(); protect_daily(); office_daily(); fm_daily(); pc_daily(); td_daily(); ag_daily(); ash_daily(); yk_daily(); f1d_daily(); l50_daily(); ld_daily(); staffadvice_daily(); styles_daily(); scouts_daily(); depts_daily(); { void scouts_first(void); scouts_first(); } farmstaff_daily(); { void managers_daily(void); managers_daily(); } top_daily(); statlog_daily(); usage_daily(); fightstat_daily();
     reinjury_daily(); stories_daily(); intlev_daily(); dirty_daily(); minds_daily(); recap_daily(); coachmind_daily(); photos_daily();
     { void roots_daily(void); roots_daily(); } { void hist_daily(void); hist_daily(); } { void rivalry_daily(void); rivalry_daily(); } { void review_daily(void); review_daily(); } { void leaguerec_daily(void); leaguerec_daily(); } { void ts_daily(void); ts_daily(); }   /* threestars.inc */ { void tree_daily(void); tree_daily(); }   /* roots.inc */
-    { void faces_daily(void); faces_daily(); }   /* faces.inc */ { void awards_daily(void); awards_daily(); }   /* awards.inc */ { void awardshow_daily(void); awardshow_daily(); }   /* awardshow.inc, after awards_daily */ { void talks_daily(void); talks_daily(); }   /* talks.inc */ { void hof_daily(void); hof_daily(); } { void outdoor_daily(void); outdoor_daily(); } { void milestones_daily(void); milestones_daily(); } { void allstar_daily(void); allstar_daily(); } { void media_daily(void); media_daily(); }   /* hof.inc */
-    { void captains_daily(void); captains_daily(); } { void ce_daily(void); ce_daily(); }   /* captains.inc */
+    { void faces_daily(void); faces_daily(); }   /* faces.inc */ { void awards_daily(void); awards_daily(); }   /* awards.inc */ { void awardshow_daily(void); awardshow_daily(); }   /* awardshow.inc, after awards_daily */ { void cupday_daily(void); cupday_daily(); } { void afterhockey_daily(void); afterhockey_daily(); }   /* cupday.inc, after awards_daily and hist_daily */ { void talks_daily(void); talks_daily(); }   /* talks.inc */ { void hof_daily(void); hof_daily(); } { void outdoor_daily(void); outdoor_daily(); } { void milestones_daily(void); milestones_daily(); } { void allstar_daily(void); allstar_daily(); } { void media_daily(void); media_daily(); }   /* hof.inc */
+    { void captains_daily(void); captains_daily(); } { void staff2_daily(void); staff2_daily(); } { void glue_daily(void); glue_daily(); } { void ce_daily(void); ce_daily(); } { void postage_daily(void); postage_daily(); } { void census_daily(void); census_daily(); } { void gmnews_daily(void); gmnews_daily(); } { void officemail_daily(void); officemail_daily(); } { void sitout_daily(void); sitout_daily(); } { void reset_daily(void); reset_daily(); } { void draftmen_daily(void); draftmen_daily(); }   /* captains.inc */
     if (!g_hold_on || !g_tl_vt) return;
     for (int i = g_hold_cnt - 1; i >= 0; i--) if (g_day_seq - g_hold_last[i] > 30) { g_hold_pid[i] = g_hold_pid[--g_hold_cnt]; g_hold_day[i] = g_hold_day[g_hold_cnt]; g_hold_last[i] = g_hold_last[g_hold_cnt]; }   /* everybody still here is looked at every two weeks: he has retired, has no club or plays for a human now. They filled the list for good */
     static unsigned char on[1 << 15]; memset(on, 0, sizeof on); for (int i = 0; i < g_hold_cnt; i++) on[g_hold_pid[i] >> 3 & 0x7FFF] |= 1 << (g_hold_pid[i] & 7);   /* who may be on the list */
@@ -165,7 +169,7 @@ __attribute__((used)) void __cdecl daily_tick(void) { rc_forget();
                 if (g_log) fprintf(g_log, "HOLDEND pid=%d club=%d days=%d: he takes the request back\n", pid, *(int*)(club + 8), g_day_seq - g_hold_day[i]); g_hold_pid[i] = g_hold_pid[--g_hold_cnt]; g_hold_day[i] = g_hold_day[g_hold_cnt]; g_hold_last[i] = g_hold_last[g_hold_cnt]; continue; }   /* below the NHL hardly anybody can trade him: nobody sits at -100 for two years */
             int prof = p[0x7D], tem = p[0x7F], drop = 3 + (prof < 8 ? 3 : 0) + (tem < 8 ? 2 : 0) + (int)(5.5 + 2.0 * ag_c(p, AG_TOUGH)) - 5; int h = (signed char)ct[0xF0] - drop; if (h < -100) h = -100; ct[0xF0] = (unsigned char)(signed char)h;
             unsigned char* pd = *(unsigned char**)(p + 0x24); if (pd && readable(pd, 0x20) && pd[0x1B] > 5) pd[0x1B] -= (prof < 8 ? 2 : 1);
-            g_hold_n++; if (g_log) fprintf(g_log, "HOLDOUT pid=%d club=%d days=%d happy=%d prof=%d temp=%d\n", pid, *(int*)(club + 8), g_day_seq - g_hold_day[i], h, prof, tem); } } }
+            g_holdout_n++; if (g_log) fprintf(g_log, "HOLDOUT pid=%d club=%d days=%d happy=%d prof=%d temp=%d\n", pid, *(int*)(club + 8), g_day_seq - g_hold_day[i], h, prof, tem); } } }
 /* end of the timed names */
 #include "speed_daily_end.inc"
 static unsigned char* g_daily_tramp;
@@ -175,13 +179,14 @@ static void holdout_install(void) { if (!g_ini[0]) return; g_hold_on = GetPrivat
 /* v0.99 an NMC in force also means no waivers without consent: the AI roster routines cannot remove
    an NMC player from the roster; the club has to trade him (with his consent), keep him or buy him out. Human waivers are unchanged. */
 static unsigned g_nmc_waive_block; static int nmc_in_force(unsigned char* P);
-static unsigned char *g_keep_yes, *g_keep_no;
+static unsigned char *g_keep_yes, *g_keep_no, *g_keep_over;
 int wv_held(int pid); int wc_stays(int pid); int __cdecl wc_go(unsigned char* P);   /* waivercut.inc: he goes down whatever the count says */
 __attribute__((used)) int __cdecl nmc_keep(unsigned char* P) { if (P && readable(P, 0x80) && wv_held(*(int*)(P + 8))) return 1; if (!g_cl_on || !P || !readable(P, 0x80) || !nmc_in_force(P)) return 0; g_nmc_waive_block++; if (g_log && g_nmc_waive_block < 200) fprintf(g_log, "NMCKEEP pid=%d\n", *(int*)(P + 8)); return 1; }
 /* keep / remove test 0x7548C4 "test bl,bl; jne keep": EDI = person. An NMC in force = keep, before any roster count is changed. */
 /* the roster pass only (0x7548C4): the cap dump and the import trim ask nmc_keep, a picked man is not safe from those */
-__attribute__((used)) int __cdecl keep_ask(unsigned char* P) { return nmc_keep(P) || (P && readable(P, 0x80) && wc_stays(*(int*)(P + 8))); }
-__attribute__((naked)) static void keep_stub(void) { __asm__ volatile("pushal\n\t pushl %%edi\n\t call _wc_go\n\t addl $4,%%esp\n\t testl %%eax,%%eax\n\t popal\n\t jne 2f\n\t testb %%bl,%%bl\n\t jne 1f\n\t pushal\n\t pushl %%edi\n\t call _keep_ask\n\t addl $4,%%esp\n\t testl %%eax,%%eax\n\t popal\n\t jne 1f\n 2:\n\t jmp *%1\n 1:\n\t jmp *%0\n\t" :: "m"(g_keep_yes), "m"(g_keep_no)); }
+int wc_rest(unsigned char* P); int wc_keeps(unsigned char* P);   /* waivercut.inc */
+__attribute__((used)) int __cdecl keep_ask(unsigned char* P) { return nmc_keep(P) || wc_rest(P) || (P && readable(P, 0x80) && wc_stays(*(int*)(P + 8))) || wc_keeps(P); }
+__attribute__((naked)) static void keep_stub(void) { __asm__ volatile("pushal\n\t pushl %%edi\n\t call _wc_go\n\t addl $4,%%esp\n\t cmpl $1,%%eax\n\t popal\n\t je 2f\n\t jg 3f\n\t testb %%bl,%%bl\n\t jne 1f\n\t pushal\n\t pushl %%edi\n\t call _keep_ask\n\t addl $4,%%esp\n\t testl %%eax,%%eax\n\t popal\n\t jne 1f\n 2:\n\t jmp *%1\n 1:\n\t jmp *%0\n 3:\n\t movl 0x10(%%esp),%%ecx\n\t movb 0x36(%%esp),%%bh\n\t movb 0x26(%%esp),%%bl\n\t jmp *%2\n\t" :: "m"(g_keep_yes), "m"(g_keep_no), "m"(g_keep_over));   /* 3: a cut of the camp (wc_go = 2). While a camp is open 0x7548DB passes over everybody who needs waivers: straight to 0x7549E2, with what the code there expects (club, men here, needs waivers) */ }
 /* the cap dump (0x7561F2) and the import trim (0x7570F4) pick candidates to waive, release or send down: an NMC player is not a candidate */
 static unsigned char *g_cd_go, *g_cd_no, *g_tr_go, *g_tr_no;
 __attribute__((naked)) static void capdump_stub(void) { __asm__ volatile("pushal\n\t pushl %%ebp\n\t call _nmc_keep\n\t addl $4,%%esp\n\t testl %%eax,%%eax\n\t popal\n\t jne 1f\n\t movb 0xda(%%ebx),%%al\n\t jmp *%0\n 1:\n\t jmp *%1\n\t" :: "m"(g_cd_go), "m"(g_cd_no)); }
@@ -192,7 +197,7 @@ static void nmc_skip_install(void) { static const unsigned char s1[6] = {0x8A,0x
     logf_("NMC players are not cap-dump / trim candidates: %d of 2", ok); }
 static void nmc_waive_install(void) { if (!g_cl_on || !g_ini[0] || !GetPrivateProfileIntA("clauses", "nmc_blocks_waivers", 1, g_ini)) return;
     nmc_skip_install(); unsigned char* a = VA(0x7548C4); static const unsigned char k[8] = {0x84,0xDB,0x0F,0x85,0xD3,0x07,0x00,0x00}; DWORD old; if (memcmp(a, k, 8) || !VirtualProtect(a, 8, PAGE_EXECUTE_READWRITE, &old)) { logf_("NMC keeps roster spot: bytes differ, skipped"); return; }
-    g_keep_yes = VA(0x75509F); g_keep_no = VA(0x7548CC); a[0] = 0xE9; *(int*)(a + 1) = (int)((unsigned char*)keep_stub - (a + 5)); a[5] = a[6] = a[7] = 0x90; VirtualProtect(a, 8, old, &old); FlushInstructionCache(GetCurrentProcess(), a, 8); logf_("a no-move clause in force keeps an AI club's player off waivers and out of the minors (0x7548C4): OK"); }
+    g_keep_yes = VA(0x75509F); g_keep_no = VA(0x7548CC); g_keep_over = VA(0x7549E2); a[0] = 0xE9; *(int*)(a + 1) = (int)((unsigned char*)keep_stub - (a + 5)); a[5] = a[6] = a[7] = 0x90; VirtualProtect(a, 8, old, &old); FlushInstructionCache(GetCurrentProcess(), a, 8); logf_("a no-move clause in force keeps an AI club's player off waivers and out of the minors (0x7548C4): OK"); }
 /* the engine copies a contract field by field and skips the padding bytes the mod uses for clause kind, list size, start and step-down (0x5A2160);
    its constructor (0x980330) leaves them as garbage. Carry them and clear them, otherwise a clause does not survive the signing. */
 typedef void* (__fastcall *ccopy_fn)(unsigned char*, void*, unsigned char*); static ccopy_fn g_ccopy; typedef unsigned char* (__fastcall *cctor_fn)(unsigned char*, void*); static cctor_fn g_cctor;

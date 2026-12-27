@@ -1,0 +1,1249 @@
+# Real captains and alternates of 2026-27, and former NHL captains. Read once when a new career starts in that season. Nothing here is written into a database.
+# C captain, A alternate (in the order of the source; the game has room for two), V no captain: kind,league number,club,name,born,source,confidence
+# N national team, U its under 20 team: kind,nation,C or A,name,born,source,confidence      F former NHL captain: F,club,name,born,first season,last season (2015 = 2015-16),source
+C,11000,Anaheim Ducks,Mikael Granlund,1992,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Anaheim Ducks,Leo Carlsson,2004,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Anaheim Ducks,Jackson LaCombe,2001,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Anaheim Ducks,Alex Killorn,1989,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Anaheim Ducks,Troy Terry,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Boston Bruins,David Pastrnak,1996,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Boston Bruins,Charlie McAvoy,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Boston Bruins,Hampus Lindholm,1994,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Boston Bruins,Tanner Jeannot,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Buffalo Sabres,Rasmus Dahlin,2000,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Buffalo Sabres,Mattias Samuelsson,2000,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Buffalo Sabres,Tage Thompson,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Calgary Flames,Mikael Backlund,1989,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Calgary Flames,Jonathan Huberdeau,1993,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Calgary Flames,Zach Whitecloud,1996,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Carolina Hurricanes,Jordan Staal,1988,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Carolina Hurricanes,Jaccob Slavin,1994,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Carolina Hurricanes,Sebastian Aho,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Carolina Hurricanes,Jordan Martinook,1992,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Chicago Blackhawks,Connor Bedard,2005,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Chicago Blackhawks,Tyler Bertuzzi,1995,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Chicago Blackhawks,Patrick Kane,1988,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Colorado Avalanche,Gabriel Landeskog,1992,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Colorado Avalanche,Nathan MacKinnon,1995,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Colorado Avalanche,Cale Makar,1998,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+V,11000,Columbus Blue Jackets,,0,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Columbus Blue Jackets,Zach Werenski,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Dallas Stars,Jamie Benn,1989,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Dallas Stars,Tyler Seguin,1992,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Dallas Stars,Esa Lindell,1994,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Dallas Stars,Miro Heiskanen,1999,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Dallas Stars,Roope Hintz,1996,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+V,11000,Detroit Red Wings,,0,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Detroit Red Wings,Lucas Raymond,2002,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Detroit Red Wings,Moritz Seider,2001,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Edmonton Oilers,Connor McDavid,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Edmonton Oilers,Leon Draisaitl,1995,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Edmonton Oilers,Ryan Nugent-Hopkins,1993,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Edmonton Oilers,Evan Bouchard,1999,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Edmonton Oilers,Zach Hyman,1992,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Florida Panthers,Aleksander Barkov,1995,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Florida Panthers,Aaron Ekblad,1996,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Florida Panthers,Matthew Tkachuk,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Los Angeles Kings,Drew Doughty,1989,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Los Angeles Kings,Mikey Anderson,1999,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Los Angeles Kings,Adrian Kempe,1996,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Los Angeles Kings,Artemi Panarin,1991,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Minnesota Wild,Jared Spurgeon,1989,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Minnesota Wild,Marcus Foligno,1991,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Minnesota Wild,Kirill Kaprizov,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Montreal Canadiens,Nick Suzuki,1999,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Montreal Canadiens,Mike Matheson,1994,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Montreal Canadiens,Josh Anderson,1994,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Nashville Predators,Roman Josi,1990,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Nashville Predators,Ryan O'Reilly,1991,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Nashville Predators,Filip Forsberg,1994,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Nashville Predators,Steven Stamkos,1990,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Nashville Predators,Jack Drury,2000,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,New Jersey Devils,Nico Hischier,1999,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,New Jersey Devils,Jack Hughes,2001,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,New Jersey Devils,Jesper Bratt,1998,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,New York Islanders,Bo Horvat,1995,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,New York Islanders,Kyle Palmieri,1991,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,New York Islanders,Ryan Pulock,1994,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,New York Islanders,Matthew Schaefer,2007,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,New York Islanders,Brayden Schenn,1991,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,New York Rangers,J.T. Miller,1993,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,New York Rangers,Mika Zibanejad,1993,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,New York Rangers,Adam Fox,1998,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Ottawa Senators,Thomas Chabot,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Ottawa Senators,Claude Giroux,1988,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Ottawa Senators,Jake Sanderson,2002,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Ottawa Senators,Tim Stutzle,2002,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Philadelphia Flyers,Sean Couturier,1992,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Philadelphia Flyers,Travis Konecny,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Philadelphia Flyers,Travis Sanheim,1996,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Pittsburgh Penguins,Sidney Crosby,1987,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Pittsburgh Penguins,Yevgeni Malkin,1986,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Pittsburgh Penguins,Kris Letang,1987,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,San Jose Sharks,Macklin Celebrini,2006,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,San Jose Sharks,Barclay Goodrow,1993,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,San Jose Sharks,Tyler Toffoli,1992,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,San Jose Sharks,Alexander Wennberg,1994,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,San Jose Sharks,Darnell Nurse,1995,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Seattle Kraken,Jordan Eberle,1990,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Seattle Kraken,Adam Larsson,1992,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Seattle Kraken,Matty Beniers,2002,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Seattle Kraken,Vince Dunn,1996,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Seattle Kraken,Brandon Montour,1994,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,St. Louis Blues,Robert Thomas,1999,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,St. Louis Blues,Colton Parayko,1993,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,St. Louis Blues,Jake Neighbours,2002,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,St. Louis Blues,Philip Broberg,2001,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,St. Louis Blues,Dylan Holloway,2001,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Tampa Bay Lightning,Victor Hedman,1990,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Tampa Bay Lightning,Nikita Kucherov,1993,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Tampa Bay Lightning,Ryan McDonagh,1989,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Toronto Maple Leafs,Auston Matthews,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Toronto Maple Leafs,Morgan Rielly,1994,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Toronto Maple Leafs,John Tavares,1990,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Utah Mammoth,Clayton Keller,1998,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Utah Mammoth,Lawson Crouse,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Utah Mammoth,Mikhail Sergachev,1998,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+V,11000,Vancouver Canucks,,0,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Vancouver Canucks,Elias Pettersson,1998,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Vancouver Canucks,Filip Hronek,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Vancouver Canucks,Brock Boeser,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Vancouver Canucks,Zeev Buium,2005,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Vancouver Canucks,Linus Karlsson,1999,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Vancouver Canucks,Drew O'Connor,1998,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Vegas Golden Knights,Mark Stone,1992,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Vegas Golden Knights,Jack Eichel,1996,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Vegas Golden Knights,William Karlsson,1993,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Vegas Golden Knights,Alex Pietrangelo,1990,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Washington Capitals,Alexander Ovechkin,1985,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Washington Capitals,Tom Wilson,1994,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Washington Capitals,Dylan Strome,1997,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Washington Capitals,Matt Roy,1995,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11000,Winnipeg Jets,Adam Lowry,1993,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Winnipeg Jets,Josh Morrissey,1995,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+A,11000,Winnipeg Jets,Mark Scheifele,1993,Wikipedia current captains Dec 7 2026 + records.nhl.com,high
+C,11004,Abbotsford Canucks,Chase Wouters,2000,eliteprospects.com captaincy 2026-27,medium
+C,11004,Chicago Wolves,Josiah Slavin,1998,eliteprospects.com captaincy 2026-27,medium
+A,11004,Chicago Wolves,Justin Robidas,2003,eliteprospects.com captaincy 2026-27,medium
+A,11004,Chicago Wolves,Ronan Seeley,2002,eliteprospects.com captaincy 2026-27,medium
+A,11004,Colorado Eagles,Adam Beckman,2001,eliteprospects.com captaincy 2026-27,medium
+C,11004,Hamilton Hammers,Matthew Highmore,1996,eliteprospects.com captaincy 2026-27,medium
+A,11004,Hamilton Hammers,Daylan Kuefler,2002,eliteprospects.com captaincy 2026-27,medium
+C,11004,Hartford Wolf Pack,Marc Del Gaizo,1999,eliteprospects.com captaincy 2026-27,medium
+C,11004,Laval Rocket,Lucas Condotta,1997,eliteprospects.com captaincy 2026-27,medium
+A,11004,Laval Rocket,Laurent Dauphin,1995,eliteprospects.com captaincy 2026-27,medium
+A,11004,Laval Rocket,Alex Belzile,1991,eliteprospects.com captaincy 2026-27,medium
+A,11004,Manitoba Moose,Ashton Sautner,1994,eliteprospects.com captaincy 2026-27,medium
+C,11004,Milwaukee Admirals,Kevin Gravel,1992,eliteprospects.com captaincy 2026-27,medium
+C,11004,Ontario Reign,Joe Hicketts,1996,eliteprospects.com captaincy 2026-27,medium
+C,11004,Providence Bruins,Billy Sweezey,1996,eliteprospects.com captaincy 2026-27,medium
+A,11004,Rochester Americans,Jack Rathbone,1999,eliteprospects.com captaincy 2026-27,medium
+C,11004,Rockford IceHogs,Brett Seney,1996,eliteprospects.com captaincy 2026-27,medium
+A,11004,Rockford IceHogs,Dominic Toninato,1994,eliteprospects.com captaincy 2026-27,medium
+A,11004,Rockford IceHogs,Derrick Pouliot,1994,eliteprospects.com captaincy 2026-27,medium
+A,11004,Rockford IceHogs,Landon Slaggert,2002,eliteprospects.com captaincy 2026-27,medium
+A,11004,Rockford IceHogs,Connor Mackey,1996,eliteprospects.com captaincy 2026-27,medium
+A,11004,Rockford IceHogs,Cavan Fitzgerald,1996,eliteprospects.com captaincy 2026-27,medium
+C,11004,San Diego Gulls,Ryan Carpenter,1991,eliteprospects.com captaincy 2026-27,medium
+A,11004,San Diego Gulls,Matthew Phillips,1998,eliteprospects.com captaincy 2026-27,medium
+C,11004,Springfield Thunderbirds,Chris Wagner,1991,eliteprospects.com captaincy 2026-27,medium
+A,11004,Texas Stars,Cameron Hughes,1996,eliteprospects.com captaincy 2026-27,medium
+C,11004,Toronto Marlies,Logan Shaw,1992,eliteprospects.com captaincy 2026-27,medium
+C,11004,Tucson Roadrunners,Austin Poganski,1996,eliteprospects.com captaincy 2026-27,medium
+C,11004,Utica Comets,Ryan Schmelzer,1993,eliteprospects.com captaincy 2026-27,medium
+C,11009,Admiral Vladivostok,Libor Sulak,1994,eliteprospects.com captaincy 2026-27,medium
+A,11009,Admiral Vladivostok,Ivan Muranov,1999,eliteprospects.com captaincy 2026-27,medium
+A,11009,Admiral Vladivostok,Daniel Usmanov,2002,eliteprospects.com captaincy 2026-27,medium
+A,11009,Admiral Vladivostok,Dmitri Zavgorodny,2000,eliteprospects.com captaincy 2026-27,medium
+A,11009,Admiral Vladivostok,Alexander Volkov,2003,eliteprospects.com captaincy 2026-27,medium
+C,11009,Ak Bars Kazan,Albert Yarullin,1993,eliteprospects.com captaincy 2026-27,medium
+A,11009,Ak Bars Kazan,Kirill Semyonov,1994,eliteprospects.com captaincy 2026-27,medium
+A,11009,Ak Bars Kazan,Nikita Lyamkin,1996,eliteprospects.com captaincy 2026-27,medium
+A,11009,Ak Bars Kazan,Andrei Stas,1988,eliteprospects.com captaincy 2026-27,medium
+A,11009,Ak Bars Kazan,Alexei Byvaltsev,1994,eliteprospects.com captaincy 2026-27,medium
+C,11009,Amur Khabarovsk,Vyacheslav Voynov,1990,eliteprospects.com captaincy 2026-27,medium
+A,11009,Amur Khabarovsk,Oleg Li,1991,eliteprospects.com captaincy 2026-27,medium
+A,11009,Amur Khabarovsk,Vitaly Abramov,1998,eliteprospects.com captaincy 2026-27,medium
+A,11009,Amur Khabarovsk,Alexei Vasilevsky,1993,eliteprospects.com captaincy 2026-27,medium
+A,11009,Amur Khabarovsk,Alexander Dergachyov,1996,eliteprospects.com captaincy 2026-27,medium
+C,11009,Avangard Omsk,Damir Sharipzyanov,1996,eliteprospects.com captaincy 2026-27,medium
+A,11009,Avangard Omsk,Andrew Poturalski,1994,eliteprospects.com captaincy 2026-27,medium
+A,11009,Avangard Omsk,Nail Yakupov,1993,eliteprospects.com captaincy 2026-27,medium
+A,11009,Avangard Omsk,Semyon Chistyakov,2001,eliteprospects.com captaincy 2026-27,medium
+A,11009,Avangard Omsk,Nikolai Prokhorkin,1993,eliteprospects.com captaincy 2026-27,medium
+A,11009,Avangard Omsk,Kirill Adamchuk,1994,eliteprospects.com captaincy 2026-27,medium
+C,11009,Avtomobilist Yekaterinburg,Anton Slepyshev,1994,eliteprospects.com captaincy 2026-27,medium
+A,11009,Avtomobilist Yekaterinburg,Anatoli Golyshev,1995,eliteprospects.com captaincy 2026-27,medium
+A,11009,Avtomobilist Yekaterinburg,Alexander Kadeikin,1993,eliteprospects.com captaincy 2026-27,medium
+A,11009,Avtomobilist Yekaterinburg,Jesse Blacker,1991,eliteprospects.com captaincy 2026-27,medium
+A,11009,Avtomobilist Yekaterinburg,Nikita Tryamkin,1994,eliteprospects.com captaincy 2026-27,medium
+C,11009,Barys Astana,Kirill Savitsky,1995,eliteprospects.com captaincy 2026-27,medium
+A,11009,Barys Astana,Mason Morelli,1996,eliteprospects.com captaincy 2026-27,medium
+A,11009,Barys Astana,Jake Massie,1997,eliteprospects.com captaincy 2026-27,medium
+A,11009,Barys Astana,Samat Daniyar,1999,eliteprospects.com captaincy 2026-27,medium
+C,11009,CSKA Moskva,Pavel Karnaukhov,1997,eliteprospects.com captaincy 2026-27,medium
+A,11009,CSKA Moskva,Maxim Sorkin,2000,eliteprospects.com captaincy 2026-27,medium
+A,11009,CSKA Moskva,Nikita Nesterov,1993,eliteprospects.com captaincy 2026-27,medium
+A,11009,Dinamo Minsk,Sam Anas,1993,eliteprospects.com captaincy 2026-27,medium
+A,11009,Dinamo Minsk,Sergei Kuznetsov,2002,eliteprospects.com captaincy 2026-27,medium
+A,11009,Dinamo Minsk,Xavier Ouellet,1993,eliteprospects.com captaincy 2026-27,medium
+A,11009,Dinamo Minsk,Sergei Kalinin,1991,eliteprospects.com captaincy 2026-27,medium
+C,11009,Dynamo Moskva,Igor Ozhiganov,1992,eliteprospects.com captaincy 2026-27,medium
+A,11009,Dynamo Moskva,Jordan Weal,1992,eliteprospects.com captaincy 2026-27,medium
+A,11009,Dynamo Moskva,Artyom Sergeyev,1993,eliteprospects.com captaincy 2026-27,medium
+A,11009,Dynamo Moskva,Artyom Blazhiyevsky,1994,eliteprospects.com captaincy 2026-27,medium
+C,11009,HK Sochi,Nikita Gusev,1992,eliteprospects.com captaincy 2026-27,medium
+A,11009,HK Sochi,Matvei Guskov,2001,eliteprospects.com captaincy 2026-27,medium
+A,11009,HK Sochi,Dmitri Kagarlitsky,1989,eliteprospects.com captaincy 2026-27,medium
+A,11009,HK Sochi,Timur Khafizov,1998,eliteprospects.com captaincy 2026-27,medium
+A,11009,HK Sochi,Viktor Baldayev,1995,eliteprospects.com captaincy 2026-27,medium
+C,11009,Lada Togliatti,Andrei Altybarmakyan,1998,eliteprospects.com captaincy 2026-27,medium
+A,11009,Lada Togliatti,Nikita Setdikov,1995,eliteprospects.com captaincy 2026-27,medium
+A,11009,Lada Togliatti,Riley Sawchuk,1999,eliteprospects.com captaincy 2026-27,medium
+A,11009,Lada Togliatti,Dmitri Kugryshev,1990,eliteprospects.com captaincy 2026-27,medium
+C,11009,Lokomotiv Yaroslavl,Alexander Yelesin,1996,eliteprospects.com captaincy 2026-27,medium
+A,11009,Lokomotiv Yaroslavl,Rushan Rafikov,1995,eliteprospects.com captaincy 2026-27,medium
+A,11009,Lokomotiv Yaroslavl,Alexander Radulov,1986,eliteprospects.com captaincy 2026-27,medium
+A,11009,Lokomotiv Yaroslavl,Maxim Shalunov,1993,eliteprospects.com captaincy 2026-27,medium
+C,11009,Metallurg Magnitogorsk,Yegor Yakovlev,1991,eliteprospects.com captaincy 2026-27,medium
+A,11009,Metallurg Magnitogorsk,Nathan Todd,1995,eliteprospects.com captaincy 2026-27,medium
+A,11009,Metallurg Magnitogorsk,Vladimir Tkachyov,1995,eliteprospects.com captaincy 2026-27,medium
+A,11009,Metallurg Magnitogorsk,Nikita Mikhailis,1995,eliteprospects.com captaincy 2026-27,medium
+A,11009,Metallurg Magnitogorsk,Yegor Korobkin,1998,eliteprospects.com captaincy 2026-27,medium
+C,11009,Neftekhimik Nizhnekamsk,Andrei Belozyorov,1996,eliteprospects.com captaincy 2026-27,medium
+A,11009,Neftekhimik Nizhnekamsk,Yevgeni Mityakin,1997,eliteprospects.com captaincy 2026-27,medium
+A,11009,Neftekhimik Nizhnekamsk,Nikita Khlystov,1993,eliteprospects.com captaincy 2026-27,medium
+A,11009,SKA St. Petersburg,Alexei Maklyukov,1993,eliteprospects.com captaincy 2026-27,medium
+A,11009,SKA St. Petersburg,Nikita Zaitsev,1991,eliteprospects.com captaincy 2026-27,medium
+C,11009,Salavat Yulaev Ufa,Grigori Panin,1985,eliteprospects.com captaincy 2026-27,medium
+A,11009,Salavat Yulaev Ufa,Jack Rodewald,1994,eliteprospects.com captaincy 2026-27,medium
+A,11009,Salavat Yulaev Ufa,Vadim Shipachyov,1987,eliteprospects.com captaincy 2026-27,medium
+A,11009,Salavat Yulaev Ufa,Vladislav Yefremov,1995,eliteprospects.com captaincy 2026-27,medium
+A,11009,Salavat Yulaev Ufa,Nikita Zorkin,2000,eliteprospects.com captaincy 2026-27,medium
+C,11009,Severstal Cherepovets,Adam Liska,1999,eliteprospects.com captaincy 2026-27,medium
+A,11009,Severstal Cherepovets,David Dumbadze,1995,eliteprospects.com captaincy 2026-27,medium
+A,11009,Severstal Cherepovets,Vladimir Grudinin,2003,eliteprospects.com captaincy 2026-27,medium
+C,11009,Shanghai Dragons,Dmitrij Jaskin,1993,eliteprospects.com captaincy 2026-27,medium
+A,11009,Shanghai Dragons,Mikhail Naumenkov,1993,eliteprospects.com captaincy 2026-27,medium
+A,11009,Shanghai Dragons,Sergei Boikov,1996,eliteprospects.com captaincy 2026-27,medium
+A,11009,Shanghai Dragons,Martin Frk,1993,eliteprospects.com captaincy 2026-27,medium
+C,11009,Sibir Novosibirsk,Yegor Alanov,2000,eliteprospects.com captaincy 2026-27,medium
+A,11009,Sibir Novosibirsk,Darren Dietz,1993,eliteprospects.com captaincy 2026-27,medium
+A,11009,Sibir Novosibirsk,Arkhip Nekolenko,1996,eliteprospects.com captaincy 2026-27,medium
+C,11009,Spartak Moskva,Andrei Mironov,1994,eliteprospects.com captaincy 2026-27,medium
+A,11009,Spartak Moskva,Alexander Belyayev,1999,eliteprospects.com captaincy 2026-27,medium
+A,11009,Spartak Moskva,Christian Jaros,1996,eliteprospects.com captaincy 2026-27,medium
+A,11009,Spartak Moskva,German Rubtsov,1998,eliteprospects.com captaincy 2026-27,medium
+A,11009,Spartak Moskva,Pavel Poryadin,1996,eliteprospects.com captaincy 2026-27,medium
+A,11009,Spartak Moskva,Mikhail Maltsev,1998,eliteprospects.com captaincy 2026-27,medium
+A,11009,Spartak Moskva,Dmitri Vishnevsky,1990,eliteprospects.com captaincy 2026-27,medium
+C,11009,Torpedo Nizhny Novgorod,Vladimir Tkachyov,1993,eliteprospects.com captaincy 2026-27,medium
+A,11009,Torpedo Nizhny Novgorod,Pavel Kraskovsky,1996,eliteprospects.com captaincy 2026-27,medium
+A,11009,Torpedo Nizhny Novgorod,Anton Sizov,1995,eliteprospects.com captaincy 2026-27,medium
+C,11009,Traktor Chelyabinsk,Mikhail Grigorenko,1994,eliteprospects.com captaincy 2026-27,medium
+A,11009,Traktor Chelyabinsk,Grigori Dronov,1998,eliteprospects.com captaincy 2026-27,medium
+A,11009,Traktor Chelyabinsk,Andrei Svetlakov,1996,eliteprospects.com captaincy 2026-27,medium
+C,11001,Hameenlinnan Pallokerho,Anrei Hakulinen,1990,eliteprospects.com captaincy 2026-27,medium
+A,11001,Hameenlinnan Pallokerho,Sami Paivarinta,2003,eliteprospects.com captaincy 2026-27,medium
+A,11001,Hameenlinnan Pallokerho,Miska Kukkonen,2000,eliteprospects.com captaincy 2026-27,medium
+C,11001,Helsingin IFK,Iiro Pakarinen,1991,eliteprospects.com captaincy 2026-27,medium
+A,11001,Helsingin IFK,Eetu Liukas,2002,eliteprospects.com captaincy 2026-27,medium
+A,11001,Helsingin IFK,Niko Huuhtanen,2003,eliteprospects.com captaincy 2026-27,medium
+A,11001,Helsingin IFK,Jori Lehtera,1987,eliteprospects.com captaincy 2026-27,medium
+A,11001,Helsingin IFK,Sebastian Repo,1996,eliteprospects.com captaincy 2026-27,medium
+C,11001,Helsingin Jokerit,Markus Hannikainen,1993,eliteprospects.com captaincy 2026-27,medium
+A,11001,Helsingin Jokerit,Patrick Curry,1996,eliteprospects.com captaincy 2026-27,medium
+A,11001,Helsingin Jokerit,Aleksi Elorinne,1990,eliteprospects.com captaincy 2026-27,medium
+A,11001,Helsingin Jokerit,Saku Forsblom,1997,eliteprospects.com captaincy 2026-27,medium
+C,11001,Jyvaskylan JYP,Jere Lassila,2004,eliteprospects.com captaincy 2026-27,medium
+A,11001,Jyvaskylan JYP,Trent Bourque,1998,eliteprospects.com captaincy 2026-27,medium
+A,11001,Jyvaskylan JYP,Harri Pesonen,1988,eliteprospects.com captaincy 2026-27,medium
+A,11001,Jyvaskylan JYP,Eetu Peltola,1999,eliteprospects.com captaincy 2026-27,medium
+C,11001,Kiekko-Espoo,Jere Sallinen,1990,eliteprospects.com captaincy 2026-27,medium
+A,11001,Kiekko-Espoo,Ville Lajunen,1988,eliteprospects.com captaincy 2026-27,medium
+A,11001,Kiekko-Espoo,Kristian Nakyva,1990,eliteprospects.com captaincy 2026-27,medium
+A,11001,Kiekko-Espoo,Jani Lajunen,1990,eliteprospects.com captaincy 2026-27,medium
+A,11001,Kiekko-Espoo,Matti Jarvinen,1989,eliteprospects.com captaincy 2026-27,medium
+C,11001,Kouvolan KooKoo,Miska Siikonen,1996,eliteprospects.com captaincy 2026-27,medium
+A,11001,Kouvolan KooKoo,Kim Nousiainen,2000,eliteprospects.com captaincy 2026-27,medium
+A,11001,Kouvolan KooKoo,Arttu Pelli,1996,eliteprospects.com captaincy 2026-27,medium
+A,11001,Kouvolan KooKoo,Oskari Luoto,2002,eliteprospects.com captaincy 2026-27,medium
+A,11001,Kouvolan KooKoo,Robert Rooba,1993,eliteprospects.com captaincy 2026-27,medium
+C,11001,Kuopion KalPa,Jaakko Rissanen,1989,eliteprospects.com captaincy 2026-27,medium
+A,11001,Kuopion KalPa,Teemu Hartikainen,1990,eliteprospects.com captaincy 2026-27,medium
+A,11001,Kuopion KalPa,Jesper Piitulainen,1991,eliteprospects.com captaincy 2026-27,medium
+A,11001,Kuopion KalPa,Lasse Lappalainen,1989,eliteprospects.com captaincy 2026-27,medium
+C,11001,Lahden Pelicans,Michal Jordan,1990,eliteprospects.com captaincy 2026-27,medium
+A,11001,Lahden Pelicans,Roni Karvinen,2002,eliteprospects.com captaincy 2026-27,medium
+A,11001,Lahden Pelicans,Markus Nutivaara,1994,eliteprospects.com captaincy 2026-27,medium
+A,11001,Lahden Pelicans,Christoffer Forsberg,1994,eliteprospects.com captaincy 2026-27,medium
+A,11001,Lahden Pelicans,Oskars Batna,1995,eliteprospects.com captaincy 2026-27,medium
+C,11001,Lappeenrannan SaiPa,Samuli Niinisaari,1998,eliteprospects.com captaincy 2026-27,medium
+A,11001,Lappeenrannan SaiPa,Saku Salminen,1999,eliteprospects.com captaincy 2026-27,medium
+A,11001,Lappeenrannan SaiPa,Miikka Salomaki,1993,eliteprospects.com captaincy 2026-27,medium
+C,11001,Mikkelin Jukurit,Connor Ford,1998,eliteprospects.com captaincy 2026-27,medium
+A,11001,Mikkelin Jukurit,Alex Lintuniemi,1995,eliteprospects.com captaincy 2026-27,medium
+A,11001,Mikkelin Jukurit,Thomas Olsen,1995,eliteprospects.com captaincy 2026-27,medium
+A,11001,Mikkelin Jukurit,Justin Addamo,1998,eliteprospects.com captaincy 2026-27,medium
+C,11001,Oulun Karpat,Eemil Erholtz,2000,eliteprospects.com captaincy 2026-27,medium
+A,11001,Oulun Karpat,Eetu Koivistoinen,1995,eliteprospects.com captaincy 2026-27,medium
+A,11001,Oulun Karpat,Tuomas Salmela,1995,eliteprospects.com captaincy 2026-27,medium
+C,11001,Porin Assat,Peter Tiivola,1993,eliteprospects.com captaincy 2026-27,medium
+A,11001,Porin Assat,Rami Maatta,2002,eliteprospects.com captaincy 2026-27,medium
+A,11001,Porin Assat,Petteri Nikkila,1992,eliteprospects.com captaincy 2026-27,medium
+A,11001,Porin Assat,Carl Klingberg,1991,eliteprospects.com captaincy 2026-27,medium
+A,11001,Porin Assat,Feetu Knihti,2003,eliteprospects.com captaincy 2026-27,medium
+C,11001,Rauman Lukko,Heikki Liedes,1993,eliteprospects.com captaincy 2026-27,medium
+A,11001,Rauman Lukko,Mikael Ruohomaa,1988,eliteprospects.com captaincy 2026-27,medium
+A,11001,Rauman Lukko,Aleksi Saarela,1997,eliteprospects.com captaincy 2026-27,medium
+C,11001,Tampereen Ilves,Jan-Mikael Jarvinen,1988,eliteprospects.com captaincy 2026-27,medium
+A,11001,Tampereen Ilves,Luke Henman,2000,eliteprospects.com captaincy 2026-27,medium
+A,11001,Tampereen Ilves,Erik Borg,1996,eliteprospects.com captaincy 2026-27,medium
+A,11001,Tampereen Ilves,Toni Utunen,2000,eliteprospects.com captaincy 2026-27,medium
+A,11001,Tampereen Ilves,Otto Latvala,1999,eliteprospects.com captaincy 2026-27,medium
+C,11001,Tampereen Tappara,Otto Rauhala,1995,eliteprospects.com captaincy 2026-27,medium
+A,11001,Tampereen Tappara,Aapeli Rasanen,1998,eliteprospects.com captaincy 2026-27,medium
+A,11001,Tampereen Tappara,Joni Tuulola,1996,eliteprospects.com captaincy 2026-27,medium
+A,11001,Tampereen Tappara,Julius Mattila,1997,eliteprospects.com captaincy 2026-27,medium
+C,11001,Turun Palloseura,Niklas Friman,1993,eliteprospects.com captaincy 2026-27,medium
+A,11001,Turun Palloseura,Otto Paajanen,1992,eliteprospects.com captaincy 2026-27,medium
+A,11001,Turun Palloseura,Ruben Rafkin,2002,eliteprospects.com captaincy 2026-27,medium
+C,11001,Vaasan Sport,Miika Koivisto,1990,eliteprospects.com captaincy 2026-27,medium
+A,11001,Vaasan Sport,Lari Heikkinen,2000,eliteprospects.com captaincy 2026-27,medium
+A,11001,Vaasan Sport,Kalle Ostman,1994,eliteprospects.com captaincy 2026-27,medium
+A,11001,Vaasan Sport,Johan Sundstrom,1992,eliteprospects.com captaincy 2026-27,medium
+C,11010,Adler Mannheim,Marc Michaelis,1995,eliteprospects.com captaincy 2026-27,medium
+A,11010,Adler Mannheim,Kristian Reichel,1998,eliteprospects.com captaincy 2026-27,medium
+A,11010,Adler Mannheim,Luke Esposito,1993,eliteprospects.com captaincy 2026-27,medium
+A,11010,Adler Mannheim,Tom Kuhnhackl,1992,eliteprospects.com captaincy 2026-27,medium
+C,11010,Augsburger Panther,Ryan Button,1991,eliteprospects.com captaincy 2026-27,medium
+A,11010,Augsburger Panther,D.J. Busdeker,1999,eliteprospects.com captaincy 2026-27,medium
+A,11010,Augsburger Panther,Tim Wohlgemuth,1999,eliteprospects.com captaincy 2026-27,medium
+C,11010,EHC Red Bull Munchen,Patrick Hager,1988,eliteprospects.com captaincy 2026-27,medium
+A,11010,EHC Red Bull Munchen,Ryan Murphy,1993,eliteprospects.com captaincy 2026-27,medium
+A,11010,EHC Red Bull Munchen,Maximilian Kastner,1993,eliteprospects.com captaincy 2026-27,medium
+A,11010,EHC Red Bull Munchen,Brady Ferguson,1994,eliteprospects.com captaincy 2026-27,medium
+A,11010,EHC Red Bull Munchen,Fabio Wagner,1995,eliteprospects.com captaincy 2026-27,medium
+C,11010,ERC Ingolstadt,Morgan Ellis,1992,eliteprospects.com captaincy 2026-27,medium
+A,11010,ERC Ingolstadt,Leon Huttl,2000,eliteprospects.com captaincy 2026-27,medium
+A,11010,ERC Ingolstadt,Daniel Pietta,1986,eliteprospects.com captaincy 2026-27,medium
+C,11010,Eisbaren Berlin,Kai Wissmann,1996,eliteprospects.com captaincy 2026-27,medium
+A,11010,Eisbaren Berlin,Frederik Tiffels,1995,eliteprospects.com captaincy 2026-27,medium
+A,11010,Eisbaren Berlin,Yannick Veilleux,1993,eliteprospects.com captaincy 2026-27,medium
+C,11010,Fischtown Pinguins Bremerhaven,Christian Wejse,1998,eliteprospects.com captaincy 2026-27,medium
+A,11010,Fischtown Pinguins Bremerhaven,Andy Miele,1988,eliteprospects.com captaincy 2026-27,medium
+A,11010,Fischtown Pinguins Bremerhaven,Ludwig Bystrom,1994,eliteprospects.com captaincy 2026-27,medium
+C,11010,Grizzlys Wolfsburg,Spencer Machacek,1988,eliteprospects.com captaincy 2026-27,medium
+A,11010,Grizzlys Wolfsburg,Fabio Pfohl,1995,eliteprospects.com captaincy 2026-27,medium
+A,11010,Grizzlys Wolfsburg,Julian Melchiori,1991,eliteprospects.com captaincy 2026-27,medium
+A,11010,Iserlohn Roosters,Colin Ugbekile,1999,eliteprospects.com captaincy 2026-27,medium
+A,11010,Iserlohn Roosters,Justin Scott,1995,eliteprospects.com captaincy 2026-27,medium
+A,11010,Iserlohn Roosters,Maximilian Eisenmenger,1998,eliteprospects.com captaincy 2026-27,medium
+A,11010,Iserlohn Roosters,Robin Norell,1995,eliteprospects.com captaincy 2026-27,medium
+C,11010,Kolner Haie,Moritz Muller,1986,eliteprospects.com captaincy 2026-27,medium
+A,11010,Kolner Haie,Frederik Storm,1989,eliteprospects.com captaincy 2026-27,medium
+A,11010,Kolner Haie,Brady Austin,1993,eliteprospects.com captaincy 2026-27,medium
+A,11010,Kolner Haie,Juhani Tyrvainen,1990,eliteprospects.com captaincy 2026-27,medium
+C,11010,Krefeld Pinguine,Alexander Weiss,1987,eliteprospects.com captaincy 2026-27,medium
+A,11010,Krefeld Pinguine,Davis Vandane,1992,eliteprospects.com captaincy 2026-27,medium
+A,11010,Krefeld Pinguine,Adam Payerl,1991,eliteprospects.com captaincy 2026-27,medium
+C,11010,Lowen Frankfurt,Maksim Matushkin,1990,eliteprospects.com captaincy 2026-27,medium
+A,11010,Lowen Frankfurt,Daniel Pfaffengut,1996,eliteprospects.com captaincy 2026-27,medium
+A,11010,Lowen Frankfurt,Konrad Abeltshauser,1992,eliteprospects.com captaincy 2026-27,medium
+A,11010,Nurnberg Ice Tigers,Samuel Dove-McFalls,1997,eliteprospects.com captaincy 2026-27,medium
+C,11010,Schwenninger Wild Wings,Kyle Platzer,1995,eliteprospects.com captaincy 2026-27,medium
+A,11010,Schwenninger Wild Wings,Alexander Karachun,1995,eliteprospects.com captaincy 2026-27,medium
+A,11010,Schwenninger Wild Wings,Eric Martinsson,1992,eliteprospects.com captaincy 2026-27,medium
+A,11010,Schwenninger Wild Wings,Curtis Valk,1993,eliteprospects.com captaincy 2026-27,medium
+A,11010,Schwenninger Wild Wings,Alex Trivellato,1993,eliteprospects.com captaincy 2026-27,medium
+C,11010,Straubing Tigers,Marcel Brandt,1992,eliteprospects.com captaincy 2026-27,medium
+A,11010,Straubing Tigers,Stefan Loibl,1996,eliteprospects.com captaincy 2026-27,medium
+A,11010,Straubing Tigers,Alex Green,1998,eliteprospects.com captaincy 2026-27,medium
+C,11011,BK Mlada Boleslav,Adam Janosik,1992,eliteprospects.com captaincy 2026-27,medium
+A,11011,BK Mlada Boleslav,Petr Zamorsky,1992,eliteprospects.com captaincy 2026-27,medium
+A,11011,BK Mlada Boleslav,Tomas Fort,1992,eliteprospects.com captaincy 2026-27,medium
+C,11011,Bili Tygri Liberec,Radim Simek,1992,eliteprospects.com captaincy 2026-27,medium
+A,11011,Bili Tygri Liberec,Radan Lenc,1991,eliteprospects.com captaincy 2026-27,medium
+A,11011,Bili Tygri Liberec,Michal Ivan,1999,eliteprospects.com captaincy 2026-27,medium
+C,11011,HC Dynamo Pardubice,Lukas Sedlak,1993,eliteprospects.com captaincy 2026-27,medium
+A,11011,HC Dynamo Pardubice,Roman Cervenka,1985,eliteprospects.com captaincy 2026-27,medium
+A,11011,HC Dynamo Pardubice,Peter Ceresnak,1993,eliteprospects.com captaincy 2026-27,medium
+C,11011,HC Energie Karlovy Vary,Jiri Cernoch,1996,eliteprospects.com captaincy 2026-27,medium
+A,11011,HC Energie Karlovy Vary,Ondrej Beranek,1995,eliteprospects.com captaincy 2026-27,medium
+A,11011,HC Energie Karlovy Vary,Josef Mysak,1999,eliteprospects.com captaincy 2026-27,medium
+C,11011,HC Kometa Brno,Jakub Flek,1992,eliteprospects.com captaincy 2026-27,medium
+A,11011,HC Kometa Brno,Kristian Pospisil,1996,eliteprospects.com captaincy 2026-27,medium
+A,11011,HC Kometa Brno,Libor Zabransky,2000,eliteprospects.com captaincy 2026-27,medium
+C,11011,HC Motor Ceske Budejovice,Tomas Kundratek,1989,eliteprospects.com captaincy 2026-27,medium
+A,11011,HC Motor Ceske Budejovice,Jan Stencel,1995,eliteprospects.com captaincy 2026-27,medium
+A,11011,HC Motor Ceske Budejovice,Michal Bulir,1991,eliteprospects.com captaincy 2026-27,medium
+C,11011,HC Ocelari Trinec,Martin Ruzicka,1985,eliteprospects.com captaincy 2026-27,medium
+A,11011,HC Ocelari Trinec,Andrej Nestrasil,1991,eliteprospects.com captaincy 2026-27,medium
+A,11011,HC Ocelari Trinec,Martin Marincin,1992,eliteprospects.com captaincy 2026-27,medium
+C,11011,HC Olomouc,Jiri Ondrusek,1986,eliteprospects.com captaincy 2026-27,medium
+A,11011,HC Olomouc,Jakub Orsava,1991,eliteprospects.com captaincy 2026-27,medium
+A,11011,HC Olomouc,Tomas Cerny,1997,eliteprospects.com captaincy 2026-27,medium
+C,11011,HC Skoda Plzen,Jakub Jerabek,1991,eliteprospects.com captaincy 2026-27,medium
+A,11011,HC Skoda Plzen,Christophe Lalancette,1994,eliteprospects.com captaincy 2026-27,medium
+A,11011,HC Skoda Plzen,Matyas Filip,2000,eliteprospects.com captaincy 2026-27,medium
+C,11011,HC Sparta Praha,Filip Chlapik,1997,eliteprospects.com captaincy 2026-27,medium
+A,11011,HC Sparta Praha,Michal Repik,1988,eliteprospects.com captaincy 2026-27,medium
+A,11011,HC Sparta Praha,Mark Pysyk,1992,eliteprospects.com captaincy 2026-27,medium
+C,11011,HC VERVA Litvinov,Matus Sukel,1996,eliteprospects.com captaincy 2026-27,medium
+A,11011,HC VERVA Litvinov,Ondrej Kase,1995,eliteprospects.com captaincy 2026-27,medium
+A,11011,HC VERVA Litvinov,David Kampf,1995,eliteprospects.com captaincy 2026-27,medium
+C,11011,HC Vitkovice Ridera,Jakub Zboril,1997,eliteprospects.com captaincy 2026-27,medium
+A,11011,HC Vitkovice Ridera,Marek Kalus,1993,eliteprospects.com captaincy 2026-27,medium
+A,11011,HC Vitkovice Ridera,Marek Hrivik,1991,eliteprospects.com captaincy 2026-27,medium
+C,11011,Mountfield HK Hradec Kralove,Martin Planek,1991,eliteprospects.com captaincy 2026-27,medium
+A,11011,Mountfield HK Hradec Kralove,Patrik Miskar,1996,eliteprospects.com captaincy 2026-27,medium
+A,11011,Mountfield HK Hradec Kralove,Jordann Perret,1994,eliteprospects.com captaincy 2026-27,medium
+C,11011,Rytiri Kladno,Miroslav Forman,1990,eliteprospects.com captaincy 2026-27,medium
+A,11011,Rytiri Kladno,Kelly Klima,1997,eliteprospects.com captaincy 2026-27,medium
+A,11011,Rytiri Kladno,Michal Kempny,1990,eliteprospects.com captaincy 2026-27,medium
+C,11019,HC '05 Banska Bystrica,Tomas Matousek,1992,eliteprospects.com captaincy 2026-27,medium
+A,11019,HC '05 Banska Bystrica,Tomas Zigo,1992,eliteprospects.com captaincy 2026-27,medium
+A,11019,HC '05 Banska Bystrica,Michal Kabac,1995,eliteprospects.com captaincy 2026-27,medium
+C,11019,HC Kosice,Tomas Mikus,1993,eliteprospects.com captaincy 2026-27,medium
+A,11019,HC Kosice,Mislav Rosandic,1995,eliteprospects.com captaincy 2026-27,medium
+A,11019,HC Kosice,Tomas Jurco,1992,eliteprospects.com captaincy 2026-27,medium
+C,11019,HC MV TRANSPORT Presov,Adam Drgon,1985,eliteprospects.com captaincy 2026-27,medium
+A,11019,HC MV TRANSPORT Presov,Darren Archibald,1990,eliteprospects.com captaincy 2026-27,medium
+A,11019,HC MV TRANSPORT Presov,Nerijus Alisauskas,1991,eliteprospects.com captaincy 2026-27,medium
+C,11019,HC SLOVAN Bratislava,Tomas Marcinko,1988,eliteprospects.com captaincy 2026-27,medium
+A,11019,HC SLOVAN Bratislava,Liam Pecararo,1996,eliteprospects.com captaincy 2026-27,medium
+A,11019,HC SLOVAN Bratislava,Samuel Takac,1991,eliteprospects.com captaincy 2026-27,medium
+A,11019,HC SLOVAN Bratislava,Patrik Bacik,1995,eliteprospects.com captaincy 2026-27,medium
+C,11019,HK DUKLA Trencin,Juraj Mikus,1988,eliteprospects.com captaincy 2026-27,medium
+A,11019,HK DUKLA Trencin,Andrej Kudrna,1991,eliteprospects.com captaincy 2026-27,medium
+A,11019,HK DUKLA Trencin,Jakub Ferenc,1989,eliteprospects.com captaincy 2026-27,medium
+C,11019,HK GROTTO Spisska Nova Ves,David Romanak,1999,eliteprospects.com captaincy 2026-27,medium
+A,11019,HK GROTTO Spisska Nova Ves,Danick Martel,1994,eliteprospects.com captaincy 2026-27,medium
+A,11019,HK GROTTO Spisska Nova Ves,Adam Ziak,1999,eliteprospects.com captaincy 2026-27,medium
+C,11019,HK Nitra,Branislav Mezei,1980,eliteprospects.com captaincy 2026-27,medium
+A,11019,HK Nitra,Tomas Hrnka,1991,eliteprospects.com captaincy 2026-27,medium
+A,11019,HK Nitra,Marko Stacha,2002,eliteprospects.com captaincy 2026-27,medium
+C,11019,HK Poprad,Adam Cracknell,1985,eliteprospects.com captaincy 2026-27,medium
+A,11019,HK Poprad,Andrew Calof,1991,eliteprospects.com captaincy 2026-27,medium
+A,11019,HK Poprad,Martin Bodak,1998,eliteprospects.com captaincy 2026-27,medium
+A,11019,HK Poprad,Bohumil Jank,1992,eliteprospects.com captaincy 2026-27,medium
+C,11019,HKM Zvolen,Marek Daloga,1989,eliteprospects.com captaincy 2026-27,medium
+A,11019,HKM Zvolen,Peter Zuzin,1990,eliteprospects.com captaincy 2026-27,medium
+A,11019,HKM Zvolen,Juraj Valach,1989,eliteprospects.com captaincy 2026-27,medium
+C,11019,MHk 32 Liptovsky Mikulas,Jakub Sukel,1996,eliteprospects.com captaincy 2026-27,medium
+A,11019,MHk 32 Liptovsky Mikulas,Michal Chovan,1987,eliteprospects.com captaincy 2026-27,medium
+A,11019,MHk 32 Liptovsky Mikulas,Aidan De La Gorgendiere,2002,eliteprospects.com captaincy 2026-27,medium
+A,11019,MHk 32 Liptovsky Mikulas,Michal Uhrik,1993,eliteprospects.com captaincy 2026-27,medium
+C,11019,VLCI Zilina,Rastislav Dej,1988,eliteprospects.com captaincy 2026-27,medium
+A,11019,VLCI Zilina,Brant Harris,1989,eliteprospects.com captaincy 2026-27,medium
+A,11019,VLCI Zilina,Patrik Koys,1995,eliteprospects.com captaincy 2026-27,medium
+C,11015,EC Klagenfurter AC,Thomas Hundertpfund,1989,eliteprospects.com captaincy 2026-27,medium
+A,11015,EC Klagenfurter AC,Clemens Unterweger,1992,eliteprospects.com captaincy 2026-27,medium
+A,11015,EC Klagenfurter AC,Jesper Jensen Aabo,1991,eliteprospects.com captaincy 2026-27,medium
+C,11015,EC iDM Warmepumpen VSV,Alexander Rauchenwald,1993,eliteprospects.com captaincy 2026-27,medium
+A,11015,EC iDM Warmepumpen VSV,Kevin Hancock,1998,eliteprospects.com captaincy 2026-27,medium
+A,11015,EC iDM Warmepumpen VSV,John Hughes,1988,eliteprospects.com captaincy 2026-27,medium
+A,11015,EC iDM Warmepumpen VSV,Ryan Sproul,1993,eliteprospects.com captaincy 2026-27,medium
+A,11015,EC iDM Warmepumpen VSV,Felix Maxa,1997,eliteprospects.com captaincy 2026-27,medium
+A,11015,EC iDM Warmepumpen VSV,Steven Strong,1993,eliteprospects.com captaincy 2026-27,medium
+C,11015,Ferencvarosi Torna Club,Rasmus Bengtsson,1993,eliteprospects.com captaincy 2026-27,medium
+A,11015,Ferencvarosi Torna Club,Aku Kestila,1994,eliteprospects.com captaincy 2026-27,medium
+A,11015,Ferencvarosi Torna Club,Milan Horvath,2001,eliteprospects.com captaincy 2026-27,medium
+C,11015,HC TIWAG Innsbruck,Marcel Witting,1995,eliteprospects.com captaincy 2026-27,medium
+A,11015,HC TIWAG Innsbruck,Joel Messner,1994,eliteprospects.com captaincy 2026-27,medium
+A,11015,HC TIWAG Innsbruck,Philipp Lindner,1995,eliteprospects.com captaincy 2026-27,medium
+C,11015,HCB Sudtirol Alperia,Luca Frigo,1993,eliteprospects.com captaincy 2026-27,medium
+A,11015,HCB Sudtirol Alperia,Cole Schneider,1990,eliteprospects.com captaincy 2026-27,medium
+A,11015,HCB Sudtirol Alperia,Dustin Gazley,1988,eliteprospects.com captaincy 2026-27,medium
+C,11015,HK SZ Olimpija Ljubljana,Jan Urbas,1989,eliteprospects.com captaincy 2026-27,medium
+A,11015,HK SZ Olimpija Ljubljana,T.J. Brennan,1989,eliteprospects.com captaincy 2026-27,medium
+A,11015,HK SZ Olimpija Ljubljana,Ziga Jeglic,1988,eliteprospects.com captaincy 2026-27,medium
+A,11015,HK SZ Olimpija Ljubljana,Zach Boychuk,1989,eliteprospects.com captaincy 2026-27,medium
+A,11015,HK SZ Olimpija Ljubljana,Blaz Gregorc,1990,eliteprospects.com captaincy 2026-27,medium
+C,11015,Milano Hockey Club,Scott Valentine,1991,eliteprospects.com captaincy 2026-27,medium
+A,11015,Milano Hockey Club,Alex Grant,1989,eliteprospects.com captaincy 2026-27,medium
+A,11015,Milano Hockey Club,Greg McKegg,1992,eliteprospects.com captaincy 2026-27,medium
+C,11015,Moser Medical Graz99ers,Marcus Vela,1997,eliteprospects.com captaincy 2026-27,medium
+A,11015,Moser Medical Graz99ers,Josh Currie,1992,eliteprospects.com captaincy 2026-27,medium
+A,11015,Moser Medical Graz99ers,Michael Schiechl,1989,eliteprospects.com captaincy 2026-27,medium
+A,11015,Moser Medical Graz99ers,Manuel Ganahl,1990,eliteprospects.com captaincy 2026-27,medium
+A,11015,Moser Medical Graz99ers,Paul Stapelfeldt,1998,eliteprospects.com captaincy 2026-27,medium
+C,11015,Pioneers Vorarlberg,Guus van Nes,1997,eliteprospects.com captaincy 2026-27,medium
+A,11015,Pioneers Vorarlberg,Brycen Martin,1996,eliteprospects.com captaincy 2026-27,medium
+A,11015,Pioneers Vorarlberg,Roni Allen,1998,eliteprospects.com captaincy 2026-27,medium
+C,11015,Steinbach Black Wings Linz,Brian Lebler,1988,eliteprospects.com captaincy 2026-27,medium
+A,11015,Steinbach Black Wings Linz,Graham Knott,1997,eliteprospects.com captaincy 2026-27,medium
+A,11015,Steinbach Black Wings Linz,Greg Moro,1995,eliteprospects.com captaincy 2026-27,medium
+A,11015,Steinbach Black Wings Linz,Gerd Kragl,1997,eliteprospects.com captaincy 2026-27,medium
+C,11065,Belfast Giants,David Goodwin,1992,eliteprospects.com captaincy 2026-27,medium
+A,11065,Belfast Giants,Scott Conway,1995,eliteprospects.com captaincy 2026-27,medium
+A,11065,Belfast Giants,Jake Gaudet,1996,eliteprospects.com captaincy 2026-27,medium
+A,11065,Belfast Giants,Jordan Kawaguchi,1997,eliteprospects.com captaincy 2026-27,medium
+A,11065,Belfast Giants,Ciaran Long,1991,eliteprospects.com captaincy 2026-27,medium
+C,11065,Cardiff Devils,Joey Martin,1988,eliteprospects.com captaincy 2026-27,medium
+A,11065,Cardiff Devils,Jimmy Oligny,1993,eliteprospects.com captaincy 2026-27,medium
+A,11065,Cardiff Devils,Mark Richardson,1986,eliteprospects.com captaincy 2026-27,medium
+A,11065,Coventry Blaze,Matthew Gleason,2001,eliteprospects.com captaincy 2026-27,medium
+A,11065,Coventry Blaze,Brett Perlini,1990,eliteprospects.com captaincy 2026-27,medium
+A,11065,Coventry Blaze,Tanner Kaspick,1998,eliteprospects.com captaincy 2026-27,medium
+A,11065,Coventry Blaze,David Clements,1994,eliteprospects.com captaincy 2026-27,medium
+C,11065,Dundee Stars,Travis Ewanyk,1993,eliteprospects.com captaincy 2026-27,medium
+A,11065,Dundee Stars,Kris Inglis,1998,eliteprospects.com captaincy 2026-27,medium
+C,11065,Glasgow Clan,Deven Sideroff,1997,eliteprospects.com captaincy 2026-27,medium
+A,11065,Glasgow Clan,Tristin Langan,1998,eliteprospects.com captaincy 2026-27,medium
+A,11065,Glasgow Clan,Steven Seigo,1990,eliteprospects.com captaincy 2026-27,medium
+A,11065,Glasgow Clan,Matt Spencer,1997,eliteprospects.com captaincy 2026-27,medium
+C,11065,Guildford Flames,Matt Alvaro,1996,eliteprospects.com captaincy 2026-27,medium
+A,11065,Guildford Flames,Jack Jacome,1998,eliteprospects.com captaincy 2026-27,medium
+A,11065,Guildford Flames,Tyler Busch,1996,eliteprospects.com captaincy 2026-27,medium
+C,11065,Manchester Storm,Chase Harrison,1996,eliteprospects.com captaincy 2026-27,medium
+A,11065,Manchester Storm,Drydn Dow,1992,eliteprospects.com captaincy 2026-27,medium
+A,11065,Manchester Storm,Loren Ulett,1994,eliteprospects.com captaincy 2026-27,medium
+A,11065,Manchester Storm,Joseph Nardi,1997,eliteprospects.com captaincy 2026-27,medium
+C,11065,Nottingham Panthers,Matt Alfaro,1996,eliteprospects.com captaincy 2026-27,medium
+A,11065,Nottingham Panthers,Tim Doherty,1995,eliteprospects.com captaincy 2026-27,medium
+A,11065,Nottingham Panthers,Oliver Betteridge,1996,eliteprospects.com captaincy 2026-27,medium
+C,11065,Sheffield Steelers,Robert Dowd,1988,eliteprospects.com captaincy 2026-27,medium
+A,11065,Sheffield Steelers,Mitchell Balmas,1998,eliteprospects.com captaincy 2026-27,medium
+C,11007,Barrie Colts,Evan Passmore,2006,eliteprospects.com captaincy 2026-27,medium
+A,11007,Barrie Colts,Eamon Edgar,2009,eliteprospects.com captaincy 2026-27,medium
+A,11007,Barrie Colts,Carter Lowe,2006,eliteprospects.com captaincy 2026-27,medium
+A,11007,Barrie Colts,William Schneid,2007,eliteprospects.com captaincy 2026-27,medium
+A,11007,Barrie Colts,Dylan Tsherna,2007,eliteprospects.com captaincy 2026-27,medium
+C,11007,Brampton Steelheads,Troy Patton,2008,eliteprospects.com captaincy 2026-27,medium
+A,11007,Brampton Steelheads,Kieran Witkowski,2007,eliteprospects.com captaincy 2026-27,medium
+A,11007,Brampton Steelheads,Carter Hicks,2008,eliteprospects.com captaincy 2026-27,medium
+A,11007,Brampton Steelheads,Macgregor Richmond,2006,eliteprospects.com captaincy 2026-27,medium
+A,11007,Brantford Bulldogs,Kaden McGregor,2009,eliteprospects.com captaincy 2026-27,medium
+A,11007,Brantford Bulldogs,Jet Kwajah,2008,eliteprospects.com captaincy 2026-27,medium
+A,11007,Brantford Bulldogs,Jack Good,2006,eliteprospects.com captaincy 2026-27,medium
+A,11007,Brantford Bulldogs,Camron Hankai,2007,eliteprospects.com captaincy 2026-27,medium
+C,11007,Erie Otters,Tristen Trevino,2006,eliteprospects.com captaincy 2026-27,medium
+C,11007,Flint Firebirds,Jimmy Lombardi,2007,eliteprospects.com captaincy 2026-27,medium
+A,11007,Flint Firebirds,Darian Anderson,2006,eliteprospects.com captaincy 2026-27,medium
+A,11007,Flint Firebirds,Rylan Fellinger,2007,eliteprospects.com captaincy 2026-27,medium
+A,11007,Flint Firebirds,Dryden Allen,2007,eliteprospects.com captaincy 2026-27,medium
+C,11007,Guelph Storm,Rowan Topp,2006,eliteprospects.com captaincy 2026-27,medium
+A,11007,Guelph Storm,Ryan Roobroeck,2007,eliteprospects.com captaincy 2026-27,medium
+A,11007,Guelph Storm,Owen Griffin,2007,eliteprospects.com captaincy 2026-27,medium
+A,11007,Guelph Storm,Ethan Czata,2007,eliteprospects.com captaincy 2026-27,medium
+A,11007,Guelph Storm,Grant Spada,2007,eliteprospects.com captaincy 2026-27,medium
+C,11007,Kingston Frontenacs,Vann Williamson,2006,eliteprospects.com captaincy 2026-27,medium
+A,11007,Kingston Frontenacs,Tomas Pobezal,2006,eliteprospects.com captaincy 2026-27,medium
+A,11007,Kingston Frontenacs,Andre Mondoux,2007,eliteprospects.com captaincy 2026-27,medium
+C,11007,Kitchener Rangers,Andrew MacNiel,2007,eliteprospects.com captaincy 2026-27,medium
+A,11007,Kitchener Rangers,Cameron Arquette,2007,eliteprospects.com captaincy 2026-27,medium
+A,11007,Kitchener Rangers,Tanner Lam,2007,eliteprospects.com captaincy 2026-27,medium
+A,11007,Kitchener Rangers,Alexander Bilecki,2008,eliteprospects.com captaincy 2026-27,medium
+A,11007,Kitchener Rangers,Luca Romano,2007,eliteprospects.com captaincy 2026-27,medium
+C,11007,London Knights,Ryan Brown,2007,eliteprospects.com captaincy 2026-27,medium
+A,11007,London Knights,Cohen Bidgood,2007,eliteprospects.com captaincy 2026-27,medium
+A,11007,London Knights,Evan Van Gorp,2006,eliteprospects.com captaincy 2026-27,medium
+C,11007,North Bay Battalion,Nolan Laird,2006,eliteprospects.com captaincy 2026-27,medium
+A,11007,North Bay Battalion,Parker Vaughan,2008,eliteprospects.com captaincy 2026-27,medium
+A,11007,North Bay Battalion,Aaron Enright,2007,eliteprospects.com captaincy 2026-27,medium
+A,11007,North Bay Battalion,Rene Van Bommel,2006,eliteprospects.com captaincy 2026-27,medium
+C,11007,Oshawa Generals,Harrison Franssen,2006,eliteprospects.com captaincy 2026-27,medium
+A,11007,Oshawa Generals,Brooks Rogowski,2008,eliteprospects.com captaincy 2026-27,medium
+A,11007,Oshawa Generals,Brady Murnane,2008,eliteprospects.com captaincy 2026-27,medium
+C,11007,Owen Sound Attack,Pierce Mbuyi,2008,eliteprospects.com captaincy 2026-27,medium
+C,11007,Peterborough Petes,Carson Cameron,2007,eliteprospects.com captaincy 2026-27,medium
+C,11007,Saginaw Spirit,Dima Zhilkin,2008,eliteprospects.com captaincy 2026-27,medium
+A,11007,Saginaw Spirit,Jacob Cloutier,2007,eliteprospects.com captaincy 2026-27,medium
+A,11007,Saginaw Spirit,Levi Harper,2008,eliteprospects.com captaincy 2026-27,medium
+A,11007,Saginaw Spirit,Brody Pepoy,2008,eliteprospects.com captaincy 2026-27,medium
+A,11007,Saginaw Spirit,Joshua Glavin,2006,eliteprospects.com captaincy 2026-27,medium
+C,11007,Sarnia Sting,Alessandro Di Iorio,2008,eliteprospects.com captaincy 2026-27,medium
+A,11007,Sarnia Sting,Jack Van Volsen,2006,eliteprospects.com captaincy 2026-27,medium
+A,11007,Sarnia Sting,Cameron Aucoin,2007,eliteprospects.com captaincy 2026-27,medium
+A,11007,Sarnia Sting,Cole Emerton,2008,eliteprospects.com captaincy 2026-27,medium
+A,11007,Sarnia Sting,Parker Holmes,2007,eliteprospects.com captaincy 2026-27,medium
+C,11007,Soo Greyhounds,Travis Hayes,2007,eliteprospects.com captaincy 2026-27,medium
+A,11007,Soo Greyhounds,Quinn McKenzie,2007,eliteprospects.com captaincy 2026-27,medium
+A,11007,Soo Greyhounds,Callum Croskery,2008,eliteprospects.com captaincy 2026-27,medium
+A,11007,Soo Greyhounds,Spencer Evans,2006,eliteprospects.com captaincy 2026-27,medium
+A,11007,Soo Greyhounds,Jordan Charron,2007,eliteprospects.com captaincy 2026-27,medium
+C,11007,Sudbury Wolves,Blake Clayton,2007,eliteprospects.com captaincy 2026-27,medium
+A,11007,Sudbury Wolves,Jean-Cristoph Lemieux,2008,eliteprospects.com captaincy 2026-27,medium
+A,11007,Sudbury Wolves,Rowan Henderson,2007,eliteprospects.com captaincy 2026-27,medium
+A,11007,Sudbury Wolves,Jan Chovan,2007,eliteprospects.com captaincy 2026-27,medium
+C,11007,Windsor Spitfires,Ethan Garden,2008,eliteprospects.com captaincy 2026-27,medium
+A,11007,Windsor Spitfires,Anthony Cristoforo,2006,eliteprospects.com captaincy 2026-27,medium
+A,11007,Windsor Spitfires,Johnny McLaughlin,2009,eliteprospects.com captaincy 2026-27,medium
+A,11007,Windsor Spitfires,Andrew Robinson,2008,eliteprospects.com captaincy 2026-27,medium
+A,11007,Windsor Spitfires,Conor Walton,2006,eliteprospects.com captaincy 2026-27,medium
+C,11006,Brandon Wheat Kings,Jaxon Jacobson,2008,eliteprospects.com captaincy 2026-27,medium
+A,11006,Brandon Wheat Kings,Joby Baumuller,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Brandon Wheat Kings,Brady Turko,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Brandon Wheat Kings,Nigel Boehm,2008,eliteprospects.com captaincy 2026-27,medium
+C,11006,Calgary Hitmen,Carter Sanderson,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Calgary Hitmen,Hunter Aura,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Calgary Hitmen,Wyatt Pisarczyk,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Calgary Hitmen,Brennan Brown,2007,eliteprospects.com captaincy 2026-27,medium
+C,11006,Everett Silvertips,Jaxsin Vaughan,2006,eliteprospects.com captaincy 2026-27,medium
+A,11006,Everett Silvertips,Brek Liske,2008,eliteprospects.com captaincy 2026-27,medium
+A,11006,Everett Silvertips,Lukas Kaplan,2007,eliteprospects.com captaincy 2026-27,medium
+C,11006,Kamloops Blazers,Ty Bonkowski,2008,eliteprospects.com captaincy 2026-27,medium
+C,11006,Kelowna Rockets,Rowan Guest,2006,eliteprospects.com captaincy 2026-27,medium
+A,11006,Kelowna Rockets,Tomas Poletin,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Kelowna Rockets,Dawson Gerwing,2006,eliteprospects.com captaincy 2026-27,medium
+A,11006,Kelowna Rockets,Nate Corbet,2006,eliteprospects.com captaincy 2026-27,medium
+C,11006,Lethbridge Hurricanes,Owen Berge,2006,eliteprospects.com captaincy 2026-27,medium
+A,11006,Lethbridge Hurricanes,Dayne Beuker,2008,eliteprospects.com captaincy 2026-27,medium
+A,11006,Lethbridge Hurricanes,Logan Stuart,2008,eliteprospects.com captaincy 2026-27,medium
+A,11006,Lethbridge Hurricanes,Kyle Heger,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Lethbridge Hurricanes,Carsen Adair,2007,eliteprospects.com captaincy 2026-27,medium
+C,11006,Moose Jaw Warriors,Brady Ness,2006,eliteprospects.com captaincy 2026-27,medium
+A,11006,Moose Jaw Warriors,Luke Moroz,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Moose Jaw Warriors,Casey Brown,2006,eliteprospects.com captaincy 2026-27,medium
+A,11006,Moose Jaw Warriors,Colt Carter,2009,eliteprospects.com captaincy 2026-27,medium
+A,11006,Moose Jaw Warriors,Connor Schmidt,2007,eliteprospects.com captaincy 2026-27,medium
+C,11006,Penticton Vees (WHL),Callum Stone,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Penticton Vees (WHL),Gavin Katz,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Penticton Vees (WHL),Sean Burick,2008,eliteprospects.com captaincy 2026-27,medium
+A,11006,Penticton Vees (WHL),AJ Reyelts,2006,eliteprospects.com captaincy 2026-27,medium
+C,11006,Portland Winterhawks,Nathan Brown,2006,eliteprospects.com captaincy 2026-27,medium
+A,11006,Portland Winterhawks,Jordan Duguay,2008,eliteprospects.com captaincy 2026-27,medium
+A,11006,Portland Winterhawks,Luke Wilfley,2008,eliteprospects.com captaincy 2026-27,medium
+A,11006,Portland Winterhawks,Kyle McDonough,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Portland Winterhawks,Avery Laliberte,2006,eliteprospects.com captaincy 2026-27,medium
+C,11006,Prince Albert Raiders,Jonah Sivertson,2008,eliteprospects.com captaincy 2026-27,medium
+A,11006,Prince Albert Raiders,Ben Harvey,2009,eliteprospects.com captaincy 2026-27,medium
+A,11006,Prince Albert Raiders,Brandon Gorzynski,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Prince Albert Raiders,Riley Boychuk,2008,eliteprospects.com captaincy 2026-27,medium
+A,11006,Prince Albert Raiders,Bennett Kelly,2008,eliteprospects.com captaincy 2026-27,medium
+C,11006,Prince George Cougars,Corbin Vaughan,2006,eliteprospects.com captaincy 2026-27,medium
+A,11006,Prince George Cougars,Lee Shurgot,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Prince George Cougars,Arseni Anisimov,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Prince George Cougars,Aiden Foster,2007,eliteprospects.com captaincy 2026-27,medium
+C,11006,Red Deer Rebels,Beckett Hamilton,2008,eliteprospects.com captaincy 2026-27,medium
+C,11006,Regina Pats,Reese Hamilton,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Regina Pats,Maddox Schultz,2010,eliteprospects.com captaincy 2026-27,medium
+A,11006,Regina Pats,Zach Moore,2006,eliteprospects.com captaincy 2026-27,medium
+A,11006,Regina Pats,Dayton Deschamps,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Regina Pats,Kolten Bridgeman,2006,eliteprospects.com captaincy 2026-27,medium
+C,11006,Saskatoon Blades,Brayden Klimpke,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Saskatoon Blades,Kazden Mathies,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Saskatoon Blades,Hunter Laing,2006,eliteprospects.com captaincy 2026-27,medium
+A,11006,Saskatoon Blades,Cooper Williams,2008,eliteprospects.com captaincy 2026-27,medium
+C,11006,Seattle Thunderbirds,Simon Lovsin,2006,eliteprospects.com captaincy 2026-27,medium
+C,11006,Spokane Chiefs,Chase Harrington,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Spokane Chiefs,Owen Martin,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Spokane Chiefs,Rhett Sather,2008,eliteprospects.com captaincy 2026-27,medium
+A,11006,Spokane Chiefs,Gavin Burcar,2009,eliteprospects.com captaincy 2026-27,medium
+A,11006,Spokane Chiefs,Marek Howell,2006,eliteprospects.com captaincy 2026-27,medium
+A,11006,Swift Current Broncos,Carter Moen,2009,eliteprospects.com captaincy 2026-27,medium
+A,11006,Swift Current Broncos,Hyde Davidson,2006,eliteprospects.com captaincy 2026-27,medium
+C,11006,Tri-City Americans,Jaxen Adam,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Tri-City Americans,Cruz Pavao,2008,eliteprospects.com captaincy 2026-27,medium
+A,11006,Tri-City Americans,Jakub Vanecek,2008,eliteprospects.com captaincy 2026-27,medium
+A,11006,Tri-City Americans,Grady Martin,2006,eliteprospects.com captaincy 2026-27,medium
+C,11006,Vancouver Giants,Derek Thurston,2006,eliteprospects.com captaincy 2026-27,medium
+A,11006,Vancouver Giants,Mathis Preston,2008,eliteprospects.com captaincy 2026-27,medium
+A,11006,Vancouver Giants,Blake Chorney,2009,eliteprospects.com captaincy 2026-27,medium
+A,11006,Vancouver Giants,Jakob Oreskovic,2007,eliteprospects.com captaincy 2026-27,medium
+C,11006,Victoria Royals,Miles Cooper,2006,eliteprospects.com captaincy 2026-27,medium
+A,11006,Victoria Royals,Savin Virk,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Victoria Royals,Cameron Schmidt,2007,eliteprospects.com captaincy 2026-27,medium
+A,11006,Victoria Royals,Ludovic Perreault,2009,eliteprospects.com captaincy 2026-27,medium
+A,11006,Victoria Royals,Hayden Moore,2006,eliteprospects.com captaincy 2026-27,medium
+A,11006,Victoria Royals,Nolan Stewart,2008,eliteprospects.com captaincy 2026-27,medium
+A,11006,Wenatchee Wild (WHL),Alexandre Andre,2008,eliteprospects.com captaincy 2026-27,medium
+C,11008,Blainville-Boisbriand Armada,Matt Gosselin,2006,eliteprospects.com captaincy 2026-27,medium
+C,11008,Cape Breton Eagles,Will Murphy,2007,eliteprospects.com captaincy 2026-27,medium
+A,11008,Cape Breton Eagles,Liam Lefebvre,2007,eliteprospects.com captaincy 2026-27,medium
+A,11008,Cape Breton Eagles,Eliot L'Italien,2006,eliteprospects.com captaincy 2026-27,medium
+A,11008,Cape Breton Eagles,Noah Jettelson,2006,eliteprospects.com captaincy 2026-27,medium
+A,11008,Cape Breton Eagles,Romain L'Italien,2008,eliteprospects.com captaincy 2026-27,medium
+A,11008,Cape Breton Eagles,Reece Peitzsche,2006,eliteprospects.com captaincy 2026-27,medium
+A,11008,Cape Breton Eagles,Alonso Gosselin,2007,eliteprospects.com captaincy 2026-27,medium
+C,11008,Charlottetown Islanders,Owen Conrad,2007,eliteprospects.com captaincy 2026-27,medium
+A,11008,Charlottetown Islanders,Matthew Butler,2006,eliteprospects.com captaincy 2026-27,medium
+A,11008,Charlottetown Islanders,Anthony Flanagan,2007,eliteprospects.com captaincy 2026-27,medium
+A,11008,Charlottetown Islanders,Antoine Provencher,2009,eliteprospects.com captaincy 2026-27,medium
+C,11008,Chicoutimi Sagueneens,Christophe Berthelot,2006,eliteprospects.com captaincy 2026-27,medium
+A,11008,Chicoutimi Sagueneens,Alexis Toussaint,2007,eliteprospects.com captaincy 2026-27,medium
+A,11008,Chicoutimi Sagueneens,Emile Ricard,2007,eliteprospects.com captaincy 2026-27,medium
+A,11008,Chicoutimi Sagueneens,Brayden Kaldenbach,2006,eliteprospects.com captaincy 2026-27,medium
+C,11008,Drummondville Voltigeurs,Renaud Poulin,2006,eliteprospects.com captaincy 2026-27,medium
+A,11008,Drummondville Voltigeurs,Louis-Felix Bourque,2008,eliteprospects.com captaincy 2026-27,medium
+A,11008,Drummondville Voltigeurs,Filip Kovalcik,2008,eliteprospects.com captaincy 2026-27,medium
+A,11008,Drummondville Voltigeurs,Maxime-Olivier Drolet,2006,eliteprospects.com captaincy 2026-27,medium
+C,11008,Gatineau Olympiques,Justin Blais,2007,eliteprospects.com captaincy 2026-27,medium
+A,11008,Gatineau Olympiques,Michel Myloserdnyy,2008,eliteprospects.com captaincy 2026-27,medium
+A,11008,Gatineau Olympiques,Simon-Xavier Cyr,2008,eliteprospects.com captaincy 2026-27,medium
+A,11008,Gatineau Olympiques,Maxim Dube,2008,eliteprospects.com captaincy 2026-27,medium
+A,11008,Gatineau Olympiques,Drew McLennan,2007,eliteprospects.com captaincy 2026-27,medium
+C,11008,Halifax Mooseheads,Owen Phillips,2006,eliteprospects.com captaincy 2026-27,medium
+A,11008,Halifax Mooseheads,Quinn Kennedy,2006,eliteprospects.com captaincy 2026-27,medium
+A,11008,Halifax Mooseheads,Shawn Carrier,2007,eliteprospects.com captaincy 2026-27,medium
+A,11008,Halifax Mooseheads,Daniel Walters,2008,eliteprospects.com captaincy 2026-27,medium
+C,11008,Newfoundland Regiment,Will Reynolds,2007,eliteprospects.com captaincy 2026-27,medium
+A,11008,Newfoundland Regiment,Tyson Goguen,2007,eliteprospects.com captaincy 2026-27,medium
+A,11008,Newfoundland Regiment,Louis-Francois Belanger,2007,eliteprospects.com captaincy 2026-27,medium
+A,11008,Newfoundland Regiment,Ryan Dwyer,2007,eliteprospects.com captaincy 2026-27,medium
+A,11008,Newfoundland Regiment,Alexis Mathieu,2007,eliteprospects.com captaincy 2026-27,medium
+C,11008,Quebec Remparts,Etienne Desjardins,2006,eliteprospects.com captaincy 2026-27,medium
+C,11008,Rimouski Oceanic,Mathys Dube,2006,eliteprospects.com captaincy 2026-27,medium
+C,11008,Saint John Sea Dogs,Olivier Groulx,2007,eliteprospects.com captaincy 2026-27,medium
+C,11008,Shawinigan Cataractes,Chad Lygitsakos,2008,eliteprospects.com captaincy 2026-27,medium
+A,11008,Shawinigan Cataractes,Olivier Charron,2009,eliteprospects.com captaincy 2026-27,medium
+A,11008,Shawinigan Cataractes,Frederic Bergeron,2009,eliteprospects.com captaincy 2026-27,medium
+A,11008,Shawinigan Cataractes,Kody Dupuis,2006,eliteprospects.com captaincy 2026-27,medium
+A,11008,Sherbrooke Phoenix,Louis-Alex Tremblay,2007,eliteprospects.com captaincy 2026-27,medium
+A,11008,Sherbrooke Phoenix,Jayden Plouffe,2008,eliteprospects.com captaincy 2026-27,medium
+A,11008,Sherbrooke Phoenix,Florent Houle,2007,eliteprospects.com captaincy 2026-27,medium
+A,11008,Sherbrooke Phoenix,Chad Bellemare,2006,eliteprospects.com captaincy 2026-27,medium
+A,11008,Sherbrooke Phoenix,Thomas Rousseau,2008,eliteprospects.com captaincy 2026-27,medium
+A,11008,Sherbrooke Phoenix,Sydney Gagnon,2006,eliteprospects.com captaincy 2026-27,medium
+C,11008,Val-d'Or Foreurs,Nathan Brisson,2006,eliteprospects.com captaincy 2026-27,medium
+A,11008,Val-d'Or Foreurs,Philippe Veilleux,2007,eliteprospects.com captaincy 2026-27,medium
+A,11008,Val-d'Or Foreurs,Benjamin Cossette-Ayotte,2008,eliteprospects.com captaincy 2026-27,medium
+C,11008,Victoriaville Tigres,Yegor Shilov,2008,eliteprospects.com captaincy 2026-27,medium
+A,11008,Victoriaville Tigres,Thomas Desruisseaux,2006,eliteprospects.com captaincy 2026-27,medium
+A,11008,Victoriaville Tigres,Matheo Lepage,2006,eliteprospects.com captaincy 2026-27,medium
+A,11008,Victoriaville Tigres,Enzo Lottin,2008,eliteprospects.com captaincy 2026-27,medium
+A,11008,Victoriaville Tigres,Nathan Nadeau,2006,eliteprospects.com captaincy 2026-27,medium
+C,11119,Cedar Rapids RoughRiders,Jackson Fox,2007,eliteprospects.com captaincy 2026-27,medium
+A,11119,Cedar Rapids RoughRiders,Henry Lechner,2006,eliteprospects.com captaincy 2026-27,medium
+A,11119,Cedar Rapids RoughRiders,Joseph Fenton,2006,eliteprospects.com captaincy 2026-27,medium
+C,11119,Chicago Steel,Jason Millett,2007,eliteprospects.com captaincy 2026-27,medium
+A,11119,Chicago Steel,Patrick Tolan,2006,eliteprospects.com captaincy 2026-27,medium
+A,11119,Chicago Steel,Cole Peters,2007,eliteprospects.com captaincy 2026-27,medium
+C,11119,Des Moines Buccaneers,Joseph Argentina,2007,eliteprospects.com captaincy 2026-27,medium
+A,11119,Des Moines Buccaneers,Riley Zupfer,2008,eliteprospects.com captaincy 2026-27,medium
+C,11119,Dubuque Fighting Saints,Melvin Ekman,2006,eliteprospects.com captaincy 2026-27,medium
+A,11119,Dubuque Fighting Saints,Kristopher Richards,2007,eliteprospects.com captaincy 2026-27,medium
+A,11119,Green Bay Gamblers,Gunnar Conboy,2009,eliteprospects.com captaincy 2026-27,medium
+A,11119,Green Bay Gamblers,Ethan Drabicki,2007,eliteprospects.com captaincy 2026-27,medium
+C,11119,Lincoln Stars,Evan Malkhassian,2007,eliteprospects.com captaincy 2026-27,medium
+A,11119,Lincoln Stars,Jackson Rudh,2006,eliteprospects.com captaincy 2026-27,medium
+A,11119,Lincoln Stars,Will Kortan,2007,eliteprospects.com captaincy 2026-27,medium
+C,11119,Madison Capitols,Max Rider,2007,eliteprospects.com captaincy 2026-27,medium
+A,11119,Madison Capitols,Nolen Geerdes,2007,eliteprospects.com captaincy 2026-27,medium
+A,11119,Madison Capitols,Harper Frey,2007,eliteprospects.com captaincy 2026-27,medium
+A,11119,Madison Capitols,Will Dosan,2006,eliteprospects.com captaincy 2026-27,medium
+A,11119,Madison Capitols,Cooper Snee,2006,eliteprospects.com captaincy 2026-27,medium
+A,11119,Madison Capitols,Dexter Brooks,2007,eliteprospects.com captaincy 2026-27,medium
+C,11119,Muskegon Lumberjacks,Rudolfs Berzkalns,2008,eliteprospects.com captaincy 2026-27,medium
+A,11119,Muskegon Lumberjacks,Teddy Lechner,2008,eliteprospects.com captaincy 2026-27,medium
+C,11119,Omaha Lancers,Charlie Vig,2007,eliteprospects.com captaincy 2026-27,medium
+A,11119,Omaha Lancers,Tanner Morgan,2006,eliteprospects.com captaincy 2026-27,medium
+A,11119,Omaha Lancers,Reese Lantz,2007,eliteprospects.com captaincy 2026-27,medium
+A,11119,Omaha Lancers,Ryder Reynolds,2007,eliteprospects.com captaincy 2026-27,medium
+A,11119,Omaha Lancers,Cameron Caron,2007,eliteprospects.com captaincy 2026-27,medium
+C,11119,Tri-City Storm,Bode Wise,2006,eliteprospects.com captaincy 2026-27,medium
+A,11119,Tri-City Storm,Joseph Hyten,2006,eliteprospects.com captaincy 2026-27,medium
+A,11119,Tri-City Storm,Evan Sofikitis,2006,eliteprospects.com captaincy 2026-27,medium
+C,11119,Waterloo Black Hawks,Salvatore Viviano,2007,eliteprospects.com captaincy 2026-27,medium
+A,11119,Waterloo Black Hawks,Dylan Nolan,2007,eliteprospects.com captaincy 2026-27,medium
+A,11119,Waterloo Black Hawks,Colin Dustin,2007,eliteprospects.com captaincy 2026-27,medium
+A,11119,Waterloo Black Hawks,Toby Carlson,2006,eliteprospects.com captaincy 2026-27,medium
+A,11119,Waterloo Black Hawks,Jimmy Rieber,2008,eliteprospects.com captaincy 2026-27,medium
+C,11119,Youngstown Phantoms,Malachi McKinnon,2007,eliteprospects.com captaincy 2026-27,medium
+A,11119,Youngstown Phantoms,Jesse Orlowsky,2007,eliteprospects.com captaincy 2026-27,medium
+A,11119,Youngstown Phantoms,Kamden Kaiser,2006,eliteprospects.com captaincy 2026-27,medium
+A,11119,Youngstown Phantoms,Brody Berard,2009,eliteprospects.com captaincy 2026-27,medium
+C,11121,Alberni Valley Bulldogs,Grady Magner,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Alberni Valley Bulldogs,Leim Smith,2007,eliteprospects.com captaincy 2026-27,medium
+A,11121,Alberni Valley Bulldogs,Trevor O'Dell,2006,eliteprospects.com captaincy 2026-27,medium
+C,11121,Blackfalds Bulldogs,Dean Toskos,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Blackfalds Bulldogs,Nicholas DiPaolo,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Blackfalds Bulldogs,Krisjanis Sarts,2007,eliteprospects.com captaincy 2026-27,medium
+C,11121,Brooks Bandits,Tommy Holtby,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Brooks Bandits,Dmitrijs Dilevka,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Brooks Bandits,Zachary Deleau,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Brooks Bandits,Jeremy Leroux,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Brooks Bandits,Rylan Hue,2007,eliteprospects.com captaincy 2026-27,medium
+A,11121,Brooks Bandits,Michael Kucherawy,2007,eliteprospects.com captaincy 2026-27,medium
+C,11121,Coquitlam Express,James Odyniec,2007,eliteprospects.com captaincy 2026-27,medium
+A,11121,Coquitlam Express,Chase Valliant,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Coquitlam Express,Justin Ivanusec,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Coquitlam Express,Sebastian Miles,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Coquitlam Express,Miles Burgin,2006,eliteprospects.com captaincy 2026-27,medium
+C,11121,Cowichan Valley Capitals,Slade Firkus,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Cowichan Valley Capitals,Carter Dekay,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Cowichan Valley Capitals,Andrew Cowgill,2006,eliteprospects.com captaincy 2026-27,medium
+C,11121,Cranbrook Bucks,Jack McMinn,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Cranbrook Bucks,Nathan Simm,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Cranbrook Bucks,Konnor Bissell,2007,eliteprospects.com captaincy 2026-27,medium
+C,11121,Langley Rivermen,Josh Frenette,2006,eliteprospects.com captaincy 2026-27,medium
+C,11121,Nanaimo Clippers,Miller Kay,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Nanaimo Clippers,Charles Beland,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Nanaimo Clippers,Drew Roelofs,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Nanaimo Clippers,Hudson Gill,2006,eliteprospects.com captaincy 2026-27,medium
+C,11121,Okotoks Oilers,Jamie Hikida,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Okotoks Oilers,Conner Radke,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Okotoks Oilers,Nolan Dupont,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Okotoks Oilers,Fraser Leonard,2006,eliteprospects.com captaincy 2026-27,medium
+C,11121,Powell River Kings,Michael Mikan,2007,eliteprospects.com captaincy 2026-27,medium
+C,11121,Prince George Spruce Kings,Mason Loewen,2006,eliteprospects.com captaincy 2026-27,medium
+C,11121,Sherwood Park Crusaders,Finn Kallay,2007,eliteprospects.com captaincy 2026-27,medium
+C,11121,Spruce Grove Saints,Alexy Lachaine,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Spruce Grove Saints,Felix Haibock,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Spruce Grove Saints,Brett Barnes,2007,eliteprospects.com captaincy 2026-27,medium
+A,11121,Spruce Grove Saints,Owen Leckelt,2007,eliteprospects.com captaincy 2026-27,medium
+A,11121,Spruce Grove Saints,Gabriel Kenny,2006,eliteprospects.com captaincy 2026-27,medium
+C,11121,Surrey Eagles,Liam Loughery,2007,eliteprospects.com captaincy 2026-27,medium
+A,11121,Surrey Eagles,Mathis Laplante,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Surrey Eagles,Owen Fitzgerald,2007,eliteprospects.com captaincy 2026-27,medium
+A,11121,Surrey Eagles,Kole Keen,2006,eliteprospects.com captaincy 2026-27,medium
+C,11121,Trail Smoke Eaters,Colton Whitfield,2006,eliteprospects.com captaincy 2026-27,medium
+C,11121,Vernon Vipers,Brayden Pankey,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Vernon Vipers,Toms Trockis,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Vernon Vipers,Tommy Karmiris,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Vernon Vipers,Evan Schulha,2007,eliteprospects.com captaincy 2026-27,medium
+A,11121,Vernon Vipers,Oscar Bjork,2006,eliteprospects.com captaincy 2026-27,medium
+C,11121,Victoria Grizzlies,Owen Warnick,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Victoria Grizzlies,Levi Eiter,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,Victoria Grizzlies,Jackson Gillespie,2007,eliteprospects.com captaincy 2026-27,medium
+A,11121,Victoria Grizzlies,Michael Dowdall,2006,eliteprospects.com captaincy 2026-27,medium
+C,11121,West Kelowna Warriors,Olivier Chan,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,West Kelowna Warriors,Max Dinneen,2006,eliteprospects.com captaincy 2026-27,medium
+A,11121,West Kelowna Warriors,Jace Rask,2007,eliteprospects.com captaincy 2026-27,medium
+A,11121,West Kelowna Warriors,John Kelly,2006,eliteprospects.com captaincy 2026-27,medium
+C,11003,Brynas IF,Johan Larsson,1992,sportbibeln.se 2026/27,medium
+A,11003,Brynas IF,Linus Olund,1997,sportbibeln.se 2026/27,medium
+A,11003,Brynas IF,Anton Rodin,1990,sportbibeln.se 2026/27,medium
+A,11003,Brynas IF,Simon Bertilsson,1991,sportbibeln.se 2026/27,medium
+A,11003,Brynas IF,Jakob Silfverberg,1990,sportbibeln.se 2026/27,medium
+C,11003,Djurgardens IF,Marcus Kruger,1990,sportbibeln.se 2026/27,medium
+A,11003,Djurgardens IF,Jacob Josefson,1991,sportbibeln.se 2026/27,medium
+A,11003,Djurgardens IF,Jesper Pettersson,1994,sportbibeln.se 2026/27,medium
+A,11003,Djurgardens IF,Charles Hudon,1994,sportbibeln.se 2026/27,medium
+C,11003,Farjestad BK,Linus Johansson,1992,sportbibeln.se 2026/27,medium
+A,11003,Farjestad BK,Marcus Johansson,1990,sportbibeln.se 2026/27,medium
+A,11003,Farjestad BK,Victor Ejdsell,1995,sportbibeln.se 2026/27,medium
+A,11003,Farjestad BK,Axel Bergkvist,2000,sportbibeln.se 2026/27,medium
+C,11003,Frolunda HC,Max Friberg,1992,sportbibeln.se 2026/27,medium
+A,11003,Frolunda HC,Christian Folin,1991,sportbibeln.se 2026/27,medium
+A,11003,Frolunda HC,Nicklas Lasu,1989,sportbibeln.se 2026/27,medium
+A,11003,Frolunda HC,Henrik Tommernes,1990,sportbibeln.se 2026/27,medium
+C,11003,HV71,Olle Alsing,1996,sportbibeln.se 2026/27,medium
+A,11003,HV71,Justin Kloos,1993,sportbibeln.se 2026/27,medium
+A,11003,HV71,Andreas Borgman,1995,sportbibeln.se 2026/27,medium
+A,11003,HV71,Niklas Hansson,1995,sportbibeln.se 2026/27,medium
+C,11003,IF Bjorkloven,Lucas Wallmark,1995,sportbibeln.se 2026/27,medium
+A,11003,IF Bjorkloven,Axel Ottosson,1996,sportbibeln.se 2026/27,medium
+A,11003,IF Bjorkloven,Marcus Bjork,1997,sportbibeln.se 2026/27,medium
+A,11003,IF Bjorkloven,Albin Lundin,1996,sportbibeln.se 2026/27,medium
+C,11003,IF Malmo Redhawks,Fredrik Handemark,1993,sportbibeln.se 2026/27,medium
+A,11003,IF Malmo Redhawks,Janne Kuokkanen,1998,sportbibeln.se 2026/27,medium
+A,11003,IF Malmo Redhawks,Patrik Noren,1992,sportbibeln.se 2026/27,medium
+A,11003,IF Malmo Redhawks,Klas Dahlbeck,1991,sportbibeln.se 2026/27,medium
+C,11003,Linkoping HC,Oscar Fantenberg,1991,sportbibeln.se 2026/27,medium
+A,11003,Linkoping HC,Christoffer Ehn,1996,sportbibeln.se 2026/27,medium
+A,11003,Linkoping HC,Linus Hultstrom,1992,sportbibeln.se 2026/27,medium
+A,11003,Linkoping HC,Brendan Shinnimin,1991,sportbibeln.se 2026/27,medium
+C,11003,Lulea HF,Erik Gustafsson,1988,sportbibeln.se 2026/27,medium
+A,11003,Lulea HF,Jesper Sellgren,1998,sportbibeln.se 2026/27,medium
+A,11003,Lulea HF,Brian O'Neill,1988,sportbibeln.se 2026/27,medium
+A,11003,Lulea HF,Pontus Sjalin,1996,sportbibeln.se 2026/27,medium
+C,11003,Orebro HK,Robin Salo,1998,sportbibeln.se 2026/27,medium
+A,11003,Orebro HK,Glenn Gustafsson,1998,sportbibeln.se 2026/27,medium
+A,11003,Orebro HK,Josh Dickinson,1997,sportbibeln.se 2026/27,medium
+A,11003,Orebro HK,Kalle Kossila,1993,sportbibeln.se 2026/27,medium
+C,11003,Rogle BK,Anton Bengtsson,1993,sportbibeln.se 2026/27,medium
+A,11003,Rogle BK,Dennis Everberg,1991,sportbibeln.se 2026/27,medium
+A,11003,Rogle BK,Fredrik Olofsson,1996,sportbibeln.se 2026/27,medium
+A,11003,Rogle BK,Leon Bristedt,1995,sportbibeln.se 2026/27,medium
+C,11003,Skelleftea AIK,Jonathan Pudas,1993,sportbibeln.se 2026/27,medium
+A,11003,Skelleftea AIK,Rickard Hugg,1999,sportbibeln.se 2026/27,medium
+A,11003,Skelleftea AIK,Oscar Lindberg,1991,sportbibeln.se 2026/27,medium
+A,11003,Skelleftea AIK,Par Lindholm,1991,sportbibeln.se 2026/27,medium
+C,11003,Timra IK,Anton Lander,1991,sportbibeln.se 2026/27,medium
+A,11003,Timra IK,Linus Eriksson,2006,sportbibeln.se 2026/27,medium
+A,11003,Timra IK,Marcus Hardegard,1997,sportbibeln.se 2026/27,medium
+A,11003,Timra IK,Didrik Stromberg,1994,sportbibeln.se 2026/27,medium
+C,11003,Vaxjo Lakers Hockey,Joel Persson,1994,sportbibeln.se 2026/27,medium
+A,11003,Vaxjo Lakers Hockey,Keegan Lowe,1993,sportbibeln.se 2026/27,medium
+A,11003,Vaxjo Lakers Hockey,Ludvig Nilsson,1994,sportbibeln.se 2026/27,medium
+A,11003,Vaxjo Lakers Hockey,Dennis Rasmussen,1990,sportbibeln.se 2026/27,medium
+C,11020,AIK Hockey,Oscar Nord,1996,eliteprospects.com captaincy 2026-27,medium
+A,11020,AIK Hockey,Tyler Vesel,1994,eliteprospects.com captaincy 2026-27,medium
+A,11020,AIK Hockey,William Pethrus,1997,eliteprospects.com captaincy 2026-27,medium
+A,11020,AIK Hockey,Olli Vainio,1994,eliteprospects.com captaincy 2026-27,medium
+C,11020,Almtuna IS,Fredrik Schlyter,2001,eliteprospects.com captaincy 2026-27,medium
+A,11020,Almtuna IS,Samuel Salonen,2000,eliteprospects.com captaincy 2026-27,medium
+A,11020,Almtuna IS,Leon Lereback,2000,eliteprospects.com captaincy 2026-27,medium
+A,11020,Almtuna IS,Victor Aronsson,1992,eliteprospects.com captaincy 2026-27,medium
+C,11020,BIK Karlskoga,Gustaf Thorell,1989,eliteprospects.com captaincy 2026-27,medium
+A,11020,BIK Karlskoga,Henrik Bjorklund,1990,eliteprospects.com captaincy 2026-27,medium
+A,11020,BIK Karlskoga,Gustaf Franzen,1996,eliteprospects.com captaincy 2026-27,medium
+A,11020,BIK Karlskoga,Alexander Leandersson,1997,eliteprospects.com captaincy 2026-27,medium
+C,11020,IK Oskarshamn,Herman Hansson,1994,eliteprospects.com captaincy 2026-27,medium
+A,11020,IK Oskarshamn,Filiph Engsund,1993,eliteprospects.com captaincy 2026-27,medium
+A,11020,IK Oskarshamn,Manuel Agren,1994,eliteprospects.com captaincy 2026-27,medium
+A,11020,IK Oskarshamn,Filip Sveningsson,1999,eliteprospects.com captaincy 2026-27,medium
+A,11020,IK Oskarshamn,Ludvig Ostman,1999,eliteprospects.com captaincy 2026-27,medium
+C,11020,Kalmar HC,Henrik Nilsson,1991,eliteprospects.com captaincy 2026-27,medium
+A,11020,Kalmar HC,Valdemar Johansson,2003,eliteprospects.com captaincy 2026-27,medium
+A,11020,Kalmar HC,Jonathan Andersson,1993,eliteprospects.com captaincy 2026-27,medium
+A,11020,Kalmar HC,Hampus Plato,2002,eliteprospects.com captaincy 2026-27,medium
+A,11020,Kalmar HC,Kim Johansson,1998,eliteprospects.com captaincy 2026-27,medium
+C,11020,Leksands IF,Patrik Zackrisson,1987,eliteprospects.com captaincy 2026-27,medium
+A,11020,Leksands IF,Oskar Lang,1996,eliteprospects.com captaincy 2026-27,medium
+A,11020,Leksands IF,Alexander Lundqvist,2001,eliteprospects.com captaincy 2026-27,medium
+A,11020,Leksands IF,Arvid Eljas,2003,eliteprospects.com captaincy 2026-27,medium
+C,11020,MoDo Hockey,Emil Larsson,1993,eliteprospects.com captaincy 2026-27,medium
+A,11020,MoDo Hockey,August Berg,1999,eliteprospects.com captaincy 2026-27,medium
+A,11020,MoDo Hockey,Oscar Pettersson,1999,eliteprospects.com captaincy 2026-27,medium
+A,11020,MoDo Hockey,Sebastian Ohlsson,1997,eliteprospects.com captaincy 2026-27,medium
+C,11020,Mora IK,Marcus Karlstrom,1995,eliteprospects.com captaincy 2026-27,medium
+A,11020,Mora IK,Damien Giroux,2000,eliteprospects.com captaincy 2026-27,medium
+A,11020,Mora IK,Georg Weigelt,2002,eliteprospects.com captaincy 2026-27,medium
+C,11020,Nybro Vikings IF,Joachim Rohdin,1991,eliteprospects.com captaincy 2026-27,medium
+A,11020,Nybro Vikings IF,Filip Lennstrom,1998,eliteprospects.com captaincy 2026-27,medium
+A,11020,Nybro Vikings IF,Kalle Holm,2002,eliteprospects.com captaincy 2026-27,medium
+A,11020,Nybro Vikings IF,Alexander Mollden,1995,eliteprospects.com captaincy 2026-27,medium
+C,11020,Ostersunds IK,Daniel Ohrn,1993,eliteprospects.com captaincy 2026-27,medium
+A,11020,Ostersunds IK,Erik Flood,1996,eliteprospects.com captaincy 2026-27,medium
+A,11020,Ostersunds IK,Maksims Semjonovs,2000,eliteprospects.com captaincy 2026-27,medium
+A,11020,Ostersunds IK,Samuel Solem,1999,eliteprospects.com captaincy 2026-27,medium
+C,11020,Sodertalje SK,Nolan Stevens,1996,eliteprospects.com captaincy 2026-27,medium
+A,11020,Sodertalje SK,Daniel Norbe,1995,eliteprospects.com captaincy 2026-27,medium
+A,11020,Sodertalje SK,Hampus Harlestam,1993,eliteprospects.com captaincy 2026-27,medium
+A,11020,Sodertalje SK,Niklas Arell,1990,eliteprospects.com captaincy 2026-27,medium
+C,11020,Vasteras IK,Niclas Lundgren,1989,eliteprospects.com captaincy 2026-27,medium
+A,11020,Vasteras IK,Jimmie Jansson Lorek,1994,eliteprospects.com captaincy 2026-27,medium
+A,11020,Vasteras IK,Daniel Gunnarsson,1992,eliteprospects.com captaincy 2026-27,medium
+A,11020,Vasteras IK,Theo Keilin,2003,eliteprospects.com captaincy 2026-27,medium
+C,11020,Vimmerby HC,Anton Carlsson,1996,eliteprospects.com captaincy 2026-27,medium
+A,11020,Vimmerby HC,Kevin Wennstrom,2000,eliteprospects.com captaincy 2026-27,medium
+A,11020,Vimmerby HC,Arvid Hurtig,2003,eliteprospects.com captaincy 2026-27,medium
+A,11020,Vimmerby HC,Oskar Lindgren,1997,eliteprospects.com captaincy 2026-27,medium
+C,11020,Visby/Roma HK,John Dahlstrom,1997,eliteprospects.com captaincy 2026-27,medium
+A,11020,Visby/Roma HK,Karl Johansson,1993,eliteprospects.com captaincy 2026-27,medium
+A,11020,Visby/Roma HK,Hampus Engman,2002,eliteprospects.com captaincy 2026-27,medium
+C,11014,EHC Biel-Bienne,Gaetan Haas,1992,blick.ch 2026/27,medium
+A,11014,EHC Biel-Bienne,Yanik Burren,1997,blick.ch 2026/27,medium
+A,11014,EHC Biel-Bienne,Lias Andersson,1998,blick.ch 2026/27,medium
+A,11014,EHC Biel-Bienne,Toni Rajala,1991,blick.ch 2026/27,medium
+A,11014,EHC Biel-Bienne,Fabio Hofer,1991,blick.ch 2026/27,medium
+A,11014,EHC Biel-Bienne,Dario Trutmann,1992,blick.ch 2026/27,medium
+C,11014,EHC Kloten Flyers,Dario Meyer,1996,blick.ch 2026/27,medium
+A,11014,EHC Kloten Flyers,Arttu Ruotsalainen,1997,blick.ch 2026/27,medium
+A,11014,EHC Kloten Flyers,Max Lindroth,1996,blick.ch 2026/27,medium
+A,11014,EHC Kloten Flyers,Bernd Wolf,1997,blick.ch 2026/27,medium
+A,11014,EHC Kloten Flyers,Mischa Ramel,2003,blick.ch 2026/27,medium
+C,11014,EV Zug,Jan Kovar,1990,blick.ch 2026/27,medium
+A,11014,EV Zug,Gregory Hofmann,1992,blick.ch 2026/27,medium
+A,11014,EV Zug,Sven Senteler,1992,blick.ch 2026/27,medium
+A,11014,EV Zug,Raphael Diaz,1986,blick.ch 2026/27,medium
+A,11014,EV Zug,Vinzenz Rohrer,2004,blick.ch 2026/27,medium
+C,11014,Geneve-Servette HC,Noah Rod,1996,blick.ch 2026/27,medium
+C,11014,HC Ajoie,Anttoni Honka,2000,blick.ch 2026/27,medium
+A,11014,HC Ajoie,Jeremy Wick,1989,blick.ch 2026/27,medium
+A,11014,HC Ajoie,Jeremi Gerber,2000,blick.ch 2026/27,medium
+C,11014,HC Ambri-Piotta,Tommaso De Luca,2004,blick.ch 2026/27,medium
+A,11014,HC Ambri-Piotta,Nathan Borradori,2006,blick.ch 2026/27,medium
+A,11014,HC Ambri-Piotta,Nate Schnarr,1999,blick.ch 2026/27,medium
+C,11014,HC Davos,Ken Jager,1998,blick.ch 2026/27,medium
+A,11014,HC Davos,Enzo Corvi,1992,blick.ch 2026/27,medium
+A,11014,HC Davos,Dominik Egli,1998,blick.ch 2026/27,medium
+A,11014,HC Davos,Lukas Frick,1994,blick.ch 2026/27,medium
+A,11014,HC Davos,Sven Jung,1995,blick.ch 2026/27,medium
+C,11014,HC Fribourg-Gotteron,Andrea Glauser,1996,blick.ch 2026/27,medium
+A,11014,HC Fribourg-Gotteron,Jacob de la Rose,1995,blick.ch 2026/27,medium
+A,11014,HC Fribourg-Gotteron,Sandro Schmid,2000,blick.ch 2026/27,medium
+A,11014,HC Fribourg-Gotteron,Christoph Bertschy,1994,blick.ch 2026/27,medium
+C,11014,HC Lugano,Calvin Thurkauf,1997,blick.ch 2026/27,medium
+A,11014,HC Lugano,Luca Fazzini,1995,blick.ch 2026/27,medium
+A,11014,HC Lugano,Santeri Alatalo,1990,blick.ch 2026/27,medium
+C,11014,Lausanne HC,Damien Riat,1997,blick.ch 2026/27,medium
+C,11014,SC Bern,Waltteri Merela,1998,blick.ch 2026/27,medium
+A,11014,SC Bern,Benjamin Baumgartner,2000,blick.ch 2026/27,medium
+A,11014,SC Bern,Alain Graf,2005,blick.ch 2026/27,medium
+A,11014,SC Bern,Marc Marchon,1995,blick.ch 2026/27,medium
+C,11014,SC Langnau Tigers,Flavio Schmutz,1994,blick.ch 2026/27,medium
+A,11014,SC Langnau Tigers,Hannes Bjorninen,1995,blick.ch 2026/27,medium
+A,11014,SC Langnau Tigers,Juuso Riikola,1993,blick.ch 2026/27,medium
+C,11014,SC Rapperswil-Jona Lakers,Nico Dunner,1994,blick.ch 2026/27,medium
+A,11014,SC Rapperswil-Jona Lakers,Jacob Larsson,1997,blick.ch 2026/27,medium
+A,11014,SC Rapperswil-Jona Lakers,Tanner Fritz,1991,blick.ch 2026/27,medium
+A,11014,SC Rapperswil-Jona Lakers,Fabian Maier,1991,blick.ch 2026/27,medium
+A,11014,SC Rapperswil-Jona Lakers,Tyler Moy,1995,blick.ch 2026/27,medium
+C,11014,ZSC Lions,Patrick Geering,1990,blick.ch 2026/27,medium
+A,11014,ZSC Lions,Yannick Weber,1988,blick.ch 2026/27,medium
+A,11014,ZSC Lions,Mikko Lehtonen,1994,blick.ch 2026/27,medium
+A,11014,ZSC Lions,Sven Andrighetto,1993,blick.ch 2026/27,medium
+A,11014,ZSC Lions,Denis Malgin,1997,blick.ch 2026/27,medium
+C,11005,Bloomington Bison,Nikita Sedov,2001,eliteprospects.com captaincy 2026-27,medium
+C,11005,Florida Everblades,Carson Gicewicz,1997,eliteprospects.com captaincy 2026-27,medium
+A,11005,Florida Everblades,Jordan Sambrook,1998,eliteprospects.com captaincy 2026-27,medium
+A,11005,Florida Everblades,Craig Needham,1999,eliteprospects.com captaincy 2026-27,medium
+A,11005,Florida Everblades,Cole Moberg,2000,eliteprospects.com captaincy 2026-27,medium
+C,11005,Fort Wayne Komets,Alex Aleardi,1992,eliteprospects.com captaincy 2026-27,medium
+A,11005,Greensboro Gargoyles,Artyom Borshyov,2000,eliteprospects.com captaincy 2026-27,medium
+C,11005,Kalamazoo Wings,Colin Saccoman,1997,eliteprospects.com captaincy 2026-27,medium
+C,11005,Kansas City Mavericks,David Cotton,1997,eliteprospects.com captaincy 2026-27,medium
+C,11005,Maine Mariners,Wyllum Deveaux,2000,eliteprospects.com captaincy 2026-27,medium
+C,11005,New Mexico Goatheads,Derek Daschke,1998,eliteprospects.com captaincy 2026-27,medium
+A,11005,New Mexico Goatheads,Jake Chiasson,2003,eliteprospects.com captaincy 2026-27,medium
+A,11005,New Mexico Goatheads,Emmett Serensits,2000,eliteprospects.com captaincy 2026-27,medium
+A,11005,New Mexico Goatheads,Trevor Zins,1998,eliteprospects.com captaincy 2026-27,medium
+C,11005,Reading Royals,Miles Gendron,1996,eliteprospects.com captaincy 2026-27,medium
+C,11005,Tahoe Knight Monsters,Jake McGrew,1999,eliteprospects.com captaincy 2026-27,medium
+A,11005,Tahoe Knight Monsters,Jett Jones,2002,eliteprospects.com captaincy 2026-27,medium
+A,11005,Tahoe Knight Monsters,Bobby Russell,2000,eliteprospects.com captaincy 2026-27,medium
+C,11005,Tulsa Oilers,Tyrell Goulbourne,1994,eliteprospects.com captaincy 2026-27,medium
+C,11029,Arizona State University Sun Devils,Kyle Smolen,2002,eliteprospects.com captaincy 2026-27,medium
+A,11029,Arizona State University Sun Devils,Jack Beck,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,Arizona State University Sun Devils,Ben Muthersbaugh,2004,eliteprospects.com captaincy 2026-27,medium
+A,11029,Arizona State University Sun Devils,Logan Morrell,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,Arizona State University Sun Devils,Sean McGurn,2002,eliteprospects.com captaincy 2026-27,medium
+C,11029,Boston College Eagles,Will Vote,2005,eliteprospects.com captaincy 2026-27,medium
+A,11029,Boston College Eagles,Teddy Stiga,2006,eliteprospects.com captaincy 2026-27,medium
+A,11029,Boston College Eagles,Jake Sondreal,2004,eliteprospects.com captaincy 2026-27,medium
+C,11029,Boston University Terriers,Jack Harvey,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,Boston University Terriers,Kamil Bednarik,2006,eliteprospects.com captaincy 2026-27,medium
+A,11029,Boston University Terriers,Nick Roukounakis,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,Boston University Terriers,Aiden Celebrini,2004,eliteprospects.com captaincy 2026-27,medium
+A,11029,Boston University Terriers,Mick Frechette,2003,eliteprospects.com captaincy 2026-27,medium
+C,11029,Bowling Green State University Falcons,Breck McKinley,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,Bowling Green State University Falcons,Brody Waters,2002,eliteprospects.com captaincy 2026-27,medium
+A,11029,Bowling Green State University Falcons,Ben Doran,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,Bowling Green State University Falcons,Brandon Whynott,2004,eliteprospects.com captaincy 2026-27,medium
+A,11029,Bowling Green State University Falcons,Brayden Crampton,2004,eliteprospects.com captaincy 2026-27,medium
+C,11029,Clarkson University Golden Knights,Ty Brassington,2004,eliteprospects.com captaincy 2026-27,medium
+C,11029,College of the Holy Cross Crusaders,Brody Gagno,2002,eliteprospects.com captaincy 2026-27,medium
+A,11029,College of the Holy Cross Crusaders,William Elias,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,College of the Holy Cross Crusaders,Matt Kursonis,2004,eliteprospects.com captaincy 2026-27,medium
+A,11029,College of the Holy Cross Crusaders,Ty Gagno,2003,eliteprospects.com captaincy 2026-27,medium
+C,11029,Cornell University Big Red,Ryan Walsh,2003,eliteprospects.com captaincy 2026-27,medium
+C,11029,Dartmouth College Big Green,C.J. Foley,2004,eliteprospects.com captaincy 2026-27,medium
+A,11029,Dartmouth College Big Green,Hank Cleaves,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,Dartmouth College Big Green,Colin Grable,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,Dartmouth College Big Green,Eric Charpentier,2002,eliteprospects.com captaincy 2026-27,medium
+A,11029,Lindenwood University Lions,Ethan Zielke,2003,eliteprospects.com captaincy 2026-27,medium
+C,11029,Michigan State University Spartans,Patrick Geary,2004,eliteprospects.com captaincy 2026-27,medium
+A,11029,Michigan State University Spartans,Tommi Mannisto,2004,eliteprospects.com captaincy 2026-27,medium
+A,11029,Michigan State University Spartans,Shane Vansaghi,2006,eliteprospects.com captaincy 2026-27,medium
+C,11556,Mikkelin Jukurit U20,Kevin Scott,2003,eliteprospects.com captaincy 2026-27,medium
+A,11556,Mikkelin Jukurit U20,Matthew Wilde,2002,eliteprospects.com captaincy 2026-27,medium
+A,11556,Mikkelin Jukurit U20,Christian Catalano,2003,eliteprospects.com captaincy 2026-27,medium
+A,11556,Mikkelin Jukurit U20,Tristan Allen,2003,eliteprospects.com captaincy 2026-27,medium
+A,11556,Mikkelin Jukurit U20,Ben Roger,2002,eliteprospects.com captaincy 2026-27,medium
+C,11029,Niagara University Purple Eagles,Noah Hackett,2001,eliteprospects.com captaincy 2026-27,medium
+A,11029,Niagara University Purple Eagles,Spencer Young,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,Niagara University Purple Eagles,Ross Roloson,2003,eliteprospects.com captaincy 2026-27,medium
+C,11029,Northern Michigan University Wildcats,Medrick Bolduc,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,Northern Michigan University Wildcats,Branden Piku,2002,eliteprospects.com captaincy 2026-27,medium
+A,11029,Northern Michigan University Wildcats,Joe Schiller,2004,eliteprospects.com captaincy 2026-27,medium
+C,11029,Princeton University Tigers,Ian Devlin,2002,eliteprospects.com captaincy 2026-27,medium
+A,11029,Princeton University Tigers,Jake Manfre,2004,eliteprospects.com captaincy 2026-27,medium
+A,11029,Princeton University Tigers,Josh Karnish,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,Princeton University Tigers,Kai Daniells,2003,eliteprospects.com captaincy 2026-27,medium
+C,11029,Quinnipiac University Bobcats,Mason Marcellus,2002,eliteprospects.com captaincy 2026-27,medium
+A,11029,Quinnipiac University Bobcats,Elliott Groenewold,2006,eliteprospects.com captaincy 2026-27,medium
+A,11029,Quinnipiac University Bobcats,Matthew McGroarty,2003,eliteprospects.com captaincy 2026-27,medium
+C,11029,Robert Morris University Colonials,Patrick Johnson,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,Robert Morris University Colonials,Jackson Reineke,2002,eliteprospects.com captaincy 2026-27,medium
+A,11029,Robert Morris University Colonials,Dominic Elliott,2004,eliteprospects.com captaincy 2026-27,medium
+A,11029,Robert Morris University Colonials,John Babcock,2004,eliteprospects.com captaincy 2026-27,medium
+C,11029,Sacred Heart University Pioneers,Jake Bongo,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,Sacred Heart University Pioneers,Aiden VanRooyan,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,Sacred Heart University Pioneers,Cole Galata,2002,eliteprospects.com captaincy 2026-27,medium
+A,11029,Sacred Heart University Pioneers,Devin Phillips,2001,eliteprospects.com captaincy 2026-27,medium
+C,11029,St. Lawrence University Skating Saints,Jan Olenginski,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,St. Lawrence University Skating Saints,Cooper Pierson,2005,eliteprospects.com captaincy 2026-27,medium
+A,11029,St. Lawrence University Skating Saints,Gunnar Thoreson,2002,eliteprospects.com captaincy 2026-27,medium
+A,11029,St. Lawrence University Skating Saints,Gabriel Westling,2003,eliteprospects.com captaincy 2026-27,medium
+C,11029,Union College Dutchmen,Lucas Buzziol,2004,eliteprospects.com captaincy 2026-27,medium
+A,11029,Union College Dutchmen,Tyler Dunbar,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,Union College Dutchmen,Riley Brueck,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,Union College Dutchmen,Carter Rose,2002,eliteprospects.com captaincy 2026-27,medium
+C,11029,University of Alaska-Anchorage Seawolves,Karter McNarland,2003,eliteprospects.com captaincy 2026-27,medium
+C,11029,University of Connecticut Huskies,Joey Muldowney,2004,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of Connecticut Huskies,Mike Murtagh,2004,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of Connecticut Huskies,Trey Scott,2004,eliteprospects.com captaincy 2026-27,medium
+C,11029,University of Denver Pioneers,Kieran Cebrian,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of Denver Pioneers,Kyle Chyzowski,2004,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of Denver Pioneers,Sam Harris,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of Denver Pioneers,Jake Fisher,2005,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of Denver Pioneers,Cale Ashcroft,2004,eliteprospects.com captaincy 2026-27,medium
+C,11029,University of Maine at Orono Black Bears,Owen Fowler,2002,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of Maine at Orono Black Bears,Max Scott,2002,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of Maine at Orono Black Bears,Sully Scholle,2003,eliteprospects.com captaincy 2026-27,medium
+C,11029,University of Massachusetts-Lowell River Hawks,Jak Vaarwerk,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of Massachusetts-Lowell River Hawks,Libor Nemec,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of Massachusetts-Lowell River Hawks,Josh Mori,2004,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of Massachusetts-Lowell River Hawks,Sean Kilcullen,2002,eliteprospects.com captaincy 2026-27,medium
+C,11029,University of Michigan Wolverines,Garrett Schifsky,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of Michigan Wolverines,Michael Hage,2006,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of Michigan Wolverines,Nicholas Moldenhauer,2004,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of Michigan Wolverines,Ben Robertson,2004,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of Michigan Wolverines,Asher Barnett,2007,eliteprospects.com captaincy 2026-27,medium
+C,11029,University of Minnesota Golden Gophers,Brodie Ziemer,2006,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of Minnesota Golden Gophers,L.J. Mooney,2007,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of Minnesota Golden Gophers,John Whipple,2006,eliteprospects.com captaincy 2026-27,medium
+C,11029,University of New Hampshire Wildcats,Martins Lavins,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of New Hampshire Wildcats,Nick Ring,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of New Hampshire Wildcats,Brendan Fitzgerald,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of New Hampshire Wildcats,J.P. Turner,2003,eliteprospects.com captaincy 2026-27,medium
+C,11029,University of North Dakota Fighting Hawks,Cole Reschny,2007,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of North Dakota Fighting Hawks,Mac Swanson,2006,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of North Dakota Fighting Hawks,Cody Croal,2003,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of North Dakota Fighting Hawks,Anthony Menghini,2002,eliteprospects.com captaincy 2026-27,medium
+C,11029,University of Notre Dame Fighting Irish,Danny Nelson,2005,eliteprospects.com captaincy 2026-27,medium
+A,11029,University of Notre Dame Fighting Irish,Paul Fischer,2005,eliteprospects.com captaincy 2026-27,medium
+C,11029,Yale University Bulldogs,Rhys Bentham,2002,eliteprospects.com captaincy 2026-27,medium
+N,Canada,C,Sidney Crosby,1987,Wikipedia Olympic rosters 2026,high
+N,Canada,A,Connor McDavid,1997,Wikipedia Olympic rosters 2026,high
+N,Canada,A,Cale Makar,1998,Wikipedia Olympic rosters 2026,high
+N,Canada,A,Nathan MacKinnon,1995,Wikipedia Olympic rosters 2026,high
+N,Czech Republic,C,Roman Cervenka,1985,Wikipedia Olympic rosters 2026,high
+N,Czech Republic,A,Radko Gudas,1990,Wikipedia Olympic rosters 2026,high
+N,Czech Republic,A,David Pastrnak,1996,Wikipedia Olympic rosters 2026,high
+N,France,C,Pierre-Edouard Bellemare,1985,Wikipedia Olympic rosters 2026,high
+N,France,A,Yohann Auvitu,1989,Wikipedia Olympic rosters 2026,high
+N,France,A,Stephane Da Costa,1989,Wikipedia Olympic rosters 2026,high
+N,France,A,Alexandre Texier,1999,Wikipedia Olympic rosters 2026,high
+N,Switzerland,C,Roman Josi,1990,Wikipedia Olympic rosters 2026,high
+N,Switzerland,A,Kevin Fiala,1996,Wikipedia Olympic rosters 2026,high
+N,Switzerland,A,Andrea Glauser,1996,Wikipedia Olympic rosters 2026,high
+N,Switzerland,A,Nico Hischier,1999,Wikipedia Olympic rosters 2026,high
+N,Switzerland,A,Nino Niederreiter,1992,Wikipedia Olympic rosters 2026,high
+N,Finland,C,Mikael Granlund,1992,Wikipedia Olympic rosters 2026,high
+N,Finland,A,Sebastian Aho,1997,Wikipedia Olympic rosters 2026,high
+N,Finland,A,Mikko Rantanen,1996,Wikipedia Olympic rosters 2026,high
+N,Italy,A,Luca Frigo,1993,Wikipedia Olympic rosters 2026,high
+N,Italy,A,Diego Kostner,1992,Wikipedia Olympic rosters 2026,high
+N,Italy,A,Giovanni Morini,1995,Wikipedia Olympic rosters 2026,high
+N,Italy,A,Alex Trivellato,1993,Wikipedia Olympic rosters 2026,high
+N,Slovakia,C,Tomas Tatar,1990,Wikipedia Olympic rosters 2026,high
+N,Slovakia,A,Erik Cernak,1997,Wikipedia Olympic rosters 2026,high
+N,Slovakia,A,Martin Fehervary,1999,Wikipedia Olympic rosters 2026,high
+N,Sweden,C,Gabriel Landeskog,1992,Wikipedia Olympic rosters 2026,high
+N,Sweden,A,Victor Hedman,1990,Wikipedia Olympic rosters 2026,high
+N,Sweden,A,Erik Karlsson,1990,Wikipedia Olympic rosters 2026,high
+N,Denmark,C,Jesper Jensen Aabo,1991,Wikipedia Olympic rosters 2026,high
+N,Denmark,A,Oliver Lauridsen,1989,Wikipedia Olympic rosters 2026,high
+N,Denmark,A,Patrick Russell,1993,Wikipedia Olympic rosters 2026,high
+N,Germany,C,Leon Draisaitl,1995,Wikipedia Olympic rosters 2026,high
+N,Germany,A,Moritz Seider,2001,Wikipedia Olympic rosters 2026,high
+N,Germany,A,Tim Stutzle,2002,Wikipedia Olympic rosters 2026,high
+N,Latvia,C,Kaspars Daugavins,1988,Wikipedia Olympic rosters 2026,high
+N,Latvia,A,Uvis Balinskis,1996,Wikipedia Olympic rosters 2026,high
+N,Latvia,A,Zemgus Girgensons,1994,Wikipedia Olympic rosters 2026,high
+N,United States,C,Auston Matthews,1997,Wikipedia Olympic rosters 2026,high
+N,United States,A,Charlie McAvoy,1997,Wikipedia Olympic rosters 2026,high
+N,United States,A,Matthew Tkachuk,1997,Wikipedia Olympic rosters 2026,high
+U,Canada,C,Cole Reschny,2007,dailyfaceoff.com Dec 2026,high
+U,Canada,A,Braeden Cootes,2007,dailyfaceoff.com Dec 2026,high
+U,Canada,A,Caleb Desnoyers,2007,dailyfaceoff.com Dec 2026,high
+U,Canada,A,Brady Martin,2007,dailyfaceoff.com Dec 2026,high
+U,Canada,A,Cameron Reid,2007,dailyfaceoff.com Dec 2026,high
+U,United States,C,Chase Reid,2007,insidetherink.com Dec 2026,high
+U,United States,A,Asher Barnett,2007,insidetherink.com Dec 2026,high
+U,United States,A,Jacob Kvasnicka,2007,insidetherink.com Dec 2026,high
+U,United States,A,Carter Sanderson,2007,insidetherink.com Dec 2026,high
+F,MTL,Nick Suzuki,1999,2022,2025,records.nhl.com captain history (Dec 22 2026)
+F,MTL,Max Pacioretty,1988,2015,2017,records.nhl.com captain history (Dec 22 2026)
+F,MTL,Brian Gionta,1979,2010,2013,records.nhl.com captain history (Dec 22 2026)
+F,TOR,Auston Matthews,1997,2024,2025,records.nhl.com captain history (Dec 22 2026)
+F,TOR,John Tavares,1990,2019,2023,records.nhl.com captain history (Dec 22 2026)
+F,TOR,Mats Sundin,1971,1997,2007,records.nhl.com captain history (Dec 22 2026)
+F,BOS,Brad Marchand,1988,2023,2024,records.nhl.com captain history (Dec 22 2026)
+F,BOS,Joe Thornton,1979,2002,2005,records.nhl.com captain history (Dec 22 2026)
+F,NYR,J.T. Miller,1993,2025,2025,records.nhl.com captain history (Dec 22 2026)
+F,NYR,Jacob Trouba,1994,2022,2024,records.nhl.com captain history (Dec 22 2026)
+F,NYR,Ryan McDonagh,1989,2014,2017,records.nhl.com captain history (Dec 22 2026)
+F,NYR,Chris Drury,1976,2008,2010,records.nhl.com captain history (Dec 22 2026)
+F,NYR,Jaromir Jagr,1972,2006,2007,records.nhl.com captain history (Dec 22 2026)
+F,CHI,Nick Foligno,1987,2024,2025,records.nhl.com captain history (Dec 22 2026)
+F,CHI,Jonathan Toews,1988,2008,2022,records.nhl.com captain history (Dec 22 2026)
+F,CHI,Martin Lapointe,1973,2005,2006,records.nhl.com captain history (Dec 22 2026)
+F,DET,Dylan Larkin,1996,2020,2025,records.nhl.com captain history (Dec 22 2026)
+F,DET,Henrik Zetterberg,1980,2012,2017,records.nhl.com captain history (Dec 22 2026)
+F,DET,Nicklas Lidstrom,1970,2006,2011,records.nhl.com captain history (Dec 22 2026)
+F,DET,Steve Yzerman,1965,1986,2005,records.nhl.com captain history (Dec 22 2026)
+F,LAK,Rob Blake,1969,2007,2007,records.nhl.com captain history (Dec 22 2026)
+F,DAL,Jamie Benn,1989,2013,2025,records.nhl.com captain history (Dec 22 2026)
+F,DAL,Mike Modano,1970,2003,2005,records.nhl.com captain history (Dec 22 2026)
+F,PHI,Sean Couturier,1992,2023,2025,records.nhl.com captain history (Dec 22 2026)
+F,PHI,Claude Giroux,1988,2012,2021,records.nhl.com captain history (Dec 22 2026)
+F,PHI,Jason Smith,1973,2007,2007,records.nhl.com captain history (Dec 22 2026)
+F,PHI,Keith Primeau,1971,2001,2005,records.nhl.com captain history (Dec 22 2026)
+F,PIT,Sidney Crosby,1987,2007,2025,records.nhl.com captain history (Dec 22 2026)
+F,PIT,Mario Lemieux,1965,2001,2005,records.nhl.com captain history (Dec 22 2026)
+F,STL,Brayden Schenn,1991,2023,2025,records.nhl.com captain history (Dec 22 2026)
+F,STL,Ryan O'Reilly,1991,2020,2022,records.nhl.com captain history (Dec 22 2026)
+F,STL,Alex Pietrangelo,1990,2016,2019,records.nhl.com captain history (Dec 22 2026)
+F,STL,Eric Brewer,1979,2007,2010,records.nhl.com captain history (Dec 22 2026)
+F,BUF,Rasmus Dahlin,2000,2024,2025,records.nhl.com captain history (Dec 22 2026)
+F,BUF,Jack Eichel,1996,2018,2020,records.nhl.com captain history (Dec 22 2026)
+F,BUF,Brian Gionta,1979,2014,2016,records.nhl.com captain history (Dec 22 2026)
+F,BUF,Steve Ott,1982,2013,2013,records.nhl.com captain history (Dec 22 2026)
+F,BUF,Jason Pominville,1982,2011,2012,records.nhl.com captain history (Dec 22 2026)
+F,BUF,Daniel Briere,1977,2005,2006,records.nhl.com captain history (Dec 22 2026)
+F,BUF,Chris Drury,1976,2005,2006,records.nhl.com captain history (Dec 22 2026)
+F,VAN,Quinn Hughes,1999,2023,2025,records.nhl.com captain history (Dec 22 2026)
+F,VAN,Bo Horvat,1995,2019,2022,records.nhl.com captain history (Dec 22 2026)
+F,VAN,Henrik Sedin,1980,2010,2017,records.nhl.com captain history (Dec 22 2026)
+F,VAN,Roberto Luongo,1979,2008,2009,records.nhl.com captain history (Dec 22 2026)
+F,CGY,Mikael Backlund,1989,2023,2025,records.nhl.com captain history (Dec 22 2026)
+F,CGY,Mark Giordano,1983,2013,2020,records.nhl.com captain history (Dec 22 2026)
+F,CGY,Jarome Iginla,1977,2003,2012,records.nhl.com captain history (Dec 22 2026)
+F,NYI,Anders Lee,1990,2018,2025,records.nhl.com captain history (Dec 22 2026)
+F,NYI,John Tavares,1990,2013,2017,records.nhl.com captain history (Dec 22 2026)
+F,NYI,Doug Weight,1971,2009,2010,records.nhl.com captain history (Dec 22 2026)
+F,NYI,Bill Guerin,1970,2007,2008,records.nhl.com captain history (Dec 22 2026)
+F,NJD,Nico Hischier,1999,2020,2025,records.nhl.com captain history (Dec 22 2026)
+F,NJD,Jamie Langenbrunner,1975,2007,2010,records.nhl.com captain history (Dec 22 2026)
+F,NJD,Patrik Elias,1976,2006,2006,records.nhl.com captain history (Dec 22 2026)
+F,WSH,Alexander Ovechkin,1985,2009,2025,records.nhl.com captain history (Dec 22 2026)
+F,WSH,Chris Clark,1976,2006,2009,records.nhl.com captain history (Dec 22 2026)
+F,WSH,Jeff Halpern,1976,2005,2005,records.nhl.com captain history (Dec 22 2026)
+F,EDM,Connor McDavid,1997,2016,2025,records.nhl.com captain history (Dec 22 2026)
+F,EDM,Shawn Horcoff,1978,2010,2012,records.nhl.com captain history (Dec 22 2026)
+F,EDM,Jason Smith,1973,2001,2006,records.nhl.com captain history (Dec 22 2026)
+F,CAR,Jordan Staal,1988,2019,2025,records.nhl.com captain history (Dec 22 2026)
+F,CAR,Justin Williams,1981,2018,2018,records.nhl.com captain history (Dec 22 2026)
+F,CAR,Justin Faulk,1992,2017,2017,records.nhl.com captain history (Dec 22 2026)
+F,CAR,Jordan Staal,1988,2017,2017,records.nhl.com captain history (Dec 22 2026)
+F,CAR,Eric Staal,1984,2009,2015,records.nhl.com captain history (Dec 22 2026)
+F,CAR,Rod Brind'Amour,1970,2005,2009,records.nhl.com captain history (Dec 22 2026)
+F,COL,Gabriel Landeskog,1992,2012,2025,records.nhl.com captain history (Dec 22 2026)
+F,COL,Adam Foote,1971,2009,2010,records.nhl.com captain history (Dec 22 2026)
+F,COL,Joe Sakic,1969,1992,2008,records.nhl.com captain history (Dec 22 2026)
+F,ARI,Oliver Ekman Larsson,1991,2018,2020,records.nhl.com captain history (Dec 22 2026)
+F,ARI,Shane Doan,1976,2003,2016,records.nhl.com captain history (Dec 22 2026)
+F,SJS,Logan Couture,1989,2019,2023,records.nhl.com captain history (Dec 22 2026)
+F,SJS,Joe Pavelski,1984,2015,2018,records.nhl.com captain history (Dec 22 2026)
+F,SJS,Joe Thornton,1979,2010,2013,records.nhl.com captain history (Dec 22 2026)
+F,SJS,Rob Blake,1969,2009,2009,records.nhl.com captain history (Dec 22 2026)
+F,SJS,Patrick Marleau,1979,2005,2008,records.nhl.com captain history (Dec 22 2026)
+F,OTT,Brady Tkachuk,1999,2021,2025,records.nhl.com captain history (Dec 22 2026)
+F,OTT,Erik Karlsson,1990,2014,2017,records.nhl.com captain history (Dec 22 2026)
+F,OTT,Jason Spezza,1983,2013,2013,records.nhl.com captain history (Dec 22 2026)
+F,OTT,Daniel Alfredsson,1972,1999,2012,records.nhl.com captain history (Dec 22 2026)
+F,TBL,Victor Hedman,1990,2024,2025,records.nhl.com captain history (Dec 22 2026)
+F,TBL,Steven Stamkos,1990,2013,2023,records.nhl.com captain history (Dec 22 2026)
+F,TBL,Martin St. Louis,1975,2013,2013,records.nhl.com captain history (Dec 22 2026)
+F,TBL,Tim Taylor,1969,2006,2006,records.nhl.com captain history (Dec 22 2026)
+F,ANA,Radko Gudas,1990,2024,2025,records.nhl.com captain history (Dec 22 2026)
+F,ANA,Ryan Getzlaf,1985,2010,2021,records.nhl.com captain history (Dec 22 2026)
+F,ANA,Scott Niedermayer,1973,2008,2009,records.nhl.com captain history (Dec 22 2026)
+F,ANA,Scott Niedermayer,1973,2005,2006,records.nhl.com captain history (Dec 22 2026)
+F,FLA,Aleksander Barkov,1995,2018,2025,records.nhl.com captain history (Dec 22 2026)
+F,FLA,Derek MacKenzie,1981,2016,2017,records.nhl.com captain history (Dec 22 2026)
+F,FLA,Bryan McCabe,1975,2009,2010,records.nhl.com captain history (Dec 22 2026)
+F,FLA,Olli Jokinen,1978,2003,2007,records.nhl.com captain history (Dec 22 2026)
+F,NSH,Roman Josi,1990,2017,2025,records.nhl.com captain history (Dec 22 2026)
+F,WPG,Adam Lowry,1993,2023,2025,records.nhl.com captain history (Dec 22 2026)
+F,WPG,Ilya Kovalchuk,1983,2008,2009,records.nhl.com captain history (Dec 22 2026)
+F,WPG,Scott Mellanby,1966,2005,2006,records.nhl.com captain history (Dec 22 2026)
+F,CBJ,Boone Jenner,1993,2021,2025,records.nhl.com captain history (Dec 22 2026)
+F,CBJ,Nick Foligno,1987,2015,2020,records.nhl.com captain history (Dec 22 2026)
+F,CBJ,Rick Nash,1984,2007,2011,records.nhl.com captain history (Dec 22 2026)
+F,CBJ,Adam Foote,1971,2005,2007,records.nhl.com captain history (Dec 22 2026)
+F,CBJ,Luke Richardson,1969,2003,2005,records.nhl.com captain history (Dec 22 2026)
+F,MIN,Jared Spurgeon,1989,2020,2025,records.nhl.com captain history (Dec 22 2026)
+F,MIN,Mikko Koivu,1983,2009,2019,records.nhl.com captain history (Dec 22 2026)
+F,MIN,Mikko Koivu,1983,2008,2008,records.nhl.com captain history (Dec 22 2026)
+F,MIN,Andrew Brunette,1973,2008,2008,records.nhl.com captain history (Dec 22 2026)
+F,VGK,Mark Stone,1992,2020,2025,records.nhl.com captain history (Dec 22 2026)
+F,SEA,Jordan Eberle,1990,2024,2025,records.nhl.com captain history (Dec 22 2026)
+F,SEA,Mark Giordano,1983,2021,2021,records.nhl.com captain history (Dec 22 2026)
+F,UTA,Clayton Keller,1998,2024,2025,records.nhl.com captain history (Dec 22 2026)

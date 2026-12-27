@@ -87,6 +87,8 @@ static agame_t* adv_game(unsigned char* eng, int make) { if (!eng || !readable(e
     if (!g) { if (!make) return 0; g = o; memset(g, 0, sizeof *g); g->eng = eng; g->day = day; g->id0 = i0; g->id1 = i1; g->quick = eng[0x2600] != 0; g->comp = g->club[0] = g->club[1] = -1; g->at_side = -1;
         unsigned char* fx = *(unsigned char**)(eng + 0x17bc); if (fx && readable(fx, 0x26)) { g->comp = AI16(fx, 0); g->stage = AI16(fx, 0x24); g->club[0] = AI32(fx, 8); g->club[1] = AI32(fx, 0xC); } }
     g->last_t = t; g->stamp = ++g_adv_stamp; return g; }
+/* replay.inc: this match is played again from its start (highlights, a tactics change): everything counted so far comes again. The clock alone does not tell when that happens in the first ten minutes */
+void adv_again(unsigned char* eng) { if (!g_adv_ready) return; ALOCK(); for (int i = 0; i < 8; i++) if (g_adv_gm[i].eng == eng && readable(eng, 0x2610) && (unsigned)AI32(eng, 0x1730) < g_adv_gm[i].last_t) { g_adv_gm[i].eng = 0; g_adv_gm[i].stamp = 0; } AUNLOCK(); }   /* only when the clock went back: replay.inc also begins anew for a step after the final buzzer, and then the numbers are still wanted */
 static int adv_who(unsigned char* p, int* side) { if (!p || !readable(p, 0x7B0)) return -1; *side = p[0x664]; int i = p[0x665]; return *side > 1 || i >= 24 ? -1 : i; }
 #define ASLOT(e, s, i) (*(unsigned char**)((e) + 0x24c8 + 0x18 * (s) + 4 * (i)))
 static unsigned char* adv_net(unsigned char* eng, int side) { unsigned char* p = ASLOT(eng, side, 0); return p && readable(p, 0x7B0) && (p[0x66a] & 1) ? p : 0; }

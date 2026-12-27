@@ -20,6 +20,7 @@ static void nt_find(void) { if (!g_nt_ok) return; int n = 0; unsigned char** v =
     /* the club in the USHL plays real games. With an U18 record of its own beside it, it is the U17 team, as in the databases seen; without one it is the U18 team */
     if (a18 >= 0 && ushl >= 0 && ushl != a18) { g_nt_c[0] = ushl; g_nt_c[1] = a18; } else if (a18 >= 0) { g_nt_c[1] = a18; g_nt_c[0] = a17 >= 0 ? a17 : a18; } else if (ushl >= 0) { g_nt_c[1] = ushl; g_nt_c[0] = a17 >= 0 && a17 != ushl ? a17 : ushl; } else g_nt_c[0] = g_nt_c[1] = a17 >= 0 ? a17 : g_nt_n ? g_nt_all[0] : -1;
     for (int i = 0; i < g_nt_n; i++) { int id = g_nt_all[i]; g_nt_sq[id] = id == g_nt_c[1] ? 18 : id == g_nt_c[0] ? 17 : 1; g_jr_b[id] = JB_NTDP + 1; } (void)k;
+    { static void* said; if (!g_nt_n && said != g_nt_db) { said = g_nt_db; logf_("U.S. National Team Development Program: no such team in this database, off"); } }
     if (g_log && was != g_nt_n) { char a[40] = "-", b[40] = "-"; if (g_nt_c[0] >= 0) club_short(v[g_nt_c[0]], a, sizeof a); if (g_nt_c[1] >= 0) club_short(v[g_nt_c[1]], b, sizeof b); fprintf(g_log, "NTDP clubs=%d U17: %s (%d) U18: %s (%d)\n", g_nt_n, a, g_nt_c[0], b, g_nt_c[1]); } }
 static int nt_team(unsigned char* c) { if (!g_nt_on || !c || !g_nt_n) return 0; int id = *(int*)(c + 8); return id >= 0 && id < JR_CLUB ? g_nt_sq[id] : 0; }
 /* the season a team is for: until the end of July the engine still counts the old one, the program names its teams in June */

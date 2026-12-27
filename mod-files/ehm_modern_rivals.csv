@@ -1,0 +1,308 @@
+# Rivalries at the start of 2026-27. Free to edit; read when a career starts or is loaded. Names as in the database, accents may be left out; "N:" = national teams.
+# R|club|club|tradition 0..70|name or empty|one fact        tradition = how deep it sits when nothing new happens (our estimate from the sources, colder where it has been quiet for years)
+# S|spring|winner|loser|won|lost|round (4 = the Final)       play-off series, 2021 to 2026
+# E|yyyy-mm-dd|club|club|heat it added 1..10|what happened
+# H|club|club|series won by the first|by the second          all play-off series ever, up to 2026
+# sources: en.wikipedia.org National_Hockey_League_rivalries, List_of_NHL_playoff_series, 2021..2026_Stanley_Cup_playoffs, Rivalries_in_the_KHL, List_of_sports_rivalries; thehockeynews.com (rivalries of 2025-26); wbspenguins.com; tv4.se; read December 2026. Names of some local derbies: general knowledge
+R|Calgary Flames|Edmonton Oilers|62|Battle of Alberta|Three of their series in the 1980s went to a seventh game.
+R|Ottawa Senators|Toronto Maple Leafs|46|Battle of Ontario|Toronto has won the series, four of them in the early 2000s and one in 2025.
+R|Montreal Canadiens|Toronto Maple Leafs|54||The two oldest clubs of the league, meeting in the playoffs since 1918.
+R|Boston Bruins|Montreal Canadiens|57||No pair has met more often in the playoffs, or played more seventh games.
+R|Boston Bruins|Toronto Maple Leafs|43||In 2013 Boston came back from 4-1 down in the third period of game seven.
+R|Montreal Canadiens|Ottawa Senators|27||In 2015 a slash broke Mark Stone's wrist in the first game of the series.
+R|Buffalo Sabres|Toronto Maple Leafs|27||Neighbors across Lake Ontario.
+R|Boston Bruins|Buffalo Sabres|24||
+R|Detroit Red Wings|Toronto Maple Leafs|20||Twenty-three series, but none since 1993.
+R|Florida Panthers|Tampa Bay Lightning|35|Battle of Florida|Four series in five springs, 2021 to 2025.
+R|New York Islanders|New York Rangers|49|Battle of New York|
+R|New Jersey Devils|New York Rangers|40|Hudson River Rivalry|
+R|New Jersey Devils|Philadelphia Flyers|27|Battle of the Turnpikes|
+R|New Jersey Devils|New York Islanders|19||
+R|Philadelphia Flyers|Pittsburgh Penguins|54|Battle of Pennsylvania|Their series of 2012 had more than 300 penalty minutes.
+R|New York Rangers|Philadelphia Flyers|32||
+R|New York Islanders|Philadelphia Flyers|16||
+R|Pittsburgh Penguins|Washington Capitals|38||Crosby against Ovechkin: Pittsburgh won in 2009, 2016 and 2017, Washington in 2018, and the winner went on to lift the Cup every time.
+R|New York Rangers|Washington Capitals|32||In May 2021 a punch by Tom Wilson led to a game that opened with six fights.
+R|Philadelphia Flyers|Washington Capitals|22||
+R|New York Rangers|Pittsburgh Penguins|22||
+R|Boston Bruins|New York Rangers|16||
+R|Boston Bruins|Philadelphia Flyers|16||In 2010 Philadelphia won after being three games down.
+R|Carolina Hurricanes|Washington Capitals|22||
+R|Carolina Hurricanes|New York Rangers|16||
+R|Boston Bruins|Tampa Bay Lightning|16||
+R|Tampa Bay Lightning|Toronto Maple Leafs|14||
+R|Chicago Blackhawks|St. Louis Blues|43||The brawls of the St. Patrick's Day Massacre are still talked about.
+R|Chicago Blackhawks|Detroit Red Wings|30||Neighbors since 1926; in different conferences since 2013.
+R|Colorado Avalanche|Detroit Red Wings|24||Five series in seven springs from 1996, and the brawl of March 26, 1997.
+R|Chicago Blackhawks|Minnesota Wild|19||Chicago won all three series, 2013 to 2015.
+R|Chicago Blackhawks|Vancouver Canucks|16||Three series in a row, 2009 to 2011.
+R|Chicago Blackhawks|Nashville Predators|16||
+R|Dallas Stars|St. Louis Blues|16||
+R|Dallas Stars|Minnesota Wild|16||The North Stars left Minnesota for Dallas in 1993.
+R|Colorado Avalanche|Dallas Stars|19||
+R|Colorado Avalanche|St. Louis Blues|16||
+R|Nashville Predators|Winnipeg Jets|11||
+R|Colorado Avalanche|Minnesota Wild|16||
+R|Edmonton Oilers|Los Angeles Kings|32||Four springs in a row, 2022 to 2025, and Edmonton won them all.
+R|Edmonton Oilers|Vancouver Canucks|27||
+R|Calgary Flames|Vancouver Canucks|24||
+R|Anaheim Ducks|Los Angeles Kings|35|Freeway Face-Off|Their only series, in 2014, went to seven games.
+R|Los Angeles Kings|San Jose Sharks|30||In 2014 Los Angeles won after being three games down.
+R|Anaheim Ducks|San Jose Sharks|22||
+R|San Jose Sharks|Vegas Golden Knights|22||San Jose won game seven in 2019 with four goals on one major penalty.
+R|Los Angeles Kings|Vegas Golden Knights|14||
+R|Seattle Kraken|Vancouver Canucks|19||
+R|Edmonton Oilers|Winnipeg Jets|11||
+R|Anaheim Ducks|Philadelphia Flyers|5||
+R|New York Islanders|Toronto Maple Leafs|11||
+S|2021|Carolina Hurricanes|Nashville Predators|4|2|1
+S|2021|Tampa Bay Lightning|Florida Panthers|4|2|1
+S|2021|New York Islanders|Pittsburgh Penguins|4|2|1
+S|2021|Boston Bruins|Washington Capitals|4|1|1
+S|2021|Montreal Canadiens|Toronto Maple Leafs|4|3|1
+S|2021|Winnipeg Jets|Edmonton Oilers|4|0|1
+S|2021|Colorado Avalanche|St. Louis Blues|4|0|1
+S|2021|Vegas Golden Knights|Minnesota Wild|4|3|1
+S|2021|Tampa Bay Lightning|Carolina Hurricanes|4|1|2
+S|2021|New York Islanders|Boston Bruins|4|2|2
+S|2021|Montreal Canadiens|Winnipeg Jets|4|0|2
+S|2021|Vegas Golden Knights|Colorado Avalanche|4|2|2
+S|2021|Montreal Canadiens|Vegas Golden Knights|4|2|3
+S|2021|Tampa Bay Lightning|New York Islanders|4|3|3
+S|2021|Tampa Bay Lightning|Montreal Canadiens|4|1|4
+S|2022|Florida Panthers|Washington Capitals|4|2|1
+S|2022|Tampa Bay Lightning|Toronto Maple Leafs|4|3|1
+S|2022|Carolina Hurricanes|Boston Bruins|4|3|1
+S|2022|New York Rangers|Pittsburgh Penguins|4|3|1
+S|2022|Colorado Avalanche|Nashville Predators|4|0|1
+S|2022|St. Louis Blues|Minnesota Wild|4|2|1
+S|2022|Calgary Flames|Dallas Stars|4|3|1
+S|2022|Edmonton Oilers|Los Angeles Kings|4|3|1
+S|2022|Tampa Bay Lightning|Florida Panthers|4|0|2
+S|2022|New York Rangers|Carolina Hurricanes|4|3|2
+S|2022|Colorado Avalanche|St. Louis Blues|4|2|2
+S|2022|Edmonton Oilers|Calgary Flames|4|1|2
+S|2022|Tampa Bay Lightning|New York Rangers|4|2|3
+S|2022|Colorado Avalanche|Edmonton Oilers|4|0|3
+S|2022|Colorado Avalanche|Tampa Bay Lightning|4|2|4
+S|2023|Florida Panthers|Boston Bruins|4|3|1
+S|2023|Toronto Maple Leafs|Tampa Bay Lightning|4|2|1
+S|2023|Carolina Hurricanes|New York Islanders|4|2|1
+S|2023|New Jersey Devils|New York Rangers|4|3|1
+S|2023|Seattle Kraken|Colorado Avalanche|4|3|1
+S|2023|Dallas Stars|Minnesota Wild|4|2|1
+S|2023|Vegas Golden Knights|Winnipeg Jets|4|1|1
+S|2023|Edmonton Oilers|Los Angeles Kings|4|2|1
+S|2023|Florida Panthers|Toronto Maple Leafs|4|1|2
+S|2023|Carolina Hurricanes|New Jersey Devils|4|1|2
+S|2023|Dallas Stars|Seattle Kraken|4|3|2
+S|2023|Vegas Golden Knights|Edmonton Oilers|4|2|2
+S|2023|Florida Panthers|Carolina Hurricanes|4|0|3
+S|2023|Vegas Golden Knights|Dallas Stars|4|2|3
+S|2023|Vegas Golden Knights|Florida Panthers|4|1|4
+S|2024|Florida Panthers|Tampa Bay Lightning|4|1|1
+S|2024|Boston Bruins|Toronto Maple Leafs|4|3|1
+S|2024|New York Rangers|Washington Capitals|4|0|1
+S|2024|Carolina Hurricanes|New York Islanders|4|1|1
+S|2024|Dallas Stars|Vegas Golden Knights|4|3|1
+S|2024|Colorado Avalanche|Winnipeg Jets|4|1|1
+S|2024|Vancouver Canucks|Nashville Predators|4|2|1
+S|2024|Edmonton Oilers|Los Angeles Kings|4|1|1
+S|2024|Florida Panthers|Boston Bruins|4|2|2
+S|2024|New York Rangers|Carolina Hurricanes|4|2|2
+S|2024|Dallas Stars|Colorado Avalanche|4|2|2
+S|2024|Edmonton Oilers|Vancouver Canucks|4|3|2
+S|2024|Florida Panthers|New York Rangers|4|2|3
+S|2024|Edmonton Oilers|Dallas Stars|4|2|3
+S|2024|Florida Panthers|Edmonton Oilers|4|3|4
+S|2025|Toronto Maple Leafs|Ottawa Senators|4|2|1
+S|2025|Florida Panthers|Tampa Bay Lightning|4|1|1
+S|2025|Washington Capitals|Montreal Canadiens|4|1|1
+S|2025|Carolina Hurricanes|New Jersey Devils|4|1|1
+S|2025|Winnipeg Jets|St. Louis Blues|4|3|1
+S|2025|Dallas Stars|Colorado Avalanche|4|3|1
+S|2025|Vegas Golden Knights|Minnesota Wild|4|2|1
+S|2025|Edmonton Oilers|Los Angeles Kings|4|2|1
+S|2025|Florida Panthers|Toronto Maple Leafs|4|3|2
+S|2025|Carolina Hurricanes|Washington Capitals|4|1|2
+S|2025|Dallas Stars|Winnipeg Jets|4|2|2
+S|2025|Edmonton Oilers|Vegas Golden Knights|4|1|2
+S|2025|Florida Panthers|Carolina Hurricanes|4|1|3
+S|2025|Edmonton Oilers|Dallas Stars|4|1|3
+S|2025|Florida Panthers|Edmonton Oilers|4|2|4
+S|2026|Buffalo Sabres|Boston Bruins|4|2|1
+S|2026|Montreal Canadiens|Tampa Bay Lightning|4|3|1
+S|2026|Carolina Hurricanes|Ottawa Senators|4|0|1
+S|2026|Philadelphia Flyers|Pittsburgh Penguins|4|2|1
+S|2026|Colorado Avalanche|Los Angeles Kings|4|0|1
+S|2026|Minnesota Wild|Dallas Stars|4|2|1
+S|2026|Vegas Golden Knights|Utah Mammoth|4|2|1
+S|2026|Anaheim Ducks|Edmonton Oilers|4|2|1
+S|2026|Montreal Canadiens|Buffalo Sabres|4|3|2
+S|2026|Carolina Hurricanes|Philadelphia Flyers|4|0|2
+S|2026|Colorado Avalanche|Minnesota Wild|4|1|2
+S|2026|Vegas Golden Knights|Anaheim Ducks|4|2|2
+S|2026|Carolina Hurricanes|Montreal Canadiens|4|1|3
+S|2026|Vegas Golden Knights|Colorado Avalanche|4|0|3
+S|2026|Carolina Hurricanes|Vegas Golden Knights|4|2|4
+E|2025-12-27|Florida Panthers|Tampa Bay Lightning|5|27 roughing penalties in one game; their two games of December had 172 penalty minutes.
+E|2026-02-05|Florida Panthers|Tampa Bay Lightning|6|167 penalty minutes, five fights and four men sent off.
+E|2025-11-22|Montreal Canadiens|Toronto Maple Leafs|3|A fight late in the game and a scrum after the buzzer.
+E|2025-10-08|Calgary Flames|Edmonton Oilers|2|Calgary came back from 3-0 down and won in an eight-round shootout.
+H|Montreal Canadiens|Boston Bruins|25|9
+H|Toronto Maple Leafs|Detroit Red Wings|12|11
+H|Boston Bruins|Toronto Maple Leafs|9|8
+H|Montreal Canadiens|Toronto Maple Leafs|9|7
+H|New York Rangers|Montreal Canadiens|9|7
+H|Chicago Blackhawks|Detroit Red Wings|9|7
+H|Montreal Canadiens|Chicago Blackhawks|12|5
+H|St. Louis Blues|Dallas Stars|8|6
+H|Chicago Blackhawks|St. Louis Blues|8|4
+H|Detroit Red Wings|Montreal Canadiens|7|5
+H|Edmonton Oilers|Los Angeles Kings|9|2
+H|Pittsburgh Penguins|Washington Capitals|9|2
+H|Philadelphia Flyers|New York Rangers|6|5
+H|Boston Bruins|New York Rangers|7|3
+H|Dallas Stars|Edmonton Oilers|6|4
+H|New York Rangers|Washington Capitals|6|4
+H|Boston Bruins|Buffalo Sabres|6|3
+H|Philadelphia Flyers|Buffalo Sabres|6|3
+H|Toronto Maple Leafs|Chicago Blackhawks|6|3
+H|New York Islanders|Washington Capitals|6|2
+H|Montreal Canadiens|Buffalo Sabres|5|3
+H|Montreal Canadiens|Carolina Hurricanes|5|3
+H|Philadelphia Flyers|Pittsburgh Penguins|5|3
+H|Pittsburgh Penguins|New York Rangers|5|3
+H|Boston Bruins|Detroit Red Wings|5|3
+H|New York Islanders|New York Rangers|5|3
+H|New York Rangers|Toronto Maple Leafs|5|3
+H|Toronto Maple Leafs|Ottawa Senators|5|0
+H|Florida Panthers|Tampa Bay Lightning|2|2
+H|Washington Capitals|Philadelphia Flyers|3|2
+H|Boston Bruins|Philadelphia Flyers|3|3
+H|Montreal Canadiens|Ottawa Senators|2|2
+H|Los Angeles Kings|San Jose Sharks|2|2
+H|San Jose Sharks|Vegas Golden Knights|1|1
+H|Los Angeles Kings|Anaheim Ducks|1|0
+H|Chicago Blackhawks|Vancouver Canucks|3|2
+H|Chicago Blackhawks|Minnesota Wild|3|0
+# American Hockey League, junior and college
+R|Hershey Bears|Wilkes-Barre/Scranton Penguins|51||Neighbors on Interstate 81 whose parent clubs, Washington and Pittsburgh, are rivals too.
+R|Lehigh Valley Phantoms|Wilkes-Barre/Scranton Penguins|38||
+R|Hershey Bears|Lehigh Valley Phantoms|35||
+R|Syracuse Crunch|Utica Comets|32||
+R|Rochester Americans|Syracuse Crunch|30||
+R|London Knights|Windsor Spitfires|38||
+R|Kitchener Rangers|London Knights|38||
+R|Guelph Storm|Kitchener Rangers|32||
+R|London Knights|Sarnia Sting|24||
+R|Sarnia Sting|Windsor Spitfires|27||
+R|Oshawa Generals|Peterborough Petes|40||
+R|Flint Firebirds|Saginaw Spirit|32||
+R|Soo Greyhounds|Sudbury Wolves|24||
+R|Moose Jaw Warriors|Regina Pats|40||
+R|Prince Albert Raiders|Saskatoon Blades|35||
+R|Regina Pats|Saskatoon Blades|24||
+R|Lethbridge Hurricanes|Medicine Hat Tigers|38||
+R|Calgary Hitmen|Edmonton Oil Kings|35||
+R|Kamloops Blazers|Kelowna Rockets|38||
+R|Everett Silvertips|Seattle Thunderbirds|38||
+R|Spokane Chiefs|Tri-City Americans|32||
+R|Vancouver Giants|Victoria Royals|24||
+R|Halifax Mooseheads|Cape Breton Eagles|32||
+R|Moncton Wildcats|Saint John Sea Dogs|32||
+R|Quebec Remparts|Rimouski Oceanic|27||
+R|Chicoutimi Sagueneens|Quebec Remparts|35||
+R|Boston College Eagles|Boston University Terriers|62|Green Line Rivalry|
+R|Cornell University Big Red|Harvard University Crimson|46||
+R|Harvard University Crimson|Yale University Bulldogs|35||
+R|Michigan State University Spartans|University of Michigan Wolverines|54||
+R|University of Minnesota Golden Gophers|University of Wisconsin-Madison Badgers|51|Border Battle|
+R|University of Minnesota Golden Gophers|University of North Dakota Fighting Hawks|46||
+R|Colorado College Tigers|University of Denver Pioneers|49|Battle for the Gold Pan|
+R|University of Maine at Orono Black Bears|University of New Hampshire Wildcats|40|Border Battle|
+R|Boston University Terriers|University of Maine at Orono Black Bears|30||
+R|Quinnipiac University Bobcats|Yale University Bulldogs|35|Battle of Whitney Avenue|
+R|Clarkson University Golden Knights|St. Lawrence University Skating Saints|38||
+R|University of Alaska-Anchorage Seawolves|University of Alaska-Fairbanks Nanooks|40||
+R|Rensselaer Polytechnic Institute Engineers|Union College Dutchmen|32||
+R|Michigan Technological University Huskies|Northern Michigan University Wildcats|32||
+# Russia
+R|CSKA Moskva|SKA St. Petersburg|57|Army Derby|Both clubs come from the sports organization of the Soviet army.
+R|CSKA Moskva|Spartak Moskva|49|Moscow Derby|
+R|Dynamo Moskva|Spartak Moskva|49|Moscow Derby|
+R|CSKA Moskva|Dynamo Moskva|51|Moscow Derby|
+R|Ak Bars Kazan|Salavat Yulaev Ufa|54|Green Derby|The first two winners of the Gagarin Cup, both in green.
+R|Ak Bars Kazan|Neftekhimik Nizhnekamsk|30|Tatarstan Derby|
+R|Avangard Omsk|Sibir Novosibirsk|38|Siberian Derby|
+R|Metallurg Magnitogorsk|Traktor Chelyabinsk|43|South Ural Derby|
+R|Ak Bars Kazan|Metallurg Magnitogorsk|27||
+R|Metallurg Magnitogorsk|Salavat Yulaev Ufa|27||
+R|Dynamo Moskva|SKA St. Petersburg|32||
+R|SKA St. Petersburg|Spartak Moskva|30||
+R|Dinamo Minsk|Dynamo Moskva|19|Dynamo Derby|
+R|Admiral Vladivostok|Amur Khabarovsk|35|Far East Derby|
+# Sweden and Finland
+R|AIK Hockey|Djurgardens IF|54|Stockholm Derby|
+R|IF Malmo Redhawks|Rogle BK|49|Skane Derby|
+R|Farjestad BK|Frolunda HC|43|Western Derby|
+R|IF Bjorkloven|Skelleftea AIK|46|Vasterbotten Derby|
+R|Lulea HF|Skelleftea AIK|38||
+R|Leksands IF|Mora IK|51|Daladerby|
+R|MoDo Hockey|Timra IK|43|Angermanland-Medelpad Derby|
+R|Brynas IF|Leksands IF|30||
+R|HV71|Linkoping HC|27||
+R|Tampereen Ilves|Tampereen Tappara|62|Tampere Derby|
+R|Helsingin IFK|Helsingin Jokerit|62|Stadin Derby|
+R|Porin Assat|Rauman Lukko|57|Satakunta Derby|
+R|Rauman Lukko|Turun Palloseura|38|West Coast Derby|
+R|Kuopion KalPa|Mikkelin Jukurit|24|Savo Derby|
+R|Jyvaskylan JYP|Kuopion KalPa|24||
+R|Porin Assat|Vaasan Sport|24|Highway 8 Derby|
+R|Helsingin IFK|Turun Palloseura|32||
+# Switzerland, Germany, Austria
+R|HC Ambri-Piotta|HC Lugano|65|Ticino Derby|
+R|EHC Kloten Flyers|ZSC Lions|51|Zurich Derby|
+R|HC Fribourg-Gotteron|SC Bern|51|Zahringen Derby|
+R|EHC Biel-Bienne|SC Bern|38|Bern Derby|
+R|SC Bern|SC Langnau Tigers|46|Bern Derby|
+R|Geneve-Servette HC|Lausanne HC|49|Lake Geneva Derby|
+R|EHC Kloten Flyers|HC Davos|24||
+R|EV Zug|HC Ambri-Piotta|19|Gotthard Derby|
+R|HC Fribourg-Gotteron|Geneve-Servette HC|24|Romandy Derby|
+R|SC Rapperswil-Jona Lakers|ZSC Lions|24|Lake Zurich Derby|
+R|Dusseldorfer EG|Kolner Haie|59|Rhine Derby|
+R|Kolner Haie|Krefeld Pinguine|35||
+R|Adler Mannheim|Lowen Frankfurt|43||
+R|Adler Mannheim|Eisbaren Berlin|35||
+R|Augsburger Panther|ERC Ingolstadt|46|Panther Derby|
+R|Adler Mannheim|Schwenninger Wild Wings|30||
+R|Augsburger Panther|EHC Red Bull Munchen|30||
+R|EC Klagenfurter AC|EC iDM Warmepumpen VSV|62|Carinthian Derby|
+R|HC Pustertal Wolfe|HCB Sudtirol Alperia|43|South Tyrol Derby|
+# Czechia and Slovakia
+R|HC Dynamo Pardubice|Mountfield HK Hradec Kralove|59|East Bohemian Derby|
+R|HC Ocelari Trinec|HC Vitkovice Ridera|43||
+R|HC Sparta Praha|Rytiri Kladno|30||
+R|BK Mlada Boleslav|Bili Tygri Liberec|27||
+R|HC VERVA Litvinov|Bili Tygri Liberec|24||
+R|HC Energie Karlovy Vary|HC Skoda Plzen|32||
+R|HC Kosice|HC SLOVAN Bratislava|54||
+R|HC Kosice|HC MV TRANSPORT Presov|40|Eastern Slovak Derby|
+R|HC '05 Banska Bystrica|HKM Zvolen|51|Central Slovak Derby|
+R|HK DUKLA Trencin|HK Nitra|24||
+# Britain and Norway
+R|Nottingham Panthers|Sheffield Steelers|62||
+R|Dundee Stars|Fife Flyers|35|Tayside Derby|
+R|Belfast Giants|Cardiff Devils|27||
+# national teams
+R|N:Canada|N:United States|59||
+R|N:Canada|N:Russia|54||The Summit Series of 1972 began it.
+R|N:Finland|N:Sweden|62||
+R|N:Czechia|N:Slovakia|46||
+R|N:Czechia|N:Russia|40||
+R|N:Canada|N:Sweden|30||
+R|N:Canada|N:Finland|24||
+R|N:Russia|N:Sweden|27||
+R|N:Finland|N:Russia|30||
+R|N:Germany|N:Switzerland|38||

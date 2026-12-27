@@ -110,7 +110,8 @@ static int ix_ndays(const unsigned char* date) { static struct { unsigned d, t; 
 static int g_ix_gate, g_ix_cost; static int ix_stock(unsigned va, unsigned to) { const unsigned char* t = VA(va); int rel; memcpy(&rel, t + 1, 4); return t[0] == 0xE8 && t + 5 + rel == (const unsigned char*)VA(to); }
 static int ix_price(const unsigned char* p, const unsigned char* need, const unsigned char* fl, int lim) { const unsigned char* c = SH_P(p, 0x34); if (g_ix_gate && c && SH_P(c, 0x30) && SH_I(SH_P(c, 0x30), 0xC) == 0x2AF8) return 1;      /* 0x776B90 */
     if (!g_ix_cost) return 0; c = sx_contract(p, fl, lim); if (!c || (c[0xDA] & 0x3F) != 2) return 0; int m = SH_I(c, 0x10); m = m <= -1 ? -1 : (int)((unsigned)m * 0x34u); m = (int)((unsigned)m * (unsigned)ix_ndays(c + 0xD5)) / 365; return m && m >= SH_I(need, 8); }   /* 0x776BF0 */
-static int __cdecl ix_staff(const int* list, int i, int n, const unsigned char* need, const unsigned char* club, unsigned char* f) { IX_ENV; unsigned char* fl = *g_sh_flag; const unsigned char *self = SH_P(f, 0x284), *cb = SH_P(*g_sx_cm, 4); int lo = SH_I(f, 0x118), hi = SH_I(f, 0xD4); if (!i) { g_ix_gate = ix_stock(0x776B89, 0x6B53C0); g_ix_cost = ix_stock(0x776BB6, 0x983540); }
+static int g_sfs_on; static unsigned g_sfs_cut; static int sfs_ask(const unsigned char* p, const unsigned char* need, const unsigned char* club, const unsigned char* fl, int lim, unsigned char* f);   /* speed_staff.inc */
+static int __cdecl ix_staff(const int* list, int i, int n, const unsigned char* need, const unsigned char* club, unsigned char* f) { IX_ENV; unsigned char* fl = *g_sh_flag; const unsigned char *self = SH_P(f, 0x284), *cb = SH_P(*g_sx_cm, 4); int lo = SH_I(f, 0x118), hi = SH_I(f, 0xD4); if (!i) { g_stc_gen++; g_ix_gate = ix_stock(0x776B89, 0x6B53C0); g_ix_cost = ix_stock(0x776BB6, 0x983540); }
     for (; i < n; i++) { unsigned id;
         if (i + 24 < n) { id = (unsigned)list[3 * (i + 24)]; if (id < cnt) SH_PF(v + id); }
         if (i + 16 < n) { id = (unsigned)list[3 * (i + 16)]; if (id < cnt) { unsigned char* q = v[id]; SH_PF(q + 8); SH_PF(q + 0x40); SH_PF(q + 0x77); SH_PF(fl + id * 0x34 + 0x16); } }
@@ -121,7 +122,7 @@ static int __cdecl ix_staff(const int* list, int i, int n, const unsigned char* 
         if (!p) return i;
         if ((p[0x40] & 0x20) || fl[SH_I(p, 8) * 0x34 + 0x16] || p[0x77] == 5 || p[0x77] == 0x10 || p[0x76] == 0x10 || p[0x76] == 5) continue;
         unsigned char* d = SH_P(p, 0x2C);
-        if (d && !(lo > SH_S(d, 0xC)) && !(SH_S(d, 0x14) > hi) && SH_P(p, 0x34) != club) { if (!ix_price(p, need, fl, lim)) return i; g_ix_staff++; }
+        if (d && !(lo > SH_S(d, 0xC)) && !(SH_S(d, 0x14) > hi) && SH_P(p, 0x34) != club) { if (!ix_price(p, need, fl, lim)) { if (!g_sfs_on) return i; int y = SH_I(p, 0x3C); if ((y >= 0 && y < rn && SH_I(p, 8) < lim && sh_rights(rt[y], day, year)) || !sfs_ask(p, need, club, fl, lim, f)) return i; g_sfs_cut++; continue; } g_ix_staff++; }
         int z = SH_I(p, 0x3C); if (z >= 0 && z < rn && SH_I(p, 8) < lim && sh_rights(rt[z], day, year)) return i; }
     return n; }
 static const void* g_ix_mp;
@@ -164,7 +165,8 @@ static int __fastcall ix_w1(void* m, void* edx) { int r = g_ix_w[1](m, edx); g_i
 static int __fastcall ix_w2(void* m, void* edx) { int r = g_ix_w[2](m, edx); g_ix_gen++; return r; }
 static int ix_wrap(unsigned va, int k, void* to) { unsigned char* t = VA(va); int rel; if (t[0] != 0xE8) return 0; memcpy(&rel, t + 1, 4); g_ix_w[k] = (ix_any_fn)(t + 5 + rel); rel = (int)((unsigned char*)to - (t + 5)); return sh_write(t + 1, (unsigned char*)&rel, 4); }
 static void ps_daily(void);   /* speed_pass.inc */
-static void ix_daily(void) { ps_daily(); vq_daily(); if (!g_ix_on) return; logf_("speed index: %u thrown out by the index, %u players looked at, %u staff too dear, index made %u times, %d nation pairs | %u checked, OUT OF STEP or different %u | %u second questions saved | languages: %u at once, %u searched", g_ix_cut, g_ix_live, g_ix_staff, g_ix_made, g_ix_natn, g_ix_seen, g_ix_bad, g_ix_msaved, g_ix_bhit, g_ix_bfull); g_ix_msaved = g_ix_bhit = g_ix_bfull = 0; g_ix_cut = g_ix_live = g_ix_staff = g_ix_made = g_ix_seen = 0; }
+static void sfs_daily(void);
+static void ix_daily(void) { ps_daily(); vq_daily(); sfs_daily(); if (!g_ix_on) return; logf_("speed index: %u thrown out by the index, %u players looked at, %u staff too dear, index made %u times, %d nation pairs | %u checked, OUT OF STEP or different %u | %u second questions saved | languages: %u at once, %u searched", g_ix_cut, g_ix_live, g_ix_staff, g_ix_made, g_ix_natn, g_ix_seen, g_ix_bad, g_ix_msaved, g_ix_bhit, g_ix_bfull); g_ix_msaved = g_ix_bhit = g_ix_bfull = 0; g_ix_cut = g_ix_live = g_ix_staff = g_ix_made = g_ix_seen = 0; }
 static void speed_index_install(void) {
     if (!g_ini[0] || !g_sx_on || !GetPrivateProfileIntA("speed", "index", 1, g_ini)) { logf_("speed index: off"); return; }
     static const unsigned char s1[7] = { 0x0F,0x85,0xD0,0x0D,0,0,0x8B }, s2[5] = { 0x80,0x7C,0x24,0x68,0 }, s3[12] = { 0x3B,0x46,0x08,0x0F,0x8D,0x32,0x10,0,0,0x8B,0xCB,0xE8 }, s4[13] = { 0x8A,0x87,0xDA,0,0,0,0x24,0x3F,0x3C,0x02,0x75,0x31,0x6A }, s5[5] = { 0xB8,0xB1,0xF9,0x8C,0xB3 }, s6[14] = { 0x8B,0x41,0x34,0x85,0xC0,0x74,0x13,0x8B,0x40,0x30,0x85,0xC0,0x74,0x0C }, s7[9] = { 0x8B,0x51,0x10,0x53,0x83,0xFA,0xFF,0x0F,0x8E };

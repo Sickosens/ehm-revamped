@@ -24,11 +24,13 @@ static int wv_on_ir(int pid) { unsigned char* m = *(unsigned char**)VA(0xFA258C)
 /* contracts per NHL club, counted once per game day: normal deals (kind 2) of players owned by the club; an 18-19 year-old back in junior slides */
 static int g_wv_cday = -1, g_wv_cn; static struct { unsigned char* club; int n; float farm[3][2]; } g_wv_cc[40];   /* farm: his best two healthy men per position in the minors. The roster list at club+0xAC holds only the men who are up, so until v1.46 a club never saw that it had somebody as good at home */
 static double wv_val(unsigned char* P, unsigned char* pd);
+/* a deal with a month or less to go does not count, as in the engine's own counter (0x743530): on June 30 clubs looked full with 45 deals of which 20 ended that night */
+static int wv_ending(const unsigned char* c) { unsigned char* t = VA(0xFDA046); return (*(unsigned short*)(c + 0xD7) - *(unsigned short*)(t + 2)) * 365 + *(unsigned short*)(c + 0xD5) - *(unsigned short*)t <= 31; }
 static int wv_contracts(unsigned char* club) {
     if (g_wv_cday != g_day_seq) { g_wv_cday = g_day_seq; g_wv_cn = 0; int m = nhl_clubs(); for (int i = 0; i < m && i < 40; i++) { memset(&g_wv_cc[i], 0, sizeof g_wv_cc[i]); g_wv_cc[i].club = g_nhl[i]; g_wv_cn++; }
-        int n = 0; unsigned char** v = tbl_vec(9, &n); if (v) for (int i = 0; i < n; i++) { unsigned char* P = v[i]; if (!P || !readable(P, 0x80) || P[0x77] != 0xB) continue; unsigned char* o = *(unsigned char**)(P + 0x34); if (!o) continue;
-            int k = 0; while (k < g_wv_cn && g_wv_cc[k].club != o) k++; if (k == g_wv_cn) continue; unsigned char* c = main_contract(P); if (!c || (c[0xDA] & 0x3F) != 2) continue;
-            if (person_age(P) <= 19 && *(unsigned char**)(P + 0x38) != o) continue; g_wv_cc[k].n++;
+        int cap_, flo_, mn = 0, elc_; if (g_season_year > 1900) fin_schedule(g_season_year < 2026 ? 2026 : g_season_year, &cap_, &flo_, &mn, &elc_); int n = 0; unsigned char** v = tbl_vec(9, &n); if (v) for (int i = 0; i < n; i++) { unsigned char* P = v[i]; if (!P || !readable(P, 0x80) || P[0x77] != 0xB) continue; unsigned char* o = *(unsigned char**)(P + 0x34); if (!o) continue;
+            int k = 0, lent; while (k < g_wv_cn && g_wv_cc[k].club != o) k++; lent = k == g_wv_cn; unsigned char* c = main_contract(P); if (lent) { if (!c || *(int*)(c + 4) == *(int*)(o + 8)) continue; for (k = 0; k < g_wv_cn && *(int*)(g_wv_cc[k].club + 8) != *(int*)(c + 4); ) k++; if (k == g_wv_cn) continue; }   /* lent out: he belongs to the other club for the time, the contract is still ours and counts (Dallas, October 2034: 51, and 52 when its goalie came back) */ if (!c || (c[0xDA] & 0x3F) != 2 || wv_ending(c) || (mn > 0 && ((int (__fastcall*)(void*))VA(0x982FC0))(c) < mn * 0.6)) continue;   /* an unsigned pick at camp keeps the small deal of his junior club: about nine a club in September, as in market.inc */
+            if (person_age(P) <= 19 && (lent || *(unsigned char**)(P + 0x38) != o)) continue; g_wv_cc[k].n++; if (lent) continue;
             unsigned char* pd = *(unsigned char**)(P + 0x24); if (*(unsigned char**)(P + 0x38) == o || person_age(P) < 20 || !pd || !readable(pd, 0x60) || wv_on_ir(*(int*)(P + 8))) continue; int g = ro_group(pd); float x = (float)wv_val(P, pd), *q = g_wv_cc[k].farm[g]; if (x > q[0]) { q[1] = q[0]; q[0] = x; } else if (x > q[1]) q[1] = x; } }
     for (int k = 0; k < g_wv_cn; k++) if (g_wv_cc[k].club == club) return g_wv_cc[k].n; return 0; }
 /* cap room left after his hit; same sum as the engine's claim test (0x6CC5EC..0x6CC620): cap - payroll - one minimum salary */
@@ -94,7 +96,7 @@ int wv_held(int pid) { if (wc_held(pid)) return 1; for (int i = 0; i < 64; i++) 
 static void __fastcall wv_check_wrap(void* dm, void* edx, unsigned char* P) {
     wv_check_fn orig = (wv_check_fn)VA(0x6CC0F0); unsigned char *own, *pd, *c = 0;
     if (!g_wv_on || !dm || !P || g_season_year < 1900 || !readable(P, 0x80) || P[0x77] != 0xB || !(own = *(unsigned char**)(P + 0x34)) || !club_is_nhl(own) || !(pd = *(unsigned char**)(P + 0x24)) || !readable(pd, 0x60) || !(c = main_contract(P))) { orig(dm, edx, P); return; }
-    g_wv_active = 1; orig(dm, edx, P); g_wv_active = 0;              /* human clubs (auto-claim settings) and whatever else the engine does */
+    { void wire_front(unsigned char*, unsigned char*); wire_front(P, own); } g_wv_active = 1; orig(dm, edx, P); g_wv_active = 0;              /* human clubs (auto-claim settings) and whatever else the engine does */
     if (g_wv_season != g_season_year || g_day_seq < g_wv_day) { g_wv_season = g_season_year; g_wv_placed = g_wv_taken = g_wv_claims = g_wv_nlog = g_wv_plog = g_wv_nh = 0; } g_wv_day = g_day_seq;
     int pid = *(int*)(P + 8), why[WV_N] = {0}; g_wv_placed++; wc_placed(); if (wv_on_ir(pid) && !club_run_by_human(own, 1)) return;   /* a person's injured man is offered like any other (BUGS 48): he cleared for certain. The clubs' own never get here */
     double bar = g_wv_margin; if (g_wv_pct > 0 && g_wv_placed > 30) { double a = (100.0 * g_wv_taken / g_wv_placed - g_wv_pct) * 0.25; bar += a > 6 ? 6 : a < -1.5 ? -1.5 : a; }

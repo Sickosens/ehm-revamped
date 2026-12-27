@@ -24,8 +24,9 @@ static int sm_board_install(void) { static const unsigned char a[16] = { 0x0F,0x
     if (!sh_jmp(u, (void*)sm_end_stub, 7)) return 0; return sh_jmp(t, (void*)sm_role_stub, 8); }
 #include "speed_plan.inc"   /* the way of a skater: [speed] match_plan, match_boards */
 #include "speed_game.inc"   /* lines, somebody in the way, steps: [speed] match_lines, match_near, match_copy, match_notes */
+#include "speed_spot.inc"   /* where to meet the puck: [speed] match_spot */
 static void speed_match_install(void) {
-    speed_plan_install(); speed_game_install();
+    speed_plan_install(); speed_game_install(); speed_spot_install();
     g_rc_touch = g_ini[0] ? GetPrivateProfileIntA("speed", "touch", 1, g_ini) != 0 : 1;   /* readable() in ehm_modern.c */
     if (!g_ini[0] || !GetPrivateProfileIntA("speed", "match", 1, g_ini)) { logf_("speed match: off"); return; }
     static const unsigned char a[16] = { 0x0F,0xAF,0xD2,0x0F,0xAF,0xC9,0x56,0x57,0x8D,0x04,0x11,0x3D,0x00,0x00,0x40,0x00 }, z[14] = { 0x3B,0xD1,0x5F,0x0F,0x42,0xC6,0xD1,0xE8,0x5E,0xC3,0xCC,0xCC,0xCC,0xCC };

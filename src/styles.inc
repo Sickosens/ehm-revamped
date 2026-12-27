@@ -146,9 +146,11 @@ double style_player(unsigned char* club, unsigned char* P, int* known) { cst_t* 
 /* AI draft: up to 5% on the score of a prospect */
 int style_draft_x1000(unsigned char* club, unsigned char* P) { return (int)(1000 * (1 + .05 * style_player(club, P, 0))); }
 /* roles.inc chooses the system of the season: what the club has always been counts beside coach and roster. rs = RS_HEAVY, RS_STRUCT, RS_SKILL */
-double style_system(unsigned char* club, int rs) { cst_t* s = cst_ai(club); if (!s) return 0; double pr = s->x[2] < s->x[3] ? s->x[2] : s->x[3]; pr = g_cst_names && pr > 0 ? pr : 0;   /* speed that is used to defend: pressure, a structure and not a run-and-gun team */ double v = rs == RS_HEAVY ? .30 * s->x[0] : rs == RS_STRUCT ? .30 * s->x[3] + .16 * pr : rs == RS_SKILL ? .20 * s->x[1] + .13 * s->x[2] - .12 * pr : 0; return cst_c(v, -.45, .45) * g_cst_pct / 100.0; }
+/* the head coach who chooses for a manager (human.inc) chooses with the same eyes */
+static cst_t* cst_bench(unsigned char* club) { cst_t* s = cst_ai(club); if (!s && g_cst_on && g_cst_pct > 0 && club && g_cst_sg == g_sf_gen && readable(club, 0x258) && hu_coach(club)) { s = cst_rec(*(int*)(club + 8), 0); if (s && !s->made) s = 0; } return s; }
+double style_system(unsigned char* club, int rs) { cst_t* s = cst_bench(club); if (!s) return 0; double pr = s->x[2] < s->x[3] ? s->x[2] : s->x[3]; pr = g_cst_names && pr > 0 ? pr : 0;   /* speed that is used to defend: pressure, a structure and not a run-and-gun team */ double v = rs == RS_HEAVY ? .30 * s->x[0] : rs == RS_STRUCT ? .30 * s->x[3] + .16 * pr : rs == RS_SKILL ? .20 * s->x[1] + .13 * s->x[2] - .12 * pr : 0; return cst_c(v, -.45, .45) * g_cst_pct / 100.0; }
 /* systems.inc splits structure and skill by what the club is: one of the four numbers, 0 for a human club or when it is not known */
-static double style_axis(unsigned char* club, int k) { cst_t* s = g_cst_names ? cst_ai(club) : 0; return s ? s->x[k] * g_cst_pct / 100.0 : 0; }
+static double style_axis(unsigned char* club, int k) { cst_t* s = g_cst_names ? cst_bench(club) : 0; return s ? s->x[k] * g_cst_pct / 100.0 : 0; }
 /* staff.inc looks for a coach: k 0 attacking, 1 physical, 2 directness. A club in a rebuild is open to another kind of man */
 double style_coach(unsigned char* club, int k) { cst_t* s = cst_ai(club); if (!s) return 0; double v = k == 0 ? .5 * s->x[1] - .5 * s->x[3] : k == 1 ? s->x[0] : s->x[2]; return cst_c(.07 * v, -.10, .10) * (s->reb >= 6 ? .3 : 1) * g_cst_pct / 100.0; }
 /* ---- on screen: the page of a head coach or GM, table "Description" ---- */

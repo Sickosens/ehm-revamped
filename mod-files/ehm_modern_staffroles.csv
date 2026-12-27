@@ -1,0 +1,592 @@
+league;club;first_name;last_name;title;duties;season;confidence;source
+NHL;Anaheim Ducks;Joel;Quenneville;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Anaheim Ducks;Ryan;McGill;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Anaheim Ducks;Jay;Woodcroft;Assistant Coach;PP;2026-27;medium;https://thehockeynews.com/nhl/anaheim-ducks/latest-news/ducks-boast-nhls-top-power-play-analyzing-the-top-units-success
+NHL;Anaheim Ducks;Tim;Army;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Anaheim Ducks;Peter;Budaj;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Anaheim Ducks;Sudarshan;Maharaj;Director of Goaltending;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Anaheim Ducks;Austin;Violette;Head Video Coordinator;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Anaheim Ducks;Chase;Zieky;Assistant Video Coordinator;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Boston Bruins;Marco;Sturm;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Boston Bruins;Steve;Spott;Assistant Coach;PP;2026-27;high;https://www.bostonglobe.com/2026/11/16/sports/bruins-beat-writers-notebook-marco-sturm-power-play/
+NHL;Boston Bruins;Chris;Kelly;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Boston Bruins;Matt;McIlvane;Assistant Coach;DEFENCE;2026-27;high;https://www.bostonglobe.com/2026/11/16/sports/bruins-beat-writers-notebook-marco-sturm-power-play/
+NHL;Boston Bruins;Bob;Essensa;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Boston Bruins;Mathew;Myers;Video Coordinator;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Boston Bruins;Nick;Neary;Assistant Video Coordinator;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Buffalo Sabres;Lindy;Ruff;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Buffalo Sabres;Marty;Wilford;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Buffalo Sabres;Seth;Appert;Assistant Coach;PP;2026-27;medium;https://www.nhl.com/sabres/news/buffalo-sabres-training-camp-power-play-seth-appert
+NHL;Buffalo Sabres;Matt;Ellis;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Buffalo Sabres;Mike;Bales;Assistant Coach, Goaltending;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Buffalo Sabres;Justin;White;Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Buffalo Sabres;Amir;Gulati;Video Coordinator;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Buffalo Sabres;Mike;Ansell;Skating and Skills Coach;SKILLS;2026-27;high;https://www.nhl.com/sabres/team/coaching-staff
+NHL;Calgary Flames;Ryan;Huska;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Calgary Flames;Dave;Lowry;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Calgary Flames;Cail;MacLean;Assistant Coach;PP;2026-27;low;https://www.nhl.com/flames/news/maclean-ready-to-instill-best-practices-in-new-look-flames-powerplay
+NHL;Calgary Flames;Trent;Cull;Assistant Coach;PK;2026-27;medium;https://flamesnation.ca/news/the-flames-penalty-killing-was-quietly-quite-good-in-2025-26
+NHL;Calgary Flames;Jason;LaBarbera;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Calgary Flames;Jordan;Sigalet;Senior Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Calgary Flames;Jamie;Pringle;Assistant Coach, Video;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Calgary Flames;Mike;Antone;Video Coordinator;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Carolina Hurricanes;Rod;Brind'Amour;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Carolina Hurricanes;Jeff;Daniels;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Carolina Hurricanes;Tim;Gleason;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Carolina Hurricanes;Paul;Schonfelder;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Carolina Hurricanes;Chris;Huffine;Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Carolina Hurricanes;John;Stanier;Video Coordinator;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Chicago Blackhawks;Jeff;Blashill;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Chicago Blackhawks;Mike;Vellucci;Assistant Coach;FORWARDS+PP;2026-27;medium;https://theleadsm.com/the-blackhawks-coaching-staff-underperformed-in-year-one/
+NHL;Chicago Blackhawks;Anders;Sorensen;Assistant Coach;DEFENCE;2026-27;medium;https://theleadsm.com/the-blackhawks-coaching-staff-underperformed-in-year-one/
+NHL;Chicago Blackhawks;Michael;Peca;Assistant Coach;FORWARDS+PK;2026-27;medium;https://theleadsm.com/the-blackhawks-coaching-staff-underperformed-in-year-one/
+NHL;Chicago Blackhawks;Jimmy;Waite;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Chicago Blackhawks;Matt;Meacham;Assistant Coach, Video;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Chicago Blackhawks;Adam;Gill;Assistant Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Chicago Blackhawks;Brian;Keane;Director of Skill Development;SKILLS+DEVELOPMENT;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Colorado Avalanche;Jared;Bednar;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Colorado Avalanche;Nolan;Pratt;Assistant Coach;DEFENCE+PK;2026-27;high;https://www.nhl.com/avalanche/team/coaching-staff
+NHL;Colorado Avalanche;Brett;McLean;Assistant Coach;PP;2026-27;low;https://thehockeynews.com/nhl/colorado-avalanche/latest-news/report-dave-hakstol-will-leave-avalanche-thursday-brett-maclean-new-assistant-coach
+NHL;Colorado Avalanche;Jussi;Parkkila;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Colorado Avalanche;Brett;Heimlich;Assistant Coach, Video;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Colorado Avalanche;Mark;Popovic;Skills Coach;SKILLS;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Colorado Avalanche;Brian;Willsie;Director of Player Development;DEVELOPMENT;2026-27;high;https://www.nhl.com/avalanche/team/coaching-staff
+NHL;Colorado Avalanche;Taylor;Chorney;Player Development Coach;DEVELOPMENT;2026-27;high;https://www.nhl.com/avalanche/team/coaching-staff
+NHL;Columbus Blue Jackets;Rick;Bowness;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Columbus Blue Jackets;Don;Granato;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Columbus Blue Jackets;Trent;Vogelhuber;Assistant Coach;PK;2026-27;high;https://www.nhl.com/bluejackets/news/trent-vogelhuber-ready-to-go-as-blue-jackets-assistant
+NHL;Columbus Blue Jackets;Jared;Boll;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Columbus Blue Jackets;Niklas;Backstrom;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Columbus Blue Jackets;Cody;Ward;Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Columbus Blue Jackets;Cam;Briere;Assistant Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Dallas Stars;Glen;Gulutzan;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Dallas Stars;Alain;Nasreddine;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Dallas Stars;Neil;Graham;Assistant Coach;PP;2026-27;medium;https://www.nhl.com/stars/news/a-power-play-plan-dallas-stars-excited-for-potential-on-man-advantage-this-season-100625
+NHL;Dallas Stars;David;Pelletier;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Dallas Stars;Jeff;Reese;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Dallas Stars;Stan;Tugolukov;Skills Coach;SKILLS;2026-27;high;https://www.nhl.com/stars/team/coaching-staff
+NHL;Dallas Stars;Luke;Chilcott;Skating Coach;SKILLS;2026-27;high;https://www.nhl.com/stars/team/coaching-staff
+NHL;Dallas Stars;Patrick;Dolan;Head Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Dallas Stars;Chris;Demczuk;Assistant Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Detroit Red Wings;Todd;McLellan;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Detroit Red Wings;Trent;Yawney;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Detroit Red Wings;Alex;Tanguay;Assistant Coach;PP;2026-27;medium;https://detroithockeynow.com/2025/09/23/red-wings-tanguay-not-wise-to-count-on-power-play-mclellan-yzerman-lalonde/
+NHL;Detroit Red Wings;Michael;Leighton;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Detroit Red Wings;Jeff;Weintraub;Video Coordinator;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Detroit Red Wings;Erich;Junge;Assistant Video Coordinator;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Detroit Red Wings;Dwayne;Blais;Skills Development Coach;SKILLS+DEVELOPMENT;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Edmonton Oilers;Mike;Babcock;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Edmonton Oilers;D.J.;Smith;Associate Coach;ASSOCIATE+DEFENCE+PK;2026-27;high;https://www.yardbarker.com/nhl/articles/what_do_babcocks_new_assistants_bring_to_the_oilers/s1_15245_44315655
+NHL;Edmonton Oilers;Paul;McFarland;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Edmonton Oilers;Peter;Aubry;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Edmonton Oilers;Noah;Segall;Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Edmonton Oilers;Erik;Elenz;Video and Analytics Coordinator;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Edmonton Oilers;Conor;Allen;Skills Coach;SKILLS;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Edmonton Oilers;Misha;Donskov;Coaching Consultant;;2026-27;high;https://www.yardbarker.com/nhl/articles/what_do_babcocks_new_assistants_bring_to_the_oilers/s1_15245_44315655
+NHL;Florida Panthers;Paul;Maurice;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Florida Panthers;Jamie;Kompon;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Florida Panthers;Sylvain;Lefebvre;Assistant Coach;DEFENCE;2026-27;medium;https://www.nhl.com/panthers/news/defensemen-thriving-for-florida-panthers-in-nhl-stanley-cup-repeat-bid-x7709
+NHL;Florida Panthers;Tuomo;Ruutu;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Florida Panthers;Robb;Tallas;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Florida Panthers;Myles;Fee;Assistant Coach, Video;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Florida Panthers;John;Congemi;Assistant Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Florida Panthers;Maxim;Ivanov;Skills Coach;SKILLS;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Los Angeles Kings;Peter;Laviolette;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Los Angeles Kings;Phil;Housley;Associate Coach;ASSOCIATE+DEFENCE+PP+DEVELOPMENT;2026-27;high;https://www.nhl.com/kings/news/peter-laviolette-details-2026-27-coaching-staff-and-new-hires
+NHL;Los Angeles Kings;Derik;Johnson;Assistant Coach;FORWARDS+PK+SKILLS;2026-27;high;https://www.nhl.com/kings/news/peter-laviolette-details-2026-27-coaching-staff-and-new-hires
+NHL;Los Angeles Kings;Chris;Hajt;Assistant Coach;DEFENCE+PK+DEVELOPMENT;2026-27;high;https://www.nhl.com/kings/news/peter-laviolette-details-2026-27-coaching-staff-and-new-hires
+NHL;Los Angeles Kings;Ray;Whitney;Assistant Coach;FORWARDS+PP;2026-27;high;https://www.nhl.com/kings/news/peter-laviolette-details-2026-27-coaching-staff-and-new-hires
+NHL;Los Angeles Kings;Mike;Buckley;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Los Angeles Kings;Bill;Ranford;Director of Goaltending;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Los Angeles Kings;Samson;Lee;Video Coordinator;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Los Angeles Kings;Travis;Culhane;Assistant Video Coordinator;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Minnesota Wild;John;Hynes;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Minnesota Wild;Jack;Capuano;Associate Coach;ASSOCIATE;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Minnesota Wild;Patrick;Dwyer;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Minnesota Wild;Jason;King;Assistant Coach;PP;2026-27;high;https://www.nhl.com/wild/team/coaching-staff
+NHL;Minnesota Wild;Frederic;Chabot;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Minnesota Wild;Sylvain;Rodrigue;Director of Goaltending;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Minnesota Wild;Jonas;Plumb;Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Minnesota Wild;Ray;Sylvester;Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Montreal Canadiens;Martin;St. Louis;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Montreal Canadiens;Derek;Lalonde;Associate Coach;ASSOCIATE+PK;2026-27;high;https://thehockeynews.com/nhl/montreal-canadiens/latest-news/canadiens-lalonde-s-big-mission
+NHL;Montreal Canadiens;Stéphane;Robidas;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Montreal Canadiens;Marco;Marciano;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Montreal Canadiens;Daniel;Harvey;Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Montreal Canadiens;Enrick;Corneau;Assistant Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Montreal Canadiens;Roger;Grillo;Coaching Consultant;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Nashville Predators;Andrew;Brunette;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Nashville Predators;Luke;Richardson;Associate Coach;ASSOCIATE+DEFENCE;2026-27;medium;https://www.nhl.com/predators/news/richardson-excited-to-use-experience-insights-in-new-role-as-preds-assistant-coach-2025-06-24
+NHL;Nashville Predators;Darby;Hendrickson;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Nashville Predators;Derek;MacKenzie;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Nashville Predators;Ben;Vanderklok;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Nashville Predators;Mitch;Korn;Director of Goaltending;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Nashville Predators;Lawrence;Feloney;Assistant Coach, Video;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Nashville Predators;Andrew;Meloche;Senior Video Coordinator;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Nashville Predators;Sebastien;Bordeleau;Skills Coach;SKILLS;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;New Jersey Devils;Sheldon;Keefe;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;New Jersey Devils;Brad;Shaw;Assistant Coach;DEFENCE+PK;2026-27;medium;https://thehockeynews.com/nhl/new-jersey-devils/latest-news/why-brad-shaw-is-the-ideal-coach-to-take-over-devils-blue-line
+NHL;New Jersey Devils;AJ;MacLean;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;New Jersey Devils;Ted;Donato;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;New Jersey Devils;Dan;Stewart;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;New Jersey Devils;Leo;Luongo;Director of Goaltending;GOALIES+DEVELOPMENT;2026-27;high;https://www.nhl.com/devils/news/additions-to-coach-and-development-staff-release-7-15-26
+NHL;New Jersey Devils;Ian;Greenwald;Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;New Jersey Devils;Alex;Matheson;Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;New York Islanders;Peter;DeBoer;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;New York Islanders;Bob;Boughner;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;New York Islanders;Rocky;Thompson;Assistant Coach;PP;2026-27;high;https://thehockeynews.com/nhl/new-york-islanders/latest-news/islanders-head-coach-pete-deboer-on-the-power-play-rocky-is-going-to-be-the-point-guy
+NHL;New York Islanders;Sergei;Naumovs;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;New York Islanders;Chris;Terreri;Director of Goaltending Development and Scouting;GOALIES+DEVELOPMENT;2026-27;high;https://www.nhl.com/islanders/team/coaching-staff
+NHL;New York Islanders;Matt;DeMado;Head Video Coordinator;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;New York Islanders;Corey;Smith;Assistant Video Coordinator;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;New York Rangers;Mike;Sullivan;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;New York Rangers;Joe;Sacco;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;New York Rangers;David;Quinn;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;New York Rangers;Ty;Hennes;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;New York Rangers;Jeff;Malcolm;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;New York Rangers;Kyle;Smith;Head Video Coordinator;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;New York Rangers;Chris;Hoeler;Video Assistant;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;New York Rangers;Mark;Ciaccio;Prospect Development Skills Coach;SKILLS+DEVELOPMENT;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;New York Rangers;Christian;Hmura;Skills and Performance Development Coach;SKILLS+DEVELOPMENT;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Ottawa Senators;Travis;Green;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Ottawa Senators;Mike;Yeo;Assistant Coach;PK;2026-27;medium;https://thehockeynews.com/ottawa-senators/latest-news/penalty-kill-shakeup-senators-take-struggling-pk-unit-away-from-baumgartner
+NHL;Ottawa Senators;Nolan;Baumgartner;Assistant Coach;DEFENCE;2026-27;medium;https://thehockeynews.com/ottawa-senators/latest-news/penalty-kill-shakeup-senators-take-struggling-pk-unit-away-from-baumgartner
+NHL;Ottawa Senators;Ben;Sexton;Assistant Coach;PP;2026-27;high;https://thehockeynews.com/nhl/ottawa-senators/latest-news/after-alfredssons-exit-senators-decide-on-their-new-power-play-coach
+NHL;Ottawa Senators;Justin;Peters;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Ottawa Senators;Michael;King;Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Ottawa Senators;Josh;Mallory;Assistant Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Philadelphia Flyers;Rick;Tocchet;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Philadelphia Flyers;Todd;Reirden;Assistant Coach;DEFENCE+PK;2026-27;high;https://www.nhl.com/flyers/news/flyers-coaches-gather-before-camp
+NHL;Philadelphia Flyers;Jay;Varady;Assistant Coach;PP;2026-27;high;https://www.nhl.com/flyers/news/flyers-coaches-gather-before-camp
+NHL;Philadelphia Flyers;Jaroslav;Svejkovsky;Assistant Coach;PP;2026-27;high;https://www.nhl.com/flyers/news/flyers-coaches-gather-before-camp
+NHL;Philadelphia Flyers;Kim;Dillabaugh;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Philadelphia Flyers;Dylan;Crawford;Assistant Coach, Video;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Philadelphia Flyers;Vinny;Yula;Assistant Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Pittsburgh Penguins;Dan;Muse;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Pittsburgh Penguins;Todd;Nelson;Assistant Coach;FORWARDS+PP;2026-27;medium;https://triblive.com/sports/new-penguins-coach-dan-muse-seeks-collaboration-with-his-assistants
+NHL;Pittsburgh Penguins;Mike;Stothers;Assistant Coach;DEFENCE+PK;2026-27;medium;https://triblive.com/sports/new-penguins-coach-dan-muse-seeks-collaboration-with-his-assistants
+NHL;Pittsburgh Penguins;Rich;Clune;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Pittsburgh Penguins;Nick;Bonino;Assistant Coach;PK;2026-27;medium;https://triblive.com/sports/new-penguins-coach-dan-muse-seeks-collaboration-with-his-assistants
+NHL;Pittsburgh Penguins;Andy;Chiodo;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Pittsburgh Penguins;Madison;Nikkel;Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Pittsburgh Penguins;Troy;Paquette;Assistant Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;San Jose Sharks;Ryan;Warsofsky;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;San Jose Sharks;Doug;Houda;Assistant Coach;PK;2026-27;low;https://thehockeywriters.com/sharks-jeff-ulmer-sees-a-team-ready-to-take-a-shot-at-the-playoffs/
+NHL;San Jose Sharks;Brian;Wiseman;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;San Jose Sharks;Jeff;Ulmer;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;San Jose Sharks;Thomas;Speer;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;San Jose Sharks;Nick;Gialdini;Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;San Jose Sharks;Eric;Pinsky;Assistant Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Seattle Kraken;Lane;Lambert;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Seattle Kraken;Chris;Taylor;Assistant Coach;PP;2026-27;medium;https://thehockeynews.com/nhl/seattle-kraken/latest-news/kraken-s-assistant-coach-roles-revealed
+NHL;Seattle Kraken;Aaron;Schneekloth;Assistant Coach;DEFENCE+PK;2026-27;medium;https://thehockeynews.com/nhl/seattle-kraken/latest-news/kraken-s-assistant-coach-roles-revealed
+NHL;Seattle Kraken;Pascal;Vincent;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Seattle Kraken;Colin;Zulianello;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Seattle Kraken;Tim;Ohashi;Assistant Coach, Video;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Seattle Kraken;Andrew;Doty;Video Analyst;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Seattle Kraken;Dave;Tippett;Coaching Consultant;;2026-27;high;https://www.nhl.com/kraken/team/coaching-staff
+NHL;St. Louis Blues;Jim;Montgomery;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;St. Louis Blues;Greg;Cronin;Assistant Coach;DEFENCE;2026-27;medium;https://bleedinblue.com/coach-montgomery-has-filled-out-his-coaching-staff-and-it-is-perfect-01kv6zgwgbbd
+NHL;St. Louis Blues;Vinny;Prospal;Assistant Coach;FORWARDS;2026-27;medium;https://bleedinblue.com/coach-montgomery-has-filled-out-his-coaching-staff-and-it-is-perfect-01kv6zgwgbbd
+NHL;St. Louis Blues;David;Alexander;Director of Goaltending;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;St. Louis Blues;Jeremy;Coupal;Assistant Coach, Video;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;St. Louis Blues;Ryan;Stacey;Assistant Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Tampa Bay Lightning;Jon;Cooper;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Tampa Bay Lightning;Rob;Zettler;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Tampa Bay Lightning;Jeff;Halpern;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Tampa Bay Lightning;Dan;Hinote;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Tampa Bay Lightning;Frantz;Jean;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Tampa Bay Lightning;Brian;Garlock;Assistant Coach, Video;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Tampa Bay Lightning;Nigel;Kirwan;Assistant Coach, Video;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Tampa Bay Lightning;J.P.;Cote;Director of Player Development;DEVELOPMENT;2026-27;high;https://www.nhl.com/lightning/team/hockey-staff
+NHL;Tampa Bay Lightning;Pierre-Edouard;Bellemare;Player Development Specialist;DEVELOPMENT;2026-27;high;https://www.nhl.com/lightning/team/hockey-staff
+NHL;Toronto Maple Leafs;Jim;Hiller;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Toronto Maple Leafs;Daniel;Alfredsson;Associate Coach;ASSOCIATE;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Toronto Maple Leafs;John;Gruden;Assistant Coach;DEFENCE;2026-27;low;https://mapleleafshotstove.com/2026/07/07/instant-analysis-maple-leafs-announce-coaching-hires-daniel-alfredsson-and-john-gruden-among-them/
+NHL;Toronto Maple Leafs;Brad;Werenka;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Toronto Maple Leafs;Curtis;Sanford;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Toronto Maple Leafs;Jordan;Bean;Video Coordinator and Statistical Analyst;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Toronto Maple Leafs;Sam;Kim;Video and Coaching Coordinator;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Toronto Maple Leafs;Patrick;O'Sullivan;Director of NHL Development;DEVELOPMENT;2026-27;high;https://www.nhl.com/mapleleafs/team/management?mm-view=app
+NHL;Toronto Maple Leafs;Nik;Antropov;Player Development;DEVELOPMENT;2026-27;high;https://www.nhl.com/mapleleafs/team/management?mm-view=app
+NHL;Toronto Maple Leafs;Kyle;Clifford;Player Development;DEVELOPMENT;2026-27;high;https://www.nhl.com/mapleleafs/team/management?mm-view=app
+NHL;Toronto Maple Leafs;Jake;Muzzin;Player Development;DEVELOPMENT;2026-27;high;https://www.nhl.com/mapleleafs/team/management?mm-view=app
+NHL;Toronto Maple Leafs;Per;Nygårds;Player Development;DEVELOPMENT;2026-27;high;https://www.nhl.com/mapleleafs/team/management?mm-view=app
+NHL;Utah Mammoth;André;Tourigny;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Utah Mammoth;Blaine;Forsythe;Assistant Coach;PP;2026-27;high;https://www.nhl.com/utah/news/utah-prepares-for-next-season-with-coaching-staff-signings-feature-6-22-26
+NHL;Utah Mammoth;John;Madden;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Utah Mammoth;Adam;Foote;Assistant Coach;DEFENCE;2026-27;high;https://www.nhl.com/utah/news/utah-prepares-for-next-season-with-coaching-staff-signings-feature-6-22-26
+NHL;Utah Mammoth;Corey;Schwab;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Utah Mammoth;Hunter;Cherni;Head Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Utah Mammoth;Alec;Rippetoe;Video Coordinator;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Utah Mammoth;Kyle;Bochek;Skills Coach;SKILLS;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Vancouver Canucks;Manny;Malhotra;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Vancouver Canucks;Ryan;Mougenel;Assistant Coach;PP;2026-27;high;https://canucksarmy.com/news/manny-malhotra-outlines-roles-responsibilities-vancouver-canucks-new-coaching-staff
+NHL;Vancouver Canucks;Jordan;Smith;Assistant Coach;DEFENCE+PK;2026-27;high;https://canucksarmy.com/news/manny-malhotra-outlines-roles-responsibilities-vancouver-canucks-new-coaching-staff
+NHL;Vancouver Canucks;Jason;Krog;Assistant Coach;SKILLS;2026-27;high;https://canucksarmy.com/news/manny-malhotra-outlines-roles-responsibilities-vancouver-canucks-new-coaching-staff
+NHL;Vancouver Canucks;Marko;Torenius;Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Vancouver Canucks;Ian;Clark;Goaltending Development Coach;GOALIES+DEVELOPMENT;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Vancouver Canucks;Ian;Beckenstein;Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Vancouver Canucks;Andrew;Shaw;Assistant Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Vegas Golden Knights;Ryan;Craig;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Vegas Golden Knights;Dominique;Ducharme;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Vegas Golden Knights;John;Stevens;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Vegas Golden Knights;Mark;Letestu;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Vegas Golden Knights;Sean;Burke;Director of Goaltending;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Vegas Golden Knights;Dave;Rogowski;Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Vegas Golden Knights;Sean;Ferrell;Skills Development Coach;SKILLS+DEVELOPMENT;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Washington Capitals;Spencer;Carbery;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Washington Capitals;Ray;Bennett;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Washington Capitals;Patrick;Wellar;Assistant Coach;DEFENCE;2026-27;high;https://www.nhl.com/capitals/team/coaching-staff
+NHL;Washington Capitals;Scott;Allen;Assistant Coach;PK;2026-27;high;https://www.nhl.com/capitals/team/coaching-staff
+NHL;Washington Capitals;Kenny;McCudden;Assistant Coach and Skills Coach;SKILLS;2026-27;high;https://www.nhl.com/capitals/team/coaching-staff
+NHL;Washington Capitals;Scott;Murray;Head Goaltending Coach;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Washington Capitals;Emily;Engel-Natzke;Video Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Washington Capitals;Brett;Leonhardt;Assistant Coach, Video;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Winnipeg Jets;Scott;Arniel;Head Coach;HEAD;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Winnipeg Jets;Davis;Payne;Assistant Coach;PP;2026-27;low;https://nhl.com/jets/news/chynoweth-payne-ready-to-dive-into-jets-special-teams
+NHL;Winnipeg Jets;Dean;Chynoweth;Assistant Coach;DEFENCE+PK;2026-27;low;https://nhl.com/jets/news/chynoweth-payne-ready-to-dive-into-jets-special-teams
+NHL;Winnipeg Jets;Marty;Johnston;Assistant Coach;;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Winnipeg Jets;Wade;Flaherty;Assistant Coach, Goaltending;GOALIES;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Winnipeg Jets;Matt;Prefontaine;Video and Analytics Coach;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Winnipeg Jets;James;Cochrane;Hockey Video Coordinator;VIDEO;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+NHL;Winnipeg Jets;Matt;Larke;Skills Coach;SKILLS;2026-27;high;http://nhlcoaches.com/nhl-coaches/
+AHL;Abbotsford Canucks;Ryan;Papaioannou;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Abbotsford Canucks;Harry;Mahesh;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Abbotsford Canucks;Mark;O'Leary;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Abbotsford Canucks;Justin;Pogge;Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Abbotsford Canucks;Lucas;Bourdon;Video Coach;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Bakersfield Condors;Colin;Chaulk;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Bakersfield Condors;Keith;McCambridge;Associate Coach;ASSOCIATE;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Bakersfield Condors;Duncan;Dalmao;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Bakersfield Condors;Piero;Greco;Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Bakersfield Condors;Eddie;Fritz;Video Coordinator;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Belleville Senators;Andrew;Campbell;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Belleville Senators;Joe;Cirella;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Belleville Senators;Stefan;Legein;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Belleville Senators;Paul;Gibson;Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Belleville Senators;Tom;Black;Assistant Coach, Video;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Calgary Wranglers;Brett;Sutter;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Calgary Wranglers;David;Liffiton;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Calgary Wranglers;John;Dean;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Calgary Wranglers;Mackenzie;Skapski;Goaltending Development Coach;GOALIES+DEVELOPMENT;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Calgary Wranglers;Chandler;Biggar;Video Coach;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Charlotte Checkers;Geordie;Kinnear;Head Coach;HEAD;2026-27;high;https://www.nhl.com/panthers/team/coaches
+AHL;Charlotte Checkers;Jamie;Tardif;Assistant Coach;;2026-27;high;https://www.nhl.com/panthers/team/coaches
+AHL;Charlotte Checkers;Bobby;Sanguinetti;Assistant Coach;;2026-27;high;https://www.nhl.com/panthers/team/coaches
+AHL;Charlotte Checkers;Patrick;Dallaire;Goaltending Coach;GOALIES;2026-27;high;https://www.nhl.com/panthers/team/coaches
+AHL;Charlotte Checkers;Will;Cook;Assistant Coach, Video;VIDEO;2026-27;high;https://www.nhl.com/panthers/team/coaches
+AHL;Chicago Wolves;Spiros;Anastas;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Chicago Wolves;Dan;Price;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Chicago Wolves;R.J.;Enga;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Chicago Wolves;Stan;Dubicki;Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Chicago Wolves;Gehrig;Sarosy;Video Coach;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Cleveland Monsters;Nick;Bootland;Head Coach;HEAD;2026-27;high;https://theahl.com/news/changes-aplenty-behind-ahl-benches
+AHL;Cleveland Monsters;Chris;Bergeron;Associate Coach;ASSOCIATE;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Cleveland Monsters;Stefan;Matteau;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Cleveland Monsters;Brad;Thiessen;Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Cleveland Monsters;Mike;Monti;Video Coach;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Coachella Valley Firebirds;Derek;Laxdal;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Coachella Valley Firebirds;Scott;Ford;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Coachella Valley Firebirds;Brennan;Sonne;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Coachella Valley Firebirds;Vince;Stalletti;Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Coachella Valley Firebirds;Brooks;Dimarino;Video Coach;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Colorado Eagles;Jussi;Ahokas;Head Coach;HEAD;2026-27;high;https://www.nhl.com/avalanche/team/coaching-staff
+AHL;Colorado Eagles;Tim;Branham;Assistant Coach;;2026-27;high;https://www.nhl.com/avalanche/team/coaching-staff
+AHL;Colorado Eagles;Derek;Army;Assistant Coach;;2026-27;high;https://www.nhl.com/avalanche/team/coaching-staff
+AHL;Colorado Eagles;Matt;Zaba;Goaltending Coach;GOALIES;2026-27;high;https://www.nhl.com/avalanche/team/coaching-staff
+AHL;Colorado Eagles;Travis;Reirden;Video Coach;VIDEO;2026-27;high;https://www.nhl.com/avalanche/team/coaching-staff
+AHL;Grand Rapids Griffins;Dan;Watson;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Grand Rapids Griffins;Stéphane;Julien;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Grand Rapids Griffins;Brian;Lashoff;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Grand Rapids Griffins;Roope;Koistinen;Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Grand Rapids Griffins;Brad;Krakowitz;Video Coach;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Hamilton Hammers;Jay;McKee;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Hamilton Hammers;David;Cunniff;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Hamilton Hammers;Vince;Laise;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Hamilton Hammers;Kain;Tisi;Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Hamilton Hammers;Owen;Burnell;Video Coordinator;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Hartford Wolf Pack;Jay;Leach;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Hartford Wolf Pack;Bob;Woods;Associate Coach;ASSOCIATE;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Hartford Wolf Pack;John;Stevens;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Hartford Wolf Pack;Brendan;Burke;Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Hartford Wolf Pack;Eric;Welles;Video Coach;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Henderson Silver Knights;Joel;Ward;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Henderson Silver Knights;Jamie;Heward;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Henderson Silver Knights;Alex;Loh;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Henderson Silver Knights;Fred;Brathwaite;Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Henderson Silver Knights;Sumit;Singh;Video Coach;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Hershey Bears;Derek;King;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Hershey Bears;Brent;Thompson;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Hershey Bears;Louis;Robitaille;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Hershey Bears;Juha;Lehtola;Associate Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Hershey Bears;Bill;Downey;Video Coach;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Iowa Wild;Stu;Bickel;Head Coach;HEAD;2026-27;high;https://theahl.com/news/changes-aplenty-behind-ahl-benches
+AHL;Iowa Wild;Ben;Simon;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Iowa Wild;Nathan;McIver;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Iowa Wild;Richard;Bachman;Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Iowa Wild;Eric;Michaud;Video Coach;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Laval Rocket;Daniel;Jacob;Head Coach;HEAD;2026-27;high;https://theahl.com/news/changes-aplenty-behind-ahl-benches
+AHL;Laval Rocket;Dave;Urquhart;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Laval Rocket;Martin;Laperrière;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Laval Rocket;Ilia;Ejov;Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Laval Rocket;Charles;Juneau;Video Coach;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Lehigh Valley Phantoms;John;Snowden;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Lehigh Valley Phantoms;Nick;Schultz;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Lehigh Valley Phantoms;Terrence;Wallin;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Lehigh Valley Phantoms;Brady;Robinson;Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Lehigh Valley Phantoms;Patrick;McDonough;Video Coach;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Manitoba Moose;Mark;Morrison;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Manitoba Moose;Bob;Nardella;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Manitoba Moose;Morgan;Klimchuk;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Manitoba Moose;Drew;MacIntyre;Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Manitoba Moose;Kody;Degenstein;Video Coach;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Milwaukee Admirals;Karl;Taylor;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Milwaukee Admirals;Greg;Rallo;Associate Coach;ASSOCIATE;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Milwaukee Admirals;Matt;Donovan;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Milwaukee Admirals;Jordan;DeKort;Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Milwaukee Admirals;Amanda;Long;Video Coordinator;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Ontario Reign;Andrew;Lord;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Ontario Reign;Brad;Schuler;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Ontario Reign;Mike;Haviland;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Ontario Reign;Adam;Brown;Goaltending Development Coach;GOALIES+DEVELOPMENT;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Ontario Reign;Morgan;MacDonald;Video Coach;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Providence Bruins;Trent;Whitfield;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Providence Bruins;Ryan;Bourque;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Providence Bruins;Ryan;Ward;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Providence Bruins;Mike;Dunham;Goaltender Development Coach;GOALIES+DEVELOPMENT;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Providence Bruins;Cam;Wolbach;Video Coordinator;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Providence Bruins;Benjamin;Snyder;Assistant Video Coordinator;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Rochester Americans;Michael;Leone;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Rochester Americans;Scott;Moser;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Rochester Americans;Philip;Samuelsson;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Rochester Americans;Neil;Conway;Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Rochester Americans;Anthony;Gaede;Video Coach;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Rockford IceHogs;Jared;Nightingale;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Rockford IceHogs;Josh;MacNevin;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Rockford IceHogs;Matt;Smith;Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Rockford IceHogs;John;Lehmann;Video Coach;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;San Diego Gulls;Dave;Manson;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;San Diego Gulls;Steve;McCarthy;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;San Diego Gulls;Kelly;Buchberger;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;San Diego Gulls;Jeff;Glass;Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;San Diego Gulls;Lucas;Hurtt;Video Coordinator;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;San Jose Barracuda;John;McCarthy;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;San Jose Barracuda;Kyle;Hagel;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;San Jose Barracuda;Louis;Mass;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;San Jose Barracuda;TJ;Jindra;Video Coach;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Springfield Thunderbirds;Steve;Ott;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Springfield Thunderbirds;Jaroslav;Modry;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Springfield Thunderbirds;Chad;Wiseman;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Springfield Thunderbirds;Brandon;Wildung;Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Springfield Thunderbirds;Dylan;Schoen;Video Coach;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Syracuse Crunch;Joel;Bouchard;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Syracuse Crunch;J.D.;Forrest;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Syracuse Crunch;Sylvain;Favreau;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Syracuse Crunch;Maxime;Vaillancourt;Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Syracuse Crunch;Jacob;Wheeler;Video Coach;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Texas Stars;Toby;Petersen;Head Coach;HEAD;2026-27;high;https://www.nhl.com/stars/team/coaching-staff
+AHL;Texas Stars;Travis;Morin;Assistant Coach;;2026-27;high;https://www.nhl.com/stars/team/coaching-staff
+AHL;Texas Stars;Max;Fortunus;Assistant Coach;;2026-27;high;https://www.nhl.com/stars/team/coaching-staff
+AHL;Texas Stars;Ryan;Daniels;Goaltending Coach;GOALIES;2026-27;high;https://www.nhl.com/stars/team/coaching-staff
+AHL;Texas Stars;Josh;Johnson;Video Coach;VIDEO;2026-27;high;https://www.nhl.com/stars/team/coaching-staff
+AHL;Toronto Marlies;Steve;Sullivan;Head Coach;HEAD;2026-27;high;https://www.nhl.com/mapleleafs/team/management?mm-view=app
+AHL;Toronto Marlies;Mark;Giordano;Assistant Coach;;2026-27;high;https://www.nhl.com/mapleleafs/team/management?mm-view=app
+AHL;Toronto Marlies;Greg;Moore;Assistant Coach;;2026-27;high;https://www.nhl.com/mapleleafs/team/management?mm-view=app
+AHL;Toronto Marlies;Denver;Manderson;Assistant Coach;;2026-27;high;https://www.nhl.com/mapleleafs/team/management?mm-view=app
+AHL;Toronto Marlies;Hannu;Toivonen;Goaltending Coach;GOALIES;2026-27;high;https://www.nhl.com/mapleleafs/team/management?mm-view=app
+AHL;Toronto Marlies;Nick;Biamonte;Video Coach;VIDEO;2026-27;high;https://www.nhl.com/mapleleafs/team/management?mm-view=app
+AHL;Tucson Roadrunners;Steve;Potvin;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Tucson Roadrunners;John;Slaney;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Tucson Roadrunners;Andrew;Agozzino;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Tucson Roadrunners;Jeff;Hill;Goaltending Development Coach;GOALIES+DEVELOPMENT;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Tucson Roadrunners;Max;Markowitz;Video Coach;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Utica Comets;Ryan;Parent;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Utica Comets;Matt;Carkner;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Utica Comets;Mike;Zalewski;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Utica Comets;Brian;Eklund;Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Utica Comets;Brian;Suslow;Video Coach;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Wilkes-Barre/Scranton Penguins;Kirk;MacDonald;Head Coach;HEAD;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Wilkes-Barre/Scranton Penguins;Nick;Luukko;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Wilkes-Barre/Scranton Penguins;Brad;Malone;Assistant Coach;;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Wilkes-Barre/Scranton Penguins;Karel;Popper;Goaltending Coach;GOALIES;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+AHL;Wilkes-Barre/Scranton Penguins;Ryan;Lennon;Video Coach;VIDEO;2026-27;medium;http://nhlcoaches.com/ahl-coaches/
+OHL;Niagara IceDogs;Jake;Grimes;Head Coach;HEAD;2026-27;high;https://chl.ca/ohl-icedogs/?p=82242
+OHL;Niagara IceDogs;Dennis;Martindale;Associate Coach;ASSOCIATE;2026-27;high;https://chl.ca/ohl-icedogs/?p=82242
+OHL;Niagara IceDogs;Jeff;Wagner;Assistant Coach;;2026-27;high;https://chl.ca/ohl-icedogs/?p=82242
+OHL;Niagara IceDogs;Ryan;Ludzik;Goaltending Coach;GOALIES;2026-27;high;https://chl.ca/ohl-icedogs/?p=82242
+OHL;Kitchener Rangers;Jeff;Kyrzakos;Head Coach;HEAD;2026-27;high;https://thehockeynews.com/ohl/latest-news/kitchener-rangers-saginaw-spirit-announce-internal-head-coaching-hires
+OHL;Saginaw Spirit;Brendan;Taylor;Head Coach;HEAD;2026-27;high;https://thehockeynews.com/ohl/latest-news/kitchener-rangers-saginaw-spirit-announce-internal-head-coaching-hires
+OHL;Soo Greyhounds;Drew;Bannister;Head Coach;HEAD;2026-27;high;https://chl.ca/?p=225533
+OHL;Ottawa 67's;Dave;Cameron;Head Coach;HEAD;2025-26;high;https://chl.ca/ohl/?p=297516
+WHL;Spokane Chiefs;Brad;Lauer;Head Coach;HEAD;2026-27;high;https://chl.ca/whl-chiefs/?p=65527
+WHL;Spokane Chiefs;Parker;Burgess;Associate Coach;ASSOCIATE;2026-27;high;https://chl.ca/whl-chiefs/?p=65527
+WHL;Red Deer Rebels;Brent;Kisio;Head Coach;HEAD;2026-27;high;https://chl.ca/whl-rebels/article/brent-kisio-named-rebels-head-coach/
+WHL;Kelowna Rockets;Mike;Reagan;Assistant Coach;;2026-27;high;https://www.oursportscentral.com/services/releases/kelowna-rockets-hire-mike-reagan-as-assistant-coach/n-6396875
+WHL;Kamloops Blazers;Dan;De Palma;Goaltending Coach;GOALIES;2026-27;high;https://chl.ca/?p=225533
+WHL;Kamloops Blazers;Shaun;Clouston;Head Coach;HEAD;2025-26;medium;https://chl.ca/whl/article/coaching-staffs-named-for-2026-whl-prospects-game-presented-by-showpass
+WHL;Prince George Cougars;Mark;Lamb;Head Coach;HEAD;2025-26;medium;https://chl.ca/whl/article/coaching-staffs-named-for-2026-whl-prospects-game-presented-by-showpass
+WHL;Lethbridge Hurricanes;Matt;Anholt;Head Coach;HEAD;2025-26;medium;https://chl.ca/whl/article/four-whl-coaches-named-to-canadas-staff-for-2026-iihf-u18-mens-world-championship/
+WHL;Lethbridge Hurricanes;Ryan;Aasman;Assistant Coach;;2025-26;medium;https://chl.ca/whl/article/four-whl-coaches-named-to-canadas-staff-for-2026-iihf-u18-mens-world-championship/
+QMJHL;Saint John Sea Dogs;Jim;Hulton;Head Coach;HEAD;2026-27;high;https://chl.ca/?p=225533
+SHL;Luleå HF;Dennis;Hall;Head Coach;HEAD;2026-27;high;https://www.tv4.se/artikel/tt-260916-shlguide1-96148501/shl-guide-stjarnaterkomst-och-varvningsskandal
+SHL;HV71;Niklas;Eriksson;Head Coach;HEAD;2026-27;high;https://www.tv4.se/artikel/tt-260916-shlguide1-96148501/shl-guide-stjarnaterkomst-och-varvningsskandal
+SHL;Linköping HC;Anders;Karlsson;Head Coach;HEAD;2026-27;high;https://www.tv4.se/artikel/tt-260916-shlguide1-96148501/shl-guide-stjarnaterkomst-och-varvningsskandal
+SHL;Timrå IK;Mikael;Gath;Head Coach;HEAD;2026-27;high;https://www.tv4.se/artikel/tt-260916-shlguide1-96148501/shl-guide-stjarnaterkomst-och-varvningsskandal
+SHL;Örebro HK;Martin;Filander;Head Coach;HEAD;2026-27;high;https://www.tv4.se/artikel/tt-260916-shlguide1-96148501/shl-guide-stjarnaterkomst-och-varvningsskandal
+SHL;Rögle BK;Dan;Tangnes;Head Coach;HEAD;2026-27;medium;https://hurbra.se/shl-2026-2027/
+SHL;Malmö Redhawks;Tomas;Kollar;Head Coach;HEAD;2026-27;medium;https://hurbra.se/shl-2026-2027/
+KHL;SKA Saint Petersburg;Igor;Larionov;Head Coach;HEAD;2026-27;high;https://sport24.ru/hockey/news-871270-ska-obyavil-trenerskiy-shtab-na-sezon-202627
+KHL;SKA Saint Petersburg;Vadim;Epanchintsev;Coach;;2026-27;high;https://sport24.ru/hockey/news-871270-ska-obyavil-trenerskiy-shtab-na-sezon-202627
+KHL;SKA Saint Petersburg;Boris;Mironov;Coach;;2026-27;high;https://sport24.ru/hockey/news-871270-ska-obyavil-trenerskiy-shtab-na-sezon-202627
+KHL;SKA Saint Petersburg;Alexei;Tereshchenko;Individual Training Coach;SKILLS;2026-27;high;https://sport24.ru/hockey/news-871270-ska-obyavil-trenerskiy-shtab-na-sezon-202627
+KHL;SKA Saint Petersburg;Yuri;Klyuchnikov;Goaltending Coach;GOALIES;2026-27;high;https://sport24.ru/hockey/news-871270-ska-obyavil-trenerskiy-shtab-na-sezon-202627
+KHL;SKA Saint Petersburg;Andrei;Komissarov;Goaltending Coach;GOALIES;2026-27;high;https://sport24.ru/hockey/news-871270-ska-obyavil-trenerskiy-shtab-na-sezon-202627
+KHL;SKA Saint Petersburg;Vladislav;Kornienko;Video Coach;VIDEO;2026-27;high;https://sport24.ru/hockey/news-871270-ska-obyavil-trenerskiy-shtab-na-sezon-202627
+KHL;SKA Saint Petersburg;Alexander;Rasskazov;Video Coach;VIDEO;2026-27;high;https://sport24.ru/hockey/news-871270-ska-obyavil-trenerskiy-shtab-na-sezon-202627
+KHL;Dynamo Moscow;Leonid;Tambiev;Head Coach;HEAD;2026-27;high;https://sport24.ru/hockey/news-863913-moskovskoye-dinamo-sformirovalo-trenerskiy-shtab-na-sezon-20262027
+KHL;Dynamo Moscow;Andrei;Banada;Senior Coach;;2026-27;high;https://sport24.ru/hockey/news-863913-moskovskoye-dinamo-sformirovalo-trenerskiy-shtab-na-sezon-20262027
+KHL;Dynamo Moscow;Gennady;Stolyarov;Forwards Coach;FORWARDS;2026-27;high;https://sport24.ru/hockey/news-863913-moskovskoye-dinamo-sformirovalo-trenerskiy-shtab-na-sezon-20262027
+KHL;Dynamo Moscow;Oleg;Orekhovsky;Defence Coach;DEFENCE;2026-27;high;https://sport24.ru/hockey/news-863913-moskovskoye-dinamo-sformirovalo-trenerskiy-shtab-na-sezon-20262027
+KHL;Dynamo Moscow;Alexander;Agopeev;Goaltending Coach;GOALIES;2026-27;high;https://sport24.ru/hockey/news-863913-moskovskoye-dinamo-sformirovalo-trenerskiy-shtab-na-sezon-20262027
+KHL;Dynamo Moscow;Nikolai;Karasev;Video Analyst;VIDEO;2026-27;high;https://sport24.ru/hockey/news-863913-moskovskoye-dinamo-sformirovalo-trenerskiy-shtab-na-sezon-20262027
+KHL;Dynamo Moscow;Andrei;Tsaisler;Video Analyst;VIDEO;2026-27;high;https://sport24.ru/hockey/news-863913-moskovskoye-dinamo-sformirovalo-trenerskiy-shtab-na-sezon-20262027
+KHL;Avtomobilist Yekaterinburg;Alexei;Kudashov;Head Coach;HEAD;2026-27;high;https://sport24.ru/hockey/news-866089-obyavlen-trenerskiy-shtab-kudashova-v-avtomobiliste
+KHL;Avtomobilist Yekaterinburg;Andrei;Skopintsev;Defence Coach;DEFENCE;2026-27;high;https://sport24.ru/hockey/news-866089-obyavlen-trenerskiy-shtab-kudashova-v-avtomobiliste
+KHL;Avtomobilist Yekaterinburg;Alexander;Goltz;Forwards Coach;FORWARDS;2026-27;high;https://sport24.ru/hockey/news-866089-obyavlen-trenerskiy-shtab-kudashova-v-avtomobiliste
+KHL;Avtomobilist Yekaterinburg;Artem;Yatskevich;Goaltending Coach;GOALIES;2026-27;high;https://sport24.ru/hockey/news-866089-obyavlen-trenerskiy-shtab-kudashova-v-avtomobiliste
+KHL;Avtomobilist Yekaterinburg;Artem;Shirgaziev;Video Coach;VIDEO;2026-27;high;https://sport24.ru/hockey/news-866089-obyavlen-trenerskiy-shtab-kudashova-v-avtomobiliste
+KHL;Avtomobilist Yekaterinburg;Mikhail;Demidov;Video Coach;VIDEO;2026-27;high;https://sport24.ru/hockey/news-866089-obyavlen-trenerskiy-shtab-kudashova-v-avtomobiliste
+KHL;Lada Togliatti;Pavel;Zubov;Head Coach;HEAD;2026-27;low;https://sport24.ru/hockey/article-842908-rotenberg-ne-budet-glavnym-trenerom-dinamo-komandu-doverili-tambiyevu-kto-vozglavit-drugiye-kluby-kkhl
+Liiga;HIFK;Tommi;Miettinen;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/2026–27_Liiga_season
+Liiga;Jokerit;Juuso;Hahl;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/2026–27_Liiga_season
+Liiga;KooKoo;Kai;Suikkanen;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/2026–27_Liiga_season
+Liiga;Tappara;Fredrik;Norrena;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/2026–27_Liiga_season
+Liiga;HPK;Mikko;Manner;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/2026–27_Liiga_season
+Liiga;Ilves;Tommi;Niemelä;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/2026–27_Liiga_season
+Liiga;Jukurit;Jonne;Virtanen;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/2026–27_Liiga_season
+Liiga;JYP;Petri;Matikainen;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/2026–27_Liiga_season
+Liiga;KalPa;Sami;Tervonen;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/2026–27_Liiga_season
+Liiga;Kiekko-Espoo;Jyrki;Aho;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/2026–27_Liiga_season
+Liiga;Kärpät;Petri;Karjalainen;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/2026–27_Liiga_season
+Liiga;Lukko;Tomi;Lämsä;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/2026–27_Liiga_season
+Liiga;Pelicans;Sami;Kapanen;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/2026–27_Liiga_season
+Liiga;SaiPa;Raimo;Helminen;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/2026–27_Liiga_season
+Liiga;Sport;Lauri;Mikkola;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/2026–27_Liiga_season
+Liiga;TPS;Toni;Söderholm;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/2026–27_Liiga_season
+Liiga;Ässät;Jarno;Pikkarainen;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/2026–27_Liiga_season
+NL;HC Fribourg-Gottéron;Roger;Rönnberg;Head Coach;HEAD;2026-27;high;https://www.bluewin.ch/en/sport/the-hunt-for-the-champion-begins-li.3599949
+NL;EV Zug;Lauri;Marjamäki;Head Coach;HEAD;2026-27;high;https://www.bluewin.ch/en/sport/the-hunt-for-the-champion-begins-li.3599949
+NL;EHC Kloten;Michael;Liniger;Head Coach;HEAD;2026-27;high;https://www.bluewin.ch/en/sport/the-hunt-for-the-champion-begins-li.3599949
+NL;ZSC Lions;Claude;Julien;Head Coach;HEAD;2026-27;high;https://www.bluewin.ch/en/sport/the-hunt-for-the-champion-begins-li.3599949
+NL;HC Ajoie;Ville;Peltonen;Head Coach;HEAD;2026-27;high;https://www.bluewin.ch/en/sport/the-hunt-for-the-champion-begins-li.3599949
+NL;SC Bern;Serge;Aubin;Head Coach;HEAD;2026-27;high;https://www.bluewin.ch/en/sport/the-hunt-for-the-champion-begins-li.3599949
+NL;Genève-Servette HC;Sam;Hallam;Head Coach;HEAD;2026-27;high;https://www.bluewin.ch/en/sport/the-hunt-for-the-champion-begins-li.3599949
+NL;HC Ambrì-Piotta;Jussi;Tapola;Head Coach;HEAD;2026-27;high;https://www.bluewin.ch/en/sport/the-hunt-for-the-champion-begins-li.3599949
+NL;SC Rapperswil-Jona Lakers;Johan;Lundskog;Head Coach;HEAD;2026-27;high;https://www.bluewin.ch/en/sport/the-coaches-jobs-in-the-national-league-are-starting-to-look-shaky-li.3667976
+DEL;Kölner Haie;Thomas;Berglund;Head Coach;HEAD;2026-27;medium;https://www.flashscore.de/news/eishockey-del-del-saison-2026-27-alle-teams-transfers-und-titel-chancen-in-der-ubersicht/dK3AVCvB/
+DEL;Kölner Haie;Henrik;Stridh;Assistant Coach;;2026-27;medium;https://www.flashscore.de/news/eishockey-del-del-saison-2026-27-alle-teams-transfers-und-titel-chancen-in-der-ubersicht/dK3AVCvB/
+DEL;Adler Mannheim;Dallas;Eakins;Head Coach;HEAD;2026-27;medium;https://www.flashscore.de/news/eishockey-del-del-saison-2026-27-alle-teams-transfers-und-titel-chancen-in-der-ubersicht/dK3AVCvB/
+DEL;Eisbären Berlin;Eric;Dubois;Head Coach;HEAD;2026-27;medium;https://www.flashscore.de/news/eishockey-del-del-saison-2026-27-alle-teams-transfers-und-titel-chancen-in-der-ubersicht/dK3AVCvB/
+DEL;Eisbären Berlin;Dan;Lambert;Assistant Coach;;2026-27;medium;https://www.flashscore.de/news/eishockey-del-del-saison-2026-27-alle-teams-transfers-und-titel-chancen-in-der-ubersicht/dK3AVCvB/
+DEL;Fischtown Pinguins;Alexander;Sulzer;Head Coach;HEAD;2026-27;medium;https://www.flashscore.de/news/eishockey-del-del-saison-2026-27-alle-teams-transfers-und-titel-chancen-in-der-ubersicht/dK3AVCvB/
+DEL;Augsburger Panther;Bill;Peters;Head Coach;HEAD;2026-27;medium;https://www.flashscore.de/news/eishockey-del-del-saison-2026-27-alle-teams-transfers-und-titel-chancen-in-der-ubersicht/dK3AVCvB/
+DEL;Löwen Frankfurt;Tom;Pokel;Head Coach;HEAD;2026-27;medium;https://www.flashscore.de/news/eishockey-del-del-saison-2026-27-alle-teams-transfers-und-titel-chancen-in-der-ubersicht/dK3AVCvB/
+DEL;Krefeld Pinguine;Thomas;Popiesch;Head Coach;HEAD;2026-27;medium;https://www.flashscore.de/news/eishockey-del-del-saison-2026-27-alle-teams-transfers-und-titel-chancen-in-der-ubersicht/dK3AVCvB/
+DEL;Krefeld Pinguine;Thomas;Dolak;Assistant Coach;;2026-27;medium;https://www.flashscore.de/news/eishockey-del-del-saison-2026-27-alle-teams-transfers-und-titel-chancen-in-der-ubersicht/dK3AVCvB/
+DEL;Straubing Tigers;Gary;Shuchuk;Assistant Coach;;2026-27;medium;https://www.flashscore.de/news/eishockey-del-del-saison-2026-27-alle-teams-transfers-und-titel-chancen-in-der-ubersicht/dK3AVCvB/
+DEL;ERC Ingolstadt;Mike;Kelly;Assistant Coach;;2026-27;medium;https://www.flashscore.de/news/eishockey-del-del-saison-2026-27-alle-teams-transfers-und-titel-chancen-in-der-ubersicht/dK3AVCvB/
+DEL;Schwenninger Wild Wings;Jack;Skille;Assistant Coach;;2026-27;medium;https://www.flashscore.de/news/eishockey-del-del-saison-2026-27-alle-teams-transfers-und-titel-chancen-in-der-ubersicht/dK3AVCvB/
+Czech Extraliga;Bílí Tygři Liberec;Jiří;Kudrna;Head Coach;HEAD;2025-26;low;https://eurozpravy.cz/sport/trenerske-zmeny-v-extralize-po-konci-sezony-se-louci-s-trenery-v-liberci-a-litvinove.3pngc7ob
+Czech Extraliga;Bílí Tygři Liberec;David;Kočí;Assistant Coach;;2025-26;low;https://eurozpravy.cz/sport/trenerske-zmeny-v-extralize-po-konci-sezony-se-louci-s-trenery-v-liberci-a-litvinove.3pngc7ob
+NCAA;Air Force;Frank;Serratore;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Army;Zach;McKelvie;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Bentley;Andy;Jones;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Canisius;Trevor;Large;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Holy Cross;Bill;Riga;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Niagara;Jason;Lammers;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;RIT;Matt;Thomas;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Robert Morris;Derek;Schooley;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Sacred Heart;C.J.;Marottolo;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Augustana;Garrett;Raboin;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Bemidji State;Tom;Serratore;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Bowling Green;Dennis;Williams;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Ferris State;Brett;Riley;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Lake Superior State;Damon;Whitten;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Michigan Tech;Bill;Muckalt;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Minnesota State;Luke;Strand;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Northern Michigan;Dave;Shyiak;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Brown;Tom;Upton;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Clarkson;Jean-François;Houle;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Colgate;Mike;Harder;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Cornell;Casey;Jones;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Dartmouth;Reid;Cashman;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Harvard;Rob;Rassey;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Princeton;Ben;Syer;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Quinnipiac;Rand;Pecknold;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;RPI;Eric;Lang;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;St. Lawrence;Brent;Brekke;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Union;Josh;Hauge;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Yale;Jeff;Hamilton;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Boston College;Greg;Brown;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Boston University;Jay;Pandolfo;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Maine;Ben;Barr;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Merrimack;Scott;Borek;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;New Hampshire;Michael;Souza;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Northeastern;Jerry;Keefe;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Providence;Nate;Leaman;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;UConn;Mike;Cavanaugh;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;UMass;Greg;Carvel;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;UMass Lowell;Norm;Bazin;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Vermont;Steve;Wiedler;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Arizona State;Dave;Hakstol;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Colorado College;Kris;Mayotte;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Denver;David;Carle;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Miami (Ohio);Anthony;Noreen;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Minnesota Duluth;Scott;Sandelin;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;North Dakota;Dane;Jackson;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Omaha;Mike;Gabinet;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;St. Cloud State;Nick;Oliver;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;St. Thomas;Enrico;Blasi;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Western Michigan;Pat;Ferschweiler;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Michigan;Brandon;Naurato;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Michigan State;Adam;Nightingale;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Minnesota;Brett;Larson;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Notre Dame;Brock;Sheahan;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Ohio State;Steve;Rohlik;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Penn State;Guy;Gadowsky;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Wisconsin;Mike;Hastings;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Alaska;Erik;Largen;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Alaska Anchorage;Eric;Rud;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Lindenwood;Keith;Fisher;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;LIU;Brendan;Riley;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+NCAA;Stonehill;David;Berard;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/List_of_current_NCAA_Division_I_men%27s_ice_hockey_coaches
+ECHL;Adirondack Thunder;Sylvain;Cloutier;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Greensboro Gargoyles;Mitch;Giguère;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Maine Mariners;Rick;Kowalsky;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Norfolk Admirals;Jeff;Carr;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Reading Royals;Anthony;Peters;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Trenton Ironhawks;Chuck;Weber;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Trois-Rivières Lions;Ron;Choules;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Worcester Railers;Nick;Tuzzolino;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Atlanta Gladiators;Matt;Ginn;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Florida Everblades;Brad;Ralph;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Greenville Swamp Rabbits;Chad;Costello;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Jacksonville Icemen;Sean;Teakle;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Orlando Solar Bears;Matt;Macdonald;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Savannah Ghost Pirates;Jared;Staal;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;South Carolina Stingrays;Jesse;Kallechy;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Bloomington Bison;Phillip;Barski;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Cincinnati Cyclones;Riley;Weselowski;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Fort Wayne Komets;Ben;Boudreau;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Kalamazoo Wings;Joel;Martin;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Toledo Walleye;Pat;Mikesch;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Wheeling Nailers;Nate;DiCasmirro;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Allen Americans;Steve;Martinson;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Idaho Steelheads;Everett;Sheen;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Kansas City Mavericks;Tad;O'Had;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Rapid City Rush;Dave;Smith;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;New Mexico Goatheads;Zack;Stortini;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Tahoe Knight Monsters;Connor;Jones;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Tulsa Oilers;Rob;Murray;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL
+ECHL;Wichita Thunder;Bruce;Ramsay;Head Coach;HEAD;2026-27;medium;https://en.wikipedia.org/wiki/ECHL

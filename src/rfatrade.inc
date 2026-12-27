@@ -1,0 +1,11 @@
+/* ---- men whose contracts end on June 30 (P85, out/TRADES17_MAP.md) ----
+   Once such a contract is in its last weeks (0x98D320 >= 7) the buyer's price of the man is -10000, reason 0x3A (0x9AC5EC), whoever he is. For a restricted free agent that is wrong: his rights go with him, and they are dealt around every draft (Dobson, Peterka, McTavish).
+   Now a buyer in the NHL sees the player, less a fifth for the contract he still has to agree with him. A man who will be free on July 1 is worth a late pick at most: somebody may want to talk to him first.
+   The desk may offer young men (up to 26) with an ending contract in June as well. [trades] rfa_rights=1. Log RFARIGHTS. Include after deadline.inc and nets.inc */
+static int g_rt_on;
+typedef signed char (__fastcall *rt_fn)(void*, void*);
+__attribute__((force_align_arg_pointer)) static signed char __fastcall rt_left(unsigned char* c, void* edx) { signed char r = ((rt_fn)VA(0x98D320))(c, edx); if (!g_rt_on || r < 7 || r > 13 || g_doy < 100 || g_doy > 182 || !c || !readable(c, 0xFC) || (c[0xDA] & 0x3F) != 2) return r; unsigned char* own = club_by_index(*(int*)(c + 4)); return own && readable(own, 0x258) && club_is_nhl(own) ? 6 : r; }
+/* pv_wrap (retain.inc): v is what the player is worth to C */
+static int rt_price(unsigned char* P, unsigned char* C, int v) { unsigned char *own, *c; if (!g_rt_on || v <= 0 || g_doy < 100 || g_doy > 182 || !P || !C || !readable(P, 0x84) || !(own = *(unsigned char**)(P + 0x34)) || own == C || !readable(own, 0x258) || !club_is_nhl(own) || !club_is_nhl(C) || !of_ending(P, own, &c)) return v;
+    int free_ = of_ufa(P, own), w = v; if (free_) { double top = 5.5 * ks_point(); if (w > top) w = (int)top; } else w = (int)(v * 0.8); static int n; if (g_log && n++ < 300) fprintf(g_log, "RFARIGHTS pid=%d age=%d %s from=%d for=%d: %d -> %d\n", *(int*)(P + 8), person_age(P), free_ ? "free on July 1" : "restricted", *(int*)(own + 8), *(int*)(C + 8), v, w); return w; }
+static void rfatrade_install(void) { if (!g_ini[0]) return; g_rt_on = GetPrivateProfileIntA("trades", "rfa_rights", 1, g_ini) != 0; if (g_rt_on && !patch_call((unsigned char*)g_exe_base, 0x5AC5E7, 0x58D320, (void*)rt_left, "a man whose contract ends in June")) g_rt_on = 0; }

@@ -143,12 +143,12 @@ static void iev_words(void) { iev_say18(iev_u18now()); }
 /* a news item (its date at +0x260) speaks of the squads of its own days: 0x913A40, called inside agents.inc ag_string or by the detour below */
 static int iev_itemday(const unsigned char* it) { int d = *(unsigned short*)(it + 0x260); return (d >= 96 && d <= 123) || (d >= 200 && d <= 222) || (g_udv_on && ((d >= 41 && d <= 67) || (d >= 84 && d < 96))); }
 typedef int (__fastcall *iev_str_fn)(void*, void*, void*, void*, void*, void*); static iev_str_fn g_iev_str;
-SEP_HOOK static int __fastcall iev_string(unsigned char* it, void* e, void* a, void* b, void* c, void* d) { if (!g_iev_wok || !it || !readable(it, 0x278)) return g_iev_str(it, e, a, b, c, d); int was = g_iev_18, y = *(unsigned short*)(it + 0x262); iev_say18(iev_itemday(it) && y >= 2027 && g_j8_ok); int r = g_iev_str(it, e, a, b, c, d); iev_say18(was); return r; }
+SEP_HOOK static int __fastcall iev_string(unsigned char* it, void* e, void* a, void* b, void* c, void* d) { if (!g_iev_wok || !it || !readable(it, 0x278)) return g_iev_str(it, e, a, b, c, d); int was = g_iev_18, y = *(unsigned short*)(it + 0x262); iev_say18(iev_itemday(it) && (y >= 2027 || y > *(unsigned short*)VA(0xF818C2)) && g_j8_ok); int r = g_iev_str(it, e, a, b, c, d); iev_say18(was); return r; }
 
 /* The engine puts "U20" behind the name of every such record itself, in one function: 0x9ED860(ecx team, edx buffer, 3 on the stack, the caller clears). Its four texts are set for the very team that is asked for:
    18 while the record holds a U18 squad or its manager picks one, and on the pages of a U18 tournament */
 #ifndef IEV_PAGE
-static int iev_page(void) { if (!bx_scr()) return 0; unsigned char* c = (unsigned char*)bx_get(0); int k; if (!c || (unsigned)c < 0x10000) return 0; for (k = 1; k < J8_KIND; k++) { int u = k == 1 ? J8_U18 : k == 2 ? j8_hluid() : udv_uid(k); if (u && c == j8_comp(u)) return 1; } return 0; }      /* a competition's page has its record in place 0 (0x587D3F) */
+static int iev_page(void) { int u_ = *(short*)VA(0xFEA26C); if (!bx_scr() || !*(void**)(VA(0xFDD91C) + u_ * 0x690)) return 0;   /* days go by without a page */ unsigned char* c = (unsigned char*)bx_get(0); int k; if (!c || (unsigned)c < 0x10000) return 0; for (k = 1; k < J8_KIND; k++) { int u = k == 1 ? J8_U18 : k == 2 ? j8_hluid() : udv_uid(k); if (u && c == j8_comp(u)) return 1; } return 0; }      /* a competition's page has its record in place 0 (0x587D3F) */
 #define IEV_PAGE iev_page()
 #endif
 static void* g_iev_nm __asm__("_iev_nm") __attribute__((used));

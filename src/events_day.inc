@@ -91,6 +91,7 @@ static int ev_due(const int* pid, int ln) { unsigned char* cm = ev_cm(); if (!cm
 /* the wave: how many have decided by round k (0..K-1). Nobody decides before his market has been on the news for a round; a new human bid against
    rivals is taken back to them once. Records due now are then judged by the engine exactly as on any other day. */
 void fm_said(int pid, int cid, int w);   /* market.inc */
+static int h4_rfa(int pid); static void h4_deal(int pid, int club, int w, int y), h4_due(void);        /* handtest4.inc: named when he has signed */
 static void ev_decide(int k, int K, int pause) { unsigned char *cm = ev_cm(), *tm = ev_tm(); if (!cm || !tm || k < 1) return; ev_market(k); static int L[EV_PL]; int ln = 0, live = 0, done = 0;
     for (int i = 0; i < g_ev_pn; i++) { if (g_ev_p[i].done) done++; else if (g_ev_p[i].n && g_ev_p[i].part) live++; }
     int want = (int)((done + live) * 0.85 * pow(k / (double)(K > 1 ? K - 1 : 1), 1.3) + 0.5) - done; if (want < 1) want = 1;
@@ -102,7 +103,7 @@ static void ev_decide(int k, int K, int pause) { unsigned char *cm = ev_cm(), *t
     for (int id = 0, m = *(int*)(tm + 4); id < m; id++) { unsigned char* o = ev_offer(tm, id); if (!o || o[0x34] == 7) continue; int s = o[0x44]; if (!(s == 5 || s == 6 || (s >= 0xA && s <= 0xE) || s == 0x14)) continue; int pid = *(int*)(o + 0x24); for (int j = 0; j < ln; j++) if (g_ev_p[L[j]].pid == pid) { win[j] = *(int*)(o + 0x20); break; } }
     for (int j = 0; j < ln; j++) { evp_t* p = &g_ev_p[L[j]]; unsigned char* P = find_by_id(9, p->pid); if (win[j] < 0 && P && !ev_free(P)) { unsigned char* c = main_contract(P); if (c) win[j] = *(int*)(c + 4); }
         int w = 0, y = 0, left = 0; for (int i = 0; i < g_ev_on; i++) if (g_ev_o[i].pid == p->pid && g_ev_o[i].club == win[j]) { w = g_ev_o[i].w; y = g_ev_o[i].y; }
-        if (win[j] >= 0) { p->done = 1; if (win[j] < EV_IDS && g_ev_sg[win[j]] < 200) g_ev_sg[win[j]]++; ev_line('S', p->pid, win[j], -1, w, y); fm_said(p->pid, win[j], w); continue; }
+        if (win[j] >= 0) { p->done = 1; if (win[j] < EV_IDS && g_ev_sg[win[j]] < 200) g_ev_sg[win[j]]++; h4_deal(p->pid, win[j], w, y); fm_said(p->pid, win[j], w); continue; }
         for (int i = 0; i < g_ev_on; i++) if (g_ev_o[i].pid == p->pid) { unsigned char* r = ((ev_find_fn)VA(0x6B6390))(cm, 0, p->pid, g_ev_o[i].club); unsigned char* o = r ? ev_offer(tm, g_ev_o[i].tid) : 0; if (r && (!o || o[0x44] == 7)) left++; }
         if (!left) ev_line('J', p->pid, -1, -1, 0, 0); }
     if (g_log) fprintf(g_log, "EVDAY wave round=%d live=%d done=%d want=%d decided=%d\n", k, live, done, want, ln); }
@@ -111,10 +112,11 @@ static void ev_decide(int k, int K, int pause) { unsigned char *cm = ev_cm(), *t
 static unsigned char* ev_build(unsigned char* cm, evo_t* q, unsigned char* P, unsigned char* club, double mult) { static unsigned char buf[0x140]; memset(buf, 0, sizeof buf); unsigned char* r = ((ev_find_fn)VA(0x6B6390))(cm, 0, q->pid, q->club); if (!r) return 0;
     typedef unsigned char* (__fastcall *ct_fn)(unsigned char*, void*); ((ct_fn)VA(0x980330))(buf, 0); union { double d; int i[2]; } u; u.d = mult; unsigned char keep = r[0xFC]; r[0xFC] = 4;
     char ok = ((mkoff_fn)VA(0x6B7440))(cm, 0, P, club, buf, -1, 2, u.i[0], u.i[1]); r[0xFC] = keep; return ok && *(int*)buf == q->pid && *(int*)(buf + 4) == q->club ? buf : 0; }
+static int fm_backs(int pid, unsigned char* club, int weekly);   /* market.inc */
 static void ev_bidding(int k) { unsigned char *cm = ev_cm(), *tm = ev_tm(); if (!cm || !tm) return; ev_market(k); int calls = 0, m = g_ev_on;
     for (int i = 0; i < m && calls < 90; i++) { evo_t* q = &g_ev_o[i]; evp_t* p = ev_player(q->pid); if (!p || p->done || p->n < 2 || q->tid < 0) continue; unsigned char *club = club_by_index(q->club), *P = find_by_id(9, q->pid); if (!club || !P || club_run_by_human(club, 1) || !(ev_flag(q->club) & 1)) continue;
         unsigned char* o = ev_offer(tm, q->tid); if (!o || o[0x44] != 7 || *(int*)(o + 0x24) != q->pid || *(int*)(o + 0x20) != q->club || *(int*)(o + 0x3C) != q->id2) continue;
-        if (g_ev_sg[q->club]) { calls++; if (!ev_build(cm, q, P, club, 1.0)) { unsigned char** arr = *(unsigned char***)tm; ((ev_wd_fn)VA(0x7A1250))(tm, 0, arr + q->tid, 0, 9); p->n--; ag_broken(q->pid, q->club); ev_line('W', q->pid, q->club, -1, q->w, q->y); continue; } }   /* 9 = no separate news item */
+        if (g_ev_sg[q->club] && !fm_backs(q->pid, club, q->w)) { calls++; if (!ev_build(cm, q, P, club, 1.0)) { unsigned char** arr = *(unsigned char***)tm; ((ev_wd_fn)VA(0x7A1250))(tm, 0, arr + q->tid, 0, 9); p->n--; ag_broken(q->pid, q->club); ev_line('W', q->pid, q->club, -1, q->w, q->y); continue; } }   /* 9 = no separate news item */
         if (q->w >= p->w || p->w <= 0 || q->w <= 0) continue; plan_t* pl = club_plan(club); double will = 0.30 + (pl ? 0.40 * pl->risk + 0.20 * pl->window : 0.2) + 0.12 * ag_c(P, AG_MONEY) + 0.0015 * ag_rel(P, club);   /* his agent calls the others back */ if ((int)rnd(1000) >= (int)(will * 1000)) continue;
         double mult = p->w * 1.02 / q->w; if (mult < 1.02) mult = 1.02; if (mult > 1.18) mult = 1.18; calls++; unsigned char* c = ev_build(cm, q, P, club, mult); if (!c || *(int*)(c + 0x10) <= q->w + q->w / 50) continue;
         ((file_fn)VA(0x6B5CF0))(cm, 0, c, q->tid, q->id2, q->job, 0, 1, 0); unsigned char* r = ((ev_find_fn)VA(0x6B6390))(cm, 0, q->pid, q->club); int nw = r ? *(int*)(r + 0x10) : 0;   /* filing applies the market ceiling */
@@ -148,10 +150,10 @@ static void ev_propose(int kind, int k, int K) { unsigned char* tm = ev_tm(); if
 /* ---- news: the game's free-text message, one or two per round, about the human's own league and the NHL ---- */
 #define EV_CAP 470
 static void ev_cat(char* b, int* n, const char* f, ...) { char t[200]; va_list ap; va_start(ap, f); vsnprintf(t, sizeof t, f, ap); va_end(ap); t[sizeof t - 1] = 0; int l = (int)strlen(t); if (*n + l >= EV_CAP) return; memcpy(b + *n, t, l + 1); *n += l; }   /* whole phrases only */
-static void ev_send(unsigned char* h, const char* who, const char* body) { static unsigned char item[0x400]; memset(item, 0, sizeof item); void* nm = *(void**)VA(0xFA256C); if (!nm) return;
+static void ev_send(unsigned char* h, const char* who, const char* body) { static unsigned char item[0x400]; memset(item, 0, sizeof item); void* nm = *(void**)VA(0xFA256C); if (!nm) return; int open; who = hl_who(who, body, &open);
     typedef void (__fastcall *ctor_fn)(void*, void*, int, int); typedef void (__fastcall *setd_fn)(void*, void*, int, int); typedef void (__fastcall *sets_fn)(void*, void*, int, const char*, short*); typedef void (__fastcall *add_fn)(void*, void*, void*, void*);
-    ((ctor_fn)VA(0x9139A0))(item, 0, 0x86, 0); ((setd_fn)VA(0x91E1C0))(item, 0, 0, *(int*)(h + 8)); ((setd_fn)VA(0x91E1C0))(item, 0, 1, 1); ((setd_fn)VA(0x91E1C0))(item, 0, 2, 0);
-    short nx = 7; ((sets_fn)VA(0x91E370))(item, 0, 7, who, &nx); ((setd_fn)VA(0x91E1C0))(item, 0, 6, nx); ((sets_fn)VA(0x91E370))(item, 0, nx, body, &nx); ((add_fn)VA(0x738140))(nm, 0, item, h); }
+    ((ctor_fn)VA(0x9139A0))(item, 0, 0x86, 0); ((setd_fn)VA(0x91E1C0))(item, 0, 0, *(int*)(h + 8)); ((setd_fn)VA(0x91E1C0))(item, 0, 1, !open); ((setd_fn)VA(0x91E1C0))(item, 0, 2, 0);
+    short nx = 7; ((sets_fn)VA(0x91E370))(item, 0, 7, who, &nx); ((setd_fn)VA(0x91E1C0))(item, 0, 6, nx); body = nf_fit(body, nx); ((sets_fn)VA(0x91E370))(item, 0, nx, body, &nx); ((add_fn)VA(0x738140))(nm, 0, item, h); }
 static int ev_rel(int cid, unsigned char* hc) { unsigned char* c = club_by_index(cid); return c && (club_is_nhl(c) || (readable(c, 0x34) && *(void**)(c + 0x30) == *(void**)(hc + 0x30))); }
 static const char* ev_cn(int cid, char* b) { club_short(club_by_index(cid), b, 40); if (!b[0]) strcpy(b, "another club"); return b; }
 static const char* ev_pn(int pid, char* b) { unsigned char* P = find_by_id(9, pid); if (P) name_ascii(P, b, 40); else b[0] = 0; if (!b[0]) strcpy(b, "a player"); return b; }
@@ -162,39 +164,43 @@ static int ev_lines(char* b, int* n, char kind, unsigned char* hc, int max) { in
         else if (kind == 'R') ev_cat(b, n, " %s raised to $%.1fM for %s.", ev_cn(l->a, x), l->w * 52 / 1e6, p); else if (kind == 'W') ev_cat(b, n, " %s is out on %s.", ev_cn(l->a, x), p);
         else if (kind == 'D') ev_cat(b, n, " %s to %s from %s.", p, ev_cn(l->a, x), ev_cn(l->b, y)); else if (kind == 'T') ev_cat(b, n, " %s listening on %s, %s among the callers.", ev_cn(l->b, y), p, ev_cn(l->a, x)); }
     return c; }
+static int h3_deals(char* b, int* n, unsigned char* hc, int keep), h3_talks(char* b, int* n, unsigned char* hc, int max); static void h3_told(void), h3_same(void);        /* handtest3.inc: from the trade desk's record of the day */
 static void ev_news(int k, int K, int closing) { static const char* SL[3] = { "morning", "afternoon", "evening" }; const char* sl = SL[g_ev.slot < 0 || g_ev.slot > 2 ? 0 : g_ev.slot];
     for (int a = 1; a < g_ev_ln; a++) { evl_t t = g_ev_l[a]; int r = ev_rep(t.pid), b = a; while (b > 0 && ev_rep(g_ev_l[b - 1].pid) < r) { g_ev_l[b] = g_ev_l[b - 1]; b--; } g_ev_l[b] = t; }   /* biggest names first */
     for (int i = 0; i < 30; i++) { unsigned char* h = ev_human(i); if (!h || !ev_here(h)) continue; unsigned char* hc = *(unsigned char**)(h + 0x34); int fl = ev_flag(*(int*)(hc + 8)); char b[512]; int n;
         if (fl & 2) { n = 0; b[0] = 0;
             if (closing) ev_cat(b, &n, "The deadline has passed. Late business:"); else ev_cat(b, &n, "Deadline day, %s (round %d of %d).%s", sl, k + 1, K, k == K - 1 ? " Last call: offers still open are answered when you continue." : ""); int at = n;
-            if (!closing) { ev_cat(b, &n, " Deals:"); at = n; } if (!ev_lines(b, &n, 'D', hc, 8) && n == at) ev_cat(b, &n, " none.");
-            if (!closing) { ev_cat(b, &n, " Talks:"); if (!ev_lines(b, &n, 'T', hc, 5)) ev_cat(b, &n, " quiet for now."); }
+            if (!closing) { ev_cat(b, &n, " Deals:"); at = n; } { h3_same(); int nd = h3_deals(b, &n, hc, closing ? 0 : 100); nd += ev_lines(b, &n, 'D', hc, nd ? 3 : 8); (void)at; if (!nd) ev_cat(b, &n, " none."); }
+            if (!closing) { ev_cat(b, &n, " Talks:"); int nt = h3_talks(b, &n, hc, 4); if (nt < 2) nt += ev_lines(b, &n, 'T', hc, nt ? 2 : 5); if (!nt) ev_cat(b, &n, " quiet for now."); }
             ev_send(h, "Deadline Day Insider", b); }
         if (fl & 1) { if (k > 0) { n = 0; b[0] = 0; ev_cat(b, &n, "%s, %s (round %d of %d). Signed:", g_ev.july ? "July 1" : "Window opening day", sl, k + 1, K); if (!ev_lines(b, &n, 'S', hc, 8)) ev_cat(b, &n, " nobody this round."); ev_lines(b, &n, 'R', hc, 3); ev_lines(b, &n, 'W', hc, 3); ev_send(h, "Free Agency Insider", b); }
             n = 0; b[0] = 0; ev_cat(b, &n, "Still on the market, %s:", sl); int c = 0; char p[48], x[48];
             for (int j = 0; j < g_ev_pn && c < 7; j++) { evp_t* e = &g_ev_p[j]; if (e->done || !e->n) continue; int ok = 0; for (int q = 0; q < g_ev_on && !ok; q++) ok = g_ev_o[q].pid == e->pid && ev_rel(g_ev_o[q].club, hc); if (!ok) continue; c++;
-                ev_cat(b, &n, " %s: %d club%s in, top offer about $%.1fM x %d (%s)%s.", ev_pn(e->pid, p), e->n, e->n == 1 ? "" : "s", e->w * 52 / 1e6, e->y, ev_cn(e->club, x), e->hw ? ", you are in" : ""); }
+                ev_cat(b, &n, " %s%s: %d club%s in, top offer about $%.1fM x %d (%s)%s.", ev_pn(e->pid, p), h4_rfa(e->pid) ? " (RFA)" : "", e->n, e->n == 1 ? "" : "s", e->w * 52 / 1e6, e->y, ev_cn(e->club, x), e->hw ? ", you are in" : ""); }
             if (!c) ev_cat(b, &n, " no open offers."); ev_send(h, "Free Agency Insider", b); } } }
 /* ---- one round ---- */
 void office_fa_round(int k); void fm_round(int k);
 static void ev_round(int k, int K, int pause, int closing) { cache_reset_now(); g_ev_ln = 0; DWORD t0 = GetTickCount();
-    evx_round(k, K, g_ev.kind); evx_closing(closing); ev_resolve();
+    evx_round(k, K, g_ev.kind); evx_closing(closing); ev_resolve(); h4_due();
     if ((g_ev.kind & 1) && !closing) { office_fa_round(k); fm_round(k); ev_decide(k, K, pause); if (k > 0) ev_bidding(k); ev_propose(1, k, K); ev_market(k); }
     if ((g_ev.kind & 2) && !closing) { ev_propose(2, k, K); td_round(k, K); }
-    if (pause) ev_news(k, K, closing);
+    if (pause) { ev_news(k, K, closing); h3_told(); }
     for (int i = 0; i < g_ev_pn; i++) g_ev_p[i].hseen = g_ev_p[i].hw; g_ev.fresh = 0;
     if (g_log) { fprintf(g_log, "EVDAY round=%d/%d slot=%d closing=%d pause=%d ms=%u\n", k + 1, K, g_ev.slot, closing, pause, (unsigned)(GetTickCount() - t0)); fflush(g_log); } }
 /* ---- the wait at 0x89F710 ---- */
 void sln_slot_leave(void);
-static char __fastcall ev_wait(void* snap, void* edx) { sln_slot_leave(); char r = ((ev_wait_fn)VA(0x8A1290))(snap, edx); if (r || g_ev_busy) return r;   /* the engine had its own stop (start of the day, unanswered item): it asks again */
+static unsigned long long ev_q(void) { LARGE_INTEGER q; QueryPerformanceCounter(&q); return (unsigned long long)q.QuadPart; } static unsigned long long g_ev_tq[2]; static unsigned g_ev_tn; void ev_wait_ms(double k, double* leave, double* wait, unsigned* n) { *leave = g_ev_tq[0] * k; *wait = g_ev_tq[1] * k; *n = g_ev_tn; g_ev_tq[0] = g_ev_tq[1] = 0; g_ev_tn = 0; }   /* the clock of these two, for the line "speed squad" */
+/* the same clock by the day, for the line "speed split": what stands there as event day rounds is mostly the game's own stop (screens at the desk, the autosave every 14 days). 0 leaving the slot, 1 the game's own stop, 2 the rounds, 3 the page after a round */
+static unsigned long long g_ev_td[4]; void ev_day_ms(double k, double* v) { for (int i = 0; i < 4; i++) { v[i] = g_ev_td[i] * k; g_ev_td[i] = 0; } }
+static char __fastcall ev_wait(void* snap, void* edx) { unsigned long long q0 = ev_q(); sln_slot_leave(); unsigned long long q1 = ev_q(); char r = ((ev_wait_fn)VA(0x8A1290))(snap, edx); g_ev_tq[0] += q1 - q0; g_ev_td[0] += q1 - q0; q0 = ev_q() - q1; g_ev_tq[1] += q0; g_ev_td[1] += q0; g_ev_tn++; if (r || g_ev_busy) return r;   /* the engine had its own stop (start of the day, unanswered item): it asks again */
     if (*(unsigned char*)VA(0xFA2C0E) || *(unsigned char*)VA(0xFDA097) || !ev_setup()) return 0;                  /* quitting / leaving to the menu / ordinary day */
     int slot = *(unsigned char*)VA(0xFDA04B); if (slot > 2) return 0; if (slot != g_ev.slot) { g_ev.slot = slot; g_ev.sr = 0; }
     int K = 3 * g_ev_rps, lim = g_ev_rps + ((g_ev.kind & 2) && slot == 2 ? 1 : 0);
     while (g_ev.sr < lim) { int closing = g_ev.sr >= g_ev_rps, k = slot * g_ev_rps + g_ev.sr; if (k > K - 1) k = K - 1; int pause = ev_present(); g_ev.sr++;
-        g_ev_busy = 1; *(unsigned char*)VA(0xFA2C01) = 1; ev_round(k, K, pause, closing); *(unsigned char*)VA(0xFA2C01) = 0; g_ev_busy = 0;
+        g_ev_busy = 1; *(unsigned char*)VA(0xFA2C01) = 1; q0 = ev_q(); ev_round(k, K, pause, closing); g_ev_td[2] += ev_q() - q0; *(unsigned char*)VA(0xFA2C01) = 0; g_ev_busy = 0;
         if (!pause) continue;
         for (int i = 0; i < 30; i++) { unsigned char* h = ev_human(i); if (!h) continue; if (ev_here(h) || (!*(void**)(h + 0x34) && !*(void**)(h + 0x30))) ev_inbox(h); else ((void (__fastcall *)(void*, void*))VA(0x5D54B0))(h, 0); }
-        ed_due(k); ((void (__cdecl *)(void))VA(0xC68F70))(); return 1; }
+        ed_due(k); q0 = ev_q(); ((void (__cdecl *)(void))VA(0xC68F70))(); g_ev_td[3] += ev_q() - q0; return 1; }
     return 0; }
 static void events_day_install(void) { if (!g_ini[0]) return; g_ev_fa_on = GetPrivateProfileIntA("events", "july1_rounds", 1, g_ini) != 0; g_ev_dl_on = GetPrivateProfileIntA("events", "deadline_rounds", 1, g_ini) != 0; g_ev_rps = GetPrivateProfileIntA("events", "rounds_per_slot", 2, g_ini);
     if (g_ev_rps < 1) g_ev_rps = 1; if (g_ev_rps > 4) g_ev_rps = 4; if (!g_ev_fa_on && !g_ev_dl_on) { logf_("event days: stock"); return; }

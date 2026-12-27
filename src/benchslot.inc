@@ -1,0 +1,22 @@
+/* ---- a man who is off the ice but written down as on it ----
+   When somebody goes to the box, the engine takes him off (0xADA7B0) and asks for the next man on his place (0xB257A0). If that man still has the state "on the ice" (+0x66C = 0) without a place (+0x666 = 0xFF), the engine wants to change two places on
+   the ice, fails ("invalid on ice index", 0xADAA14 and 0xB25954) and nobody comes: with a goalie the net stays empty. Seen in three real games in about 290 with a goalie fight. How a man gets into that state is not known.
+   Here: before the engine asks, such men of his team go back to "on the bench" (0xFF). In 60 normal games (464 calls) there was none and nothing changed. Log BENCHSLOT. [dirty] bench_slot=1 */
+static int bs_sweep(unsigned char* p) { unsigned char *e = *(unsigned char**)(p + 0x24), *t = *(unsigned char**)(e + 0x24F8 + 4 * (p[0x664] & 1)), *g = *(unsigned char**)(t + 0x1C), *s = *(unsigned char**)(t + 0x20); int n = 0;
+    for (int i = 0; i < 23; i++) { unsigned char* q = i < 3 ? g + i * 0x810 : s + (i - 3) * 0x828;   /* three goalies, twenty skaters: until v2.03 only 2 and 18 were looked at, and the error came again in a league with more than 18 skaters */ if (q != p && q[0x665] != 0xFF && q[0x666] == 0xFF && q[0x66C] == 0) { q[0x66C] = 0xFF; n++; } } return n; }
+typedef int (__thiscall *bs_next_fn)(void*, int);
+static int __fastcall bs_next(unsigned char* p, void* edx, int slot) { static int said; int n = 0; if (p && readable(p, 0x7B0) && readable(*(void**)(p + 0x24), 0x2500)) { unsigned char* t = *(unsigned char**)(*(unsigned char**)(p + 0x24) + 0x24F8 + 4 * (p[0x664] & 1)); if (t && readable(t, 0x24) && readable(*(void**)(t + 0x1C), 3 * 0x810) && readable(*(void**)(t + 0x20), 20 * 0x828)) n = bs_sweep(p); }
+    if (n && g_log && said++ < 200) fprintf(g_log, "BENCHSLOT %d put back on the bench, place %d, leaving=%d\n", n, (signed char)slot, p[0x665]); int r = ((bs_next_fn)VA(0xB257A0))(p, slot);
+    /* the other way to the same error: the coach names the very man who has just left (coach = team +0x28, his six at +0x688) */
+    if (g_log && p && slot >= 0 && slot < 6 && readable(p, 0x7B0) && readable(*(void**)(p + 0x24), 0x2500)) { unsigned char* t = *(unsigned char**)(*(unsigned char**)(p + 0x24) + 0x24F8 + 4 * (p[0x664] & 1)); static int self; if (t && readable(t + 0x6B0, 4 * 6) && *(unsigned char**)(t + 0x6B0 + 4 * slot) == p && p[0x666] == 0xFF && self++ < 50) fprintf(g_log, "BENCHSLOT place %d: the coach has nobody but man %d himself, state %d\n", slot, p[0x665], p[0x66C]); }
+    return r; }
+static void benchslot_install(void) { if (!g_ini[0] || !GetPrivateProfileIntA("dirty", "bench_slot", 1, g_ini)) return; patch_call((unsigned char*)g_exe_base, 0x6DA7DC, 0x7257A0, (void*)bs_next, "the next man off the bench has no place on the ice yet (0xADA7DC)"); }
+
+/* The other way round (log of v2.01, September 19 2035, 16.6 million errors in one game): a man stands in the list of the twelve on the ice (engine +0x24C8, six places a side), but his own place (+0x666) is lost (0xFF). At the bench he asks to be
+   changed (0xB13599 calls 0xB255B0); the engine looks for his place, finds none, writes its error and changes nobody. He stays in the list, so he asks again at every step and play waits for him: 2 minutes and 5 seconds, then the engine gives
+   the game up ("Game abandoned"). Made by hand in the test it gives the same error at the same place for ever. How it comes about in a real game was not found.
+   Here his place is read back from the list before the engine looks for it, and the change goes on as always. Nothing happens to a man who has a place or is in no list. Log BENCHEXIT. [dirty] bench_exit=1 */
+static char __fastcall bs_change(unsigned char* p) { static int said; if (p[0x666] == 0xFF) { unsigned char* e = *(unsigned char**)(p + 0x24); unsigned char** on = (unsigned char**)(e + 0x24C8) + 6 * (p[0x664] & 1); for (int k = 0; k < 6; k++) if (on[k] == p) { p[0x666] = (unsigned char)k;
+        if (g_log && said++ < 200) fprintf(g_log, "BENCHEXIT side %d man %d is on the ice in place %d and had lost it, stoppage state %d\n", p[0x664], (signed char)p[0x665], k, e[0x1745]); break; } }
+    return ((char (__fastcall*)(void*))VA(0xB255B0))(p); }
+static void benchexit_install(void) { if (!g_ini[0] || !GetPrivateProfileIntA("dirty", "bench_exit", 1, g_ini)) return; patch_call((unsigned char*)g_exe_base, 0x713599, 0x7255B0, (void*)bs_change, "a man at the bench who has lost his place on the ice (0xB13599)"); }

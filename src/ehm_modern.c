@@ -1,5 +1,5 @@
 #include <math.h>
-// EHM Revamped: main file of ehm_modern.dll. Loads the settings, puts the changes into the running game (patch_call, patch_imm8, patch_imm32, detours) and includes the modules (*.inc).
+// EHM Modern v0.3 - research build: observes engine functions and dumps raw data for analysis. Changes no game behaviour.
 #include <windows.h>
 #include <x86intrin.h>
 #include <stdio.h>
@@ -139,7 +139,7 @@ static void league_fight_defaults(int uid, short* will, short* cool, short* chal
     case 11001: case 11003: case 11014: case 11009: case 11010: case 11011: case 11015: case 11019: case 11027: w = 125; c = 90; h = 112; break; case 11029: case 11131: case 11012: case 11021: case 11022: case 11023: case 11132: case 11133: w = 25; c = 100; h = 100; break; default: return; }
     if (*will < 0) *will = (short)w; if (*cool < 0) *cool = (short)c; if (*chal < 0) *chal = (short)h; }
 /* ---- which save is loaded: watch the game opening *.sav files, keep one set of files per save ---- */
-#define EHM_VER "1.99"          /* the one place for the version: log and start screen */
+#define EHM_VER "2.39"          /* the one place for the version: log and start screen */
 #define MOD_NAME "EHM Revamped"  /* the one place for the name the player sees: start screen, options, menus, messages. The files keep their names (ehm_modern...), careers are tied to them */
 #include "genuine.h"
 #define MOD_LOG MOD_NAME " v"
@@ -210,7 +210,20 @@ typedef char (__fastcall *hitq_fn)(int action); static hitq_fn g_hitq_orig; stat
 static void* g_hit_att;   /* attacker of the contact being resolved (set by the contact hook just before the engine asks "does this count as a hit?") */
 static unsigned* staff_of(void* pl);
 static int g_hit_floor = 35, g_hit_full = 75; static unsigned g_hit_hist[21], g_hit_kept[21];
-static char __cdecl __attribute__((used)) hitq_c(int action) { char r = g_hitq_orig(action); if (!r || g_hit_credit >= 100) return r;
+/* own dice for the two scorers below: no other part of the mod sees different numbers because of them */
+static unsigned g_sc_rng = 0x2545F491; static int sc_dice(void) { g_sc_rng ^= g_sc_rng << 13; g_sc_rng ^= g_sc_rng >> 17; g_sc_rng ^= g_sc_rng << 5; return (int)((g_sc_rng >> 7) % 1000); }
+static int g_hit_stick = 450, g_blk_on, g_blk_lo = 20, g_blk_hi = 80, g_blk_min = 40; static int pl_pos(void* pl);
+static unsigned char* sc_man(void* pl) { unsigned* st = pl ? staff_of(pl) : 0; if (!readable(st, 0x90)) return 0; unsigned char* pd = (unsigned char*)st[9]; return readable(pd, 0x68) ? pd : 0; }
+/* a poke check in which the bodies meet (action 500) is never a hit for the engine. For a man who plays the body it often is one: from 50 on, 45% at 70, 90% at most. The career of v1.98 had 18.4 hits a team and game, falling with the
+   years; the NHL has 22 to 23.5 */
+static int hit_stick(int action) { if (action != 500 || g_hit_stick <= 0) return 0; unsigned char* pd = sc_man(g_hit_att); if (!pd) return 0; int s = (pd[57] * 60 + pd[41] * 25 + pd[75] * 15) / 100, p = g_hit_stick * (s - 50) / 20; return p > 0 && sc_dice() < (p > 2 * g_hit_stick ? 2 * g_hit_stick : p); }
+/* ---- blocked shots: the engine writes one down for every puck that touches a man in the lane (three places in the 2D match, 20 a team and game; NHL about 16). Only the statistic is thinned: the puck is stopped as before. A man who
+   blocks for a living (bravery, positioning, checking; defencemen a little more) keeps all of his, one who was only in the way about half ---- */
+typedef void (__fastcall *blk_fn)(unsigned char*); static blk_fn g_blk_orig;
+static int blk_low(int ca) { return ca >= 135 || ca < 1 ? 0 : (135 - ca) * 30 / 100; }   /* the same job among weaker men: without it the AHL fell to 13 blocks a team and the juniors to 11 */
+static void __cdecl __attribute__((used)) blk_c(unsigned char* S) { unsigned char* pd = sc_man(S - 0x764); if (pd) { int q = (pd[46] * 40 + pd[68] * 30 + pd[47] * 30) / 100 + (pl_pos(S - 0x764) == 1 ? 6 : 0) + blk_low(*(short*)(pd + 12)), k = (q - g_blk_lo) * 1000 / (g_blk_hi - g_blk_lo); if (k < g_blk_min * 10) k = g_blk_min * 10; if (k < 1000 && sc_dice() >= k) return; } g_blk_orig(S); }
+__attribute__((naked)) static void blk_wrap(void) { __asm__ volatile("pushal\n\t pushl %ecx\n\t call _blk_c\n\t addl $4,%esp\n\t popal\n\t ret\n\t"); }   /* 0xAD8920 changes no register */
+static char __cdecl __attribute__((used)) hitq_c(int action) { char r = g_hitq_orig(action); if (g_hit_credit >= 100) return r; if (!r) return (char)hit_stick(action);
     /* how physical is he? Hitting, Aggression and Strength from his database record (0-100 each). A banger's contact is a hit; a finesse player's bump usually is not.
        Below hit_floor almost nothing counts, at hit_full and above everything does, with a curve in between (NHL regulars sit around 55-70, so a straight line thins nobody). */
     int s = 50; unsigned* st = g_hit_att ? staff_of(g_hit_att) : 0; if (readable(st, 0x90)) { unsigned char* pd = (unsigned char*)st[9]; if (readable(pd, 0x68)) s = (pd[57] * 60 + pd[41] * 25 + pd[75] * 15) / 100; }
@@ -219,7 +232,7 @@ static char __cdecl __attribute__((used)) hitq_c(int action) { char r = g_hitq_o
     if (s < g_hit_full) { int span = g_hit_full - g_hit_floor; int x = s - g_hit_floor; if (x < 0) x = 0; int lin = x * 1000 / (span > 0 ? span : 1);   /* 0..1000 */
         int sq = 0; while ((sq + 1) * (sq + 1) <= lin * 1000) sq++;   /* sqrt(lin/1000) * 1000 */
         p = (int)((long long)lin * sq / 10000); if (p < 4) p = 4; }   /* (x/span)^1.5 in percent */
-    if (p >= 100 || rnd(100) < (unsigned)p) { g_hit_kept[s / 5]++; return r; }
+    if (p >= 100 || sc_dice() < p * 10) { g_hit_kept[s / 5]++; return r; }
     return 0; }
 /* 0xAD96F0 touches AL only and the code behind the call at 0xAE3487 relies on it: DL, set before the call, is tested at 0xAE34D8. ECX and EDX must survive */
 __attribute__((naked)) static void hitq_wrap(void) { __asm__ volatile("pushl %ecx\n\t pushl %edx\n\t pushl %ecx\n\t call _hitq_c\n\t addl $4,%esp\n\t popl %edx\n\t popl %ecx\n\t ret\n\t"); }
@@ -790,6 +803,8 @@ static void skv_ini(void) { if (!g_ini[0]) return; int x = GetPrivateProfileIntA
         if (g_skv_sp[k] < 30 || g_skv_sp[k] > 150) g_skv_sp[k] = g_skill_spread;
         if (g_skv_fd[k] < 0 || g_skv_fd[k] > 150) g_skv_fd[k] = -1; } }
 #include "staffrole_api.h"
+#include "depts_api.h"
+#include "farmstaff_api.h"
 #include "agents_api.h"
 #include "gmmind_api.h"
 #include "rivalry_api.h"
@@ -802,8 +817,10 @@ static void skv_ini(void) { if (!g_ini[0]) return; int x = GetPrivateProfileIntA
 #include "gmsense.inc"
 #include "fa.inc"
 #include "finance.inc"
+#include "newsfit.inc"   /* whole sentences in every message: before frenzy.inc */
 #include "frenzy.inc"
 #include "realclauses.inc"
+#include "icons.inc"
 #include "ui.inc"
 #include "lineup.inc"
 #include "roster.inc"
@@ -831,14 +848,22 @@ int adv_active(void); void adv_rating(unsigned char* eng);
 #include "speed_walk.inc"
 #include "speed_index.inc"
 #include "speed_eval.inc"
+#include "speed_staff.inc"
 #include "speed_parent.inc"
+#include "speed_fixt.inc"
+#include "speed_squad.inc"
+#include "cfgnames.inc"
+#include "speed_newgame.inc"
+#include "speed_shirts.inc"
 #include "speed_pass.inc"
+#include "transdate.inc"   /* the transfer manager's date after a "run to date" */
 #include "speed_parts.inc"
 #include "speed_small.inc"
 #include "speed_match.inc"
 #include "speed_week.inc"
 #include "filecache.inc"
 #include "speed_files.inc"
+#include "speed_inline.inc"
 #include "camp.inc"
 #include "fightstat.inc"
 #include "systems.inc"
@@ -849,6 +874,7 @@ int adv_active(void); void adv_rating(unsigned char* eng);
 #include "develop.inc"
 #include "office.inc"
 #include "market.inc"
+#include "rfaask.inc"   /* before lowball.inc, after contract_model.inc */
 #include "lowball.inc"   /* after office.inc and market.inc */
 #include "keepcore.inc"
 #include "staffrole.inc"
@@ -859,12 +885,15 @@ int adv_active(void); void adv_rating(unsigned char* eng);
 #include "relations.inc"
 #include "styles.inc"
 #include "scouts.inc"
+#include "depts.inc"
+#include "farmstaff.inc"   /* after depts.inc and staffrole_ui.inc */
 #include "savestate.inc"
 #include "agents.inc"
 #include "offersheet.inc"
 #include "draftrec.inc"
 #include "staffadvice.inc"
 #include "seasontop.inc"
+#include "leadmin.inc"
 #include "statlog.inc"
 #include "leagues.inc"
 #include "deadline.inc"
@@ -877,14 +906,20 @@ int adv_active(void); void adv_rating(unsigned char* eng);
 #include "family.inc"
 #include "playermind.inc"
 #include "honest.inc"   /* after agents.inc and keepcore.inc */
+#include "askmail.inc"   /* after honest.inc */
 #include "genseason.inc"
 #include "overpay.inc"
 #include "worldpay.inc"
 #include "fachoice.inc"
 #include "stars.inc"
 #include "money.inc"
+#include "floorfix.inc"
+#include "eurogo.inc"
 #include "youngkeep.inc"
 #include "firstdeal.inc"
+#include "limit50.inc"
+#include "farmfa.inc"   /* after worldpay.inc, firstdeal.inc and limit50.inc */
+#include "lastdeal.inc"
 #include "situations.inc"
 #include "recap.inc"
 #include "coachmind_api.h"
@@ -918,14 +953,23 @@ static int win_closing(void) { *VA(0xFA2C0F) = 0; unsigned char* s = *(unsigned 
 #include "uinews.inc"
 #include "uicap.inc"
 #include "qol.inc"
+#include "waiverpage.inc"
 #include "awards_math.inc"
 #include "awards.inc"
 #include "awards_lg.inc"
+#include "months.inc"
 #include "threestars.inc"   /* after awards_lg.inc and recap.inc */
 #include "awards_ui.inc"
 #include "history.inc"   /* after awards_ui.inc and recap.inc */
+#include "glue.inc"   /* after history.inc, relations.inc and waivercut.inc */
 #include "talks.inc"   /* after qol.inc and awards_ui.inc */
+#include "farmstaff_ui.inc"   /* after qol.inc */
 #include "fairplay.inc"   /* after talks.inc */
+#include "fairdeal.inc"
+#include "keepsalary.inc"
+#include "nets.inc"
+#include "deskmail.inc"
+#include "staffbudget.inc"   /* after worldpay.inc, office.inc, uicap.inc: what the staff of a man on vacation may sign */
 #include "uifinance.inc"
 #include "uitables.inc"
 #include "uicomp.inc"   /* after uitables.inc */
@@ -968,6 +1012,7 @@ static void mark_highlight(void* eng, int type, int extra_ms) {
 static void* g_fr_pl[FRN]; static short g_fr_v[FRN]; static int g_frust_pct = 0, g_frust_down = 4, g_frust_d5 = 3, g_frust_d15 = 4, g_frust_d3 = 5; static unsigned g_frust_n;
 #include "fightstory.inc"
 #include "dirty.inc"
+#include "benchslot.inc"
 #include "grind.inc"
 #include "mishaps.inc"   /* after dirty.inc, before replay.inc */
 #include "intl.inc"
@@ -978,8 +1023,16 @@ static void* g_fr_pl[FRN]; static short g_fr_v[FRN]; static int g_frust_pct = 0,
 #include "intldiv.inc"
 #include "intlhub.inc"   /* after intlwc.inc and qol.inc */
 #include "natstyle.inc"   /* after styles, systems and the intl files */
+#include "gap.inc"   /* after systems, natstyle, advstats */
 #include "odds.inc"   /* after intlhub.inc, awards.inc and history.inc; read by others through odds_api.h */
+#include "draftmen.inc"
 #include "contractend.inc"   /* after odds.inc: reads its calendar */
+#include "postage.inc"
+#include "gmnews.inc"
+#include "campinv.inc"
+#include "tradeview.inc"
+#include "reset.inc"
+#include "census.inc"
 #include "odds_ui.inc"
 #include "trophies.inc"   /* after intlhub.inc; reads history_api.h when it is there */
 #include "broadcast.inc"   /* the show player; after trophies.inc */
@@ -992,11 +1045,14 @@ static void* g_fr_pl[FRN]; static short g_fr_v[FRN]; static int g_frust_pct = 0,
 #include "awardshow.inc"   /* after broadcast.inc, trophies.inc, history.inc and hof.inc */
 #include "media_ui.inc"   /* after media.inc, intlhub.inc and trophies.inc */
 #include "tradetree.inc"   /* after trophies.inc and history.inc; note of a trade: H_TRADEDONE */
+#include "askpaid.inc"
+#include "farmsend.inc"
 #include "outdoor.inc"   /* outdoor games and games overseas: after intlhub.inc, stories.inc and trophies.inc */
 #include "outdoor_ui.inc"
 #include "allstar.inc"   /* the All-Star weekend: after outdoor.inc */
 #include "allstar_ui.inc"
 #include "clubrec.inc"   /* club records: the real book of the NHL and AHL clubs */
+#include "realform.inc"  /* after newgen.inc and qol.inc: the form of 2026-27, new careers only */
 #include "leaguerec.inc"   /* after clubrec.inc and history.inc: the records of a league */
 #include "rivalry.inc"   /* after history.inc, clubrec.inc and stories.inc */
 #include "review.inc"
@@ -1004,23 +1060,56 @@ static void* g_fr_pl[FRN]; static short g_fr_v[FRN]; static int g_frust_pct = 0,
 #include "tactext.inc"
 #include "tactics.inc"   /* even-strength systems, after systems.inc */
 #include "tactics2.inc"
+#include "human.inc"
 #include "specialteams.inc"
 #include "units3.inc"   /* third units, 4 on 4, 3 on 3, quick games */
 #include "specialteams2.inc"
+#include "cupday.inc"   /* the Cup celebration: after awardshow.inc, captains.inc, friends.inc and review.inc */
+#include "cupday_ui.inc"
+#include "afterhockey.inc"   /* life after hockey: after talks.inc, farmstaff_ui.inc, reinjury.inc, roots.inc, family.inc */
+#include "afterhockey_ui.inc"
 #include "existinggm.inc"   /* start as a GM of one's own making or as one who is there: after everything whose books it moves */
 #include "milestones.inc"   /* after hof.inc, stories.inc and clubrec.inc */
 #include "msui.inc"   /* after trophies.inc */
 #include "rvpage.inc"   /* after trophies.inc and intlhub.inc */
 #include "rivalry_ui.inc"
 #include "review_ui.inc"
+#include "scouting2.inc"   /* after rvpage.inc, history.inc and awards_ui.inc */
+#include "scouting2_ui.inc"
 #include "options.inc"   /* the settings window: after everything whose switches it holds */
 #define TACTICS_UI 1
 void tactics_open(void);
 #include "tactics_ui.inc"   /* the page "Tactics", before "Special Teams" */
 #include "specialteams_ui.inc"
+#include "dress.inc"   /* who is dressed: after qol.inc, before linespage.inc */
 #include "linespage.inc"   /* the page "Set Lines" */
 #include "replay.inc"   /* after the last variable of a match */
 #include "live_edit.inc"   /* after everything it reads and changes */
+#include "headline.inc"   /* after stories.inc */
+#include "playui.inc"   /* chosen team, extensions and interest in the lists: after playercard.inc, qol.inc, staffadvice.inc */
+#include "payoffer.inc"   /* after playui.inc, agents.inc, honest.inc, linespage.inc */
+#include "staff2.inc"   /* after staffrole.inc, payoffer.inc */
+#include "wire.inc"   /* after waivers.inc and stories.inc */
+#include "eurodeal.inc"
+#include "euromoney.inc"
+#include "talkprice.inc"   /* after payoffer.inc, playui.inc, staffbudget.inc, gmnews.inc: a person's club outside the NHL */
+#include "boardgoal.inc"   /* what the board asks: after staff.inc, staffrole.inc, cupday.inc, captains.inc and speed_week.inc */
+#include "scoutweek.inc"
+#include "tank.inc"
+#include "gamewords.inc"
+#include "handtest3.inc"   /* after newsfit.inc, preseason.inc */
+#include "officemail.inc"   /* after gmnews.inc, askmail.inc, draftclock.inc */
+#include "handtest4.inc"   /* after deskmail.inc, deadline.inc, payoffer.inc, uidialog.inc */
+#include "handtest2.inc"   /* after boardgoal.inc, payoffer.inc, deadline.inc, draft.inc */
+#include "tradefeel.inc"
+#include "rfatrade.inc"
+#include "hurtval.inc"
+#include "startrade.inc"
+#include "rental.inc"
+#include "awayhelp.inc"   /* after payoffer.inc, talks.inc, startrade.inc: vacation, dates to choose and what happened */
+#include "sitout.inc"   /* after awayhelp.inc, officemail.inc */
+#include "qol5.inc"   /* after sitout.inc, broadcast.inc, askmail.inc, talkprice.inc */
+#include "staffneed.inc"   /* after awayhelp.inc, nets.inc, youngkeep.inc, deskmail.inc */
 static void fr_reset(void* pl) { unsigned h = ((unsigned)pl >> 4) & (FRN - 1); g_fr_pl[h] = pl; g_fr_v[h] = 0; }
 static int fr_add(void* pl, int d) { unsigned h = ((unsigned)pl >> 4) & (FRN - 1); if (g_fr_pl[h] != pl) { g_fr_pl[h] = pl; g_fr_v[h] = 0; } g_fr_v[h] = (short)(g_fr_v[h] + d); return g_fr_v[h]; }
 typedef char (__thiscall *roll1_fn)(void* pl, int value); static roll1_fn g_roll1_orig; static int g_roll_ext = 0; static unsigned g_roll_hi;
@@ -1034,10 +1123,13 @@ static char roll1_core(void* pl, int value) { short v = (short)value;
     if (*(short*)((char*)pl + 0x6ec) < 5000) { cap -= cap / 10; crit -= crit / 10; v -= v / 10; }
     g_roll_hi++; int r = (int)rnd(1000);
     if (r >= cap) return 1; if (r <= crit) return 8; if (r <= v) return 4; return 2; }
+#include "matchask.inc"   /* sim speed: small questions of a full game: [speed] match_ask, match_roll, match_space, match_puck */
+#include "speed_way.inc"   /* sim speed: the way of a skater and gliding in C: [speed] match_way, match_glide */
 /* research: every basic skill roll of a fully simulated game passes here. Ice time is counted off the game clock, the accuracy roll of a shot being
    released is picked up, and the roll is filed by call site and by the roller's ability tier. Players not in this game's list go straight through. */
 static char __fastcall roll1_wrap(void* pl, void* edx_unused, int value) { (void)edx_unused;
     if (!g_rx_active) return roll1_core(pl, value);
+    { unsigned char* e = *(unsigned char**)((char*)pl + 0x24); if (g_mq_notes && !g_res && pl != g_sx_pl && e == g_rx_eng && ((unsigned)e[0x1735] | ((unsigned)e[0x1736] << 8) | ((unsigned)e[0x1739] << 16)) == g_rx_ck) return ma_roll_q(pl, value); }   /* the clock has not moved and nothing is written down: whoever he is, only the roll is left */
     int ri = rs_find(pl); if (ri < 0) return roll1_core(pl, value);
     unsigned char* e = *(unsigned char**)((char*)pl + 0x24); if (e != g_rx_eng) return roll1_core(pl, value);
     { unsigned ck = (unsigned)e[0x1735] | ((unsigned)e[0x1736] << 8) | ((unsigned)e[0x1739] << 16); if (ck != g_rx_ck) rx_tick(e, ck); }
@@ -1261,7 +1353,7 @@ __attribute__((force_align_arg_pointer)) static void __cdecl observer(int id, un
         if (ev == 8343) rc_flush();
         if (ev == 8343) rp_buzzer((unsigned char*)a[1]);
         if (ev == 8343) { { static unsigned short lastd = 0xffff; static DWORD t0; unsigned char* e2 = (unsigned char*)a[1]; if (g_log && e2 && readable(e2 + 0x17d0, 4)) { unsigned short d = *(unsigned short*)(e2 + 0x17d0); if (d != lastd) { DWORD t = GetTickCount(); g_tl_day = 1; if (lastd != 0xffff) { fprintf(g_log, "DAYT d=%u ms=%lu games=%u hooks", lastd, (unsigned long)(t - t0), g_games); for (int hk = 0; hk < 16; hk++) if (g_obs_cnt[hk]) fprintf(g_log, " %d:%u/%llu", hk, g_obs_cnt[hk], g_obs_cyc[hk] / 1000000ull); fprintf(g_log, " det pv=%u/%llu dv=%u/%llu ob=%u/%llu cap=%u/%llu", g_cnt_pv, g_cyc_pv / 1000000ull, g_cnt_dv, g_cyc_dv / 1000000ull, g_cnt_ob, g_cyc_ob / 1000000ull, g_cnt_b465, g_cyc_b465 / 1000000ull); g_cnt_pv = g_cnt_dv = g_cnt_ob = g_cnt_b465 = 0; g_cyc_pv = g_cyc_dv = g_cyc_ob = g_cyc_b465 = 0; fprintf(g_log, " ret=%u/%u/%u dump=%u/%u ntc=%u/%u ask=%u/%u media=%u/%u/%u", g_ret_tried, g_ret_made, g_ret_rej, g_dump_n, g_dump_sw, g_cl_asked, g_cl_waived, g_ntc_ask_yes, g_ntc_ask_no, g_mai_n[1], g_mai_n[2], g_mai_n[3]); fprintf(g_log, "\n"); memset(g_obs_cyc, 0, sizeof g_obs_cyc); memset(g_obs_cnt, 0, sizeof g_obs_cnt); } { static unsigned short lastscan = 0xffff; if (lastscan == 0xffff || (unsigned short)(d - lastscan) >= 30) { lastscan = d; fo_scan(d); } } lastd = d; t0 = t; } } }
-            if (g_res ? (g_tl_ev++ & 7) == 0 : g_tl_day) { g_tl_day = 0; tl_diff(); } rx_game_end((unsigned char*)a[1]); boost_restore(); g_game_detailed = 0; g_w_n = 0; g_w_susp = 0; g_inc_n = 0; g_pd_att = 0; g_ring_n = 0; g_wide_sh = 0; g_scrum_n = 0; g_fight_n = 0; g_brawl_at = 0; g_bell_tg = g_bell_pl = 0; g_demo_done = 0; if (g_ini[0] && ini_changed()) { g_demo_scrum = GetPrivateProfileIntA("test", "demo_scrum", 0, g_ini); g_verbose = GetPrivateProfileIntA("log", "research_lines", 0, g_ini); g_res = GetPrivateProfileIntA("log", "research", 0, g_ini) || g_verbose; g_hl_fight = GetPrivateProfileIntA("highlights", "fights", 1, g_ini); g_hl_hit = GetPrivateProfileIntA("highlights", "big_hits", 1, g_ini); shift_load(); quick_pen_apply(g_ini); quick_d_apply(g_ini); { int x = GetPrivateProfileIntA("tune", "gen_boost_pct", 0, g_ini); g_gen_pct = (x >= 0 && x <= 150) ? x : 0; x = GetPrivateProfileIntA("tune", "gen_boost_d_pct", 0, g_ini); g_gen_pct_d = (x >= 0 && x <= 150) ? x : 0; x = GetPrivateProfileIntA("tune", "gen_ca", 198, g_ini); g_gen_ca = (x >= 190 && x <= 200) ? x : 198; x = GetPrivateProfileIntA("tune", "gen_attr_from", 85, g_ini); g_gen_from = (x >= 60 && x <= 95) ? x : 85; } { int x = GetPrivateProfileIntA("tune", "role_spread_pct", 0, g_ini); g_role_spread = (x >= 0 && x <= 100) ? x : 0; x = GetPrivateProfileIntA("tune", "skill_spread_pct", 100, g_ini); g_skill_spread = (x >= 30 && x <= 150) ? x : 100; skv_ini(); x = GetPrivateProfileIntA("tune", "skill_spread_center", 400, g_ini); g_skill_center = (x >= 200 && x <= 500) ? x : 400; } { int x = GetPrivateProfileIntA("tune", "goalie_diff_scale_pct", 100, g_ini); g_diff_scale = (x >= 50 && x <= 200) ? x : 100; } far_load(); g_star_rolls_on = GetPrivateProfileIntA("tune", "star_rolls", 1, g_ini) != 0; { int x = GetPrivateProfileIntA("tune", "star_finish_pct", 0, g_ini); g_star_fin = (x >= 0 && x <= 300) ? x : 0; } g_miss_pct = GetPrivateProfileIntA("tune", "shot_miss_pct", g_miss_pct, g_ini); g_accept_pct = GetPrivateProfileIntA("tune", "fight_accept_pct", g_accept_pct, g_ini); g_will_cap = GetPrivateProfileIntA("tune", "fight_will_cap", g_will_cap, g_ini); g_base_will_pct = GetPrivateProfileIntA("tune", "fight_will_pct", g_base_will_pct, g_ini); g_chirps_on = GetPrivateProfileIntA("feature", "chirps", g_chirps_on, g_ini); g_scrums = GetPrivateProfileIntA("feature", "scrums", g_scrums, g_ini); g_relabel = GetPrivateProfileIntA("penalty_mix", "relabel", g_relabel, g_ini); g_netfront = GetPrivateProfileIntA("feature", "netfront_scrum_per10k", g_netfront, g_ini); { int f = GetPrivateProfileIntA("tune", "hit_floor", g_hit_floor, g_ini), u = GetPrivateProfileIntA("tune", "hit_full", g_hit_full, g_ini); if (f >= 0 && u <= 100 && u > f) { g_hit_floor = f; g_hit_full = u; } } { int c = GetPrivateProfileIntA("tune", "shot_skill_center", g_shot_center, g_ini), sp = GetPrivateProfileIntA("tune", "shot_skill_spread_pct", g_shot_spread, g_ini); if (c >= 100 && c <= 1000) g_shot_center = c; if (sp >= 30 && sp <= 150) g_shot_spread = sp; } if (g_log && g_sv_n >= 20000) { fprintf(g_log, "SHOTVAL n=%u mean=%u hist=%u/%u/%u/%u/%u/%u/%u/%u/%u/%u/%u\n", g_sv_n, (unsigned)(g_sv_sum / g_sv_n), g_sv_hist[0], g_sv_hist[1], g_sv_hist[2], g_sv_hist[3], g_sv_hist[4], g_sv_hist[5], g_sv_hist[6], g_sv_hist[7], g_sv_hist[8], g_sv_hist[9], g_sv_hist[10]); memset(g_sv_hist, 0, sizeof g_sv_hist); g_sv_n = 0; g_sv_sum = 0; } { int k = GetPrivateProfileIntA("tune", "shot_miss_skew", g_miss_skew, g_ini); if (k >= 0 && k <= 90) g_miss_skew = k; } { int ab = GetPrivateProfileIntA("tune", "answer_bell_pct", g_answer_bell, g_ini), rs = GetPrivateProfileIntA("feature", "response_scrum_pct", g_resp_scrum, g_ini); if (ab >= 0 && ab <= 100) g_answer_bell = ab; if (rs >= 0 && rs <= 200) g_resp_scrum = rs; } { int a1 = GetPrivateProfileIntA("tune", "shot_value_slap_pct", g_val_slap, g_ini), a2 = GetPrivateProfileIntA("tune", "shot_value_onetimer_pct", g_val_onetimer, g_ini), a3 = GetPrivateProfileIntA("tune", "shot_value_deflect_pct", g_val_deflect, g_ini), a4 = GetPrivateProfileIntA("tune", "shot_value_wrist_pct", g_val_wrist, g_ini); if (a1 >= 50 && a1 <= 400) g_val_slap = a1; if (a2 >= 50 && a2 <= 400) g_val_onetimer = a2; if (a3 >= 50 && a3 <= 400) g_val_deflect = a3; if (a4 >= 50 && a4 <= 400) g_val_wrist = a4; } { int sp = GetPrivateProfileIntA("tune", "screen_pct", g_screen_pct, g_ini); if (sp >= 0 && sp <= 40) g_screen_pct = sp; sp = GetPrivateProfileIntA("tune", "goalie_far_cap", g_far_cap, g_ini); if (sp >= 0 && sp <= 20000) g_far_cap = sp; sp = GetPrivateProfileIntA("tune", "deflect_diff", g_defl_diff, g_ini); if (sp >= 0 && sp <= 20000) g_defl_diff = sp; sp = GetPrivateProfileIntA("tune", "deflect_goalie_max", g_defl_skill, g_ini); if (sp >= 0 && sp <= 20000) g_defl_skill = sp; } { int a = GetPrivateProfileIntA("tune", "star_pass_pct", g_star_pass, g_ini), b = GetPrivateProfileIntA("tune", "star_shot_pct", g_star_shot, g_ini), c = GetPrivateProfileIntA("tune", "star_max_pct", g_star_max, g_ini), d = GetPrivateProfileIntA("tune", "star_pivot", g_star_pivot, g_ini); if (g_pscore_orig && a >= 0 && a <= 400) g_star_pass = a; if (b >= 0 && b <= 400) g_star_shot = b; if (c >= 0 && c <= 150) g_star_max = c; if (d >= 100 && d <= 190) g_star_pivot = d; } { int a = GetPrivateProfileIntA("tune", "goalie_diff_cap", g_diff_cap, g_ini), b = GetPrivateProfileIntA("tune", "goalie_diff_pct", g_diff_pct, g_ini); if (a >= 0 && a <= 20000) g_diff_cap = a; if (b >= 0 && b <= 100) g_diff_pct = b; } { int a = GetPrivateProfileIntA("tune", "shot_soft_cap", g_soft_cap, g_ini), b = GetPrivateProfileIntA("tune", "shot_soft_pct", g_soft_pct, g_ini); if (a >= 0 && a <= 2000) g_soft_cap = a; if (b >= 0 && b <= 100) g_soft_pct = b; } { int f = GetPrivateProfileIntA("tune", "frustration_pct", g_frust_pct, g_ini); if (f >= 0 && f <= 300) g_frust_pct = f; } { int f = GetPrivateProfileIntA("tune", "frustration_down_last5", g_frust_d5, g_ini); if (f >= 1 && f <= 10) g_frust_d5 = f; f = GetPrivateProfileIntA("tune", "frustration_down_last15", g_frust_d15, g_ini); if (f >= 1 && f <= 10) g_frust_d15 = f; f = GetPrivateProfileIntA("tune", "frustration_down_third", g_frust_d3, g_ini); if (f >= 1 && f <= 10) g_frust_d3 = f; } { int su = GetPrivateProfileIntA("tune", "star_setup_pct", g_star_setup, g_ini); if (g_touch_orig && su >= 0 && su <= 300) g_star_setup = su; } { int cu = GetPrivateProfileIntA("tune", "star_setup_curve", g_star_curve, g_ini); if (cu >= 0 && cu <= 100) g_star_curve = cu; } { int sd = GetPrivateProfileIntA("tune", "star_setup_dist", g_setup_dist, g_ini); if (sd >= 100 && sd <= 2000) g_setup_dist = sd; } { int t = GetPrivateProfileIntA("tune", "deflect_tip_pct", g_defl_tip, g_ini); if (g_stype_orig && t >= 0 && t <= 100) g_defl_tip = t; } { int fd = GetPrivateProfileIntA("tune", "fresh_look_drop", g_fresh_drop, g_ini); if (fd >= 0 && fd <= 70) g_fresh_drop = fd; } { int h = GetPrivateProfileIntA("tune", "retaliation_hit_pct", g_ret_hit, g_ini), b = GetPrivateProfileIntA("tune", "big_hit_pct", g_big_hit, g_ini), l = GetPrivateProfileIntA("tune", "retaliation_hit_look_pct", g_ret_hit_look, g_ini); if (h >= 100 && h <= 600) g_ret_hit = h; if (b >= 0 && b <= 400) g_big_hit = b; if (l >= 0 && l <= 100) g_ret_hit_look = l; } { int su = GetPrivateProfileIntA("tune", "stepup_pct", g_stepup_pct, g_ini), jk = GetPrivateProfileIntA("tune", "jump_per1000", g_jump_k, g_ini); if (g_decide_orig && su >= 0 && su <= 100) g_stepup_pct = su; if (g_decide_orig && g_fstart_orig && jk >= 0 && jk <= 50) g_jump_k = jk; } { int x = GetPrivateProfileIntA("tune", "top_line_extra_pct", g_l1_extra, g_ini), y = GetPrivateProfileIntA("tune", "top_pair_extra_pct", g_d1_extra, g_ini), z = GetPrivateProfileIntA("tune", "pp1_stay_pct", g_pp1_stay, g_ini); if (g_pick_orig && x >= 0 && x <= 60) g_l1_extra = x; if (g_pickd_orig && y >= 0 && y <= 60) g_d1_extra = y; if (g_pick_orig && z >= 0 && z <= 80) g_pp1_stay = z; } { int c = GetPrivateProfileIntA("tune", "fight_cool_pct", g_base_cool, g_ini); if (c >= 30 && c <= 100) g_base_cool = c; c = GetPrivateProfileIntA("tune", "fight_challenge_pct", g_base_chal, g_ini); if (c >= 100 && c <= 400) g_base_chal = c; } { int c = GetPrivateProfileIntA("tune", "fight_challenge_pct", g_chal_pct, g_ini); if (c >= 100 && c <= 400) g_chal_pct = c; } { int r = GetPrivateProfileIntA("tune", "retaliation_now_pct", g_ret_now, g_ini); if (r >= 100 && r <= 600) g_ret_now = r; r = GetPrivateProfileIntA("tune", "retaliation_later_pct", g_ret_later, g_ini); if (r >= 100 && r <= 600) g_ret_later = r; } { int d = GetPrivateProfileIntA("tune", "fight_recent_damp_pct", g_recent_damp, g_ini); if (d >= 0 && d <= 100) g_recent_damp = d; d = GetPrivateProfileIntA("tune", "fight_recent_days", g_recent_days, g_ini); if (d >= 1 && d <= 120) g_recent_days = d; } if (g_fstart_orig) { int k = GetPrivateProfileIntA("tune", "instigator_keep_pct", g_instig_keep, g_ini); if (k >= 0 && k <= 100) g_instig_keep = k; } if (g_deq_orig) { g_hold_ms = GetPrivateProfileIntA("feature", "line_hold_ms", g_hold_ms, g_ini); if (g_hold_ms > 4000) g_hold_ms = 4000; } }   /* settings are re-read after every game, so the ini can be edited while the game runs */
+            if (g_res ? (g_tl_ev++ & 7) == 0 : g_tl_day) { g_tl_day = 0; tl_diff(); } rx_game_end((unsigned char*)a[1]); boost_restore(); g_game_detailed = 0; g_w_n = 0; g_w_susp = 0; g_inc_n = 0; g_pd_att = 0; g_ring_n = 0; g_wide_sh = 0; g_scrum_n = 0; g_fight_n = 0; g_brawl_at = 0; g_bell_tg = g_bell_pl = 0; g_demo_done = 0; if (g_ini[0] && ini_changed()) { g_demo_scrum = GetPrivateProfileIntA("test", "demo_scrum", 0, g_ini); g_verbose = GetPrivateProfileIntA("log", "research_lines", 0, g_ini); g_res = GetPrivateProfileIntA("log", "research", 0, g_ini) || g_verbose; g_hl_fight = GetPrivateProfileIntA("highlights", "fights", 1, g_ini); g_hl_hit = GetPrivateProfileIntA("highlights", "big_hits", 1, g_ini); shift_load(); quick_pen_apply(g_ini); quick_d_apply(g_ini); { int x = GetPrivateProfileIntA("tune", "gen_boost_pct", 0, g_ini); g_gen_pct = (x >= 0 && x <= 150) ? x : 0; x = GetPrivateProfileIntA("tune", "gen_boost_d_pct", 0, g_ini); g_gen_pct_d = (x >= 0 && x <= 150) ? x : 0; x = GetPrivateProfileIntA("tune", "gen_ca", 198, g_ini); g_gen_ca = (x >= 190 && x <= 200) ? x : 198; x = GetPrivateProfileIntA("tune", "gen_attr_from", 85, g_ini); g_gen_from = (x >= 60 && x <= 95) ? x : 85; } { int x = GetPrivateProfileIntA("tune", "role_spread_pct", 0, g_ini); g_role_spread = (x >= 0 && x <= 100) ? x : 0; x = GetPrivateProfileIntA("tune", "skill_spread_pct", 100, g_ini); g_skill_spread = (x >= 30 && x <= 150) ? x : 100; skv_ini(); x = GetPrivateProfileIntA("tune", "skill_spread_center", 400, g_ini); g_skill_center = (x >= 200 && x <= 500) ? x : 400; } { int x = GetPrivateProfileIntA("tune", "goalie_diff_scale_pct", 100, g_ini); g_diff_scale = (x >= 50 && x <= 200) ? x : 100; } far_load(); g_star_rolls_on = GetPrivateProfileIntA("tune", "star_rolls", 1, g_ini) != 0; { int x = GetPrivateProfileIntA("tune", "star_finish_pct", 0, g_ini); g_star_fin = (x >= 0 && x <= 300) ? x : 0; } g_miss_pct = GetPrivateProfileIntA("tune", "shot_miss_pct", g_miss_pct, g_ini); g_accept_pct = GetPrivateProfileIntA("tune", "fight_accept_pct", g_accept_pct, g_ini); g_will_cap = GetPrivateProfileIntA("tune", "fight_will_cap", g_will_cap, g_ini); g_base_will_pct = GetPrivateProfileIntA("tune", "fight_will_pct", g_base_will_pct, g_ini); g_chirps_on = GetPrivateProfileIntA("feature", "chirps", g_chirps_on, g_ini); g_scrums = GetPrivateProfileIntA("feature", "scrums", g_scrums, g_ini); g_relabel = GetPrivateProfileIntA("penalty_mix", "relabel", g_relabel, g_ini); g_netfront = GetPrivateProfileIntA("feature", "netfront_scrum_per10k", g_netfront, g_ini); { int f = GetPrivateProfileIntA("tune", "hit_floor", g_hit_floor, g_ini), u = GetPrivateProfileIntA("tune", "hit_full", g_hit_full, g_ini); if (u == 68) u = 63; if (f >= 0 && u <= 100 && u > f) { g_hit_floor = f; g_hit_full = u; } } { int c = GetPrivateProfileIntA("tune", "shot_skill_center", g_shot_center, g_ini), sp = GetPrivateProfileIntA("tune", "shot_skill_spread_pct", g_shot_spread, g_ini); if (c >= 100 && c <= 1000) g_shot_center = c; if (sp >= 30 && sp <= 150) g_shot_spread = sp; } if (g_log && g_sv_n >= 20000) { fprintf(g_log, "SHOTVAL n=%u mean=%u hist=%u/%u/%u/%u/%u/%u/%u/%u/%u/%u/%u\n", g_sv_n, (unsigned)(g_sv_sum / g_sv_n), g_sv_hist[0], g_sv_hist[1], g_sv_hist[2], g_sv_hist[3], g_sv_hist[4], g_sv_hist[5], g_sv_hist[6], g_sv_hist[7], g_sv_hist[8], g_sv_hist[9], g_sv_hist[10]); memset(g_sv_hist, 0, sizeof g_sv_hist); g_sv_n = 0; g_sv_sum = 0; } { int k = GetPrivateProfileIntA("tune", "shot_miss_skew", g_miss_skew, g_ini); if (k >= 0 && k <= 90) g_miss_skew = k; } { int ab = GetPrivateProfileIntA("tune", "answer_bell_pct", g_answer_bell, g_ini), rs = GetPrivateProfileIntA("feature", "response_scrum_pct", g_resp_scrum, g_ini); if (ab >= 0 && ab <= 100) g_answer_bell = ab; if (rs >= 0 && rs <= 200) g_resp_scrum = rs; } { int a1 = GetPrivateProfileIntA("tune", "shot_value_slap_pct", g_val_slap, g_ini), a2 = GetPrivateProfileIntA("tune", "shot_value_onetimer_pct", g_val_onetimer, g_ini), a3 = GetPrivateProfileIntA("tune", "shot_value_deflect_pct", g_val_deflect, g_ini), a4 = GetPrivateProfileIntA("tune", "shot_value_wrist_pct", g_val_wrist, g_ini); if (a1 >= 50 && a1 <= 400) g_val_slap = a1; if (a2 >= 50 && a2 <= 400) g_val_onetimer = a2; if (a3 >= 50 && a3 <= 400) g_val_deflect = a3; if (a4 >= 50 && a4 <= 400) g_val_wrist = a4; } { int sp = GetPrivateProfileIntA("tune", "screen_pct", g_screen_pct, g_ini); if (sp >= 0 && sp <= 40) g_screen_pct = sp; sp = GetPrivateProfileIntA("tune", "goalie_far_cap", g_far_cap, g_ini); if (sp >= 0 && sp <= 20000) g_far_cap = sp; sp = GetPrivateProfileIntA("tune", "deflect_diff", g_defl_diff, g_ini); if (sp >= 0 && sp <= 20000) g_defl_diff = sp; sp = GetPrivateProfileIntA("tune", "deflect_goalie_max", g_defl_skill, g_ini); if (sp >= 0 && sp <= 20000) g_defl_skill = sp; } { int a = GetPrivateProfileIntA("tune", "star_pass_pct", g_star_pass, g_ini), b = GetPrivateProfileIntA("tune", "star_shot_pct", g_star_shot, g_ini), c = GetPrivateProfileIntA("tune", "star_max_pct", g_star_max, g_ini), d = GetPrivateProfileIntA("tune", "star_pivot", g_star_pivot, g_ini); if (g_pscore_orig && a >= 0 && a <= 400) g_star_pass = a; if (b >= 0 && b <= 400) g_star_shot = b; if (c >= 0 && c <= 150) g_star_max = c; if (d >= 100 && d <= 190) g_star_pivot = d; } { int a = GetPrivateProfileIntA("tune", "goalie_diff_cap", g_diff_cap, g_ini), b = GetPrivateProfileIntA("tune", "goalie_diff_pct", g_diff_pct, g_ini); if (a >= 0 && a <= 20000) g_diff_cap = a; if (b >= 0 && b <= 100) g_diff_pct = b; } { int a = GetPrivateProfileIntA("tune", "shot_soft_cap", g_soft_cap, g_ini), b = GetPrivateProfileIntA("tune", "shot_soft_pct", g_soft_pct, g_ini); if (a >= 0 && a <= 2000) g_soft_cap = a; if (b >= 0 && b <= 100) g_soft_pct = b; } { int f = GetPrivateProfileIntA("tune", "frustration_pct", g_frust_pct, g_ini); if (f >= 0 && f <= 300) g_frust_pct = f; } { int f = GetPrivateProfileIntA("tune", "frustration_down_last5", g_frust_d5, g_ini); if (f >= 1 && f <= 10) g_frust_d5 = f; f = GetPrivateProfileIntA("tune", "frustration_down_last15", g_frust_d15, g_ini); if (f >= 1 && f <= 10) g_frust_d15 = f; f = GetPrivateProfileIntA("tune", "frustration_down_third", g_frust_d3, g_ini); if (f >= 1 && f <= 10) g_frust_d3 = f; } { int su = GetPrivateProfileIntA("tune", "star_setup_pct", g_star_setup, g_ini); if (g_touch_orig && su >= 0 && su <= 300) g_star_setup = su; } { int cu = GetPrivateProfileIntA("tune", "star_setup_curve", g_star_curve, g_ini); if (cu >= 0 && cu <= 100) g_star_curve = cu; } { int sd = GetPrivateProfileIntA("tune", "star_setup_dist", g_setup_dist, g_ini); if (sd >= 100 && sd <= 2000) g_setup_dist = sd; } { int t = GetPrivateProfileIntA("tune", "deflect_tip_pct", g_defl_tip, g_ini); if (g_stype_orig && t >= 0 && t <= 100) g_defl_tip = t; } { int fd = GetPrivateProfileIntA("tune", "fresh_look_drop", g_fresh_drop, g_ini); if (fd >= 0 && fd <= 70) g_fresh_drop = fd; } { int h = GetPrivateProfileIntA("tune", "retaliation_hit_pct", g_ret_hit, g_ini), b = GetPrivateProfileIntA("tune", "big_hit_pct", g_big_hit, g_ini), l = GetPrivateProfileIntA("tune", "retaliation_hit_look_pct", g_ret_hit_look, g_ini); if (h >= 100 && h <= 600) g_ret_hit = h; if (b >= 0 && b <= 400) g_big_hit = b; if (l >= 0 && l <= 100) g_ret_hit_look = l; } { int su = GetPrivateProfileIntA("tune", "stepup_pct", g_stepup_pct, g_ini), jk = GetPrivateProfileIntA("tune", "jump_per1000", g_jump_k, g_ini); if (g_decide_orig && su >= 0 && su <= 100) g_stepup_pct = su; if (g_decide_orig && g_fstart_orig && jk >= 0 && jk <= 50) g_jump_k = jk; } { int x = GetPrivateProfileIntA("tune", "top_line_extra_pct", g_l1_extra, g_ini), y = GetPrivateProfileIntA("tune", "top_pair_extra_pct", g_d1_extra, g_ini), z = GetPrivateProfileIntA("tune", "pp1_stay_pct", g_pp1_stay, g_ini); if (g_pick_orig && x >= 0 && x <= 60) g_l1_extra = x; if (g_pickd_orig && y >= 0 && y <= 60) g_d1_extra = y; if (g_pick_orig && z >= 0 && z <= 80) g_pp1_stay = z; } { int c = GetPrivateProfileIntA("tune", "fight_cool_pct", g_base_cool, g_ini); if (c >= 30 && c <= 100) g_base_cool = c; c = GetPrivateProfileIntA("tune", "fight_challenge_pct", g_base_chal, g_ini); if (c >= 100 && c <= 400) g_base_chal = c; } { int c = GetPrivateProfileIntA("tune", "fight_challenge_pct", g_chal_pct, g_ini); if (c >= 100 && c <= 400) g_chal_pct = c; } { int r = GetPrivateProfileIntA("tune", "retaliation_now_pct", g_ret_now, g_ini); if (r >= 100 && r <= 600) g_ret_now = r; r = GetPrivateProfileIntA("tune", "retaliation_later_pct", g_ret_later, g_ini); if (r >= 100 && r <= 600) g_ret_later = r; } { int d = GetPrivateProfileIntA("tune", "fight_recent_damp_pct", g_recent_damp, g_ini); if (d >= 0 && d <= 100) g_recent_damp = d; d = GetPrivateProfileIntA("tune", "fight_recent_days", g_recent_days, g_ini); if (d >= 1 && d <= 120) g_recent_days = d; } if (g_fstart_orig) { int k = GetPrivateProfileIntA("tune", "instigator_keep_pct", g_instig_keep, g_ini); if (k >= 0 && k <= 100) g_instig_keep = k; } if (g_deq_orig) { g_hold_ms = GetPrivateProfileIntA("feature", "line_hold_ms", g_hold_ms, g_ini); if (g_hold_ms > 4000) g_hold_ms = 4000; } }   /* settings are re-read after every game, so the ini can be edited while the game runs */
         }
         if (ev == 8343) { // final buzzer: snapshot engine + all seen players again, then reset
             if (readable(eng, 0x3000)) dump("ENG1", eng, 0x3000);
@@ -1447,7 +1539,7 @@ __attribute__((force_align_arg_pointer)) static void __cdecl observer(int id, un
         g_shot_n++; int attr = 50; unsigned* st = staff_of(sh);
         if (readable(st, 0x90)) { unsigned char* pd = (unsigned char*)st[9]; if (readable(pd, 0x68)) attr = pd[(type == 405 || type == 413 || type == 414) ? 72 : 80]; }
         if (attr > 100) attr = 100;
-        unsigned chance = (unsigned)((g_miss_pct + miss_far) * (100 + g_miss_skew - attr * 2 * g_miss_skew / 100)); if (miss_far) g_far_missed++;        /* in 1/10000: base% x (1+skew .. 1-skew); skew 60 made stars shoot 18-22% */
+        unsigned chance = (unsigned)((g_miss_pct + miss_far) * (100 + g_miss_skew - attr * 2 * g_miss_skew / 100)); if (miss_far) g_far_missed++; chance = chance * lgx_miss(eng) / 100;        /* in 1/10000: base% x (1+skew .. 1-skew); skew 60 made stars shoot 18-22% */
         if (rnd(10000) >= chance) break;
         int delta = (25 + (int)rnd(16)) * (rnd(2) ? 1 : -1);
         short* h1 = (short*)(eng + 0x1fe0); short* h2 = (short*)(eng + 0xad8); int h = *h1 + delta; while (h < 0) h += 360; while (h >= 360) h -= 360;
@@ -1617,6 +1709,7 @@ static char __fastcall gload_wrap(void* game, void* edx, void* f) { typedef char
 /* save_game_data 0x979FD0(path in ecx; al = done). Both call sites: 0x8AEFED autosave and save, 0x8FC34E "Save As". The mod's files are written after it has succeeded */
 static char __fastcall gsave_wrap(unsigned char** path, void* edx) { typedef char (__fastcall *gs_fn)(void*, void*); wchar_t w[600]; int n = 0; unsigned char* p = path && readable(path, 4) ? *path : 0;   /* the game's string: first byte 1 = length << 8 here and 16-bit text behind it, else plain text */
     if (p && readable(p, 4) && *p == 1) { int l = *(int*)p >> 8; if (l > 0 && l < 599 && readable(p + 4, 2 * l)) { memcpy(w, p + 4, 2 * l); n = l; } } else if (p) while (n < 599 && readable(p + n, 1) && p[n]) { w[n] = p[n]; n++; } w[n] = 0;
+    { void tof_save(void); tof_save(); }   /* deskmail.inc: offers that wait for the morning */
     g_sf_wr[0] = 0; g_sf_in = 1; char r = ((gs_fn)((char*)g_exe_base + 0x579FD0))(path, edx); g_sf_in = 0; if (!g_sf_wr[0]) sf_name(w, g_sf_wr, g_sf_wro);   /* no .sav was seen being written: the name the game was given */
     if (r && g_sf_wr[0]) { rc_flush(); saves_written(g_sf_wr, g_sf_wro); } else if (g_log) fprintf(g_log, "GAMESAVE done=%d name=%s: nothing written\n", r, g_sf_wr); return r; }
 BOOL WINAPI DllMain(HINSTANCE hi, DWORD reason, LPVOID r) {
@@ -1706,7 +1799,7 @@ BOOL WINAPI DllMain(HINSTANCE hi, DWORD reason, LPVOID r) {
     ntc_neutral_install();
     ai_clause_install();
     os_install();
-    frenzy_install(); realclauses_install(); clubrec_install(); rivalry_install(); review_install(); leaguerec_install();
+    frenzy_install(); realclauses_install(); icons_install(); clubrec_install(); realform_install(); rivalry_install(); review_install(); leaguerec_install();
     ui_install();
     brain_install();
     brain_install2(); gmmind_install();
@@ -1716,10 +1809,10 @@ BOOL WINAPI DllMain(HINSTANCE hi, DWORD reason, LPVOID r) {
     roles_install();
     roles_ui_install();
     waivers_install();
-    tables_install(); camp_install(); preseason_install(); engerr_install(); benchboss_install(); sit_install(); systems_install(); protect_install(); junior_install(); develop_install(); devpath_install(); relations_install(); newgen_install(); office_install(); market_install(); yk_install(); f1d_install(); roots_install(); keepcore_install(); draftrec_install();
+    tables_install(); camp_install(); preseason_install(); engerr_install(); benchboss_install(); human_install(); sit_install(); systems_install(); gap_install(); protect_install(); junior_install(); develop_install(); devpath_install(); relations_install(); newgen_install(); office_install(); market_install(); yk_install(); f1d_install(); l50_install(); ld_install(); roots_install(); keepcore_install(); glue_install(); draftrec_install();
     rating_install();
-    staff_install(); staffrole_install(); staffrole_ui_install(); agents_install(); staffadvice_install(); styles_install(); gmsense_install(); scouts_install();
-    reinjury_install(); injuryvol_install(); stories_install(); minds_install(); fachoice_install(); stars_install(); money_install(); recap_install(); coachmind_install(); genseason_install(); intl_install(); intl18_install(); intlwc_install(); intlev_install(); u18team_install();   /* in this order */
+    staff_install(); staffrole_install(); staffrole_ui_install(); agents_install(); staffadvice_install(); styles_install(); gmsense_install(); scouts_install(); depts_install();
+    reinjury_install(); injuryvol_install(); stories_install(); minds_install(); fachoice_install(); stars_install(); money_install(); floorfix_install(); recap_install(); coachmind_install(); genseason_install(); intl_install(); intl18_install(); intlwc_install(); intlev_install(); u18team_install();   /* in this order */
     photos_install(); faces_install(); skinpak_install(); editfix_install(); uiskin_install(); playercard_install(); uihead_install(); uibody_install(); uidialog_install(); eventday_install();
     events_day_install();
     fin_install(); wp_install();
@@ -1772,15 +1865,17 @@ BOOL WINAPI DllMain(HINSTANCE hi, DWORD reason, LPVOID r) {
     if (g_stepup_pct > 0 || g_jump_k > 0) { g_decide_orig = (decide_fn)(base + 0x732310); patch_call(base, 0x7136C5, 0x732310, (void*)ask_wrap, "challenge turned down: step-up / jump (0xB136C5)"); }
     if (g_instig_keep < 100 || g_jump_k > 0) { g_fstart_orig = (fstart_fn)(base + 0x6E0560); patch_call(base, 0x713781, 0x6E0560, (void*)fstart_wrap, "fight start: instigator share (0xB13781)"); }
     g_hit_credit = GetPrivateProfileIntA("tune", "hit_credit", 0, g_ini) ? 50 : 100;   /* 1 = credit hits by how physical the hitter is */
-    g_hit_floor = GetPrivateProfileIntA("tune", "hit_floor", 35, g_ini); g_hit_full = GetPrivateProfileIntA("tune", "hit_full", 75, g_ini); if (g_hit_floor < 0 || g_hit_full > 100 || g_hit_full <= g_hit_floor) { g_hit_floor = 35; g_hit_full = 75; }
+    g_hit_floor = GetPrivateProfileIntA("tune", "hit_floor", 35, g_ini); g_hit_full = GetPrivateProfileIntA("tune", "hit_full", 75, g_ini); if (g_hit_full == 68) g_hit_full = 63;   /* 68 was the delivered value until v2.00; files on the players' computers still have it */ if (g_hit_floor < 0 || g_hit_full > 100 || g_hit_full <= g_hit_floor) { g_hit_floor = 35; g_hit_full = 75; }
     g_fstep_orig = (fstep_fn)(base + 0x736B90); patch_call(base, 0x7312AB, 0x736B90, (void*)fstep_wrap, "fight that cannot start, A (0xB312AB)"); patch_call(base, 0x73CDAD, 0x736B90, (void*)fstep_wrap, "fight that cannot start, B (0xB3CDAD)");
+    g_hit_stick = GetPrivateProfileIntA("tune", "hit_stick", 450, g_ini); if (g_hit_stick < 0 || g_hit_stick > 500) g_hit_stick = 450; g_blk_on = GetPrivateProfileIntA("tune", "block_credit", 1, g_ini) != 0;
+    if (g_blk_on) { g_blk_orig = (blk_fn)(base + 0x6D8920); patch_call(base, 0x6E5181, 0x6D8920, (void*)blk_wrap, "blocked shots A (0xAE5181)"); patch_call(base, 0x6E53B6, 0x6D8920, (void*)blk_wrap, "blocked shots B (0xAE53B6)"); patch_call(base, 0x6E5E6A, 0x6D8920, (void*)blk_wrap, "blocked shots C (0xAE5E6A)"); }
     if (g_hit_credit < 100) { g_hitq_orig = (hitq_fn)(base + 0x6D96F0); patch_call(base, 0x6E32F2, 0x6D96F0, (void*)hitq_wrap, "hit credit A (0xAE32F2)"); patch_call(base, 0x6E3487, 0x6D96F0, (void*)hitq_wrap, "hit credit B (0xAE3487)"); }
     shift_load(); g_pp1_stay = GetPrivateProfileIntA("tune", "pp1_stay_pct", 0, g_ini); if (g_pp1_stay < 0 || g_pp1_stay > 80) g_pp1_stay = 0;
     g_l1_extra = GetPrivateProfileIntA("tune", "top_line_extra_pct", 0, g_ini); g_d1_extra = GetPrivateProfileIntA("tune", "top_pair_extra_pct", 0, g_ini); if (g_l1_extra < 0 || g_l1_extra > 60) g_l1_extra = 0; if (g_d1_extra < 0 || g_d1_extra > 60) g_d1_extra = 0;
     { g_pick_orig = (pick_fn)(base + 0x71D070); patch_call(base, 0x71C537, 0x71D070, (void*)pick_wrap_es, "line picker, even strength (0xB1C537)"); patch_call(base, 0x71C565, 0x71D070, (void*)pick_wrap_es, "line picker, special teams (0xB1C565)"); }
     { g_pickd_orig = (pickd_fn)(base + 0x71D760); patch_call(base, 0x71C552, 0x71D760, (void*)pickd_wrap, "pair picker, even strength (0xB1C552)"); }
     matchup_install(); hof_install(); milestones_install(); mediarank_install();
-    captains_install(); contractend_install();
+    captains_install(); contractend_install(); postage_install(); census_install(); gmnews_install(); farmstaff_install();
     logf_("save-file watch: %d import(s) hooked", iat_hook(base)); filecache_install(base);
     patch_call(base, 0x578130, 0x4AFCB0, (void*)gload_wrap, "GAME::load, the real load (0x978130)");
     g_sf_hook = patch_call(base, 0x4AEFED, 0x579FD0, (void*)gsave_wrap, "save_game_data: save and autosave (0x8AEFED)") & patch_call(base, 0x4FC34E, 0x579FD0, (void*)gsave_wrap, "save_game_data: Save As (0x8FC34E)");
@@ -1791,8 +1886,13 @@ BOOL WINAPI DllMain(HINSTANCE hi, DWORD reason, LPVOID r) {
         if (i == H_PLAYER_UPDATE && !g_dump_on) { logf_("hook %s skipped (research only)", HOOKS[i].name); continue; }
         if (i == H_ADD_INJURY && !g_log_events) { logf_("hook %s skipped (research only)", HOOKS[i].name); continue; }
         logf_("hook %s %s", HOOKS[i].name, install(base, i) ? "OK" : "FAILED"); }
-    adv_install(); shotloc_install(); statlog_install(); statlog2_install(); leagues_install(); staffrole_match_install(); pest_install(); fightstory_install(base); tougher_install(); grind_install(); dirty_install(); mishaps_install(); tactics_install(); specialteams_install(); replay_install(); adv_ui_install(); adv_box_install(); livestats_install(); view2d_install(); livegame_install(); mainmenu_install(); uiprofile_install(); uioffer_install(); uinews_install(); uicap_install(); qol_install(); talks_install(); fairplay_install(); awards_install(); threestars_install(); history_install(); intlhub_install(); odds_ui_install(); natstyle_install(); trophies_install(); outdoor_install(); outdoor_ui_install(); broadcast_install(); showlot_install(); tv_today(shows_lottery); tv_today(shows_preview); lvshow_install(); awardshow_install(); allstar_install(); allstar_ui_install(); media_ui_install(); tradetree_install(); msui_install();   /* its tab after history_install, which needs the untouched call */ existinggm_install(); draftclock_install(); options_install(); tactics_ui_install(); specialteams_ui_install(); rivalry_ui_install(); review_ui_install(); uifinance_install(); uitables_install(); uicomp_install(); uilines_install(); linespage_install(); uidraft_install(); draftclub_install(); live_install(); pf_install(hi); crashlog_install(hi); speed_wait_install(); speed_season_install(); speed_hot_install(); speed_days_install(); speed_needs_install(); speed_walk_install(); speed_index_install(); speed_eval_install(); speed_parent_install(); speed_pass_install(); speed_parts_install(); speed_small_install(); speed_match_install(); speed_week_install();
+    adv_install(); shotloc_install(); statlog_install(); statlog2_install(); leagues_install(); leadmin_install(); staffrole_match_install(); pest_install(); fightstory_install(base); tougher_install(); grind_install(); dirty_install(); benchslot_install(); benchexit_install(); mishaps_install(); tactics_install(); specialteams_install(); replay_install(); adv_ui_install(); adv_box_install(); livestats_install(); view2d_install(); livegame_install(); mainmenu_install(); uiprofile_install(); uioffer_install(); uinews_install(); uicap_install(); qol_install(); talks_install(); fairplay_install(); fairdeal_install(); keepsalary_install(); nets_install(); deskmail_install(); staffbudget_install(); awards_install(); months_install(); newsopen_install(); threestars_install(); history_install(); intlhub_install(); odds_ui_install(); campinv_install(); tradeview_install(); natstyle_install(); trophies_install(); outdoor_install(); outdoor_ui_install(); broadcast_install(); showlot_install(); tv_today(shows_lottery); tv_today(shows_preview); lvshow_install(); awardshow_install(); allstar_install(); allstar_ui_install(); cupday_install(); cupday_ui_install(); afterhockey_install(); media_ui_install(); tradetree_install(); msui_install();   /* its tab after history_install, which needs the untouched call */ existinggm_install(); draftclock_install(); options_install(); tactics_ui_install(); specialteams_ui_install(); scouting2_ui_install(); rivalry_ui_install(); review_ui_install(); uifinance_install(); uitables_install(); uicomp_install(); uilines_install(); dress_install(); linespage_install(); uidraft_install(); draftclub_install(); live_install(); pf_install(hi); crashlog_install(hi); speed_wait_install(); speed_season_install(); speed_hot_install(); speed_days_install(); speed_needs_install(); speed_walk_install(); speed_index_install(); speed_eval_install(); speed_staff_install(); speed_parent_install(); speed_fixt_install(); speed_squad_install(); { void waivercamp_install(void); waivercamp_install(); } waiverpage_install(); speed_smm_install(); speed_sji_install(); speed_rgl_install(); cfgnames_install(); speed_newgame_install(); speed_start_install(); speed_shirts_install(); speed_pass_install(); transdate_install(); speed_parts_install(); speed_small_install(); speed_match_install(); matchask_install(); speed_way_install(); speed_week_install();
     if (g_log) fflush(g_log);
+    reset_install();   /* after roster_install and speed_squad_install */
+    draftmen_install();   /* after draftrec_install */
+    headline_install(); playui_install(); boardgoal_install(); tank_install(); gamewords_install(); askpaid_install(); farmsend_install(); payoffer_install(); staff2_install(); wire_install(); eurodeal_install(); euromoney_install(); talkprice_install(); future_install(); handtest2_install(); handtest3_install(); tradefeel_install(); rfatrade_install(); hurtval_install(); startrade_install(); awayhelp_install();
+    handtest4_install(); officemail_install(); { void sitout_install(void); sitout_install(); } { void qol5_install(void); qol5_install(); } { void staffneed_install(void); staffneed_install(); }
     speed_files_install();   /* last of all: it goes in front of whatever stands at these calls by now */
+    speed_inline_install();   /* and this one looks at what is left of the engine's own small calls */
     return TRUE;
 }

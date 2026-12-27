@@ -63,7 +63,7 @@ static void j8_draw(unsigned char** t, int n, int hosts) { for (int i = hosts; i
 
 /* ---- the rules ---- */
 static const char J8_LONG[] = "Hlinka Gretzky Cup", J8_CODE[] = "HGCup";
-static int j8_free(int uid) { unsigned char* c = j8_comp(uid); return c && !j8_rules(c) && c[0x45] == 0xFE; }      /* extinct and without rules */
+static int j8_free(int uid) { unsigned char* c = j8_comp(uid); return c && !j8_rules(c) && (c[0x45] == 0xFE || (uid == J8_U18 && c[0x45] == 1)); }      /* extinct and without rules; the database of the game itself has the U18 Worlds as a name without rules */
 /* Hlinka Gretzky's competition: the first dead one of these. In a save it is known by its rules: eight teams, two groups, straight to the semi-finals, as only this module makes them */
 static const int J8_HL[3] = { 10017, 10019, 10012 }; static int g_j8_hlu, g_j8_hlgen = -1, g_udv_gen = -1;
 static int udv_ours(unsigned char* r, int kind);
@@ -72,13 +72,15 @@ static int j8_hluid(void) { if (g_j8_hlgen == g_sf_gen) return g_j8_hlu; g_j8_hl
 static int j8_is(int uid) { if (uid == J8_U18) return 1; if (!uid) return 0; if (uid == j8_hluid()) return 2; for (int k = 3; k < J8_KIND; k++) if (uid == udv_uid(k)) return k; return 0; }
 static int j8_first(int kind); static void j8_host(unsigned char* comp, unsigned char* r, int year, unsigned char* a, unsigned char* b);
 static int j8_build(unsigned char* comp, int kind) { unsigned char *src = j8_rules(j8_comp(10001)), *r, **s, **d; int n, k; if (!src || (n = j8_stages(src, &s)) != 4 || s[0][0x42] != 2 || s[1][0x42] != 2 || s[3][0x42] != 1) { logf_("%s: the U20 Worlds have other rules here, not added", kind == 1 ? "U18 Worlds" : "Hlinka Gretzky Cup"); return 0; }
+    for (int i = 0; i < 2; i++) { j8_dates(s[i], &k); if (k < 3 || k > 5) { logf_("U18 tournaments: the U20 groups have %d days here, not added", k); return 0; } }
     j8_dates(s[3], &k); if (k != 4 || !j8_div(src)) { logf_("U18 tournaments: the U20 play-off has other dates here, not added"); return 0; }
     unsigned char *t[10], *ho[2] = { 0, 0 }; int nt = 0; j8_power(j8_first(kind)); if (kind == 2) { t[nt] = j8_nat(61); if (t[nt]) nt++; t[nt] = j8_nat(185); if (t[nt]) nt++; nt = j8_fill(t, nt, 8, 2); if (nt < 8) nt = j8_fill(t, nt, 8, 3); if (nt < 8) return 0; } else if (g_udv_on && (nt = udv_toplist(t)) == 10) { } else { t[0] = j8_nat(216); nt = t[0] ? 1 : 0; nt = j8_fill(t, nt, 10, 2); if (nt < 10) nt = j8_fill(t, nt, 10, 3); if (nt < 10) return 0; }
     ho[0] = t[0]; if (kind == 2) ho[1] = t[1]; j8_draw(t, nt, kind == 2 ? 2 : 1); for (int i = 0; i < nt; i++) if (!(t[i] = in_club(t[i], 1))) return 0;
     if (!(r = j8_clone(src, comp))) { logf_("U18 tournaments: the rules could not be copied"); return 0; } j8_stages(r, &s);
     /* without the relegation games: stage 2 goes, the second group leads straight to the play-off */
     s[2] = s[3]; *(unsigned char***)(r + 0x14) -= 1; r[0x5A] = 3; r[0x5F] = 1; s[1][0x40] = 1; s[1][0x41] = 0xF9; for (int i = 0; i < 2; i++) { *(int*)(s[i] + 0x30) = 8; *(int*)(s[i] + 0x2C) = 2; s[i][0xA] = 0; } *(int*)(s[2] + 0x30) = 0x21; r[0x60] = kind == 1 ? 11 : 10;
-    if (kind == 1) { static const short G[4] = { 109, 111, 113, 115 }, C[4] = { 117, 119, 121, 121 }; for (int i = 0; i < 2; i++) { d = j8_dates(s[i], &n); for (int j = 0; j < n && j < 4; j++) j8_day(d[j], G[j], 1); } d = j8_dates(s[2], &n); for (int j = 0; j < 4; j++) j8_cup(d[j], j, C[j], 1); }   /* April 20 to May 2 */
+    if (kind == 1) { static const short G[4] = { 109, 111, 113, 115 }, C[4] = { 117, 119, 121, 121 }; static const short G5[5] = { 109, 110, 112, 114, 115 }; for (int i = 0; i < 2; i++) { d = j8_dates(s[i], &n); for (int j = 0; j < n && j < 5; j++) j8_day(d[j], n == 5 ? G5[j] : G[j < 4 ? j : 3], 1); }      /* the database of the game itself plays the groups on five days, not four: the fifth stayed on January 2 and took the men of the U20 Worlds */
+        d = j8_dates(s[2], &n); for (int j = 0; j < 4; j++) j8_cup(d[j], j, C[j], 1); }   /* April 20 to May 2 */
     else { static const short G[3] = { 214, 215, 216 }, C[3] = { 218, 220, 220 }; r[0x58] = 8; { unsigned char* q = *(unsigned char**)(r + 0x1C); *(short*)(q + 0x1C) = 151; *(short*)(q + 0x30) = 3; }      /* drawn on June 1 (the U20 Worlds: September), three games each in the groups */
        
         for (int i = 0; i < 2; i++) { s[i][0x3B] = 4; s[i][0x3A] = 3; s[i][0x3C] = 1; s[i][9] = 2; *(unsigned char***)(s[i] + 0x10) = *(unsigned char***)(s[i] + 0xC) + 3; d = j8_dates(s[i], &n); for (int j = 0; j < 3; j++) j8_day(d[j], G[j], 0); }

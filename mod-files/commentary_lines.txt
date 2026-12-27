@@ -1,0 +1,4537 @@
+# Commentary of EHM Revamped. "@ 100" = these lines stand behind line 100 of the commentary of the game.
+# sha256 of the result: FD837118246BA33A502F067659DB77CF2BD05BA3B1D6716180FCD108F7A01C53
+@ 1310
+> 1, 900, 
+G <p1> falls down and <p2> has open ice
+R <p1> fell and left <p2> with open ice
+> 1, 900, 
+G <p2> with the puck, and the man in front of him has lost his footing|That is <p1>
+R <p1> lost his footing in front of <p2>
+> 1, 900, 
+G <p1> blows a tire|<p2> goes right around him
+R <p1> blew a tire and <p2> went around him
+> 1, 900, 
+G Trouble, <p1> is down|<p2> does not need a second invitation
+R <p1> went down with <p2> coming at him
+> 1, 900, 
+G <p1> tries to turn with <p2> and his skates go out from under him
+R <p1> fell trying to turn with <p2>
+> 1, 900, 
+G The edge goes on <p1> and <p2> sees it at once
+R <p2> saw at once that <p1> had fallen
+> 1, 900, 
+G <p1> on his backside, <p2> on his way
+R <p1> was on his backside as <p2> went by
+> 1, 900, 
+G A crazy bounce off the glass|<p1> was waiting for it on the other side
+R <p1> was fooled by a bounce off the glass
+> 1, 900, 
+G The puck hits a seam in the boards and hops over <p1>{s} stick
+R The puck hopped over the stick of <p1>
+> 1, 900, 
+G Off the stanchion|<p1> has no idea where it went
+R The puck went off a stanchion and past <p1>
+> 1, 900, 
+G <p1> goes to pick it up and it jumps on him
+R The puck jumped on <p1>
+> 1, 900, 
+G Bad ice, bad hop, bad luck for <p1>
+R <p1> had no luck with a hop
+> 1, 900, 
+G The puck stands on its edge and rolls away from <p1>
+R The puck rolled away from <p1> on its edge
+> 1, 900, 
+G <p1> had that one|Then the boards had other ideas
+R The boards played a trick on <p1>
+> 1, 900, 
+G A dead spot in the boards|It never comes around to <p1>
+R The puck died in the boards before it reached <p1>
+@ 1340
+> 1, 900, 
+G <p1> loses an edge|Down he goes, and the puck stays behind
+R <p1> lost an edge and the puck
+> 1, 900, 
+G Nobody near him, and <p1> is on the ice
+R <p1> fell without anybody near him
+> 1, 900, 
+G <p1> turns, the skate does not|The puck is loose
+R <p1> fell on a turn and lost the puck
+> 1, 900, 
+G The ice is getting bad|<p1> goes down with the puck on his stick
+R <p1> went down on bad ice
+> 1, 900, 
+G <p1> catches a rut and that is the end of the rush
+R <p1> caught a rut on the rush
+> 1, 900, 
+G <p1> had a step on everybody but his own skates
+R <p1> tripped over his own skates
+> 1, 900, 
+G A toe pick for <p1>|He slides on without the puck
+R <p1> caught a toe and slid away from the puck
+> 1, 900, 
+G <p1> looks back at the ice as if it owed him money
+R <p1> blamed the ice for his fall
+> 1, 900, 
+G Out goes the outside edge|<p1> sits down, the puck goes the other way
+R <p1> sat down and the puck went the other way
+> 1, 900, 
+G <p1> moves it along the wall and hits the linesman
+R <p1> hit the linesman with a pass
+> 1, 900, 
+G The linesman jumps, not high enough|The pass from <p1> dies at his skates
+R A pass from <p1> died at the skates of the linesman
+> 1, 900, 
+G Best play of the night by the referee|He has just broken up <p1>{s} pass
+R The referee broke up a pass by <p1>
+> 1, 900, 
+G <p1> throws his arms up|The official was standing right in the lane
+R The official was in the way of <p1>
+> 1, 900, 
+G Off the linesman's leg|<p1> had a man all alone over there
+R The leg of the linesman stopped a pass by <p1>
+> 1, 900, 
+G Nowhere to go for the linesman|<p1>{s} puck comes right back
+R The puck of <p1> came back off the linesman
+> 1, 900, 
+G Officials are part of the ice|<p1> knows it now
+R <p1> lost the puck on a referee
+> 1, 900, whistle.wav
+G The puck is up on top of the net and stays there
+R The puck landed on top of the net
+> 1, 900, whistle.wav
+G <p1>{s} shot is caught in the outside of the netting|Whistle
+R The shot of <p1> stuck in the outside of the net
+> 1, 900, whistle.wav
+G It is wedged between the glass and the boards
+R The puck was wedged between the glass and the boards
+> 1, 900, whistle.wav
+G <p1> puts it over the bar and it does not come down
+R The shot of <p1> did not come down again
+> 1, 900, whistle.wav
+G Where is it|A stick from below knocks it off the netting after the whistle
+R The puck had to be knocked off the netting
+> 1, 900, whistle.wav
+G Shot wide by <p1>, and the puck is stuck in the padding
+R The puck stuck in the padding after a shot by <p1>
+> 1, 900, whistle.wav
+G <p1> has the puck somewhere in his equipment|He shakes himself, nothing comes out
+R The puck was lost in the equipment of <p1>
+> 1, 900, whistle.wav
+G Everybody looks for the puck|It is up <p1>{s} pants
+R The puck was in the pants of <p1>
+> 1, 900, whistle.wav
+G The puck has gone into <p1>{s} jersey|Whistle
+R The puck went into the jersey of <p1>
+> 1, 900, whistle.wav
+G <p1> blocks it and keeps it|It drops out of his shoulder pad at the bench
+R The puck dropped out of the shoulder pad of <p1>
+> 1, 900, whistle.wav
+G Stuck in <p1>{s} skate|The linesman pulls it out
+R The puck stuck in the skate of <p1>
+@ 1898
+> 1, 900, 
+G <p1> gives <p2> a two-hander to the back after the whistle
+R <p1> gave <p2> a shove after the whistle
+> 1, 900, 
+G <p1> and <p2> exchange shoves in front of the net
+R <p1> and <p2> exchanged shoves in front of the net
+> 1, 900, 
+G <p1> plants a glove in <p2>'s face
+R <p1> put a glove in <p2>'s face
+> 1, 900, 
+G <p1> gives <p2> a little extra at the end of the shift
+R <p1> gave <p2> a little extra at the end of the shift
+> 1, 900, 
+G <p1> pushes <p2> away from the crease
+R <p1> pushed <p2> away from the crease
+> 1, 900, 
+G <p1> has been in <p2>'s ear all night
+R <p1> spent the night talking to <p2>
+> 1, 900, 
+G <p1> skates by the <t2> bench and has something to say
+R <p1> had words for the <t2> bench
+> 1, 900, 
+G <p1> and <p2> are talking the whole way to the faceoff dot
+R <p1> and <p2> talked all the way to the faceoff
+> 1, 900, 
+G <p2> is trying to ignore <p1>|It is not working
+R <p1> got under the skin of <p2>
+> 1, 900, 
+G <p1> taps <p2> on the shin pads with his stick and says something
+R <p1> gave <p2> a tap and a word
+> 1, 900, 
+G The linesman tells <p1> and <p2> to knock it off
+R The linesman warned <p1> and <p2>
+> 1, 900, 
+G <p1> points at the scoreboard on his way past <p2>
+R <p1> pointed at the scoreboard in front of <p2>
+> 1, 900, 
+G <p2> laughs it off|<p1> keeps talking
+R <p2> laughed off <p1>
+> 1, 900, 
+G <p1> gives <p2> a little shot after the whistle that nobody in stripes sees
+R <p1> got away with a shot on <p2> after the whistle
+> 1, 900, 
+G <p1> lines up beside <p2> and starts talking
+R <p1> had plenty to say to <p2> at the faceoff
+> 1, 900, 
+G <p1> leans on <p2> before the puck is dropped|The linesman tells him to back off
+R <p1> leaned on <p2> before the draw
+> 1, 900, 
+G <p1> has a question for <p2> at the dot|<p2> does not care for it
+R <p1> needled <p2> at the faceoff dot
+> 1, 900, 
+G <p1> gives <p2> a tap on the shin pads and a big smile
+R <p1> gave <p2> a tap and a smile before the draw
+> 1, 900, 
+G <p1> skates the long way round to line up next to <p2>
+R <p1> went out of his way to line up with <p2>
+> 1, 900, 
+G <p1> is chirping <p2> again|The linesman has heard enough
+R The linesman had to quiet <p1>
+> 1, 900, 
+G <p1> takes the scenic route past the <t2> bench|They all have something to say to him
+R <p1> traded words with the whole <t2> bench
+> 1, 900, 
+G <p1> is leaning over the boards and shouting at <p2>
+R <p1> shouted at <p2> from the bench
+> 1, 900, 
+G <p1> comes off the ice still talking to <p2>
+R <p1> kept talking to <p2> on his way off
+> 1, 900, 
+G Words between the benches|<p1> seems to be enjoying himself
+R <p1> kept the talk going between the benches
+> 1, 900, 
+G <p1> waves goodbye to <p2> at the line change
+R <p1> waved at <p2> during a change
+> 1, 900, 
+G <p1> asks <p2> if he has seen the scoreboard
+R <p1> reminded <p2> of the score
+> 1, 900, 
+G <p1> looks up at the clock, then over at <p2>|Then he looks up again
+R <p1> pointed out the score to <p2>
+> 1, 900, 
+G <p1> counts the goals for <p2> on his fingers
+R <p1> counted the goals for <p2>
+> 1, 900, 
+G <p1> tells <p2> how the night is going|<p2> knows
+R <p1> rubbed it in with <p2>
+@ 1913
+> 1, 900, 
+G <p1> finishes his check on <p2> a full second late
+R <p1> finished his check late on <p2>
+> 1, 900, 
+G The pass is gone and <p1> hits <p2> anyway
+R <p1> hit <p2> after the pass was gone
+> 1, 900, 
+G <p1> has finished every single check on <p2> tonight
+R <p1> finished every check on <p2>
+> 1, 900, 
+G <p2> turns to follow the play|<p1> runs into him
+R <p1> ran into <p2> behind the play
+> 1, 900, 
+G <p1> takes an extra stride to get a piece of <p2>
+R <p1> went out of his way to hit <p2>
+> 1, 900, 
+G <p2> gets rid of the puck and gets <p1> for his trouble
+R <p2> was hit by <p1> after moving the puck
+> 1, 900, 
+G <p1> had <p2> lined up from the blue line
+R <p1> lined up <p2>
+> 1, 900, 
+G <p1> leaves his man to go and hit <p2>
+R <p1> left his check to hit <p2>
+> 1, 900, 
+G <p1> steps right into <p2>|He has been waiting for that one
+R <p1> stepped into <p2>
+> 1, 900, 
+G <p1> goes looking for <p2> and finds him
+R <p1> went looking for <p2>
+> 1, 900, 
+G <p2> has to have his head up every time <p1> is out there
+R <p2> had to keep his head up around <p1>
+> 1, 900, 
+G <p1> stops hard in front of <p2> and covers him in snow
+R <p1> snowed <p2>
+> 1, 900, 
+G <p1> sprays <p2> after the whistle|The defenders come running
+R <p1> sprayed <p2> after the whistle
+> 1, 900, 
+G <p1> skates through the crease and clips <p2>
+R <p1> clipped <p2> in the crease
+> 1, 900, 
+G <p1> has set up shop right on top of <p2>
+R <p1> crowded <p2> all game
+> 1, 900, 
+G <p1> takes a poke at the puck under <p2>'s glove|The whistle was a while ago
+R <p1> poked at <p2>'s glove after the whistle
+> 1, 900, 
+G <p1> has some advice for <p2> on his way by the net
+R <p1> had some advice for <p2>
+> 1, 900, 
+G <p2> gives <p1> a shove with the blocker|He is tired of the company
+R <p2> shoved <p1> out of his crease
+@ 1964
+> 1, 1200, bodycheck_boards_ooh.wav
+G <p2> goes back for the puck in the corner|<p1> arrives at full speed and buries him in the boards !
+R <p1> buried <p2> in the corner boards as he went back for the puck
+> 1, 1200, bodycheck_boards_ooh.wav
+G <p1> pins <p2> on the half wall with a heavy shoulder !|The glass rattles all the way down the boards
+R <p1> pinned <p2> on the half wall with a heavy shoulder
+> 1, 1200, bodycheck_boards_ooh.wav
+G <p2> tries to chip it out along the wall|<p1> steps up and drives him through the boards !
+R <p1> drove <p2> into the boards as he tried to chip the puck out
+> 1, 1200, bodycheck_boards_ooh.wav
+G <p1> catches <p2> with his head down behind the net !|He folds into the end boards
+R <p1> caught <p2> with his head down behind the net
+> 1, 1200, bodycheck_boards_ooh.wav
+G Big collision in the corner !|<p1> finishes hard on <p2> and both go down
+R <p1> finished a big check on <p2> in the corner
+> 1, 1200, bodycheck_boards_ooh.wav
+G <p1> lines up <p2> on the forecheck|Shoulder to chest, right into the end boards !
+R <p1> lined up <p2> on the forecheck and put him into the end boards
+> 1, 1200, bodycheck_boards_ooh.wav
+G <p2> turns to retrieve the dump-in|<p1> is on him in a flash and crushes him to the glass !
+R <p1> crushed <p2> against the glass on the dump-in
+> 1, 1200, bodycheck_boards_ooh.wav
+G <p1> rubs <p2> out along the boards|and stays on him until the stick comes free !
+R <p1> rubbed <p2> out along the boards
+> 1, 1200, bodycheck_boards_ooh.wav
+G <p1> steps into <p2> at the hash marks|<p2> is slow to get up off the ice
+R <p1> stepped into <p2> at the hash marks, leaving him slow to get up
+> 1, 1200, bodycheck_boards_ooh.wav
+G <p2> can't get rid of it in time|<p1> nails him into the boards right in front of the bench !
+R <p1> nailed <p2> into the boards in front of the bench
+> 1, 1200, bodycheck_boards_ooh.wav
+G <p1> launches himself across the corner|and flattens <p2> against the end boards !
+R <p1> flattened <p2> against the end boards
+> 1, 1200, bodycheck_boards_ooh.wav
+G <p1> rides <p2> hard into the glass by the penalty box !|The crowd is on its feet
+R <p1> rode <p2> hard into the glass by the penalty box
+@ 2006
+> 1, 1200, hit.wav
+G <p2> cuts through the neutral zone with his head down|<p1> steps up and drops him at the red line !
+R <p1> stepped up on <p2> at the red line
+> 1, 1200, hit.wav
+G <p1> stands <p2> up at the blue line !|He hit him like a truck
+R <p1> stood <p2> up at the blue line
+> 1, 1200, hit.wav
+G <p2> looks back for the pass at centre ice|<p1> catches him square and he goes down hard !
+R <p1> caught <p2> looking back for a pass at centre ice
+> 1, 1200, hit.wav
+G <p1> times it perfectly in the neutral zone|shoulder to chest and <p2> is down on the ice !
+R <p1> timed a perfect hit on <p2> in the neutral zone
+> 1, 1200, hit.wav
+G <p2> tries to carry it wide over the line|<p1> meets him at full speed and both helmets fly !
+R <p1> met <p2> at full speed as he carried it over the line
+> 1, 1200, hit.wav
+G Open-ice hit !|<p1> catches <p2> in the middle of the ice and he's down
+R <p1> caught <p2> with an open-ice hit in the middle of the ice
+> 1, 1200, hit.wav
+G <p1> steps up on the rush|<p2> never saw him coming
+R <p1> stepped up on <p2> on the rush
+> 1, 1200, hit.wav
+G <p2> is sent spinning at the top of the circle !|<p1> with a heavy shoulder in open ice
+R <p1> sent <p2> spinning at the top of the circle
+@ 2039
+> 1, 900, bodycheck_boards.wav
+G <p1> eases <p2> off the puck along the half wall
+R <p1> eased <p2> off the puck along the half wall
+> 1, 900, bodycheck_boards.wav
+G <p1> finishes his check on <p2> in the corner
+R <p1> finished his check on <p2> in the corner
+> 1, 900, bodycheck_boards.wav
+G <p1> leans on <p2> along the boards and takes the puck
+R <p1> leaned on <p2> along the boards and took the puck
+> 1, 900, bodycheck_boards.wav
+G <p2> gets pinned behind the net by <p1>
+R <p2> was pinned behind the net by <p1>
+> 1, 900, bodycheck_boards.wav
+G <p1> rubs <p2> out on the wall at the blue line
+R <p1> rubbed <p2> out on the wall at the blue line
+> 1, 900, bodycheck_boards.wav
+G <p1> bumps <p2> into the end boards on the forecheck
+R <p1> bumped <p2> into the end boards on the forecheck
+> 1, 900, bodycheck_boards.wav
+G Solid check by <p1> on <p2> down low
+R <p1> made a solid check on <p2> down low
+@ 2072
+> 1, 900, 
+G <p1> steps in front of <p2> in the neutral zone and knocks him off stride
+R <p1> knocked <p2> off stride in the neutral zone
+> 1, 900, 
+G <p1> gets a good piece of <p2> at the blue line
+R <p1> got a good piece of <p2> at the blue line
+> 1, 900, 
+G <p1> takes the body on <p2> at centre ice
+R <p1> took the body on <p2> at centre ice
+> 1, 900, 
+G <p2> is knocked off the puck in the middle by <p1>
+R <p2> was knocked off the puck in the middle by <p1>
+> 1, 900, 
+G <p1> angles <p2> off the rush and takes the body
+R <p1> angled <p2> off the rush and took the body
+@ 2099
+> 1, 900, bodycheck_ooh.wav
+G <p2> tries to go wide on <p1>|A textbook hip check sends him flipping into the boards !
+R <p1> sent <p2> flipping into the boards with a hip check
+> 1, 900, bodycheck_ooh.wav
+G <p1> drops the hip along the wall|and <p2> goes up and over !
+R <p1> dropped the hip along the wall and sent <p2> up and over
+> 1, 900, bodycheck_ooh.wav
+G <p2> tries to beat <p1> down the boards|hip check ! He lands in a heap at the bench door
+R <p1> hip-checked <p2> as he tried to go down the boards
+@ 2123
+> 1, 900, hit.wav
+G <p2> cuts across the middle|<p1> catches him with the hip and he cartwheels to the ice !
+R <p1> cartwheeled <p2> with an open-ice hip check
+> 1, 900, hit.wav
+G Old-school hip check by <p1> !|<p2> goes head over heels at the blue line
+R <p1> sent <p2> head over heels with an old-school hip check
+> 1, 900, hit.wav
+G <p1> drops the hip at centre|<p2> is upended !
+R <p1> upended <p2> with a hip check at centre
+@ 2360
+> 1, 900, boo2.wav
+G <p2> moved the puck a long time ago|<p1> finishes the hit all the same
+R <p1> hit <p2> long after the pass
+> 1, 900, boo2.wav
+G Late, and <p1> knows it|<p2> was already looking up ice
+R <p1> hit <p2> late
+> 1, 900, boo2.wav
+G The puck is at the other blue line|<p1> is still busy with <p2>
+R <p1> hit <p2> with the puck long gone
+> 1, 900, boo2.wav
+G <p2> admires his pass|<p1> does not let him do it for long
+R <p1> caught <p2> late after a pass
+> 1, 900, boo2.wav
+G Two full strides after the pass|<p1> buries <p2>
+R <p1> ran into <p2> two strides after the pass
+> 1, 900, boo2.wav
+G <p1> had time to pull up and did not want to|<p2> pays for it
+R <p1> made no effort to avoid <p2> on a late hit
+> 1, 900, boo2.wav
+G <p2> gives it up and relaxes|Big mistake with <p1> around
+R <p2> was caught late by <p1>
+> 1, 900, boo2.wav
+G An extra hit after the pass|<p1> has done that to <p2> on purpose
+R <p1> gave <p2> an extra hit after the pass
+> 1, 900, boo2.wav
+G <p1> flattens <p2>|The puck was nowhere near them
+R <p1> flattened <p2> away from the puck
+> 1, 900, boo2.wav
+G Behind the play, <p2> is down|<p1> skates away quickly
+R <p1> knocked down <p2> behind the play
+> 1, 900, boo2.wav
+G <p2> has not touched the puck on this shift|<p1> hits him anyway
+R <p1> hit <p2>, who never had the puck
+> 1, 900, boo2.wav
+G <p1> runs into <p2> away from everything
+R <p1> ran into <p2> away from the play
+> 1, 900, boo2.wav
+G A free shot at <p2> while the play goes the other way|<p1> takes it
+R <p1> took a free shot at <p2> behind the play
+> 1, 900, boo2.wav
+G <p2> is picking himself up far from the puck|Ask <p1> how he got there
+R <p1> left <p2> lying far away from the puck
+> 1, 900, boo2.wav
+G The cameras follow the puck|<p1> follows <p2>
+R <p1> hit <p2> off the puck
+> 1, 900, boo2.wav
+G <p1> drops a shoulder into <p2> who was only changing direction
+R <p1> put a shoulder into <p2> away from the puck
+> 1, 900, 
+G <p1> stops in <p2>{s} lane|That is a pick, and a good one
+R <p1> set a pick on <p2>
+> 1, 900, 
+G <p2> has to go the long way round|<p1> got in his road
+R <p1> got in the way of <p2>
+> 1, 900, 
+G <p1> skates across and <p2> runs right into him|Basketball play
+R <p1> set a moving pick on <p2>
+> 1, 900, 
+G <p1> opens the ice for a teammate by standing on <p2>{s} toes
+R <p1> freed a teammate with a pick on <p2>
+> 1, 900, 
+G <p2> is screened off by <p1>|He throws his arms up in protest
+R <p2> complained about a pick by <p1>
+> 1, 900, 
+G Just enough of <p1> to slow <p2> down
+R <p1> slowed <p2> down with a pick
+> 1, 900, 
+G Only one arm goes up|<p1> is the one who pays for the scrum
+R <p1> took the only penalty from the scrum
+> 1, 900, 
+G <p2> did his share, but <p1> did it last and that is what they saw
+R <p1> was penalised after the scrum, <p2> was not
+> 1, 900, 
+G <p1> could have skated away from <p2>|Now he sits for two
+R <p1> got two minutes for not leaving <p2> alone
+> 1, 900, 
+G <p1> goes to the box alone|<p2> waves goodbye
+R <p1> went to the penalty box alone after the scrum
+> 1, 900, 
+G Two minutes for <p1>|<t2> get something out of that scrum
+R <p1> put <t> a man short after the scrum
+> 1, 900, 
+G <p1> cannot believe that <p2> stays on the ice
+R <p1> was upset that he was the only one penalised
+> 1, 900, 
+G One shove more than <p2>|That is all it takes, and <p1> is gone for two
+R <p1> got two minutes for one shove too many
+> 1, 900, 
+G The officials pull <p1> and <p2> apart|No penalties
+R <p1> and <p2> were pulled apart without penalties
+> 1, 900, 
+G A lot of noise and nothing on the scoresheet
+R The scrum ended without a penalty
+> 1, 900, 
+G <p1> and <p2> let go of each other|The referee lets it go too
+R The referee let <p1> and <p2> off
+> 1, 900, 
+G They sort themselves out|Everybody finds his gloves again
+R The players sorted it out by themselves
+> 1, 900, 
+G <p1> gives <p2> a tap on the pads|That was all it was
+R <p1> and <p2> left it at that
+> 1, 900, 
+G The linesmen stand between them until it has cooled off
+R The linesmen waited until it had cooled off
+> 1, 900, 
+G A warning for <p1> and <p2>, no more than that
+R <p1> and <p2> got away with a warning
+> 1, 900, 
+G One last look between <p1> and <p2>|On with the game
+R <p1> and <p2> exchanged a last look and played on
+@ 2381
+> 1, 900, 
+G <p1> gets a skate behind <p2> and down he goes|Very quiet, very clever
+R <p1> took the feet out from under <p2>
+> 1, 900, 
+G <p1> leaves a leg behind for <p2>
+R <p1> left a leg out for <p2>
+> 1, 900, 
+G <p2> cannot get to his bench|<p1> just happens to be in the way
+R <p1> got in <p2>'s way at a line change
+> 1, 900, 
+G <p1> bumps <p2> off his route away from the puck
+R <p1> bumped <p2> off his route
+> 1, 900, 
+G <p1> steps on <p2>'s stick and does not seem to notice
+R <p1> stood on <p2>'s stick
+> 1, 900, 
+G <p2> has to go around <p1>|Again
+R <p1> kept getting in the way of <p2>
+> 1, 900, 
+G <p2> barely touches <p1>|Down he goes
+R <p1> went down easily after contact with <p2>
+> 1, 900, 
+G <p1> throws his head back after a stick from <p2>|The <t2> bench is not buying it
+R <p1> made the most of contact from <p2>
+> 1, 900, 
+G <p1> is down holding his face|He is looking up at the referee
+R <p1> went down looking for a call
+> 1, 900, 
+G A hand on the hip from <p2> and <p1> falls like a tree
+R <p1> fell under light contact from <p2>
+> 1, 900, 
+G <p1> makes sure the referee saw what <p2> did there
+R <p1> made sure the referee noticed <p2>
+> 1, 900, boo2.wav
+G <p1> kicks the skates out from behind <p2>|That is a slew foot and a nasty one
+R <p1> slew-footed <p2>
+> 1, 900, boo2.wav
+G Hand on the chest, foot behind the heel|<p1> puts <p2> flat on his back
+R <p1> took the feet out from under <p2> with a slew foot
+> 1, 900, boo2.wav
+G <p2> never sees it coming|<p1> sweeps his feet away from behind
+R <p1> swept the feet of <p2> from behind
+> 1, 900, boo2.wav
+G <p1> pulls <p2> backwards over his own leg|He lands hard
+R <p1> pulled <p2> down over his leg
+> 1, 900, boo2.wav
+G Race for the puck and <p1> hooks his skate around <p2>{s} ankle|Slew foot, no other word for it
+R <p1> slew-footed <p2> in a race for the puck
+> 1, 900, boo2.wav
+G <p2> goes down as if the ice had been pulled away|<p1> had a leg behind him
+R <p2> was slew-footed by <p1>
+> 1, 900, boo2.wav
+G <p1> works the stick between <p2>{s} legs and twists|The old can-opener
+R <p1> brought <p2> down with the can-opener
+> 1, 900, boo2.wav
+G Stick between the knees, one turn of the wrists|<p2> goes down in front of <p1>
+R <p1> turned <p2> down with a stick between the legs
+> 1, 900, boo2.wav
+G <p1> cannot move <p2>, so he opens him up from behind
+R <p1> used the can-opener on <p2>
+> 1, 900, boo2.wav
+G <p2> has position until <p1> slides the shaft between his legs
+R <p1> levered <p2> off his feet
+> 1, 900, boo2.wav
+G <p1> with the can-opener on <p2>|You do not see that taught any more
+R <p1> took <p2> down with an old-fashioned can-opener
+> 1, 900, boo2.wav
+G A twist of the stick by <p1> and <p2> is on one knee
+R <p1> twisted <p2> down with his stick
+> 1, 900, boo2.wav
+G <p1> has his blade between <p2>{s} skates and will not take it out
+R <p1> tied up <p2>{s} feet with his stick
+> 1, 900, boo2.wav
+G <p2> tries to cut inside|<p1> turns him over with a stick between the legs
+R <p1> stopped <p2> with a stick between the legs
+> 1, 900, 
+G Playoff hockey|<p2> will see <p1> again in two days
+R <p1> and <p2> will see each other again in this series
+> 1, 900, 
+G Every inch costs something at this time of year|<p1> collects from <p2>
+R <p1> made <p2> pay for his ice in a playoff game
+> 1, 900, 
+G They let more go in the playoffs|<p1> knows that as well as anybody
+R <p1> used the room the officials give in the playoffs
+> 1, 900, 
+G This series is getting personal|<p1> and <p2> see to that
+R The series got personal between <p1> and <p2>
+> 1, 900, 
+G Seven games is a long time to be angry with <p1>
+R <t2> have a long series to be angry with <p1>
+> 1, 900, 
+G Nobody forgets anything in a series|<p2> puts <p1> on the list
+R <p2> put <p1> on his list for the rest of the series
+> 1, 900, 
+G It is that time of the year|<p1> gives, <p2> takes, and next game it turns round
+R <p1> and <p2> set the tone for the next game of the series
+@ 2399
+> 1, 900, 
+G <p1> hooks <p2>{s} glove just as the pass arrives
+R <p1> hooked the glove of <p2> as the pass arrived
+> 1, 900, 
+G <p2> cannot get his hands free|<p1> has the blade on his glove
+R <p1> tied up <p2>{s} hands with a hook
+> 1, 900, 
+G A little pull on the wrist|<p1> takes the shot away from <p2>
+R <p1> pulled at <p2>{s} wrist to take away the shot
+> 1, 900, 
+G <p1> goes for a ride on <p2>{s} hip
+R <p1> water-skied behind <p2>
+> 1, 900, 
+G Beaten by a step, <p1> reaches in and hooks <p2> under the arm
+R <p1> hooked <p2> under the arm after being beaten
+> 1, 900, 
+G <p1> gets just enough of <p2>{s} hands to spoil it|Very hard to see from the blue line
+R <p1> spoiled <p2>{s} chance with a hook on the hands
+> 1, 900, 
+G <p2> wants to shoot, but <p1> is pulling at his elbow with the stick
+R <p1> hooked the elbow of <p2>
+> 1, 900, 
+G <p1> parks the stick on <p2>{s} hip and lets him do the work
+R <p1> hung on to <p2> with his stick
+> 1, 900, 
+G These two again|<p1> and <p2> have met before
+R <p1> and <p2> renewed an old quarrel
+> 1, 900, 
+G There is a past between <p1> and <p2>
+R <p1> and <p2> have a history
+> 1, 900, 
+G <p2> has not forgotten the last meeting with <p1>
+R <p2> had not forgotten the last meeting with <p1>
+> 1, 900, 
+G If you wonder why <p2> is so angry with <p1>|Look at the last time they met
+R <p2> was still angry with <p1> about the last time
+> 1, 900, 
+G <p1> and <p2> pick up where they left off
+R <p1> and <p2> picked up where they had left off
+> 1, 900, 
+G Unfinished business between <p1> and <p2>
+R <p1> and <p2> had unfinished business
+> 1, 900, 
+G <p1> did not send <p2> a card after the last game either
+R There was no love lost between <p1> and <p2>
+> 1, 900, 
+G The next chapter of <p1> against <p2>
+R <p1> and <p2> added another chapter
+> 1, 900, 
+G <p2> remembers September|So does <p1>
+R <p2> remembered September and <p1>
+> 1, 900, 
+G <p2> remembers October|So does <p1>
+R <p2> remembered October and <p1>
+> 1, 900, 
+G This one goes back to November|<p1> and <p2> know why
+R The trouble between <p1> and <p2> went back to November
+> 1, 900, 
+G <p2> has carried this around since December|<p1> is reminded of it
+R <p2> had carried a grudge against <p1> since December
+> 1, 900, 
+G It started in January, this thing between <p1> and <p2>
+R The trouble between <p1> and <p2> started in January
+> 1, 900, 
+G <p1> and <p2> have not been friends since February
+R <p1> and <p2> had not been friends since February
+> 1, 900, 
+G <p2> has waited since March for <p1>
+R <p2> had waited for <p1> since March
+> 1, 900, 
+G April is not that long ago|<p2> has a good memory where <p1> is concerned
+R <p2> had not forgotten April and <p1>
+> 1, 900, 
+G What happened in May still counts between <p1> and <p2>
+R What happened in May still counted between <p1> and <p2>
+> 1, 900, 
+G <p1> is known for it|Every team in the league has a story
+R <p1> lived up to his reputation
+> 1, 900, 
+G Nobody is surprised that it was <p1>
+R Nobody was surprised that it was <p1>
+> 1, 900, 
+G <p1> will say he did nothing|He always says that
+R <p1> said he did nothing, as always
+> 1, 900, 
+G That is why nobody likes to play against <p1>
+R <p1> showed why nobody likes to play against him
+> 1, 900, 
+G <p1> earns his reputation one shift at a time
+R <p1> worked on his reputation
+> 1, 900, 
+G You hate him on their side and love him on yours|<p1> again
+R <p1> made himself unpopular again
+> 1, 900, 
+G <p1> walks that line every night|He is not always on the right side of it
+R <p1> was on the wrong side of the line again
+> 1, 900, 
+G The officials have <p1>{s} number written down
+R The officials kept an eye on <p1>
+> 1, 900, 
+G <t> are well behind and <p1> has stopped playing hockey
+R <p1> had stopped playing hockey with <t> well behind
+> 1, 900, 
+G The score is hurting <t> and <p1> passes it on to <p2>
+R <p1> took out his frustration on <p2>
+> 1, 900, 
+G This is what a lost game looks like|<p1> takes it out on <p2>
+R <p1> took a lost game out on <p2>
+> 1, 900, 
+G Somebody should get <p1> off the ice before it gets worse
+R <p1> should have been off the ice by then
+> 1, 900, 
+G <p1> has had a long night and <p2> gets the bill
+R <p2> got the bill for <p1>{s} long night
+> 1, 900, 
+G Nothing left to play for tonight, plenty left to be angry about for <p1>
+R <p1> had plenty to be angry about by the end
+@ 2417
+> 1, 900, 
+G <p1> has a fistful of <p2>'s jersey behind the play
+R <p1> held on to <p2>'s jersey away from the puck
+> 1, 900, 
+G <p2> cannot get his stick back|<p1> has it under his arm
+R <p1> trapped <p2>'s stick
+> 1, 900, 
+G <p1> gives <p2> a little tug to slow him down
+R <p1> tugged at <p2> to slow him down
+> 1, 900, 
+G <p1> hangs on to <p2> along the wall|He lets go just in time
+R <p1> hung on to <p2> along the boards
+> 1, 900, 
+G <p2> looks at the referee|<p1> still has a hold of his stick
+R <p2> wanted a call for a held stick
+> 1, 900, 
+G <p1> locks up <p2>'s arm in the corner and takes his time about it
+R <p1> tied up <p2> in the corner
+> 1, 900, 
+G <p1> clamps <p2>{s} arm under his own|The chicken wing
+R <p1> locked the arm of <p2>
+> 1, 900, 
+G <p2> spins round|<p1> has his elbow locked and is not letting go
+R <p1> held <p2> by the elbow
+> 1, 900, 
+G Arm in arm along the wall|<p2> did not ask <p1> to dance
+R <p1> locked arms with <p2> along the boards
+> 1, 900, 
+G <p1> traps <p2>{s} arm and falls with him
+R <p1> trapped <p2>{s} arm and pulled him down
+> 1, 900, 
+G <p2> tries to pull the arm free|<p1> squeezes it a little tighter
+R <p1> trapped the arm of <p2>
+> 1, 900, 
+G <p1> has a wing lock on <p2>|That can hurt a shoulder
+R <p1> put a dangerous arm lock on <p2>
+> 1, 900, 
+G <p2> is held by the arm behind the net|<p1> smiles about it
+R <p1> held <p2>{s} arm behind the net
+> 1, 900, 
+G Something wet comes over the boards at <p2>|<p1> is hiding a water bottle
+R <p1> squirted water at <p2> from the bench
+> 1, 900, 
+G <p2> passes the bench and gets a drink he did not order from <p1>
+R <p1> squirted <p2> as he passed the bench
+> 1, 900, 
+G <p1> hangs over the boards|He has been talking to <p2> for a full minute
+R <p1> talked at <p2> from the bench
+> 1, 900, 
+G A long speech from <p1> on the bench|<p2> skates past slowly to hear all of it
+R <p1> had plenty to say to <p2> from the bench
+> 1, 900, 
+G The whole building is on <p1> now
+R The crowd got on <p1>
+> 1, 900, 
+G Boos every time <p1> touches the puck
+R <p1> was booed every time he touched the puck
+> 1, 900, 
+G The home crowd wants <p1>{s} head
+R The home crowd wanted a penalty on <p1>
+> 1, 900, 
+G <p1> waves to the crowd|That does not help
+R <p1> waved to an angry crowd
+> 1, 900, 
+G They have a few names for <p1> in the front rows
+R <p1> heard about it from the front rows
+> 1, 900, 
+G The noise goes up when they show <p1> on the big screen
+R The crowd let <p1> have it when he was shown on the screen
+> 1, 900, 
+G The home fans love it|They would have done it to <p2> themselves
+R The home fans enjoyed what <p1> did to <p2>
+> 1, 900, 
+G <p1> gets a cheer for that at home|He would get nothing but boos anywhere else
+R <p1> got a cheer from the home crowd
+> 1, 900, 
+G The crowd is on its feet for <p1>|<p2> sees it differently
+R The home crowd was on its feet for <p1>
+> 1, 900, 
+G They sing <p1>{s} name while <p2> looks for his gloves
+R The home crowd sang <p1>{s} name
+> 1, 900, 
+G The <t2> coach is standing on the bench|He has seen what <p1> did
+R The <t2> coach was furious about <p1>
+> 1, 900, 
+G A tap on the shoulder from the coach|<p1> will sit for a while
+R <p1> was told to sit down by his coach
+> 1, 900, 
+G The <t2> coach taps his next line on the back|They have <p1> to look for
+R The <t2> coach sent out a line to look for <p1>
+> 1, 900, 
+G <p1>{s} own coach shakes his head
+R <p1>{s} coach was not pleased with him
+> 1, 900, 
+G The two benches are shouting across the glass about <p1>
+R The benches argued over what <p1> had done
+> 1, 900, 
+G The <t2> coach wants to know what a man must do to get a call on <p1>
+R The <t2> coach wanted a call on <p1>
+> 1, 900, 
+G <t> get a talking-to from behind the bench|<p1> looks at his skates
+R <p1> was given a talking-to on the bench
+@ 2432
+> 1, 900, boo2.wav
+G <p1> gives <p2> the blade in the midsection
+R <p1> speared <p2> in the midsection
+> 1, 900, boo2.wav
+G <p2> doubles over|<p1> poked him with the wrong end of a hockey argument
+R <p2> doubled over after a spear from <p1>
+> 1, 900, boo2.wav
+G Short, sharp jab with the stick by <p1>|<p2> has lost his breath
+R <p1> jabbed <p2> with the blade of his stick
+> 1, 900, boo2.wav
+G Watch the stick of <p1> as he goes by <p2>|Right in the stomach
+R <p1> speared <p2> on the way past
+> 1, 900, boo2.wav
+G <p1> spears <p2> and turns away as if it was nothing
+R <p1> speared <p2> and skated away
+> 1, 900, boo2.wav
+G <p1> slides the top hand down and gives <p2> the butt end
+R <p1> butt-ended <p2>
+> 1, 900, boo2.wav
+G Butt end in the ribs from <p1>|<p2> knows exactly what it was
+R <p1> gave <p2> the butt end in the ribs
+> 1, 900, boo2.wav
+G In tight along the wall|<p2> gets the knob of <p1>{s} stick
+R <p1> caught <p2> with the knob of his stick along the wall
+> 1, 900, boo2.wav
+G <p1> hides it well|The butt end finds <p2> under the arm
+R <p1> got the butt end in on <p2>
+> 1, 900, boo2.wav
+G <p2> comes out of the corner holding his side|<p1> used the wrong end of the stick
+R <p2> held his side after a butt end from <p1>
+> 1, 900, boo2.wav
+G A linesman has <p2> by both arms|<p1> hits him anyway
+R <p1> punched <p2> while a linesman held him
+> 1, 900, boo2.wav
+G <p2> cannot defend himself, the official has him wrapped up|<p1> swings all the same
+R <p1> swung at <p2>, who was being held by an official
+> 1, 900, boo2.wav
+G <p1> gets loose and lands one on <p2> over the linesman's shoulder
+R <p1> got loose and punched <p2> over a linesman
+> 1, 900, boo2.wav
+G That is a coward's punch|<p2> had an official on his back when <p1> threw it
+R <p1> punched <p2> with an official on his back
+> 1, 900, boo2.wav
+G <p2> is on the ice and finished|<p1> keeps throwing
+R <p1> kept punching with <p2> down on the ice
+> 1, 900, boo2.wav
+G It is over, <p2> has let go|<p1> gives him two more
+R <p1> hit <p2> twice more after he had let go
+> 1, 900, boo2.wav
+G <p1> on top of <p2> and still swinging|The linesmen are diving in
+R <p1> was still swinging with <p2> underneath him
+> 1, 900, boo2.wav
+G You do not hit a man who is down|<p1> just did it to <p2>
+R <p1> hit <p2> while he was down
+> 1, 900, boo2.wav
+G <p2> has turtled|<p1> goes on until he is pulled away
+R <p1> went on hitting <p2> after he had covered up
+> 1, 900, boo2.wav
+G <p1> picks <p2> up and slams him to the ice
+R <p1> slammed <p2> to the ice
+> 1, 900, boo2.wav
+G A hand on the back of the head|<p1> drives <p2> down onto the ice
+R <p1> drove <p2>{s} head down to the ice
+> 1, 900, boo2.wav
+G <p1> throws <p2> down after the whistle|That is no scrum, that is dangerous
+R <p1> threw <p2> down dangerously after the whistle
+> 1, 900, boo2.wav
+G <p2> is dragged off his feet and thrown down by <p1>
+R <p1> dragged <p2> down and threw him to the ice
+> 1, 900, boo2.wav
+G Body slam by <p1>|<p2> lands flat and the bench is on its feet
+R <p1> body-slammed <p2>
+> 1, 900, 
+G <p1> has had enough of <p2> in his crease|He gives him the blocker
+R <p1> hit <p2> with the blocker
+> 1, 900, 
+G Goalie stick on the back of the legs|<p1> clears <p2> out himself
+R <p1> slashed <p2> on the legs to clear his crease
+> 1, 900, 
+G <p1> waves the blocker at <p2>|That is as close as a goalie gets to a warning
+R <p1> warned <p2> with the blocker
+> 1, 900, 
+G <p2> stands on the paint once too often|<p1> chops him on the ankles
+R <p1> chopped at the ankles of <p2>
+> 1, 900, 
+G <p1> comes out of his net to have a word with <p2>
+R <p1> left his net for a word with <p2>
+> 1, 900, 
+G <p2> gets a poke in the back from <p1>{s} paddle
+R <p1> poked <p2> with his paddle
+> 1, 900, 
+G <p1> shoves <p2> out of the blue paint with both hands
+R <p1> shoved <p2> out of the crease
+@ 2453
+> 1, 900, boo2.wav
+G <p1> lays the lumber across <p2>'s back in front of the net !
+R <p1> cross-checked <p2> in the back in front of the net
+> 1, 900, boo2.wav
+G <p1> gives <p2> a hard cross-check up high along the boards
+R <p1> cross-checked <p2> up high along the boards
+> 1, 900, boo2.wav
+G <p1> drives the shaft of his stick into <p2>'s numbers !
+R <p1> drove his stick into <p2>'s numbers
+> 1, 900, 
+G <p1> gives <p2> a cross-check in the back in front of the net
+R <p1> cross-checked <p2> at the net front
+> 1, 900, 
+G <p1> and <p2> are battling in the slot|<p1> gets one in to the ribs
+R <p1> gave <p2> a shot to the ribs in the slot
+> 1, 900, 
+G <p1> leans on <p2> with the shaft of the stick|And again
+R <p1> leaned on <p2> with his stick
+> 1, 900, 
+G <p2> goes down to one knee|<p1> put a cross-check in his lower back
+R <p1> put <p2> on one knee with a cross-check
+> 1, 900, 
+G <p1> moves <p2> out of the way with a two-handed shove
+R <p1> cleared <p2> out with a two-handed shove
+> 1, 900, 
+G <p2> pays the price for standing there|<p1> made sure of it
+R <p1> made <p2> pay for going to the net
+> 1, 900, boo2.wav
+G <p1> puts the shaft right between <p2>{s} shoulder blades
+R <p1> cross-checked <p2> between the shoulder blades
+> 1, 900, boo2.wav
+G <p2> has his back turned|<p1> cross-checks him square in the numbers
+R <p1> cross-checked <p2> in the numbers
+> 1, 900, boo2.wav
+G Once, twice, three times in the lower back|<p1> is wearing <p2> down
+R <p1> cross-checked <p2> repeatedly in the back
+> 1, 900, boo2.wav
+G <p1> straightens his arms and <p2> goes face first into the wall
+R <p1> cross-checked <p2> into the boards
+> 1, 900, boo2.wav
+G <p2> looks over his shoulder at the official|<p1> gives him another in the back
+R <p1> kept cross-checking <p2> in the back
+> 1, 900, boo2.wav
+G That one was under the pads|<p2> arches his back after a cross-check by <p1>
+R <p1> cross-checked <p2> below the shoulder pads
+> 1, 900, boo2.wav
+G <p1> uses the stick to move <p2>|All shaft, no hockey play
+R <p1> moved <p2> with a cross-check
+> 1, 900, boo2.wav
+G Hard cross-check in the numbers by <p1>|<p2> stays on his knees for a moment
+R <p2> went to his knees after a cross-check from <p1>
+> 1, 900, 
+G <p1> pushes <p2> on top of his own goalie|Then he looks around as if nothing happened
+R <p1> pushed <p2> into his own goalie
+> 1, 900, 
+G <p2> ends up in his own crease|<p1> had both hands in his back
+R <p1> put <p2> into his own crease
+> 1, 900, 
+G <p1> drives <p2> backwards until somebody hits the goalie
+R <p1> drove <p2> back into his own goalie
+> 1, 900, 
+G There goes the net|<p1> shoved <p2> right through it
+R <p1> shoved <p2> into the net
+> 1, 900, 
+G <p1> gets rid of the goalie the clever way|He uses <p2> to do it
+R <p1> used <p2> to bowl over the goalie
+> 1, 900, 
+G <p2> falls over his own goalie with <p1> leaning on him
+R <p1> leaned on <p2> until he fell over his goalie
+> 1, 900, 
+G The whistle is long gone|<p1> gives <p2> a cross-check in the back anyway
+R <p1> cross-checked <p2> after the whistle
+> 1, 900, 
+G <p1> clears the crease late|<p2> gets the shaft in the ribs
+R <p1> cross-checked <p2> in the ribs after the whistle
+> 1, 900, 
+G Everybody has stopped except <p1>|Cross-check on <p2>
+R <p1> cross-checked <p2> once play had stopped
+> 1, 900, 
+G One more for the road from <p1>|<p2> takes it high on the arm
+R <p1> cross-checked <p2> on the arm after the play
+> 1, 900, 
+G <p2> is only trying to skate away|<p1> sends him along with a cross-check
+R <p1> cross-checked <p2> as he skated away
+> 1, 900, 
+G Sticks up in front of the net|<p1> leans on <p2> with a cross-check
+R <p1> got a cross-check in on <p2> in front of the net
+@ 2480
+> 1, 900, 
+G <p1> gives <p2> a slash on the hands behind the play
+R <p1> slashed <p2> on the hands behind the play
+> 1, 900, 
+G The puck is long gone and <p1> chops <p2> on the wrist
+R <p1> chopped <p2> away from the puck
+> 1, 900, 
+G <p1> whacks <p2> on the back of the legs|Nobody is looking that way
+R <p1> got <p2> on the back of the legs
+> 1, 900, 
+G <p2> shakes his glove in pain|That was the stick of <p1>
+R <p2> took a stick on the glove from <p1>
+> 1, 900, 
+G <p1> finds the spot between glove and elbow pad on <p2>
+R <p1> caught <p2> above the glove
+> 1, 900, 
+G Watch <p1> away from the puck|Just a little chop on <p2> to say hello
+R <p1> had a chop for <p2> away from the puck
+> 1, 900, 
+G <p1> taps <p2> on the ankles all the way up the ice
+R <p1> worked on <p2>'s ankles all the way up the ice
+> 1, 1200, 
+G <p1> has had enough of <p2>|He turns and goes after him
+R <p1> lost his patience with <p2>
+> 1, 1200, 
+G <p1> takes the bait|<p2> got exactly what he wanted
+R <p1> took the bait from <p2>
+> 1, 1200, 
+G <p1> swings back at <p2>|The referee sees the second one
+R <p1> was caught hitting back at <p2>
+> 1, 1200, 
+G <p2> skates away with a grin|<p1> is furious
+R <p2> got a reaction out of <p1>
+> 1, 1200, 
+G You cannot do that, <p1>|<p2> has been asking for it all night
+R <p1> finally reacted to <p2>
+> 1, 900, boo2.wav
+G <p1> comes down across <p2>{s} wrists|He shakes the glove right away
+R <p1> slashed <p2> across the wrists
+> 1, 900, boo2.wav
+G A chop on the hands from <p1>|<p2> skates off flexing his fingers
+R <p1> chopped <p2> on the hands
+> 1, 900, boo2.wav
+G <p2> loses the puck and nearly the glove|<p1> got him right on the knuckles
+R <p1> caught <p2> on the knuckles
+> 1, 900, boo2.wav
+G Nowhere near the puck, that slash|<p1> went for <p2>{s} hands
+R <p1> went for the hands of <p2>
+> 1, 900, boo2.wav
+G <p1> knows where the padding ends|<p2> takes it on the wrist
+R <p1> slashed <p2> above the glove
+> 1, 900, boo2.wav
+G Two hands on the stick, <p1> brings it down on <p2>{s} forearm
+R <p1> slashed <p2> on the forearm with both hands
+> 1, 900, boo2.wav
+G <p2> gets the shot away and <p1> gets his fingers
+R <p1> slashed <p2> on the fingers after the shot
+> 1, 900, boo2.wav
+G Sharp little chop from <p1>|<p2> lets everybody know how much it stings
+R <p1> gave <p2> a sharp chop on the hand
+> 1, 900, boo2.wav
+G <p1> with a two-hander to the back of <p2>{s} legs
+R <p1> slashed <p2> across the back of the legs
+> 1, 900, boo2.wav
+G There is no pad behind the knee|<p1> finds that spot on <p2>
+R <p1> slashed <p2> behind the knee
+> 1, 900, boo2.wav
+G <p2> beats him to the outside|<p1> answers with a slash on the calf
+R <p1> slashed <p2> on the calf after being beaten
+> 1, 900, boo2.wav
+G <p1> whacks <p2> on the ankle on the way by
+R <p1> whacked <p2> on the ankle
+> 1, 900, boo2.wav
+G <p2> hobbles for a stride or two|<p1> laid the lumber on him
+R <p1> laid his stick across <p2>{s} legs
+> 1, 900, boo2.wav
+G Lazy stick, bad temper|<p1> chops at <p2>{s} skates
+R <p1> chopped at the skates of <p2>
+> 1, 900, 
+G <p1> chops down on <p2>{s} hands off the draw
+R <p1> chopped at the hands of <p2> off the draw
+> 1, 900, 
+G <p2> wants the puck, <p1> wants <p2>{s} knuckles
+R <p1> went for <p2>{s} knuckles at the faceoff
+> 1, 900, 
+G Sticks are flying after the draw|<p2> gets one on the glove from <p1>
+R <p1> slashed <p2> on the glove after a draw
+> 1, 900, 
+G <p1> lifts the stick under <p2>{s} chin as they line up
+R <p1> got his stick up under <p2>{s} chin before a draw
+> 1, 900, 
+G A shoulder before the puck is even down|<p1> starts early on <p2>
+R <p1> jumped into <p2> before the puck was dropped
+> 1, 900, 
+G <p1> takes <p2>{s} feet away as the puck comes back
+R <p1> knocked <p2> off his feet off a draw
+@ 2498
+> 1, 900, boo2.wav
+G <p1> throws a quick punch at <p2> in the scrum !
+R <p1> threw a punch at <p2> in the scrum
+> 1, 900, boo2.wav
+G <p1> rabbit-punches <p2> from behind after the whistle
+R <p1> punched <p2> from behind after the whistle
+> 1, 900, 
+G <p1> gives <p2> a glove in the face after the whistle
+R <p1> facewashed <p2> after the whistle
+> 1, 900, 
+G Whistle goes and <p1> puts his glove right in <p2>'s mouth
+R <p1> put a glove in <p2>'s face after the play
+> 1, 900, 
+G <p1> rubs a glove in <p2>'s face and skates off smiling
+R <p1> got a glove up on <p2> and skated away
+> 1, 900, 
+G <p1> shoves <p2> well after the whistle|He does not have to do that
+R <p1> shoved <p2> late
+> 1, 900, 
+G <p1> bumps chests with <p2> on the way to the faceoff
+R <p1> bumped <p2> between whistles
+> 1, 900, 
+G <p1> knocks the helmet crooked on <p2>|The linesman is right there
+R <p1> knocked <p2>'s helmet with a glove
+> 1, 900, 
+G <p2> is just trying to skate away|<p1> will not let him
+R <p1> followed <p2> around after the whistle
+> 1, 900, 
+G <p1> skates straight over to <p2> after the goal
+R <p1> went over to <p2> after the goal
+> 1, 900, 
+G <p1> has a few words for <p2> about that goal
+R <p1> had words for <p2> after the goal
+> 1, 900, 
+G <p1> takes the long way back to centre ice, right past <p2>
+R <p1> skated past <p2> after the goal
+> 1, 900, 
+G <p1> bumps <p2> at centre ice after the goal|The linesman gets in between
+R <p1> bumped <p2> after the goal
+> 1, 900, 
+G <p1> goes right at <p2> off the next faceoff
+R <p1> went right at <p2> after the goal
+> 1, 1200, 
+G <p2> skates over and has a word with <p1>|Leave my guy alone
+R <p2> told <p1> to leave his teammate alone
+> 1, 1200, 
+G <p2> puts himself between <p1> and his teammate
+R <p2> stepped in between <p1> and a teammate
+> 1, 1200, 
+G <p2> grabs <p1> by the collar|He does not like who <p1> is picking on
+R <p2> grabbed <p1> for going after a teammate
+> 1, 1200, 
+G <t2> have seen enough of <p1>|<p2> is first to get to him
+R <p2> was first to get to <p1>
+> 1, 1200, 
+G <p2> gives <p1> a shove|Pick on somebody else
+R <p2> shoved <p1> in defence of a teammate
+> 1, 1200, 
+G Now <p2> is following <p1> around
+R <p2> kept a close eye on <p1>
+> 1, 900, 
+G <p1> has a smelly glove for <p2>|Right in the face
+R <p1> rubbed his glove in <p2>{s} face
+> 1, 900, 
+G <p2> gets the full wash from <p1>
+R <p1> gave <p2> a facewash
+> 1, 900, 
+G <p1> wipes the visor for <p2>|He had not asked for it
+R <p1> wiped his glove across <p2>{s} visor
+> 1, 900, 
+G Glove in the mush from <p1>|<p2> pushes it away and gets another
+R <p1> kept putting his glove in <p2>{s} face
+> 1, 900, 
+G <p1> pulls <p2>{s} helmet down over his eyes
+R <p1> pulled <p2>{s} helmet over his eyes
+> 1, 900, 
+G A palm under the chin|<p1> lifts <p2>{s} head and says something
+R <p1> pushed up <p2>{s} chin and had a word
+> 1, 900, 
+G <p2> tastes leather after the whistle|<p1> takes his time about it
+R <p1> took his time with a facewash on <p2>
+> 1, 900, 
+G <p1> leaves the glove in <p2>{s} face until a linesman takes it out
+R A linesman had to take <p1>{s} glove out of <p2>{s} face
+> 1, 900, 
+G One shove too many|<p1> puts <p2> on his backside after the whistle
+R <p1> shoved <p2> to the ice after the whistle
+> 1, 900, 
+G <p2> turns to go|<p1> pushes him in the back
+R <p1> pushed <p2> in the back after the whistle
+> 1, 900, 
+G <p1> bumps <p2> chest to chest on the way to the circle
+R <p1> bumped <p2> on the way to the faceoff
+> 1, 900, 
+G Late shove by <p1>|<p2> goes into the side of the net
+R <p1> shoved <p2> into the side of the net
+> 1, 900, 
+G <p1> gives <p2> a push for being there
+R <p1> gave <p2> a late push
+> 1, 900, 
+G <p1> and <p2> cannot share the same bit of ice|<p1> pushes first
+R <p1> pushed <p2> after the play
+> 1, 900, 
+G Shoulder to shoulder after the whistle|<p1> makes <p2> take a step back
+R <p1> put a late shoulder into <p2>
+@ 2519
+> 1, 900, boo2.wav
+G <p1> leads with the elbow on <p2> along the wall !|<p2> goes down holding his jaw
+R <p1> caught <p2> with an elbow along the wall
+> 1, 900, boo2.wav
+G <p1> raises the elbow as he finishes his check on <p2>
+R <p1> raised the elbow finishing his check on <p2>
+> 1, 900, boo2.wav
+G An elbow from <p1> catches <p2> up high in the neutral zone !
+R <p1> caught <p2> up high with an elbow in the neutral zone
+> 1, 900, boo2.wav
+G <p1> comes from the blind side|<p2> takes a shoulder to the head
+R <p1> hit <p2> in the head from the blind side
+> 1, 900, boo2.wav
+G <p2> had his eyes on the puck|<p1> caught him high
+R <p1> caught <p2> high while he was looking at the puck
+> 1, 900, boo2.wav
+G High hit by <p1>|The head is the first thing he touches on <p2>
+R <p1> hit <p2> high, with contact to the head
+> 1, 900, boo2.wav
+G <p1> cuts across and clips <p2> on the chin
+R <p1> clipped <p2> on the chin
+> 1, 900, boo2.wav
+G Elbow up, <p2> down|<p1> did not need to finish it that way
+R <p1> finished a hit on <p2> with the elbow up
+> 1, 900, boo2.wav
+G <p2>{s} helmet jumps|That was high from <p1>
+R <p1> hit <p2> high enough to move the helmet
+> 1, 900, boo2.wav
+G <p1> steps up late and leaves the arm out|<p2> gets it in the face
+R <p1> left an arm out and caught <p2> in the face
+> 1, 900, boo2.wav
+G No hit on the body there at all|<p1> only got <p2>{s} head
+R <p1> made contact with <p2>{s} head only
+> 1, 900, 
+G <p2> comes to finish the check|<p1> gets him first, elbow leading
+R <p1> met <p2> with a raised elbow on a reverse hit
+> 1, 900, 
+G Reverse hit by <p1>, and the elbow comes up with it|<p2> bounces off
+R <p1> caught <p2> with a high reverse hit
+> 1, 900, 
+G <p1> feels <p2> on his back and throws the elbow behind him
+R <p1> threw an elbow back at <p2>
+> 1, 900, 
+G Never chase <p1> into the corner with your chin up|<p2> finds out
+R <p1> elbowed <p2> as he came in to check him
+> 1, 900, 
+G <p1> protects the puck with everything he has|Mostly with an elbow on <p2>
+R <p1> kept <p2> off with an elbow
+> 1, 900, boo2.wav
+G <p1> puts a forearm across <p2>{s} face
+R <p1> hit <p2> in the face with a forearm
+> 1, 900, boo2.wav
+G <p2> is standing still when <p1> runs a forearm into his jaw
+R <p1> ran a forearm into the jaw of <p2>
+> 1, 900, boo2.wav
+G Forearm up under the visor|<p1> snaps <p2>{s} head back
+R <p1> snapped back <p2>{s} head with a forearm
+> 1, 900, boo2.wav
+G <p1> comes in with the forearm high|<p2> holds his mouth
+R <p2> held his mouth after a forearm from <p1>
+> 1, 900, boo2.wav
+G That was not a check, it was a forearm|<p1> on <p2>
+R <p1> gave <p2> a forearm instead of a check
+> 1, 900, 
+G The game is long gone|<p1> takes a run at <p2> on the way out
+R <p1> took a run at <p2> with the game decided
+> 1, 900, 
+G <p1> is playing the man and nothing but the man now|<p2> gets the message
+R <p1> sent a message to <p2> late in a lost game
+> 1, 900, 
+G Not much hockey left in this one|<p1> leaves something for <p2> to think about
+R <p1> left his mark on <p2> late in the game
+> 1, 900, 
+G The scoreboard will not change, but <p1> wants <p2> to remember him
+R <p1> made sure <p2> would remember the night
+> 1, 900, 
+G <p1> goes looking for <p2> with the points already gone
+R <p1> went after <p2> with the game out of reach
+> 1, 900, 
+G <p1> does not know when to stop|Two minutes and ten more on top
+R <p1> got two minutes and a misconduct after the scrum
+> 1, 900, 
+G The referee has heard enough from <p1>|A misconduct goes with the minor
+R <p1> got a misconduct along with his minor
+> 1, 900, 
+G <p1> will not be seen for a good while|Two plus ten
+R <p1> got two plus ten for his part in the scrum
+> 1, 900, 
+G <p1> keeps talking all the way to the box|It has just become twelve minutes
+R <p1> talked himself into a misconduct
+> 1, 900, 
+G Everybody else calmed down|<p1> did not, and he gets the extra ten
+R <p1> did not calm down and got ten minutes extra
+> 1, 900, 
+G A long rest for <p1>|He went back at <p2> after the officials had parted them
+R <p1> went back at <p2> and got a misconduct
+@ 2537
+> 1, 900, 
+G <t2> are celebrating|<p1> skates right through the middle of it and bumps <p2>
+R <p1> bumped <p2> during the goal celebration
+> 1, 900, 
+G <p1> does not leave|He stands next to <p2> until the hugs are over
+R <p1> hung around <t2>{s} celebration
+> 1, 900, 
+G A shoulder for <p2> on the way back to centre|<p1> did not enjoy the goal
+R <p1> gave <p2> a shoulder after the goal
+> 1, 900, 
+G <p1> says something to <p2> in the middle of the celebration|The smiles stop
+R <p1> spoiled the celebration with a word for <p2>
+> 1, 900, 
+G <p1> knocks the puck away before <p2> can pick it up as a keepsake
+R <p1> kept the goal puck from <p2>
+> 1, 900, 
+G Goal or no goal, <p1> finishes his check on <p2>
+R <p1> finished his check on <p2> after the goal
+> 1, 900, 
+G <p2> wants to change|<p1> stands in the door
+R <p1> blocked <p2>{s} way to the bench
+> 1, 900, 
+G <p1> skates backwards in front of <p2> all the way to the bench
+R <p1> got in <p2>{s} way at the change
+> 1, 900, 
+G <p2> goes left, so does <p1>|He goes right, so does <p1>
+R <p1> would not let <p2> past
+> 1, 900, 
+G <p1> takes the shortest way to his circle|Straight through <p2>
+R <p1> skated through <p2> on the way to the circle
+> 1, 900, 
+G <p2> has to wait for <p1> to move|<p1> has all evening
+R <p1> made <p2> wait at the bench
+> 1, 900, 
+G <p1> pulls <p2>{s} helmet off in the scrum
+R <p1> pulled off <p2>{s} helmet
+> 1, 900, 
+G A tug at the strap and <p2>{s} helmet rolls away|<p1> did that
+R <p1> knocked off the helmet of <p2>
+> 1, 900, 
+G <p2> has lost his lid|<p1> looks at the ceiling
+R <p2> lost his helmet to <p1> in the scrum
+> 1, 900, 
+G <p1> turns <p2>{s} helmet sideways|He is playing blind for a second
+R <p1> twisted <p2>{s} helmet round
+> 1, 900, 
+G <p1> has <p2> by the visor and shakes it
+R <p1> shook <p2> by the visor
+> 1, 900, boo2.wav
+G <p1> follows through at head height|<p2> was standing there and he knew it
+R <p1> caught <p2> with a high follow-through
+> 1, 900, boo2.wav
+G The stick rides up <p2>{s} arm and ends on his cheek|<p1> takes no notice
+R <p1> let his stick ride up into <p2>{s} face
+> 1, 900, boo2.wav
+G <p1> turns with the stick up|<p2> has to pull his head away
+R <p1> swung round with the stick high on <p2>
+> 1, 900, boo2.wav
+G A blade under the visor|<p2> blinks and glares at <p1>
+R <p1> got his blade under <p2>{s} visor
+> 1, 900, boo2.wav
+G Careless at best|<p1>{s} stick is in <p2>{s} face again
+R <p1> was careless with his stick around <p2>{s} face
+> 1, 900, 
+G It was over long ago, but <p1> is still out there scoring|<t2> have noticed
+R <p1> was still on the ice with the game decided and <t2> took note
+> 1, 900, 
+G <t> still have <p1> on the ice in a rout|Somebody will remember this
+R <t> kept <p1> on the ice in a rout
+> 1, 900, 
+G <p1> pours it on|<t2> are making a list
+R <p1> kept pouring it on against <t2>
+> 1, 900, 
+G Another one by <p1> with the game in the bag|The <t2> bench is very quiet and very angry
+R <p1> scored with the game in the bag, which did not go down well with <t2>
+> 1, 900, 
+G <p1> shoots into the empty net with the game already won|<p2> gives him a shove for it
+R <p2> shoved <p1> after a needless empty-net shot
+> 1, 900, 
+G No need for that one|<p1> scores into the empty net and <p2> tells him what he thinks
+R <p2> had a word with <p1> after the empty-netter
+> 1, 900, 
+G <p1> will not let the clock run out|<p2> is waiting for him behind the net
+R <p1> scored into the empty net late and <p2> was not amused
+@ 2552
+> 1, 900, boo2.wav
+G <p1> ducks and takes <p2> out below the knees
+R <p1> took <p2> out below the knees
+> 1, 900, boo2.wav
+G <p2> goes head over heels|<p1> went very low on that hit
+R <p1> clipped <p2> with a low hit
+> 1, 900, boo2.wav
+G <p1> bends right down at the last moment|<p2> flips over his back
+R <p1> low-bridged <p2>
+> 1, 900, boo2.wav
+G That hit started at knee height|<p1> on <p2>
+R <p1> hit <p2> at knee height
+> 1, 900, boo2.wav
+G <p1> with the low bridge and <p2> lands on his shoulder
+R <p1> low-bridged <p2> who landed on his shoulder
+> 1, 900, boo2.wav
+G Knee on knee|<p1> gets <p2> as he tries to step around him
+R <p1> caught <p2> knee on knee
+> 1, 900, boo2.wav
+G <p2> is folding up on the ice|<p1>{s} knee got him flush
+R <p1> hit <p2> flush with a knee
+> 1, 900, boo2.wav
+G <p1> misses with the shoulder but not with the knee|<p2> goes down
+R <p1> missed the hit and caught <p2> with his knee
+> 1, 900, boo2.wav
+G Oh, that is ugly|<p1> and <p2>, knee on knee at full speed
+R <p1> and <p2> collided knee on knee at speed
+> 1, 900, boo2.wav
+G <p2> grabs his leg at once|He got <p1>{s} knee
+R <p2> grabbed his leg after a knee from <p1>
+> 1, 900, boo2.wav
+G Open ice, and <p1> only has the leg left to stop <p2> with
+R <p1> stopped <p2> with his leg in open ice
+> 1, 900, boo2.wav
+G The body went one way, the knee went the other|<p1> on <p2>
+R <p1> left his knee behind for <p2>
+> 1, 900, boo2.wav
+G <p2> limps for the bench after a knee from <p1>
+R <p2> limped to the bench after a knee from <p1>
+> 1, 900, boo2.wav
+G <p2> has him beaten|<p1> sticks the knee out at the last second
+R <p1> stuck out a knee after <p2> had beaten him
+> 1, 900, boo2.wav
+G Too quick for <p1>|So <p1> leaves a leg behind and <p2> runs into it
+R <p1> left a leg out for <p2>, who was too quick for him
+> 1, 900, boo2.wav
+G <p2> goes wide with speed|<p1> cannot turn and out comes the knee
+R <p1> could not turn with <p2> and stuck out his knee
+> 1, 900, boo2.wav
+G <p1> is caught flat-footed|The knee is all that <p2> meets
+R <p1> was caught flat-footed and kneed <p2>
+> 1, 900, boo2.wav
+G One move and <p2> is gone|<p1> drags him back with a trailing leg
+R <p1> caught <p2> with a trailing leg
+> 1, 900, boo2.wav
+G <p2> made him look slow|<p1> made him pay with the knee
+R <p1> kneed <p2> after being made to look slow
+> 1, 900, 
+G Glove still on, <p1> drives a fist into <p2>{s} ear
+R <p1> punched <p2> with the glove on
+> 1, 900, 
+G <p1> works away at <p2>{s} head in the pile|Short ones, with the glove
+R <p1> threw gloved punches at <p2> in the pile
+> 1, 900, 
+G Somewhere in there <p1> lands a gloved punch on <p2>
+R <p1> landed a gloved punch on <p2> in the scrum
+> 1, 900, 
+G <p1> reaches over a linesman and pops <p2> with the glove
+R <p1> reached over a linesman to punch <p2>
+> 1, 900, 
+G Two quick gloves to the side of the head|<p1> on <p2>
+R <p1> hit <p2> twice on the side of the head
+> 1, 900, 
+G <p2> is tied up with somebody else|<p1> gives him a glove to the head anyway
+R <p1> punched <p2> while he was tied up with another man
+> 1, 900, 
+G Two plus ten for <p1>|They do not take chances with hits like that
+R <p1> got two plus ten for the hit on <p2>
+> 1, 900, 
+G <p1> gets the minor and a misconduct with it
+R <p1> got a minor and a misconduct for what he did to <p2>
+> 1, 900, 
+G A short penalty and a long seat for <p1>|Twelve minutes in all
+R <p1> has to sit for twelve minutes
+> 1, 900, 
+G <p1> is off for two, and ten more after that
+R <p1> was given two minutes and ten more
+> 1, 900, 
+G Ten on top of the two for <p1>|<p2> is still looking at him
+R <p1> got ten minutes on top of his minor
+@ 2567
+> 1, 900, boo2.wav
+G The whistle has gone and <p1> fires it at the net|<p2> does not like that at all
+R <p1> shot the puck at <p2>{s} net after the whistle
+> 1, 900, boo2.wav
+G Whistle, and <p1> shoots anyway|<p2> stares him down
+R <p1> took a shot at <p2> after the whistle
+> 1, 900, boo2.wav
+G Play is dead|<p1> puts one past <p2>{s} ear for good measure
+R <p1> fired a puck past <p2> after play was dead
+> 1, 900, boo2.wav
+G <p1> slaps the puck at <p2> long after the whistle|Here come the defenders
+R <p1> slapped a puck at <p2> after the whistle and the defenders came
+> 1, 900, boo2.wav
+G That whistle was loud enough|<p1> says he never heard it, <p2> had to glove it
+R <p1> made <p2> glove a shot after the whistle
+> 1, 900, boo2.wav
+G <p1> flips the dead puck off <p2>{s} pads|You just do not do that
+R <p1> flipped a dead puck at <p2>
+> 1, 900, boo2.wav
+G Everybody stops but <p1>|He snaps it at <p2> and gets a crowd for it
+R <p1> snapped a dead puck at <p2> and drew a crowd
+> 1, 900, boo2.wav
+G <p1> finishes the rush after the whistle|<t2> have a rule about that
+R <p1> shot after the whistle and <t2> took offence
+> 1, 900, 
+G <p1> stops an inch from <p2>|There is snow all over the mask
+R <p1> covered <p2> in snow
+> 1, 900, 
+G A full shower for <p2>|<p1> could have stopped much earlier
+R <p1> sprayed <p2> with snow
+> 1, 900, 
+G <p2> has the puck frozen|<p1> has <p2> frozen
+R <p1> snowed <p2> after he had covered the puck
+> 1, 900, 
+G <p1> digs in the edges in front of <p2>|He looks like a snowman now
+R <p1> dug in his edges and snowed <p2>
+> 1, 900, 
+G Ice in <p2>{s} face and a grin from <p1>
+R <p1> sprayed ice into <p2>{s} face
+> 1, 900, 
+G <p1> puts on the brakes right in the crease|<p2> wipes his cage
+R <p1> stopped in the crease and snowed <p2>
+> 1, 900, 
+G <p1> is still digging|<p2> has had that puck for two seconds
+R <p1> kept digging at a puck <p2> had covered
+> 1, 900, 
+G One more whack at <p2>{s} glove by <p1>
+R <p1> whacked at <p2>{s} glove
+> 1, 900, 
+G <p1> jabs at the pads of <p2> after the whistle|Once would have been enough
+R <p1> jabbed at the pads of <p2> after the whistle
+> 1, 900, 
+G The puck is covered|<p1> tries to find it with his stick under <p2>
+R <p1> poked under <p2> for a covered puck
+> 1, 900, 
+G <p1> chops at the frozen puck and gets mostly <p2>
+R <p1> chopped at the frozen puck and got <p2>
+> 1, 900, 
+G Late stab by <p1>|<p2> pulls the hand in and shouts at him
+R <p2> shouted at <p1> after a late stab
+> 1, 900, 
+G <p1> taps <p2> on the mask with his stick|Knock, knock
+R <p1> tapped <p2> on the mask
+> 1, 900, 
+G A pat on the head for <p2>|<p1> does not mean it kindly
+R <p1> patted <p2> on the head
+> 1, 900, 
+G <p1> gives <p2> a tap on the pads and a bit of advice
+R <p1> tapped <p2> on the pads and had some advice for him
+> 1, 900, 
+G <p1> knocks <p2>{s} water bottle off the net
+R <p1> knocked <p2>{s} water bottle off the net
+> 1, 900, 
+G <p1> sits on <p2> a little longer than he has to
+R <p1> took his time getting off <p2>
+> 1, 900, boo2.wav
+G <p2> is not even looking|<p1> hits him with a sucker punch
+R <p1> sucker-punched <p2>
+> 1, 900, boo2.wav
+G Out of nowhere|<p1> drops <p2> with one punch and he never saw it
+R <p1> dropped <p2> with a punch he never saw
+> 1, 900, boo2.wav
+G <p2> has his stick in his hands and his eyes elsewhere|<p1> punches him in the mouth
+R <p1> punched an unsuspecting <p2> in the mouth
+> 1, 900, boo2.wav
+G That is a sucker punch|<p2> wanted nothing to do with <p1>
+R <p1> threw a sucker punch at <p2>
+> 1, 900, boo2.wav
+G No challenge, no gloves, no warning|<p1> just hits <p2>
+R <p1> hit <p2> without any warning
+> 1, 900, boo2.wav
+G <p2> was talking to the linesman when <p1> let one go
+R <p1> punched <p2> as he was talking to a linesman
+> 1, 900, boo2.wav
+G Every man in the building saw that but <p2>|What a cheap punch by <p1>
+R <p1> landed a cheap punch on <p2>
+> 1, 900, boo2.wav
+G <p1> waits until <p2> turns his head|Then he throws it
+R <p1> waited for <p2> to turn his head and hit him
+> 1, 900, boo2.wav
+G <p1> comes up from behind and punches <p2> on the back of the head
+R <p1> punched <p2> on the back of the head
+> 1, 900, boo2.wav
+G <p2> is skating away|<p1> goes after him and hits him from behind
+R <p1> followed <p2> and hit him from behind
+> 1, 900, boo2.wav
+G Rabbit punch by <p1>|<p2> falls to his knees
+R <p2> fell to his knees after a rabbit punch by <p1>
+> 1, 900, boo2.wav
+G <p1> grabs the back of the jersey and starts swinging|<p2> has not even turned round
+R <p1> grabbed <p2> from behind and started punching
+> 1, 900, boo2.wav
+G From behind, on the neck|There is no excuse for that one, <p1>
+R <p1> hit <p2> on the neck from behind
+> 1, 900, boo2.wav
+G <p2> never gets to face <p1>|All of it comes from behind
+R <p1> threw punches at <p2> from behind
+@ 3143
+> 1, 900, 
+G <p1> is heading down the tunnel|He took that shot off the foot a moment ago
+R <p1> left the game after blocking a shot
+> 1, 900, 
+G <p1> has gone to the room|That blocked shot caught him in a bad spot
+R <p1> went to the room after a blocked shot
+> 1, 900, 
+G <p1> could barely get to the bench after that block|He is done for now
+R <p1> was hurt blocking a shot
+> 1, 900, 
+G That shot block has cost <t>|<p1> is being helped down the tunnel
+R <p1> paid the price for a shot block
+> 1, 900, 
+G <p1> is heading to the room|He has not looked right since that hit
+R <p1> left the game after taking a hit
+> 1, 900, 
+G <p1> is going down the tunnel|That hit a moment ago did some damage
+R <p1> went to the room after being hit
+> 1, 900, 
+G <p1> was slow getting to the bench after that check|The trainer is taking him to the room
+R <p1> was hurt on a check
+> 1, 900, 
+G <p1> is heading to the room|Nobody was near him, he just pulled up
+R <p1> left the game with a non-contact injury
+> 1, 900, 
+G <p1> went down awkwardly on his own there|He is going to the room
+R <p1> was hurt in an awkward fall
+> 1, 900, 
+G <p1> has left the bench|Something did not feel right on that last shift
+R <p1> left the game after his shift
+> 1, 900, 
+G <p1> lost an edge and went hard into the boards|He is heading down the tunnel
+R <p1> was hurt going into the boards on his own
+@ 3167
+> 1, 900, 
+G <p1> is hobbling after that shot block|He stays out there
+R <p1> played on after a painful shot block
+> 1, 900, 
+G That one stung <p1>|He blocked it and he is feeling it now
+R <p1> was shaken up blocking a shot
+> 1, 900, 
+G <p1> is slow to get up after that hit|He is going to finish his shift
+R <p1> was shaken up by a hit but stayed in
+> 1, 900, 
+G <p1> is feeling that check|He shakes it off for now
+R <p1> played through a heavy hit
+> 1, 900, 
+G <p1> tweaked something there|No contact on the play, but he keeps going
+R <p1> picked up a knock without contact
+> 1, 900, 
+G <p1> is flexing his hand on the way back up ice|He stays in
+R <p1> played through some discomfort
+@ 5978
+> 1, 900, 
+G <p1> gives his stick to <p2>|A goalie with a skater's stick, and it has to do
+R <p1> gave his stick to his goalie <p2>
+> 1, 900, 
+G <p2> has lost his stick and <p1> puts his own in his hand
+R <p2> got a stick from <p1>
+> 1, 900, 
+G Quick thinking by <p1>|His goalie has a stick again, he has none
+R <p1> helped his goalie out with his own stick
+> 1, 900, 
+G <p2> holds <p1>{s} stick like a broom|Better than nothing
+R <p2> made do with the stick of <p1>
+> 1, 900, 
+G <p1> to the rescue|The stick is far too thin for a goalie, but <p2> takes it
+R <p2> took the stick of <p1>
+> 1, 900, 
+G <p1> has lost his stick|It lies behind the net and nobody can get there
+R <p1> lost his goalie stick
+> 1, 900, 
+G The goalie has no stick|<p1> has to do it with pads and glove
+R <p1> had to play without his stick
+> 1, 900, 
+G Bodies in the crease, and <p1>{s} stick slides away
+R The stick of <p1> was kicked away in the crease
+> 1, 900, 
+G <p1> reaches for his stick and thinks better of it
+R <p1> had to leave his stick where it was
+> 1, 900, 
+G <p1> stands there with the blocker hand empty
+R <p1> was left with an empty blocker hand
+> 1, 900, 
+G No stick for <p1>|The five-hole is wide open now
+R <p1> played on without a stick
+> 1, 900, 
+G <p1> points to his stick|The referee lets them play
+R <p1> asked for time to get his stick, play went on
+> 1, 900, whistle.wav
+G <p1> has lost his mask|Whistle, and rightly so
+R <p1> lost his mask and play was stopped
+> 1, 900, whistle.wav
+G The mask comes off <p1> and everything stops
+R Play was stopped when <p1> lost his mask
+> 1, 900, whistle.wav
+G A strap goes on <p1>{s} mask|The referee has seen it
+R A strap broke on the mask of <p1>
+> 1, 900, whistle.wav
+G <p1> shakes the mask off, or it falls off|They blow it dead
+R The mask of <p1> came off
+> 1, 900, whistle.wav
+G A goalie without a mask, no discussion|<p1> picks it up and looks inside
+R <p1> had to pick up his mask
+> 1, 900, whistle.wav
+G The puck caught <p1> on the mask and turned it sideways
+R <p1> had his mask turned sideways by the puck
+> 1, 900, 
+G <p1> waves to the bench|A strap on the pad has gone
+R <p1> needed a strap repaired on his pad
+> 1, 900, 
+G The trainer kneels in front of <p1> with a roll of tape
+R The trainer had to tape the pad of <p1>
+> 1, 900, 
+G A short break|<p1> has trouble with a skate lace and takes his time
+R <p1> had trouble with his skate
+> 1, 900, 
+G Something with <p1>{s} glove|A new lace, and on we go
+R <p1> had the glove repaired
+> 1, 900, 
+G <p1> goes to the bench for a screwdriver job on his mask
+R <p1> had a screw tightened on his mask
+> 1, 900, 
+G <p1> has lost a skate blade and play goes on|He cannot push across
+R <p1> lost a skate blade while play went on
+> 1, 900, 
+G There is a blade in the crease|<p1> stands on one leg and points at it
+R <p1> pointed at the blade in his crease
+> 1, 900, 
+G <p1> slides and cannot get up|The steel is out of his skate
+R <p1> could not get up without his blade
+> 1, 900, 
+G The referee has not seen it|<p1> is in goal with one skate
+R <p1> played on with one skate
+@ 6350
+> 1, 900, whistle.wav
+G The puck from <p1> catches the linesman up high|He is down and play is stopped
+R A linesman was hurt by a puck from <p1>
+> 1, 900, whistle.wav
+G An official is hurt|Both trainers come out for him
+R An official was hurt and needed the trainers
+> 1, 900, whistle.wav
+G The referee holds his face|<p1> is the first one there
+R The referee was hit in the face
+> 1, 900, whistle.wav
+G The linesman is helped off|They go on with three officials
+R The linesman could not go on
+> 1, 900, 
+G Here come the hats|Three goals for <p1>
+R Hats came down for the three goals of <p1>
+> 1, 900, 
+G The ice is covered in caps and <p1> grins on the bench
+R The ice was covered in caps for <p1>
+> 1, 900, 
+G They bring out the bins|<p1> has a hat trick and the crowd wants to pay for it
+R The hats for <p1> had to be collected
+> 1, 900, 
+G It is raining hats for <p1>
+R It rained hats for <p1>
+> 1, 900, 
+G The crew will need some minutes for all these hats|<p1> does not mind at all
+R It took minutes to clear the hats for <p1>
+> 1, 900, 
+G It goes in off <p1>|His own goalie never had a chance
+R It went in off <p1>, one of their own
+> 1, 900, 
+G That last touch was <p1>{s}|Wrong net
+R <p1> had the last touch, in the wrong net
+> 1, 900, 
+G Off <p1>{s} skate and in|He looks at the roof
+R The puck went in off the skate of <p1>
+> 1, 900, 
+G <p1> tries to clear it and helps it over the line
+R <p1> helped the puck over his own line
+> 1, 900, 
+G No blame, just bad luck for <p1>|It hit him and went in
+R The puck hit <p1> and went in
+> 1, 900, 
+G <p1> taps his goalie on the pads|That one is on him
+R <p1> took the blame for a deflection into his own net
+@ 6362
+> 1, 900, 
+G Two centers, one puck, and <p1>{s} stick gives way
+R <p1> broke his stick on a faceoff
+> 1, 900, 
+G <p1> leans on it at the dot and it folds under him
+R The stick of <p1> folded at the faceoff dot
+> 1, 900, 
+G They tie up on the draw|<p1> comes out of it with a handle
+R <p1> snapped his stick on a draw
+> 1, 900, 
+G A crack at the dot|<p1> waves the shaft at his bench
+R <p1> asked for a new stick after a faceoff
+> 1, 900, 
+G <p1> digs in and the blade stays there without him
+R <p1> lost his blade on the draw
+> 1, 900, 
+G That is why centers go through so many sticks|<p1> breaks one on the draw
+R <p1> broke one more stick on a draw
+> 1, 900, 
+G <p1> and <p2> dig along the wall|There goes <p1>{s} stick
+R <p1> broke his stick along the boards
+> 1, 900, 
+G Somebody stepped on it|<p1> pulls out a stick without a blade
+R <p1> had his stick stepped on along the boards
+> 1, 900, 
+G <p1> has it pinned between the boards and <p2>|It bends, and then it does not
+R <p1> broke his stick in a battle with <p2>
+> 1, 900, 
+G <p1> comes out of the corner with a shaft and nothing else
+R <p1> came out of the corner without a blade
+> 1, 900, 
+G Four skates and two sticks in there|Now only one stick, <p1> is short
+R <p1> lost his stick in the corner
+> 1, 900, 
+G <p1> tries to lean his way off the wall and the stick lets go
+R The stick of <p1> let go along the wall
+> 1, 900, 
+G <p2> ties him up and <p1>{s} stick snaps
+R <p1> snapped his stick with <p2> on him
+> 1, 900, 
+G A stick breaks along the boards|It is <p1> who drops the pieces
+R <p1> dropped a broken stick along the boards
+> 1, 900, 
+G <p2> knocks the stick right out of <p1>{s} hands
+R <p2> knocked the stick out of the hands of <p1>
+> 1, 900, 
+G <p1> has lost his stick and has to go back for it
+R <p1> had to go back for his stick
+> 1, 900, 
+G The hit from <p2> leaves <p1>{s} stick ten feet away
+R <p1> lost his stick on a hit from <p2>
+> 1, 900, 
+G <p1> is up at once|The stick is still lying where <p2> met him
+R <p1> got up without his stick
+> 1, 900, 
+G A stick on the ice, and it belongs to <p1>
+R <p1> dropped his stick
+> 1, 900, 
+G <p1> shakes his hand and looks around for his stick
+R <p1> lost his grip and his stick
+> 1, 900, 
+G <p1> is back at the bench and already has a new stick in his hands
+R <p1> got a new stick at the bench
+> 1, 900, 
+G The equipment man had it ready|<p1> can go again
+R A new stick was ready for <p1>
+> 1, 900, 
+G <p1> tries out the new stick on the boards|It will do
+R <p1> tried out a new stick
+> 1, 900, 
+G One look at the knob, one stick out of the rack|<p1> is armed again
+R <p1> picked a new stick from the rack
+> 1, 900, 
+G New stick for <p1>|He taps it twice and nods
+R <p1> was happy with his new stick
+@ 6407
+> 1, 900, 
+G <p1> goes by the bench with one hand out|New stick, never broke stride
+R <p1> took a new stick on the fly
+> 1, 900, 
+G Nice work by the equipment man|<p1> picks it up at full speed
+R <p1> picked up a new stick at full speed
+> 1, 900, 
+G A stick comes over the boards and <p1> is back in the play
+R <p1> was handed a new stick over the boards
+> 1, 900, 
+G <p1> yells his number, gets his stick and turns up ice
+R <p1> got his stick from the bench and turned up ice
+> 1, 900, 
+G Like a relay race|<p1> has the new one and goes
+R <p1> grabbed a stick from the bench like a baton
+> 1, 900, 
+G The exchange at the bench is perfect|<p1> has a blade under him again
+R <p1> swapped sticks at the bench
+> 1, 900, 
+G <p1> hands his own stick to <p2>|The defenseman needs it more
+R <p1> gave his stick to <p2>
+> 1, 900, 
+G Smart play, <p1> gives up his stick for <p2>
+R <p1> gave up his stick for <p2>
+> 1, 900, 
+G <p2> gets a stick from <p1>|Now the forward is the one without
+R <p2> played on with the stick of <p1>
+> 1, 900, 
+G <p1> does not have to be asked|<p2> has his stick and is back in front
+R <p1> gave <p2> his stick without being asked
+> 1, 900, 
+G It is a forward's stick and the wrong length|<p2> takes it from <p1> anyway
+R <p2> made do with the stick of <p1>
+> 1, 900, 
+G Off comes <p1>{s} helmet|<p2> hit him that hard
+R <p1> lost his helmet on a hit by <p2>
+> 1, 900, 
+G <p1>{s} helmet is rolling across the ice
+R <p1> lost his helmet
+> 1, 900, 
+G <p2> knocks the lid right off <p1>
+R <p2> knocked the helmet off <p1>
+> 1, 900, 
+G <p1> is bareheaded|He cannot stay in the play like that
+R <p1> had to leave the play without his helmet
+> 1, 900, 
+G The chin strap lets go and <p1>{s} helmet with it
+R The chin strap of <p1> gave way
+> 1, 900, 
+G Hair in the wind for <p1>|The helmet lies where <p2> left it
+R <p1> lost his helmet and had to leave it
+> 1, 900, 
+G <p1> skates out of the hit from <p2> without a helmet
+R <p1> came out of a hit without his helmet
+> 1, 900, 
+G <p1> bends down, puts his helmet back on and goes
+R <p1> put his helmet back on
+> 1, 900, 
+G <p1> has his helmet again|The strap can wait
+R <p1> got his helmet back
+> 1, 900, 
+G One hand on the stick, one on the chin strap|<p1> is back in it
+R <p1> fixed his helmet and played on
+> 1, 900, 
+G <p1> scoops up his helmet on the way by
+R <p1> picked his helmet up on the way
+> 1, 900, 
+G <p1> has lost a skate blade|He hops to the bench on one leg
+R <p1> lost a skate blade
+> 1, 900, 
+G Something is wrong with <p1>{s} skate|The steel has come out
+R The steel came out of the skate of <p1>
+> 1, 900, 
+G <p1> cannot push off|The blade is broken
+R <p1> broke a skate blade
+> 1, 900, 
+G <p1> glides home on one skate|New steel, please
+R <p1> had to glide to the bench on one skate
+> 1, 900, 
+G They have to help <p1> off|The skate, not the leg
+R <p1> was helped off with a broken skate
+> 1, 900, 
+G <p1> falls, gets up and falls again|There is no blade in that boot
+R <p1> had no blade in his boot
+> 1, 900, 
+G <p1> is back with new steel under his skate
+R <p1> came back with new steel
+> 1, 900, 
+G Thirty seconds of work for the equipment man|<p1> is ready again
+R The skate of <p1> was repaired
+> 1, 900, 
+G <p1> stamps on the bench floor|The new blade sits
+R <p1> had a new blade
+> 1, 900, 
+G <p1> takes a lap at the whistle to test the skate
+R <p1> tested his repaired skate
+@ 6419
+> 1, 900, whistle.wav
+G <p1> misses the net and breaks the glass|There is a hole where the pane was
+R <p1> broke the glass with a shot
+> 1, 900, whistle.wav
+G The puck goes into the glass and the glass comes down|That was <p1>
+R A shot from <p1> brought the glass down
+> 1, 900, whistle.wav
+G <p1> had plenty on that one|The pane behind the net is in a thousand pieces
+R <p1> shattered the pane behind the net
+> 1, 900, whistle.wav
+G A bang, and it rains glass behind the net|<p1> raises an apologetic hand
+R <p1> raised an apologetic hand after breaking the glass
+> 1, 900, whistle.wav
+G Whistle|<p1> has just shot out a pane of glass
+R <p1> shot out a pane of glass
+> 1, 900, whistle.wav
+G <p1> puts <p2> into the glass and the glass gives up
+R <p1> broke the glass with a hit on <p2>
+> 1, 900, whistle.wav
+G The whole pane goes|<p1> on <p2>, and the front row is covered in it
+R The front row was covered in glass after <p1> hit <p2>
+> 1, 900, whistle.wav
+G Now that is a hit|<p1> and <p2> have taken the glass with them
+R <p1> and <p2> took out a pane of glass
+> 1, 900, whistle.wav
+G <p2> is all right|The glass he was driven into by <p1> is not
+R <p2> was all right, the glass was not
+> 1, 900, whistle.wav
+G <p1> finishes his check and finishes the glass as well
+R <p1> finished the glass along with his check on <p2>
+> 1, 900, 
+G Brooms, shovels and a new pane|This will take a while
+R It took a while to put in a new pane
+> 1, 900, 
+G Nobody leaves the bench area|The crew is carrying the new glass around the rink
+R The crew had to carry the new glass around the rink
+> 1, 900, 
+G Players bend down and pick up splinters|A skate finds every one of them
+R The players helped to pick up the splinters
+> 1, 900, 
+G A long delay|The tired legs on both benches will not mind
+R The long delay did tired legs good
+> 1, 900, 
+G They tap it with a hammer, they lean on it|The new pane holds
+R The new pane was fitted at last
+> 1, 900, 
+G The goalies skate up and down to keep warm
+R The goalies kept themselves warm during the delay
+> 1, 900, whistle.wav
+G <p1> slides into the post and the net is off|Whistle
+R <p1> knocked the net off
+> 1, 900, whistle.wav
+G The net has come off its pegs|<p1> could not stop in time
+R <p1> could not stop and moved the net
+> 1, 900, whistle.wav
+G Bodies into the crease, and the cage goes with them
+R The net was knocked off in a pile at the crease
+> 1, 900, whistle.wav
+G No goal here, the net is off|<p1> took it with him
+R <p1> took the net with him
+> 1, 900, whistle.wav
+G The post pops out as <p1> goes by|They have to put it back
+R The net had to be put back after <p1> hit it
+> 1, 900, whistle.wav
+G <p1> drives the net and moves it
+R <p1> drove the net a little too well
+> 1, 900, whistle.wav
+G The referee points at the net|It is a foot off its line, <p1> was the last one there
+R The net was a foot off its line
+> 1, 900, whistle.wav
+G <p1> gets a skate on the post|Play is dead, the cage is loose
+R <p1> loosened the net with his skate
+> 1, 900, whistle.wav
+G Crash at the net|<p1> gets up, the net does not
+R <p1> crashed into the net
+> 1, 900, 
+G The linesman has found a hole in the ice|Out comes the bucket
+R A hole in the ice had to be filled
+> 1, 900, 
+G Snow, water and a little patience|They are repairing the ice in front of the bench
+R The ice was repaired in front of the bench
+> 1, 900, 
+G The referee stamps on it with his skate|Not hard enough yet
+R The officials waited for the repaired ice to set
+> 1, 900, 
+G A rut behind the net|They fill it before somebody gets hurt
+R A rut behind the net was filled
+> 1, 900, 
+G Fire extinguisher on the ice|It is only for the hole, it freezes faster that way
+R They used an extinguisher to freeze a hole in the ice
+> 1, 900, 
+G The clock is not running right|The officials talk to the timekeeper
+R The clock had to be corrected
+> 1, 900, 
+G Some of the lights go out|They wait until they are back
+R The lights went out for a moment
+> 1, 900, 
+G The horn goes off and will not stop
+R The horn went off by itself
+> 1, 900, 
+G The scoreboard is dark|They keep time by hand for a moment
+R The scoreboard failed for a moment
+> 1, 900, 
+G A long talk over the headset|The clock gets two seconds back
+R Two seconds were put back on the clock
+> 1, 900, 
+G Something has come out of the stands|The linesman picks it up
+R Something was thrown on the ice
+> 1, 900, 
+G There is a cup on the ice|The game has to wait for a drink
+R A cup on the ice held up the game
+> 1, 900, 
+G The public address man asks for no more things on the ice
+R The crowd was asked not to throw things
+> 1, 900, 
+G A few coins and a roll of tape|The crew sweeps the blue line
+R The crew had to sweep the blue line
+@ 6443
+> 1, 900, 
+G Still no stick for <p1>|He takes away the lane with his legs
+R <p1> defended without a stick
+> 1, 900, 
+G <p1> cannot get off|Hands, hips and skates have to do
+R <p1> was caught in his own end without a stick
+> 1, 900, 
+G <t> are a stick short in their own end|<p1> does what he can with his feet
+R <p1> killed time without a stick in his own end
+> 1, 900, 
+G <p1> kicks at the puck|It is all he can do
+R <p1> had to use his feet
+> 1, 900, 
+G They know that <p1> has no stick|Every pass goes through his side
+R The other side went after <p1>, who had no stick
+> 1, 900, 
+G <p1> points at the bench and gets no answer|He has to stay
+R <p1> had to stay on without a stick
+> 1, 900, 
+G Long shift for <p1>, and he does it empty-handed
+R <p1> was stuck on the ice without a stick
+> 1, 900, 
+G <p1> gives up on the puck and just takes the body
+R <p1> took the body, he had no stick
+> 1, 900, 
+G <p1> had no stick on that one|He could only watch it go by
+R <p1> had no stick when the goal went in
+> 1, 900, 
+G That broken stick costs <t> a goal|<p1> had nothing to stop the pass with
+R A broken stick cost <t> a goal
+> 1, 900, 
+G Look at <p1> in front, no stick|<p2> had all the room he wanted
+R <p2> scored while <p1> had no stick
+> 1, 900, 
+G You feel for <p1>|Four seconds more and he is at the bench
+R <p1> was on his way to a new stick when they scored
+> 1, 900, 
+G <p1> slams the glass|One broken stick, one goal against
+R A broken stick and a goal against, <p1> was furious
+> 1, 900, 
+G <p1> has lived through that one without a stick
+R <p1> survived a shift without a stick
+> 1, 900, 
+G Finally a whistle|<p1> can go and get himself a stick
+R The whistle let <p1> get a new stick
+> 1, 900, 
+G Big sigh from <p1>|All that time in his own end and no stick
+R <p1> got through a long spell without a stick
+> 1, 900, 
+G <t> get out of it|A tap on the pads for <p1>, who did it without a stick
+R <p1> was tapped on the pads for a shift without a stick
+> 1, 900, 
+G The bench stands up for <p1>|No stick and no goal against
+R <p1> held out without a stick
+> 1, 900, 
+G <p1> is bleeding|He has to go off, that is the rule
+R <p1> was cut and had to leave the ice
+> 1, 900, 
+G There is blood on <p1>{s} face|The trainer has the towel ready
+R <p1> went off with blood on his face
+> 1, 900, 
+G <p1> skates to the bench with a glove over his chin
+R <p1> had a cut on the chin
+> 1, 900, 
+G A few drops on the ice, and <p1> goes down the tunnel for repairs
+R <p1> went down the tunnel for stitches
+> 1, 900, 
+G <p1> touches his lip and looks at his glove|Off he goes
+R <p1> left with a cut lip
+> 1, 900, 
+G <p1> will need stitches above the eye
+R <p1> needed stitches above the eye
+> 1, 900, 
+G <p1> is back on the bench with a few stitches
+R <p1> came back with stitches
+> 1, 900, 
+G Here is <p1> again|New sweater, no blood on this one
+R <p1> came back in a clean sweater
+> 1, 900, 
+G <p1> has been sewn up and asks for his next shift
+R <p1> was sewn up and came back
+> 1, 900, 
+G A strip of tape, a pat on the helmet|<p1> can go
+R <p1> was patched up and returned
+> 1, 900, 
+G Hockey players|<p1> misses a few shifts for a cut like that
+R <p1> missed only a few minutes with his cut
+@ 9755
+> 1, 900, 
+G <p2> does not even look at <p1>
+R <p2> ignored <p1>
+> 1, 900, 
+G <p2> just laughs at <p1> and skates away
+R <p2> laughed at <p1>
+> 1, 900, 
+G <p1> is trying everything|<p2> is not interested
+R <p1> could not get to <p2>
+> 1, 900, 
+G <p2> points at the net and skates off|He would rather answer that way
+R <p2> let his play do the talking against <p1>
+> 1, 900, 
+G <p2> has seen the likes of <p1> before
+R <p2> did not rise to <p1>
+> 1, 900, 
+G <p1> is living in <p2>'s head right now
+R <p1> got inside <p2>'s head
+> 1, 900, 
+G <p2> is looking for <p1> instead of the puck
+R <p2> was looking for <p1> instead of the puck
+> 1, 900, 
+G <p2> slams his stick on the ice|<p1> is getting to him
+R <p2> let <p1> get to him
+> 1, 900, 
+G <p2> has something to say to the referee about <p1>
+R <p2> complained about <p1>
+> 1, 900, 
+G <p2> is off his game and <p1> knows it
+R <p1> knocked <p2> off his game
+> 1, 900, 
+G <p2> forces a pass that is not there|<p1> is on his mind
+R <p2> was forcing plays with <p1> around
+> 1, 1200, 
+G <t2> are running around out there|<p1> has all of them chasing him
+R <p1> had all of <t2> chasing him
+> 1, 1200, 
+G The <t2> bench is boiling|That is the work of <p1>
+R The <t2> bench was boiling over <p1>
+> 1, 1200, 
+G Everybody in a <t2> sweater wants a piece of <p1>
+R All of <t2> wanted a piece of <p1>
+> 1, 1200, 
+G <t2> need to settle down|They are playing <p1>'s game now
+R <t2> were drawn into <p1>'s game
+> 1, 1200, 
+G The <t2> coach is telling them to forget about <p1>
+R The <t2> coach had to calm his bench
+> 1, 900, 
+G <p2> skates to the bench and says nothing|The power play can answer for him
+R <p2> kept his cool and <t2> went to the power play
+> 1, 900, 
+G One too many from <p1>|<t2> will try to make him pay on the power play
+R <p1> went once too often and gave <t2> a power play
+> 1, 900, 
+G <p1> crossed the line this time and <p2> gives him a wave
+R <p2> waved <p1> to the penalty box
+> 1, 900, 
+G No reaction from <t2>|That is the way to handle <p1>
+R <t2> did not react to <p1>
+> 1, 900, 
+G The referee calls <p1> over for a chat
+R The referee had a word with <p1>
+> 1, 900, 
+G That is a warning for <p1>|The next one is two minutes
+R <p1> was warned by the referee
+> 1, 900, 
+G The referee has his eye on <p1> now
+R The referee kept an eye on <p1>
+> 1, 900, 
+G <p1> shows his palms to the referee|Who, me?
+R <p1> pleaded his innocence to the referee
+> 1, 900, 
+G The referee tells <p1> to leave <p2> alone
+R The referee told <p1> to leave <p2> alone
+> 1, 900, 
+G The referee calls <p1> and <p2> together|He wants this to stop
+R The referee spoke to <p1> and <p2> about the rough stuff
+> 1, 900, 
+G <p1> is asked to calm his team down|<p2> hears the same
+R <p1> and <p2> were told to calm their teams down
+> 1, 900, 
+G A long talk between the officials, <p1> and <p2>
+R The officials had a long talk with <p1> and <p2>
+> 1, 900, 
+G <p1> has a quiet word with <p2>|Leaders sorting it out
+R <p1> and <p2> sorted things out between them
+> 1, 900, 
+G One last warning from the referee|<p1> nods, <p2> does not
+R <p1> and <p2> were given a last warning
+> 1, 900, 
+G <p1> and <p2>, and not for the first time tonight
+R <p1> and <p2> were at it again
+> 1, 900, 
+G This is turning into a private war between <p1> and <p2>
+R <p1> and <p2> fought a private war all night
+> 1, 900, 
+G <p1> will not leave <p2> alone tonight
+R <p1> would not leave <p2> alone
+> 1, 900, 
+G You could sell tickets for <p1> against <p2> alone
+R <p1> and <p2> had their own game going
+> 1, 900, 
+G <p2> starts counting|<p1> owes him more than one by now
+R <p2> had more than one score to settle with <p1>
+@ 9800
+> 1, 900, 
+G <p1> has <p2>{s} stick under his arm and keeps it there
+R <p1> held <p2>{s} stick under his arm
+> 1, 900, 
+G <p2> pulls, <p1> pulls back|The stick stays where it is
+R <p1> would not let go of <p2>{s} stick
+> 1, 900, 
+G <p1> stands on <p2>{s} stick and looks the other way
+R <p1> stood on the stick of <p2>
+> 1, 900, 
+G A skate on the blade|<p2> has to leave his stick behind, courtesy of <p1>
+R <p1> pinned <p2>{s} stick to the ice with his skate
+> 1, 900, 
+G <p1> grabs the shaft for a second, long enough to beat <p2>
+R <p1> grabbed <p2>{s} stick for a second
+> 1, 900, 
+G <p2> goes to play the puck and finds <p1>{s} hand on his stick
+R <p1> had a hand on <p2>{s} stick
+> 1, 900, 
+G <p1> pins the stick against the boards|<p2> can only watch the puck go by
+R <p1> pinned <p2>{s} stick against the boards
+> 1, 900, 
+G <p1> lets go of <p2>{s} stick just before the official turns around
+R <p1> let go of <p2>{s} stick just in time
+> 1, 900, 
+G <p2> has dropped his stick|<p1> sweeps it into the corner
+R <p1> swept away <p2>{s} stick
+> 1, 900, 
+G <p1> kicks <p2>{s} glove down the ice
+R <p1> kicked <p2>{s} glove away
+> 1, 900, 
+G <p2> bends down for his stick|<p1> gets there first and knocks it away
+R <p1> knocked <p2>{s} stick away as he reached for it
+> 1, 900, 
+G <p1> tosses <p2>{s} stick over the boards|Very funny
+R <p1> threw <p2>{s} stick over the boards
+> 1, 900, 
+G <p2> looks for his glove|It is lying where <p1> flipped it
+R <p1> flipped <p2>{s} glove across the ice
+> 1, 900, 
+G <p1> skates over <p2>{s} stick and says sorry to nobody
+R <p1> skated over <p2>{s} stick
+> 1, 900, 
+G First time <p1> and <p2> meet since that night|The building knows it
+R <p1> and <p2> met for the first time since the incident
+> 1, 900, 
+G All eyes on <p1>|<p2> and his teammates have waited for this game
+R <t2> had been waiting for <p1>
+> 1, 900, 
+G <p2> takes a long look at <p1> at the opening faceoff and says nothing at all
+R <p2> took a long look at <p1> at the opening faceoff
+> 1, 900, 
+G <t2> have marked this date|<p1> crossed the line last time
+R <t2> had marked the date because of <p1>
+> 1, 900, 
+G <p1> will have to answer for it tonight|<p2> is on the other side
+R <p1> was expected to answer for what he did to <p2>
+> 1, 900, 
+G Nobody has mentioned it all week|Everybody has thought about <p1> and <p2>
+R The incident between <p1> and <p2> was on everybody's mind
+> 1, 900, 
+G The referee has already had a word with both benches|It is about <p1> and <p2>
+R The referee warned both benches because of <p1> and <p2>
+> 1, 900, 
+G <p2> is in the lineup tonight|So is <p1>, and that is the story
+R <p1> and <p2> were both in the lineup after the incident
+> 1, 900, 
+G <p1> has served his suspension|He is back in the lineup tonight
+R <p1> returned from his suspension
+> 1, 900, 
+G Back from suspension, <p1> will be watched closely
+R <p1> was back from suspension and closely watched
+> 1, 900, 
+G <p1> has had time to think about it|First game back after the suspension
+R <p1> played his first game after the suspension
+> 1, 900, 
+G <t> have <p1> back from his suspension tonight
+R <t> had <p1> back from suspension
+> 1, 900, 
+G The officials know that <p1> is back|So do <t2>
+R <t2> and the officials knew that <p1> was back
+> 1, 900, 
+G Nobody touches the goalie|<p2> has four men around <p1> in no time
+R <p1> was surrounded for touching <p2>
+> 1, 900, 
+G <p2> points at <p1> and then at the referee
+R <p2> asked for a penalty on <p1>
+> 1, 900, 
+G The <t2> defence takes <p1> by the collar and away from <p2>
+R The <t2> defence dragged <p1> away from <p2>
+> 1, 900, 
+G <p2> gives his mask a shake and says something to <p1>
+R <p2> had something to say to <p1>
+> 1, 900, 
+G You can do a lot in this league|Bothering <p2> like that is not on the list, <p1>
+R <t2> did not let <p1> bother <p2> for free
+> 1, 900, 
+G <p2> needs a moment|<p1> has got under his skin
+R <p1> got under <p2>{s} skin
+@ 10010
+> 1, 1200, 
+G No call on <p1>|The <t2> bench is on its feet
+R <p1> escaped a penalty and the <t2> bench was furious
+> 1, 1200, 
+G The arm stays down and <p2> cannot believe it
+R <p2> was furious that no penalty was called
+> 1, 1200, 
+G <p1> gets away with one there
+R <p1> got away with it
+> 1, 1200, 
+G The officials missed that|<t2> will remember it
+R The officials missed the infraction by <p1>
+> 1, 1200, 
+G <p2> slams his stick on the boards after the non-call
+R <p2> slammed his stick after the non-call
+> 1, 1200, 
+G <p1> plays the puck with half a stick|You have to drop it, and he knows it
+R <p1> played on with a broken stick
+> 1, 1200, 
+G The arm is up|<p1> never let go of that broken stick
+R <p1> was caught holding on to a broken stick
+> 1, 1200, 
+G <p1> swings at the puck with the handle|That is two minutes by the book
+R <p1> played the puck with a broken stick
+> 1, 1200, 
+G Instinct, nothing else|<p1> pokes at it with what he had left
+R <p1> used the broken half of his stick
+> 1, 1200, 
+G Seldom called and always right|<p1> kept playing with a broken stick
+R <p1> did not drop his broken stick
+> 1, 1200, 
+G <t> have six skaters out there|The arm goes up
+R <t> were caught with too many men
+> 1, 1200, 
+G A bad change, two men jump on for one|<t> will pay for that
+R <t> paid for a bad change
+> 1, 1200, 
+G Count them|<t> have one too many and the linesman has seen it
+R The linesman counted one <t> skater too many
+> 1, 1200, 
+G Somebody on the <t> bench was in a hurry|Too many men
+R Somebody on the <t> bench went on too soon
+> 1, 1200, 
+G The puck hits the man coming off while his replacement is on|Too many men
+R The puck found a man who was changing
+> 1, 1200, 
+G The coach looks along his bench|Nobody wants to have been the sixth man
+R Nobody on the <t> bench wanted to be the extra man
+> 1, 1200, 
+G <t> challenge the goal|They look at it upstairs, and the goal stands
+R <t> challenged a goal and lost
+> 1, 1200, 
+G The coach wanted another look|He gets it, and a penalty with it
+R A lost challenge cost <t> two minutes
+> 1, 1200, 
+G No offside, no interference|The goal counts and <t> are a man short
+R The review went against <t>
+> 1, 1200, 
+G A long look at the tablet|The call on the ice stands, two minutes for the challenge
+R The call on the ice stood after a review
+> 1, 1200, 
+G <t> gamble on the review and lose
+R <t> gambled on a review and lost
+> 1, 1200, whistle.wav
+G <p1> throws what is left of his stick at the puck|That is a penalty shot for <p2>
+R <p1> threw his stick at the puck and gave <p2> a penalty shot
+> 1, 1200, whistle.wav
+G <p2> is in alone and here comes a stick|<p1> threw it, no doubt about the call
+R <p2> got a penalty shot after <p1> threw his stick
+> 1, 1200, whistle.wav
+G Desperate, and against the rules|<p1> slings the shaft at <p2>
+R <p1> slung his broken stick at <p2>
+> 1, 1200, whistle.wav
+G The referee points to center ice|<p1> threw something, and <p2> will shoot
+R The referee gave <p2> a penalty shot for a thrown stick
+@ 10025
+> 1, 1200, 
+G No arm goes up|<p1> got away with that one on <p2>
+R <p1> got away with one on <p2>
+> 1, 1200, 
+G <p2> spreads his arms|Four officials and nobody saw <p1>
+R The officials missed what <p1> did to <p2>
+> 1, 1200, 
+G Play goes on|<p2> cannot believe it, <p1> can
+R Play went on after <p1>{s} foul on <p2>
+> 1, 1200, 
+G The referee was watching the puck|<p1> was watching the referee
+R <p1> picked his moment and nothing was called
+> 1, 1200, 
+G <t2> want a call on <p1>|They will not get one
+R <t2> did not get the call they wanted on <p1>
+> 1, 1200, 
+G <p1> glances at the official first|Nothing. He can live with that
+R <p1> was lucky not to be called for the foul on <p2>
+> 1, 1200, 
+G The replay on the big screen shows it|<p1> on <p2>, and no penalty
+R The replay showed <p1>{s} foul on <p2>, but there was no penalty
+> 1, 1200, 
+G Somebody in the league office will look at that one|Nobody here did, <p1>
+R <p1>{s} foul on <p2> was not called but may be looked at again
+> 1, 1200, 
+G Four minutes for <p1>|The first punch would have been two
+R <p1> was given a double minor
+> 1, 1200, 
+G Two and two for <p1>|He can take a book in there
+R <p1> got two plus two
+> 1, 1200, 
+G The referee holds up four fingers|<p1> argues about two of them
+R <p1> argued about a double minor
+> 1, 1200, 
+G Double minor to <p1>|<p2> thinks it should be more
+R <p1> got a double minor for what he did to <p2>
+> 1, 1200, 
+G <p1> goes off for four
+R <p1> went off for four minutes
+> 1, 1200, 
+G Five minutes and the rest of the night off for <p1>
+R <p1> got a major and a game misconduct
+> 1, 1200, 
+G The referee points to the tunnel|<p1> is done for tonight
+R <p1> was sent off for the night
+> 1, 1200, 
+G Five and a game for <p1>|The officials agreed on that very quickly
+R <p1> got five minutes and a game
+> 1, 1200, 
+G <p1> does not wait for the announcement|He knows he is gone
+R <p1> left the ice before the penalty was announced
+> 1, 1200, 
+G Major penalty, game misconduct|<p1> has let his team down there
+R <p1> let his team down with a major and a game misconduct
+> 1, 1200, 
+G <p1> is thrown out of the game|<t> will play five minutes a man short
+R <p1> was thrown out and left <t> short for five minutes
+> 1, 1200, 
+G Match penalty for <p1>|The league will want to see him about this
+R <p1> was given a match penalty
+> 1, 1200, 
+G That is a match penalty|<p1> has gone too far and everybody knows it
+R <p1> went too far and got a match penalty
+> 1, 1200, 
+G <p1> is out of here with a match penalty|His next game may be a while away
+R <p1> was sent off with a match penalty
+> 1, 1200, 
+G The linesmen walk <p1> to the tunnel|Match penalty
+R <p1> was led off with a match penalty
+> 1, 1200, 
+G The referee does not hesitate|Match penalty for <p1> for what he did to <p2>
+R <p1> got a match penalty for what he did to <p2>
+> 1, 1200, 
+G <p1> leaves without looking at anybody|Match penalty and a phone call to come
+R <p1> left without a word after a match penalty
+> 1, 1200, 
+G The officials go to the screen to look at <p1> on <p2>|The major stands
+R The major to <p1> stood after a review
+> 1, 1200, 
+G They have looked at it again|Nothing changes for <p1>
+R A review changed nothing for <p1>
+> 1, 1200, 
+G A short look at the pictures|Five minutes for <p1> is the right call
+R The review confirmed five minutes for <p1>
+> 1, 1200, 
+G The review takes no time at all|<p1> can go and get changed
+R The review confirmed the ejection of <p1>
+> 1, 1200, 
+G <p1> and <p2> both go off for roughing|One each, and that settles it
+R <p1> and <p2> each got a roughing minor from the scrum
+> 1, 1200, 
+G The referee takes one from each side|<p1> and <p2>
+R <p1> and <p2> were sent off after the scrum
+> 1, 1200, 
+G Two minutes for <p1>, two for <p2>|Nobody gains anything
+R <p1> and <p2> got two minutes each
+> 1, 1200, 
+G <p1> and <p2> can carry on talking from the penalty boxes
+R <p1> and <p2> were sent to the penalty box together
+> 1, 1200, 
+G The officials have picked their two|It is <p1> and <p2>
+R The officials picked out <p1> and <p2> after the scrum
+> 1, 1200, 
+G Equal justice|<p1> and <p2> sit down for two minutes
+R <p1> and <p2> were treated alike with a minor each
+> 1, 1200, 
+G <p1> points at <p2>|The referee points at both of them
+R <p1> blamed <p2>, but both were penalised
+> 1, 1200, 
+G It took two to start that|<p1> and <p2> both pay for it
+R <p1> and <p2> both paid for the scrum
+@ 10037
+> 1, 1200, boo2.wav
+G <p1> takes hold of <p2>{s} helmet and throws him down with it
+R <p1> threw <p2> down by the helmet
+> 1, 1200, boo2.wav
+G Fingers in the visor|<p1> pulls <p2> to the ice by his face
+R <p1> pulled <p2> down by the visor
+> 1, 1200, boo2.wav
+G <p1> swings <p2> round by the chin strap and lets go
+R <p1> swung <p2> round by the chin strap
+> 1, 1200, boo2.wav
+G <p2> goes down head first|<p1> had him by the cage
+R <p1> pulled <p2> down head first
+> 1, 1200, boo2.wav
+G <p2> says no thanks|<p1> throws a punch anyway
+R <p2> declined to fight and <p1> punched him anyway
+> 1, 1200, boo2.wav
+G <p1> asks, <p2> shakes his head|<p1> does not care about the answer
+R <p1> went after <p2>, who had refused to fight
+> 1, 1200, boo2.wav
+G <p2> keeps the gloves on|<p1> goes at him all the same
+R <p1> went at <p2> although he kept his gloves on
+> 1, 1200, boo2.wav
+G There is no dance partner here|<p1> starts without <p2>
+R <p1> started swinging without waiting for <p2>
+> 1, 1200, boo2.wav
+G <p2> turns the offer down and gets a fist from <p1> for it
+R <p2> turned down a fight and got a fist from <p1>
+> 1, 1200, boo2.wav
+G <p1> swings the stick at <p2> with both hands|There is no place for that in the game
+R <p1> swung his stick at <p2>
+> 1, 1200, boo2.wav
+G Unbelievable|<p1> hits <p2> with a helmet
+R <p1> hit <p2> with a helmet
+> 1, 1200, boo2.wav
+G <p1> has lost his head completely|He goes at <p2> with the stick
+R <p1> lost his head and went at <p2> with the stick
+> 1, 1200, boo2.wav
+G A baseball swing by <p1>|<p2> takes it on the upper arm
+R <p1> swung his stick like a bat and hit <p2>
+> 1, 1200, 
+G Of all people, he does it to <p2>|<t2> will not forget who did it
+R <t2> were furious that <p1> had gone after <p2>
+> 1, 1200, 
+G <p2> is the last man you touch on this team|<p1> did it anyway
+R <p1> picked the wrong man in <p2>
+> 1, 1200, 
+G <t2> pay <p2> to score goals, not to take that from <p1>
+R <t2> did not like the treatment <p2> got from <p1>
+> 1, 1200, 
+G Every <t2> stick on the bench is banging|You do not do that to <p2>
+R The <t2> bench was up in arms after <p1> went after <p2>
+> 1, 1200, 
+G <p2> gets up and looks for the number|It was <p1>
+R <p2> took a good look at <p1>
+> 1, 1200, 
+G Somebody is supposed to look after <p2>|<p1> got to him first
+R Nobody had protected <p2> from <p1>
+> 1, 1200, 
+G <p1> has picked the best man they have
+R <p1> targeted <p2>, the best man on the other side
+> 1, 1200, 
+G <t2> will want an answer|<p2> does not get touched for free
+R <t2> wanted an answer for what <p1> did to <p2>
+> 1, 1200, 
+G Five <t2> sweaters head for <p1> at once
+R The whole <t2> unit went after <p1>
+> 1, 1200, 
+G <p1> looks up and he is on his own among <t2>
+R <p1> found himself alone among <t2>
+> 1, 1200, 
+G <t2> want <p1>|The linesmen want him more, luckily for him
+R The linesmen got to <p1> before <t2> did
+> 1, 1200, 
+G Nobody on <t2> looks at the puck any more|They are all looking at <p1>
+R <t2> were only interested in <p1> after that
+> 1, 1200, 
+G A line forms to see <p1>|<t2> have plenty of volunteers
+R Several <t2> players wanted a word with <p1>
+> 1, 1200, 
+G <p1> skates to the bench with half of <t2> shouting at him
+R <p1> was shouted at by half of <t2>
+> 1, 1200, 
+G <p2>{s} linemates have <p1> pinned against the glass
+R <p2>{s} linemates pinned <p1> against the glass
+> 1, 1200, 
+G There will be a reply|It is only a question of which shift, <p1>
+R <t2> promised <p1> a reply
+> 1, 1200, 
+G <p2> is up, but he is not moving well after that one from <p1>
+R <p2> was slow to get up after what <p1> did
+> 1, 1200, 
+G The trainer is talking to <p2>|He waves him off for now
+R <p2> was looked at by the trainer after the incident with <p1>
+> 1, 1200, 
+G <p2> takes the long way to the bench|<p1> has left a mark
+R <p2> skated slowly to the bench after the incident with <p1>
+> 1, 1200, 
+G <p2> takes a careful little lap along the boards
+R <p2> skated carefully for a while after the incident with <p1>
+> 1, 1200, 
+G <p2> will feel that in the morning, whatever happens tonight
+R <p2> would still feel the incident with <p1> the next morning
+> 1, 1200, 
+G That looked bad for <p2>|He stays in the game for the moment
+R <p2> stayed in the game but was in pain
+> 1, 1200, 
+G <p2> bites on the glove and gets up
+R <p2> got up in pain after the incident with <p1>
+> 1, 1200, 
+G There are a few worried faces around <p2>
+R There was some worry about <p2> after the incident with <p1>
+@ 10058
+> 1, 1500, ooh_excited.wav
+G <p2> is not letting <p1> anywhere near his teammate|If <p1> wants a fight he can have this one
+R <p2> stepped in for a teammate and fought <p1>
+> 1, 1500, ooh_excited.wav
+G <p1> was looking for somebody else|<p2> gets there first
+R <p2> got between <p1> and a teammate and dropped the gloves
+> 1, 1500, ooh_excited.wav
+G <p2> skates straight in and takes that fight himself
+R <p2> took the fight on behalf of a teammate
+> 1, 1500, ooh_excited.wav
+G That is not a fight <t2> want their man taking|<p2> takes it for him
+R <p2> took <p1> on so a teammate did not have to
+> 1, 1500, ooh_excited.wav
+G <p2> grabs <p1> first|That is his job and he knows it
+R <p2> answered <p1>'s challenge in place of a teammate
+> 1, 1500, ooh_excited.wav
+G Gloves down, sleeves up|<p1> and <p2> take their time and circle
+R <p1> and <p2> dropped the gloves and circled
+> 1, 1500, ooh_excited.wav
+G They give each other room|<p1> and <p2> both have the hands up
+R <p1> and <p2> squared up with their hands high
+> 1, 1500, ooh_excited.wav
+G Helmets off by agreement, everybody else backs away|<p1> and <p2> have the ice to themselves
+R <p1> and <p2> took off the helmets and went
+> 1, 1500, ooh_excited.wav
+G Neither one needed asking twice|The gloves hit the ice and <p1> moves in on <p2>
+R Neither <p1> nor <p2> needed asking twice
+> 1, 1500, ooh_excited.wav
+G Off they go|<p1> skates a slow half circle, <p2> waits for him
+R <p1> circled while <p2> waited
+> 1, 1500, ooh_excited.wav
+G Sticks and gloves all over the place|<p1> and <p2> are looking for a grip
+R <p1> and <p2> shook off the gloves and looked for a grip
+> 1, 1500, ooh_excited.wav
+G The ice looks small under these two|<p1> and <p2> let the gloves fall
+R Two big men, <p1> and <p2>, let the gloves fall
+> 1, 1500, ooh_excited.wav
+G A lot of weight on two pairs of skates|<p1> and <p2> lock up right away
+R <p1> and <p2>, two heavy men, locked up right away
+> 1, 1500, ooh_excited.wav
+G The linesmen take a good step back|<p1> and <p2> need the space
+R The linesmen gave <p1> and <p2> plenty of space
+> 1, 1500, ooh_excited.wav
+G You can feel it up here when these two get together|<p1> and <p2>, gloves off
+R <p1> and <p2> dropped the gloves in a clash of big men
+> 1, 1500, ooh_excited.wav
+G <p1> did not ask for this|<p2> has his gloves off, so off come the others
+R <p1> did not ask for it but went with <p2>
+> 1, 1500, ooh_excited.wav
+G You can see <p1> thinking about it|<p2> has already decided for both of them
+R <p2> decided for both of them and <p1> went along
+> 1, 1500, ooh_excited.wav
+G <p1> looks for the referee, finds <p2>|All right then
+R <p1> looked for a way out and found <p2>
+> 1, 1500, ooh_excited.wav
+G <p1> takes a breath and lets the gloves go|<p2> was not going to leave without this
+R <p1> gave <p2> the fight he wanted
+> 1, 1500, ooh_excited.wav
+G It is a yes from <p1>, just not a loud one|<p2> will take it
+R <p1> agreed without much enthusiasm
+> 1, 1500, ooh_excited.wav
+G No circling, no small talk|<p1> and <p2> have a hold of each other already
+R <p1> and <p2> wasted no time
+> 1, 1500, ooh_excited.wav
+G The gloves are barely on the ice and <p1> is inside|<p2> hangs on to a sleeve
+R <p1> got inside before <p2> was set
+> 1, 1500, ooh_excited.wav
+G Quick work from <p1>, he has a fistful of sweater|<p2> gets a hand loose too
+R <p1> and <p2> grabbed hold at once
+> 1, 1500, ooh_excited.wav
+G And there it goes|<p1> and <p2>, right here, right now
+R <p1> and <p2> went at it on the spot
+> 1, 1500, ooh_excited.wav
+G Whistle, shove, gloves|<p1> and <p2> have skipped a few chapters
+R It went from a shove to a fight in a second between <p1> and <p2>
+> 1, 1500, ooh_excited.wav
+G They come together hard and the gloves are gone|<p1> and <p2> grab whatever they can
+R <p1> and <p2> came together hard and dropped the gloves
+> 1, 1500, ooh_excited.wav
+G <p1> drops the stick, <p2> drops the rest|We have a fight
+R <p1> and <p2> dropped everything and fought
+> 1, 1500, ooh_excited.wav
+G No time to roll up the sleeves|<p1> and <p2> are already tangled up
+R <p1> and <p2> were tangled up at once
+> 1, 1500, ooh_excited.wav
+G Two pairs of gloves, one on top of the other|<p1> and <p2> are going
+R <p1> and <p2> left their gloves in a pile and went
+> 1, 1500, ooh_excited.wav
+G One look and off they come|<p1> grabs <p2> up by the shoulder
+R <p1> grabbed <p2> by the shoulder and it was on
+> 1, 1500, ooh_excited.wav
+G Everybody else finds somewhere to stand|<p1> and <p2> get to work
+R The others made room for <p1> and <p2>
+> 1, 1200, 
+G And look behind them|<p1> and <p2> have paired off as well
+R <p1> and <p2> paired off as well
+> 1, 1200, 
+G Do not look away, there is another one|<p1> with <p2>
+R <p1> and <p2> had a fight of their own
+> 1, 1200, 
+G The linesmen have only so many arms|<p1> and <p2> are at it too
+R <p1> and <p2> kept the linesmen busy with a second fight
+@ 10118
+> 1, 1500, ooh_excited.wav
+G <p1> and <p2> square off at centre ice|Gloves and helmets fly !
+R <p1> and <p2> squared off at centre ice
+> 1, 1500, ooh_excited.wav
+G <p1> taps <p2> on the shin pads|They shake off the gloves and circle each other
+R <p1> and <p2> agreed to fight and dropped the gloves
+> 1, 1500, ooh_excited.wav
+G <p1> and <p2> line up beside each other|They have a quick word
+R <p1> and <p2> agreed to fight off the faceoff
+> 1, 1500, ooh_excited.wav
+G <p1> asks the question and <p2> nods
+R <p1> asked <p2> to go and he accepted
+> 1, 1500, ooh_excited.wav
+G The two big men have been looking at each other all night
+R <p1> and <p2> had been eyeing each other
+> 1, 1500, ooh_excited.wav
+G <p1> wants to give his bench a spark|<p2> is happy to help
+R <p1> looked to spark his team by fighting <p2>
+> 1, 1500, ooh_excited.wav
+G Off the draw the sticks go down|<p1> and <p2> have this arranged
+R <p1> and <p2> fought straight off the faceoff
+> 1, 1500, ooh_excited.wav
+G <p2> comes straight across the ice for <p1> after that
+R <p2> went straight after <p1>
+> 1, 1500, ooh_excited.wav
+G <p1> is going to have to answer for that|<p2> is already there
+R <p2> made <p1> answer for it on the spot
+> 1, 1500, ooh_excited.wav
+G <p2> saw that and he is not waiting for the referee
+R <p2> went after <p1> without waiting for a call
+> 1, 1500, ooh_excited.wav
+G <p2> grabs <p1> before he can get to the bench
+R <p2> grabbed <p1> before he reached the bench
+> 1, 1500, ooh_excited.wav
+G <p1> turns around and <p2> is right there with the gloves off
+R <p2> challenged <p1> immediately
+> 1, 1500, ooh_excited.wav
+G <p2> has been waiting for this shift against <p1>
+R <p2> waited for his chance at <p1>
+> 1, 1500, ooh_excited.wav
+G First time they have been on the ice together since it happened|<p2> goes right to <p1>
+R <p2> went to <p1> the first shift they shared afterwards
+> 1, 1500, ooh_excited.wav
+G <p2> has not forgotten what <p1> did earlier
+R <p2> settled the earlier incident with <p1>
+> 1, 1500, ooh_excited.wav
+G <p1> knew this was coming
+R <p1> was made to answer for the earlier incident
+> 1, 1500, ooh_excited.wav
+G <t2> were always going to answer for that one|<p2> picks out <p1>
+R <p2> answered for <t2> by going with <p1>
+> 1, 1500, ooh_excited.wav
+G <p2> is still thinking about what happened to his teammate|<p1> is the one who pays for it
+R <p2> took the earlier incident out on <p1>
+> 1, 1500, ooh_excited.wav
+G Somebody on <t1> had to answer and <p1> steps up|<p2> is happy to oblige
+R <p1> answered the bell for <t1> against <p2>
+> 1, 1500, ooh_excited.wav
+G That has not been forgotten on the <t2> bench|<p2> drops the gloves with <p1>
+R <p2> fought <p1> in response to the earlier incident
+> 1, 1500, ooh_excited.wav
+G These two have history|<p2> finds <p1> early
+R <p2> sought out <p1> early, a carry-over from their last meeting
+> 1, 1500, ooh_excited.wav
+G <p2> has had this date circled
+R <p2> went after <p1> over their last meeting
+> 1, 1500, ooh_excited.wav
+G It did not take long|<p2> and <p1> pick up where they left off
+R <p1> and <p2> picked up where they left off
+> 1, 1500, ooh_excited.wav
+G <p1> has to answer tonight for what happened the last time these teams met
+R <p1> answered for the incident in the previous meeting
+> 1, 1500, ooh_excited.wav
+G There was always going to be a response from <t2>|<p2> delivers it
+R <p2> delivered the response for <t2>
+@ 10133
+> 1, 1500, 
+G <p3> is slow to the bench after that hit|<p2> has gone looking for <p1>
+R <p2> went looking for <p1> after the hit on <p3>
+> 1, 1500, 
+G <p2> saw what <p1> did to <p3>|He wants a word, and not a polite one
+R <p2> took issue with <p1>'s hit on <p3>
+> 1, 1500, 
+G <p1> flattened <p3> a little while ago|Now <p2> has a question for him
+R <p2> confronted <p1> about the hit on <p3>
+> 1, 1500, 
+G Remember the hit on <p3>?|<p2> does, and he has <p1> lined up
+R <p2> had not forgotten <p1>'s hit on <p3>
+> 1, 1500, 
+G It might have been clean, but <p3> is a teammate|<p2> is going to see <p1> about it
+R <p2> stood up for <p3> after a hit by <p1>
+> 1, 1500, 
+G <p2> has a hand on <p1>'s collar|This is about <p3>
+R <p2> grabbed <p1> over the hit on <p3>
+> 1, 1500, 
+G You do not run <p3> and just skate away|<p2> is here to explain that to <p1>
+R <p2> answered for the hit on <p3>, one <t2> cannot afford to lose
+> 1, 1500, 
+G <p3> is the last man <t2> want on his back|<p2> is making sure <p1> knows it
+R <p2> protected <p3> by going after <p1>
+> 1, 1500, 
+G Take liberties with <p3> and somebody comes|Tonight it is <p2>
+R <p2> was the one to respond for <p3>
+> 1, 1500, 
+G The whole <t2> bench got up when <p3> went down|<p2> is acting on it
+R <t2> were upset about the hit on <p3> and <p2> acted on it
+> 1, 1500, 
+G <p1> put a big body on <p3>|That comes with a bill, and <p2> is delivering it
+R <p1> had to answer to <p2> for hitting <p3>
+> 1, 1500, 
+G <p1> has been running around out there|<p2> thinks that is enough of it
+R <p2> had seen enough of <p1>'s hitting
+> 1, 1500, 
+G Big hits get noticed|<p2> has noticed <p1>
+R <p2> took exception to <p1>'s physical game
+> 1, 1500, 
+G <p1> knew the moment he threw that check|<p2> is on his way over
+R <p2> went over to <p1> after a heavy check
+> 1, 1500, 
+G No whistle on the hit, no hard feelings from the referee|<p2> sees it another way
+R <p2> did not agree that <p1>'s hit was fine
+> 1, 1500, 
+G <p2> tugs at <p1>'s sleeve|You hit like that, you have to stand there afterwards
+R <p2> asked <p1> to answer for a big hit
+> 1, 1500, 
+G That was a cheap one on <p3>|<p2> is not leaving it to the referee
+R <p2> answered a cheap play by <p1> on <p3>
+> 1, 1500, 
+G <p3> did not deserve that|<p2> goes straight past the puck to get to <p1>
+R <p2> ignored the puck and went for <p1> after the play on <p3>
+> 1, 1500, 
+G <p2> looks at <p3>, then looks at <p1>|You can see where this is going
+R <p2> made <p1> pay attention after the play on <p3>
+> 1, 1500, 
+G What <p1> did to <p3> was over the line|<p2> is about to say so
+R <p2> let <p1> know what he thought of the play on <p3>
+> 1, 1500, 
+G <p1> tries to disappear into the crowd after the play on <p3>|<p2> finds him
+R <p2> found <p1> after a bad play on <p3>
+> 1, 1500, 
+G Wrong opponent, <p1>|<p2> is making the correction
+R <p2> corrected <p1>'s choice of opponent
+> 1, 1500, 
+G <p1> picks an easy target|<p2> does not let that stand
+R <p2> did not let <p1> pick on a teammate
+> 1, 1500, 
+G <p2> puts an arm between them and shakes his head|He will handle <p1> himself
+R <p2> pushed a teammate aside and took on <p1>
+> 1, 1500, 
+G There is always one who comes|For <t2> it is <p2>
+R <p2> was the one who came for <t2>
+> 1, 1000, 
+G <p2> had his turn|<p1> gives him one right back
+R <p1> gave <p2> one right back
+> 1, 1000, 
+G Straight reply from <p1>
+R <p1> replied at once
+> 1, 1000, 
+G Anything you can do|<p1> lands one of his own
+R <p1> landed one of his own
+> 1, 1000, 
+G <p1> takes it and answers
+R <p1> took one from <p2> and answered
+> 1, 1000, 
+G That did not bother <p1> much|Here comes his answer
+R <p1> had an answer for <p2>
+> 1, 1000, 
+G Back it comes from <p1>|So much for the head start
+R <p1> wiped out the head start of <p2>
+> 1, 1000, 
+G <p1> was not going to leave that unanswered
+R <p1> did not leave it unanswered
+> 1, 1000, 
+G <p1> has to chase it now, and he is missing
+R <p1> had to chase the fight and missed
+> 1, 1000, 
+G <p1> swings from a long way back|It has not been his night with the gloves off
+R <p1> swung from a long way back and missed
+> 1, 1000, 
+G <p1> is reaching|<p2> sees them all coming
+R <p2> saw <p1>'s punches coming
+> 1, 1000, 
+G Tired arms from <p1>, that one never got there
+R <p1>'s punches no longer got there
+> 1, 1300, cheers.wav
+G Call it a draw|<p1> and <p2> have both run dry
+R <p1> and <p2> fought to a draw
+> 1, 1300, cheers.wav
+G Nobody won that, nobody lost it|The linesmen walk in without any trouble
+R Nobody won between <p1> and <p2>
+> 1, 1300, cheers.wav
+G Even all the way|Neither <p1> nor <p2> will want to see the score cards
+R <p1> and <p2> finished even
+@ 10160
+> 1, 900,
+G <p1> grabs a fistful of jersey and lands a right to the side of the head
+R <p1> landed a right to the side of <p2>'s head
+> 1, 900,
+G <p1> pulls <p2> in and hammers him with a short right
+R <p1> pulled <p2> in and hammered him with a short right
+> 1, 900,
+G <p1> snaps <p2>'s head back with a straight left !
+R <p1> snapped <p2>'s head back with a straight left
+> 1, 900,
+G <p1> finds room and lands a hard overhand right
+R <p1> landed a hard overhand right on <p2>
+> 1, 900,
+G <p1> ties up the right arm and pops <p2> with the left
+R <p1> tied up <p2>'s right arm and popped him with the left
+> 1, 900,
+G <p1> lands a quick jab to the jaw
+R <p1> landed a quick jab to <p2>'s jaw
+> 1, 900,
+G <p1> switches hands and catches <p2> with a lefty !
+R <p1> switched hands and caught <p2> with a left
+> 1, 1500, 
+G There is nothing personal here|<p1> and <p2> both know why they are dressed tonight
+R <p1> and <p2> had a job to do and did it
+> 1, 1500, 
+G Two men who do this for a living|<p1> asks politely, <p2> says yes
+R <p1> and <p2> agreed to go
+> 1, 1500, 
+G A nod, a few words, room to work|<p1> and <p2> have been through this before with others
+R <p1> and <p2> made an appointment and kept it
+> 1, 1500, 
+G The heavyweights are side by side at the dot|Nobody in here is watching the puck
+R <p1> and <p2> lined up next to each other and everybody knew
+> 1, 1500, 
+G <p1> says something, <p2> laughs and nods|It is on
+R <p1> asked, <p2> laughed and nodded
+> 1, 1500, 
+G You could have sold tickets to this one alone|<p1> against <p2>
+R <p1> met <p2> in a meeting of heavyweights
+> 1, 1500, 
+G Nothing is working for <t>|<p1> is going to try something else
+R <p1> tried to change the mood for <t>
+> 1, 1500, 
+G <t> need a jolt, and <p1> knows his job|<p2> happens to be the nearest man
+R <p1> went looking for a jolt for <t>
+> 1, 1500, 
+G It has been flat on the <t> bench|<p1> asks <p2> to help him fix that
+R <p1> tried to wake up the <t> bench
+> 1, 1500, 
+G Behind on the scoreboard, <p1> looks for something else to win|<p2> is asked
+R <p1> looked for something to win with <t> behind
+> 1, 1500, 
+G If the goals will not come, maybe this will do it|<p1> picks out <p2>
+R <p1> picked out <p2> to get <t> going
+> 1, 1500, 
+G <p1> has talked his way through the whole night|He may have picked the wrong man in <p2>
+R <p1> talked until <p2> had heard enough
+> 1, 1500, 
+G All that chirping from <p1>|<p2> has him by the sweater, and now it is quiet
+R <p2> got hold of <p1> after a night of chirping
+> 1, 1500, 
+G <p1> usually skates away laughing|Not this time, <p2> has a good grip on him
+R <p1> did not get to skate away from <p2>
+> 1, 1500, 
+G The <t2> bench is enjoying this already|Somebody finally has a hold of <p1>
+R <p2> finally got a hold of <p1>, to the delight of <t2>
+> 1, 1500, 
+G A jab here, a word there, that is <p1>|<p2> would like to answer all of it at once
+R <p2> answered a long list of small things from <p1>
+> 1, 1000, 
+G <p1> gets in the first real one|<p2> felt that
+R <p1> landed the first real punch
+> 1, 1000, 
+G First blow goes to <p1>
+R <p1> struck first
+> 1, 1000, 
+G <p1> slips one over the top|That woke everybody up
+R <p1> opened the scoring with one over the top
+> 1, 1000, 
+G There is the first one, and it is <p1> who throws it
+R <p1> was first to land one on <p2>
+> 1, 1000, 
+G <p1> finds the opening before <p2> does
+R <p1> found the opening before <p2> did
+> 1, 1000, 
+G A short left from <p1> gets things started
+R <p1> got it started with a short left
+> 1, 1000, 
+G <p2> had his chin out there|<p1> says thank you
+R <p1> caught <p2> with his chin out
+> 1, 1000, 
+G It takes a while, but <p1> gets one home
+R <p1> was the first to get one home
+> 1, 1000, 
+G <p1> does not wait for an invitation|A good one, right away
+R <p1> landed a good one right away
+> 1, 1000, 
+G That is contact|<p1> with the opener
+R <p1> had the opener
+> 1, 1000, 
+G <p1> shakes the right arm out and lets it go|On the button
+R <p1> shook his right arm free and landed it
+> 1, 1000, 
+G Nice timing from <p1>|<p2> skated straight into it
+R <p2> skated straight into one from <p1>
+@ 10184
+> 1, 900,
+G Another right from <p1> !|<p2>'s helmet is gone and he's covering up
+R <p1> landed another right as <p2> covered up
+> 1, 900,
+G <p1> keeps throwing|three, four straight rights !
+R <p1> landed a string of rights
+> 1, 900,
+G <p1> rocks <p2> again with an uppercut in close
+R <p1> rocked <p2> again with an uppercut
+> 1, 900,
+G <p1> lands another clean one on the chin !
+R <p1> landed another clean punch on the chin
+> 1, 1000, 
+G They are standing there trading|<p1> and <p2>, one for one
+R <p1> and <p2> traded punches one for one
+> 1, 1000, 
+G Toe to toe now|Neither <p1> nor <p2> takes a backward step
+R <p1> and <p2> went toe to toe
+> 1, 1000, 
+G One from <p1>, one from <p2>|You would not know who to give this to
+R <p1> and <p2> matched each other punch for punch
+> 1, 1000, 
+G Forget defence|<p1> and <p2> just keep throwing
+R <p1> and <p2> forgot about defence
+> 1, 1000, 
+G This is a good one|<p1> scores again and <p2> will not go away
+R <p1> kept scoring and <p2> would not go away
+> 1, 1000, 
+G Nothing in it so far|<p1> gets his in, <p2> gets his in
+R There was nothing between <p1> and <p2>
+> 1, 1000, 
+G <p1> is getting the better of this
+R <p1> began to get the better of it
+> 1, 1000, 
+G <p1> has found his range|<p2> needs to tie that arm up
+R <p1> found his range against <p2>
+> 1, 1000, 
+G Another one gets through|<p1> is landing the cleaner ones
+R <p1> landed the cleaner punches
+> 1, 1000, 
+G <p1> is a step ahead of him|<p2> keeps running into it
+R <p1> stayed a step ahead of <p2>
+> 1, 1000, 
+G <p1> has that free hand working|<p2> does not have an answer for it yet
+R <p1>'s free hand gave <p2> trouble
+> 1, 1000, 
+G The edge is with <p1> right now
+R The edge was with <p1>
+> 1, 1000, 
+G <p1> goes upstairs and it lands|He is dictating this
+R <p1> dictated the fight
+> 1, 1000, 
+G <p1> is quicker to the punch
+R <p1> was quicker to the punch
+> 1, 1000, 
+G You can see it tipping towards <p1>|<p2> is a beat late every time
+R The fight tipped towards <p1>
+> 1, 1000, 
+G <p1> gets full stretch on that one, and it arrives
+R <p1> landed one at full stretch
+> 1, 1000, 
+G <p2> would like to slow this down|<p1> would not
+R <p1> would not let <p2> slow it down
+> 1, 1000, 
+G Better balance, better hands|<p1> is on top at the moment
+R <p1> had the better balance and the better hands
+> 1, 1000, 
+G <p1> keeps finding a way past the guard of <p2>
+R <p1> kept finding a way through <p2>'s guard
+> 1, 1000, 
+G It is all <p1> now
+R It was all <p1> by then
+> 1, 1000, 
+G <p1> throws, and throws, and throws|<p2> has stopped keeping up
+R <p1> kept throwing and <p2> could not keep up
+> 1, 1000, 
+G <p2> is just trying to get through this|<p1> has him going backwards
+R <p1> had <p2> going backwards
+> 1, 1000, 
+G <p1> does not let him breathe|This is becoming one-sided
+R <p1> gave <p2> no time to breathe
+> 1, 1000, 
+G A few in a row for <p1>|<p2> has his chin tucked and his eyes down
+R <p1> landed several in a row on <p2>
+> 1, 1000, 
+G <p2> cannot find a way inside|<p1> just keeps scoring
+R <p2> could not find a way inside on <p1>
+> 1, 1000, 
+G That right hand of <p1> has not missed in a while
+R <p1>'s right hand kept finding the target
+> 1, 1300, 
+G Will that wake <t> up?|<p1> has done his part
+R <p1> did his part to wake <t> up
+> 1, 1300, 
+G The bench got its fight|The goals are still missing, and that is up to the rest of <t>
+R <t> had their fight and still needed goals
+> 1, 1300, 
+G You could see why <p1> did that|Now let us see if <t> have a push in them
+R <p1> had tried to give <t> a push
+> 1, 1300, 
+G That is the <n> of the season for <p1>
+R It was the <n> fight of the season for <p1>
+> 1, 1300, 
+G <p1> keeps the books|This goes in as his <n> fight this season
+R <p1> had his <n> fight of the season
+> 1, 1300, 
+G Count them up and you get to the <n> of the year for <p1>
+R <p1> reached his <n> fight of the year
+@ 10211
+> 1, 900,
+G WHAT a punch from <p1> !|<p2> drops to one knee
+R <p1> dropped <p2> to one knee with a huge punch
+> 1, 900,
+G <p1> lands a bomb !|<p2>'s legs buckle and the linesmen rush in
+R <p1> landed a bomb that buckled <p2>'s legs
+> 1, 900,
+G <p1> unloads a huge right hand !|You could hear that one in the press box
+R <p1> unloaded a huge right hand on <p2>
+> 1, 900,
+G Massive overhand right from <p1> !|<p2> goes down in a heap
+R <p1> put <p2> down with a massive overhand right
+> 1, 1500, 
+G I cannot remember seeing <p1> do this|He looks young out there next to <p2>
+R <p1> found himself in unfamiliar territory with <p2>
+> 1, 1500, 
+G <p1> is just a kid|He is not backing away from <p2>, though
+R Young <p1> did not back away from <p2>
+> 1, 1500, 
+G Is this a first for <p1>?|He has the look of a man reading the instructions
+R <p1> looked new to it against <p2>
+> 1, 1500, 
+G Every young player wonders when this day comes|For <p1> it is <p2> asking
+R <p2> gave young <p1> an early test
+> 1, 1500, 
+G That is a lot of man for <p2>|<p1> does this far more often
+R <p2> took on a much more experienced fighter in <p1>
+> 1, 1500, 
+G On paper this is not close|<p2> does not seem to have read the paper
+R <p2> went with <p1> although the odds were against him
+> 1, 1500, 
+G Good on <p2> for staying in there|<p1> is a very different animal
+R <p2> stayed in against the stronger <p1>
+> 1, 1500, 
+G Somebody on the <t2> bench has a hand over his eyes|<p2> has said yes to <p1>
+R <p2> said yes to <p1>, to the concern of his bench
+> 1, 1500, 
+G Wait, is that <p1>?|He is the last one I expected to see squaring up
+R <p1> surprised everyone by squaring up with <p2>
+> 1, 1500, 
+G Those hands are worth a lot of goals|<p1> is using them for something else, with <p2>
+R <p1> put his skilled hands to another use
+> 1, 1500, 
+G The coach will not like this one|<p1> has had enough and it is <p2> in front of him
+R <p1> lost patience and met <p2>
+> 1, 1500, 
+G <p1> does not do this|Well, he is doing it now
+R <p1> did something he almost never does
+> 1, 1500, 
+G <t> and <t2> in the same building|You knew it would get here sooner or later
+R <t> and <t2> kept up their tradition
+> 1, 1500, 
+G No love lost between these teams, and none expected|<p1> and <p2> speak for both sides
+R <p1> and <p2> spoke for two teams that do not get along
+> 1, 1500, 
+G It never takes much when <t> play <t2>|<p1> and <p2> needed next to nothing
+R <p1> and <p2> needed little reason in a rivalry game
+> 1, 1500, 
+G These sweaters do not like each other|<p1> and <p2> just happen to be inside them
+R <p1> and <p2> kept the rivalry warm
+> 1, 1500, 
+G You do not see many of these in the playoffs|<p1> and <p2> could not leave it alone
+R <p1> and <p2> had a rare playoff fight
+> 1, 1500, 
+G Every shift counts now, and they still drop them|<p1> and <p2> have seen a lot of each other
+R <p1> and <p2> dropped the gloves in the playoffs
+> 1, 1500, 
+G Both coaches would rather have them on the ice|<p1> and <p2> are past listening
+R <p1> and <p2> fought although every shift mattered
+> 1, 1000, 
+G <p1> is behind in this, but he is not going quietly
+R <p1> was behind but did not go quietly
+> 1, 1000, 
+G One back from <p1>|He needed that
+R <p1> got one back
+> 1, 1000, 
+G There is still something left in <p1>
+R <p1> still had something left
+> 1, 1000, 
+G <p1> bites down and throws one of his own|It gets there
+R <p1> threw one back and it got there
+> 1, 1000, 
+G Give <p1> credit, he keeps swinging
+R <p1> kept swinging while <p2> had the edge
+> 1, 1000, 
+G Now it has turned|<p1> is the one coming forward
+R <p1> turned the fight around
+> 1, 1000, 
+G A second wind for <p1>|<p2> had him, and does not have him any more
+R <p1> found a second wind against <p2>
+> 1, 1000, 
+G Where did that come from?|<p1> was losing this a moment ago
+R <p1> came from behind to take over
+> 1, 1000, 
+G Momentum has changed hands|<p1> has <p2> on the defensive
+R <p1> put <p2> on the defensive after a slow start
+> 1, 1000, 
+G That one had weight behind it|<p1> really got into it
+R <p1> landed one with real weight behind it
+> 1, 1000, 
+G <p1> only needs a few, and that was one of them
+R <p1> landed a heavy one
+> 1, 1000, 
+G Oh, that landed|<p1> has very heavy hands
+R <p1> showed how heavy his hands are
+> 1, 1000, 
+G <p2> will remember that one tomorrow|<p1> loaded it up from the hip
+R <p1> loaded one up from the hip and it landed on <p2>
+@ 10235
+> 1, 900,
+G <p1> winds up and misses with a big haymaker
+R <p1> missed with a big haymaker
+> 1, 900,
+G <p1> swings wild and hits nothing but air
+R <p1> swung wild and missed
+> 1, 900,
+G <p1> throws a right that glances off <p2>'s helmet
+R <p1> threw a right that glanced off <p2>'s helmet
+> 1, 900,
+G <p2> ducks under the punch from <p1>
+R <p2> ducked under <p1>'s punch
+> 1, 1500, 
+G The game is decided, the rest of it is not|<p1> and <p2> have something left to say
+R With the game decided, <p1> and <p2> still had something to say
+> 1, 1500, 
+G Lopsided games end up here|<p1> has found <p2>
+R <p1> found <p2> late in a lopsided game
+> 1, 1500, 
+G Nobody is looking at the scoreboard now|<p1> and <p2> are sending a message for next time
+R <p1> and <p2> sent a message late in the game
+> 1, 1500, 
+G He has already sat five minutes tonight|<p1> is back for more, with <p2> this time
+R <p1> went again after an earlier fight
+> 1, 1500, 
+G <p1> must have liked the view from the box|He is going again
+R <p1> fought for the second time in the game
+> 1, 1500, 
+G One was not enough for <p1>|<p2> is next to try him
+R <p2> was the next to try <p1>
+> 1, 1500, 
+G Did we not just see this?|<p1> and <p2> are at it again
+R <p1> and <p2> went at it again
+> 1, 1500, 
+G They had five minutes each to think it over|<p1> and <p2> thought about doing it again
+R <p1> and <p2> fought a second time
+> 1, 1500, 
+G A slash, a shove, another shove|<p1> and <p2> have run out of small steps
+R Shoves between <p1> and <p2> grew into something more
+> 1, 1500, 
+G Neither one wants to be the first to skate away|<p1> and <p2>, nose to nose
+R Neither <p1> nor <p2> would skate away
+> 1, 1500, 
+G They have been leaning on each other for a few shifts|<p1> has a proposal for <p2>
+R <p1> and <p2> had been leaning on each other for a few shifts
+> 1, 1500, 
+G <p2> gives <p1> a whack on the ankles|That did not go unnoticed
+R A whack from <p2> set <p1> off
+> 1, 1500, 
+G Something was said there|<p1> stops, turns and skates right back to <p2>
+R <p1> turned back after something <p2> said
+> 1, 1500, 
+G The puck is long gone and they are still tied together|<p1> and <p2> are not done
+R <p1> and <p2> stayed tied together after the puck was gone
+> 1, 1500, 
+G A stick up high, a glove in the face|<p1> and <p2> are about to skip the talking part
+R <p1> and <p2> skipped the talking part
+> 1, 1500, 
+G <p1> gives <p2> a push, <p2> gives it back with interest
+R <p2> returned a push from <p1> with interest
+> 1, 1100, 
+G Not much yet|Both are fighting for the sleeve first
+R Both men fought for a grip first
+> 1, 1100, 
+G A lot of reaching, not a lot of hitting|<p1> wants that right arm free
+R <p1> tried to get his right arm free early on
+> 1, 1100, 
+G They are being careful|<p2> keeps <p1> at the end of a long arm
+R <p2> kept <p1> at arm's length to begin with
+> 1, 1100, 
+G <p1> tries one from far away|It was more of a question than a punch
+R <p1> tried one from a distance without landing it
+> 1, 1100, 
+G Round and round they go|Nobody wants to be the one who opens up first
+R Neither <p1> nor <p2> wanted to open up first
+> 1, 1100, 
+G <p1> tests the distance and falls short
+R <p1> came up short with his first try
+> 1, 1000, 
+G <p1> throws a big one and hits nothing
+R <p1> threw a big one and hit nothing
+> 1, 1000, 
+G <p2> leans back and lets it go by
+R <p2> leaned back and let one go by
+> 1, 1000, 
+G <p1> nearly throws himself off his skates with that one
+R <p1> nearly lost his feet with a miss
+> 1, 1000, 
+G All shoulder, no punch|<p1> could not get that one round <p2>
+R <p1> could not get one round <p2>
+> 1, 1000, 
+G That one went over the top of <p2>
+R <p1> sent one over the top of <p2>
+> 1, 1000, 
+G <p1> swings, <p2> is not there any more
+R <p2> was gone before <p1>'s punch arrived
+> 1, 1000, 
+G Plenty of wind in that one, nothing else|<p1> resets
+R <p1> missed and had to reset
+> 1, 1000, 
+G <p1> catches a shoulder, that is all
+R <p1> only caught a shoulder
+> 1, 1100, 
+G The other pair is done as well|<p1> got the better of <p2> over there
+R <p1> got the better of <p2> in the other fight
+> 1, 1100, 
+G That is the second pair apart|<p1> looks the happier of the two
+R <p1> looked happier than <p2> when they were separated
+@ 10253
+> 1, 900,
+G They grab hold of each other and spin along the ice
+R The fighters grabbed hold of each other and spun along the ice
+> 1, 900,
+G <p1> and <p2> are locked up, each looking for a free hand
+R <p1> and <p2> locked up, each looking for a free hand
+> 1, 900,
+G Both fighters tie up and lean on each other|They're both tiring
+R The fighters tied up and leaned on each other as they tired
+> 1, 1000, 
+G <p1> has seen enough punches|He is holding on with both hands
+R <p1> held on with both hands
+> 1, 1000, 
+G Smart from <p1>, get in close and smother it
+R <p1> got in close to smother <p2>
+> 1, 1000, 
+G <p1> has both of <p2>'s sleeves and is not giving them back
+R <p1> held both of <p2>'s sleeves
+> 1, 1000, 
+G That is a hug, not a fight|<p1> needs the break
+R <p1> hugged <p2> to get a break
+> 1, 1000, 
+G <p1> buries his head in <p2>'s shoulder and waits
+R <p1> buried his head in <p2>'s shoulder
+> 1, 1000, 
+G <p1> gets a hand on the punching arm|That slows it down
+R <p1> slowed it down by grabbing <p2>'s arm
+> 1, 1000, 
+G Stalemate for a moment|Two men, four fists of sweater
+R It was a stalemate for a while
+> 1, 1000, 
+G <p1> wraps up that right arm of <p2>|Clever, he has done this before
+R <p1> wrapped up <p2>'s right arm
+> 1, 1000, 
+G They push each other around in a circle|<p1> wants a better grip
+R <p1> and <p2> pushed each other around looking for a better grip
+> 1, 1000, 
+G Now it is wrestling|<p1> has the inside position
+R It turned into wrestling with <p1> on the inside
+> 1, 1000, 
+G <p1> has him where he wants him|No hurry at all
+R <p1> had <p2> where he wanted him
+> 1, 1000, 
+G <p1> steers <p2> around by the collar
+R <p1> steered <p2> around by the collar
+> 1, 1000, 
+G <p1> holds, waits, looks for the next one|He is in charge here
+R <p1> was in charge and took his time
+> 1, 1200, 
+G <p2> is asking|<p1> points at the scoreboard
+R <p1> pointed at the scoreboard when <p2> asked
+> 1, 1200, 
+G <p1> has a lead to look after|He is not giving <p2> what he wants
+R <p1> had a lead to look after and turned <p2> down
+> 1, 1200, 
+G Why would he?|<p1> is winning, <p2> is the one who needs this
+R <p1> saw no reason to fight <p2> with his team in front
+> 1, 1200, 
+G <p2> follows him all the way across the ice|<p1> just keeps skating, the score suits him
+R <p1> skated away from <p2> with the score in his favour
+> 1, 1200, 
+G <p2> would love to take <p1> with him for five minutes|<p1> knows it
+R <p1> did not let <p2> take him off the ice for five minutes
+> 1, 1200, 
+G <p1> has better things to do with his hands|<p2> will have to ask someone else
+R <p1> had better things to do than fight <p2>
+@ 10274
+> 1, 900,
+G <p1> and <p2> wrestle along the boards, neither able to get a hand free
+R <p1> and <p2> wrestled along the boards
+> 1, 900,
+G Not much landing now|they're holding on and catching their breath
+R The fight slowed as they held on to each other
+> 1, 1000, 
+G They are in tight|<p1> works the body with short ones
+R <p1> worked the body in close
+> 1, 1000, 
+G <p1> goes downstairs, two to the ribs
+R <p1> went to the ribs twice
+> 1, 1000, 
+G <p1> changes hands and comes over with the left
+R <p1> changed hands and came over with the left
+> 1, 1000, 
+G <p1> shakes an arm loose and uses it straight away
+R <p1> shook an arm loose and used it
+> 1, 1000, 
+G <p1> pulls the sweater down with one hand and throws with the other
+R <p1> pulled <p2>'s sweater down and punched over it
+> 1, 1000, 
+G The arms are getting heavy|<p1> and <p2> have thrown nearly everything they brought
+R <p1> and <p2> had thrown nearly everything they had
+> 1, 1000, 
+G They are leaning on each other as much as fighting
+R <p1> and <p2> leaned on each other as much as they fought
+> 1, 1000, 
+G This has gone on a while|You can hear them breathing from here
+R The fight went on until <p1> and <p2> were out of breath
+> 1, 1000, 
+G Slower now, both of them|<p1> still finds the strength to lift an arm
+R <p1> and <p2> slowed down with tired arms
+> 1, 1300, 
+G <p1> did not win it, but look at his bench|They are up for him all the same
+R The <t> bench stood up for <p1> although he had lost
+> 1, 1300, 
+G A few taps on the boards for <p1>|Showing up counts for something
+R <p1> got credit from his bench for showing up
+> 1, 1300, 
+G That took some courage from <p1>|His teammates know it
+R <p1>'s teammates knew what it had taken
+> 1, 1300, 
+G His first of the season, <p1> is off the mark
+R It was the first fight of the season for <p1>
+> 1, 1300, 
+G We had not seen <p1> with his gloves off this season|Now we have
+R <p1> had not fought before this season
+> 1, 1300, 
+G Whoever wins the fight, <t2> win five minutes without <p1>
+R <t> had to do without <p1> for five minutes
+> 1, 1300, 
+G <p1> in the box for five|That is a long time for <t> to miss him
+R <p1> was missed while he sat for five minutes
+> 1, 1300, 
+G <t2> will take that trade every time|<p1> is off the ice for a while
+R <t2> were happy to see <p1> off the ice
+> 1, 1300, 
+G Five minutes is more than there is left|<p1> and <p2> can go and shower, unless we get overtime
+R <p1> and <p2> were done with so little time left
+> 1, 1300, 
+G Look at the clock|That is the night for both of them if it ends in regulation
+R It was the end of the night for <p1> and <p2>
+> 1, 1300, 
+G <p1> gets more than the five|He started it, and that costs <t>
+R <p1> was given the instigator penalty as well
+> 1, 1300, 
+G Extra time for <p1>, he went looking for that one|<t> have to kill it off
+R <p1> left <t> to kill a penalty after starting the fight
+> 1, 1300, 
+G The referee points at <p1> once more|That is the instigator, and <t> are short
+R <t> were short because <p1> had started it
+> 1, 1300, 
+G Not good, <p1> is not going to the box|He is going down the tunnel with the trainer
+R <p1> had to leave with the trainer after the fight
+> 1, 1300, 
+G <p1> is holding himself carefully as he leaves|Nobody likes to see that part of it
+R <p1> left the ice carefully after the fight
+> 1, 1300, 
+G The trainer has come out for <p1>|<p2> is watching too, and he looks concerned
+R The trainer came out for <p1> after the fight
+> 1, 1300, 
+G Busy night for <p1>, that was not his first tonight
+R It was not <p1>'s first fight of the night
+> 1, 1300, 
+G The attendant knows <p1> by now|He is back in the same seat
+R <p1> was back in the penalty box after another fight
+> 1, 1300, 
+G They will be talking about that in the room|<p1>, of all people
+R <p1> fighting gave the room something to talk about
+> 1, 1300, 
+G <p1> flexes his fingers as he sits down|He uses those for other things
+R <p1> checked his fingers in the box
+> 1, 1300, 
+G The old hands on the bench are nodding|<p1> grew up a little there
+R The older players approved of young <p1>
+> 1, 1300, 
+G Look at that grin|I do not think <p1> will need his sleep tonight
+R <p1> had a grin on his face in the box
+> 1, 1300, 
+G Is that the end of it?|I would keep one eye on the next few shifts
+R It remained to be seen whether that was the end of it
+> 1, 1300, 
+G Somebody on the <t2> bench is writing down a number|It might be <p1>'s
+R <t2> took note of <p1>
+> 1, 1300, 
+G Five each, and we can play hockey again|For how long is anybody's guess
+R Both men got five minutes and play went on
+> 1, 1300, 
+G These teams see each other again|I wonder if <p1> and <p2> have marked the date
+R <p1> and <p2> may well meet again
+@ 10286
+> 1, 900,
+G <p1> yanks <p2>'s jersey over his head and fires away !
+R <p1> pulled <p2>'s jersey over his head and fired away
+> 1, 900,
+G <p2>'s sweater comes up over his head|<p1> takes full advantage
+R <p1> took advantage when <p2>'s jersey came over his head
+> 1, 1500, 
+G Whatever the call was, <t2> do not think it was enough|<p2> has <p1> in front of him now
+R <p2> did not think the officials had dealt with <p1>
+> 1, 1500, 
+G <p1> has taken a liberty or two tonight|<p2> is keeping count
+R <p2> had been counting <p1>'s liberties
+> 1, 1500, 
+G There is a price for the way <p1> has played this one|<p2> came to collect
+R <p2> made <p1> answer for the way he had played
+> 1, 1500, 
+G <p2> asks once|After what <p1> did, he will not have to ask twice
+R <p1> could not say no to <p2> after what he had done
+> 1, 1500, 
+G <p1> has a lot of enemies in a <t2> sweater right now|<p2> is first in line
+R <p2> was the first of <t2> to reach <p1>
+> 1, 1500, 
+G <p1> has been living in the blue paint all night|<p2> has decided the rent is due
+R <p2> cleared <p1> out after a night of traffic in the crease
+> 1, 1500, 
+G Leave the goalie alone, that is the rule|<p2> is teaching it to <p1>
+R <p2> stood up for his goalie against <p1>
+> 1, 1500, 
+G One bump too many on the <t2> goalie|<p2> drops everything and goes at <p1>
+R <p2> reacted to <p1> bumping the goalie
+> 1, 1500, 
+G The goalie points at <p1>|<p2> does not need a second look
+R <p2> went after <p1> on behalf of the goalie
+> 1, 1500, 
+G <p2> has pushed <p1> out of that crease a few times now|Pushing is over
+R <p2> was tired of moving <p1> out of the crease
+> 1, 1500, 
+G <t2> want somebody to answer for what happened earlier|<p1> says he will do
+R <p1> stood in for his team when <t2> wanted an answer
+> 1, 1500, 
+G It was not <p1> who did it|He is the one who has to wear it
+R <p1> had to answer for a teammate against <p2>
+> 1, 1500, 
+G <p2> cannot get at the man he wants|<p1> is wearing the same sweater
+R <p2> settled for <p1> after an earlier incident
+> 1, 1500, 
+G Things have been said between these benches ever since that play|<p2> and <p1> take it from there
+R <p2> and <p1> carried on what an earlier play had started
+> 1, 1500, 
+G <p1> skates over and offers himself|<p2> has no reason to refuse
+R <p1> offered himself to <p2> to settle an earlier incident
+> 1, 1000, 
+G The sweater is up|<p2> is fighting in the dark
+R <p1> got <p2>'s sweater up over his eyes
+> 1, 1000, 
+G <p1> has the back of that jersey and he is pulling
+R <p1> pulled hard on the back of <p2>'s jersey
+> 1, 1000, 
+G <p2> has lost sight of him, and that is because of the sweater|<p1> did that on purpose
+R <p1> took <p2>'s sight away with the sweater
+> 1, 1000, 
+G One tug from <p1> and <p2> is wearing it as a hood
+R <p1> turned <p2>'s jersey into a hood
+> 1, 1300, cheers.wav
+G <p1> lands on top, and that will go down as a win
+R <p1> finished on top of <p2>
+> 1, 1300, cheers.wav
+G The linesmen pile in on top of <p2>|<p1> gets up first
+R <p1> was first to get up
+> 1, 1300, cheers.wav
+G <p2> is down and it is over|<p1> stops right there, as he should
+R <p1> stopped as soon as <p2> was down
+> 1, 1300, cheers.wav
+G On the ice is where it ends for <p2>|<p1> is helped to his feet by a linesman
+R It ended with <p2> on the ice and <p1> over him
+> 1, 1300, cheers.wav
+G That is the takedown|<p1> had been working towards it
+R <p1> got the takedown on <p2>
+> 1, 1300, cheers.wav
+G Bad luck for <p2>, he was winning that|<p1> will take it anyway
+R <p2> was ahead when he went down against <p1>
+> 1, 1300, cheers.wav
+G The ice decided that one|<p2> had the better of it until his feet went
+R <p2> had the better of <p1> until his feet went
+> 1, 1300, cheers.wav
+G <p2> loses his footing and the fight with it|<p1> can call that a lucky escape
+R <p1> escaped when <p2> lost his footing
+> 1, 1300, cheers.wav
+G <p2> is somewhere inside that sweater|The linesmen go in and look for him
+R The linesmen had to get <p2> out of his own sweater
+> 1, 1300, cheers.wav
+G Hard to fight what you cannot see|<p1> has won this one with a handful of cloth
+R <p1> won it by pulling <p2>'s sweater up
+> 1, 1300, cheers.wav
+G <p2> threw everything early and had nothing left|<p1> just waited it out
+R <p1> outlasted <p2>, who had thrown everything early
+> 1, 1300, cheers.wav
+G He was in trouble there, <p1>|At the end he is the one with something in the tank
+R <p1> was in trouble but had more left at the end
+> 1, 1300, cheers.wav
+G <p2> had the better start, <p1> had the better finish
+R <p2> started better and <p1> finished better
+> 1, 1300, cheers.wav
+G <p2> has punched himself out|<p1> gets the last of it, and the nod
+R <p2> punched himself out against <p1>
+> 1, 1300, cheers.wav
+G Over before it began|<p1> gets what there was to get
+R It was short, with <p1> on top
+> 1, 1300, cheers.wav
+G That did not last|A couple from <p1> and the linesmen have them
+R <p1> landed a couple before the linesmen had them
+> 1, 1300, cheers.wav
+G Blink and you missed it|<p1> had the better of a very short one
+R <p1> had the better of a very short fight
+> 1, 1300, cheers.wav
+G Well, how about that|<p1> has beaten <p2>, and I did not see it coming
+R <p1> surprised <p2>
+> 1, 1300, cheers.wav
+G <p2> has beaten bigger names|Tonight <p1> beat him
+R <p1> beat the more feared <p2>
+> 1, 1300, cheers.wav
+G His own bench cannot believe it|<p1> came out on top of <p2>
+R <p1> came out on top of <p2> to everyone's surprise
+@ 10310
+> 1, 900,
+G <p2> loses an edge and goes down|<p1> lands on top of him
+R <p2> lost an edge and went down with <p1> on top
+> 1, 900,
+G They go down in a heap by the boards
+R The fighters went down in a heap by the boards
+> 1, 900,
+G <p1> wrestles <p2> to the ice and that's the end of it
+R <p1> wrestled <p2> to the ice to end the fight
+> 1, 1500, 
+G These two have danced before|Neither of them needs an introduction
+R <p1> and <p2> had fought before
+> 1, 1500, 
+G <p1> and <p2>, round two|Neither has forgotten round one
+R <p1> and <p2> met for a rematch
+> 1, 1500, 
+G Look who is on the ice together|<p1> and <p2> have been here before
+R <p1> and <p2> were on the ice together and it happened again
+> 1, 1500, 
+G They have settled this once already, or maybe not|<p1> and <p2> are trying again
+R <p1> and <p2> tried to settle what the last one had not
+> 1, 1500, 
+G <p1> has a long memory and so does <p2>|The gloves were never going to stay on
+R Neither <p1> nor <p2> had forgotten their last fight
+> 1, 1500, 
+G <N> days since the last one|<p1> and <p2> are ready for another
+R <p1> and <p2> fought again, <N> days after the last time
+> 1, 1500, 
+G <p1> and <p2> had a go at each other <N> days ago|Apparently that was not enough
+R <p1> and <p2> had fought <N> days earlier
+> 1, 1500, 
+G They had <N> days to cool down|<p1> and <p2> did not use them
+R <N> days had not cooled down <p1> and <p2>
+> 1, 1500, 
+G Go back <N> days, same two teams|<p1> did something then that <p2> did not like
+R <p2> answered something <p1> had done <N> days earlier
+> 1, 1500, 
+G <N> days is not a long time to stay angry|<p2> could have managed longer, <p1> is right here
+R <p2> had been angry with <p1> for <N> days
+> 1, 1500, 
+G <t2> have been talking about <p1> for <N> days|<p2> is done talking
+R <t2> had been talking about <p1> for <N> days
+> 1, 1500, 
+G <t2> have been waiting for a game against <p1>|<p2> does not waste time
+R <p2> settled an old account with <p1>
+> 1, 1500, 
+G <p1> got away with one in an earlier meeting|There is no referee between him and <p2> now
+R <p1> had got away with one in an earlier meeting and <p2> remembered
+> 1, 1500, 
+G Old business|<p1> knows what this is about, <p2> is just here to remind him
+R <p2> brought up old business with <p1>
+> 1, 1500, 
+G The schedule brings everybody back sooner or later|<p1>, meet <p2>
+R The schedule brought <p1> back to face <p2>
+> 1, 1500, 
+G <p2> has thought about this evening for a while|<p1> can probably guess why
+R <p2> had been thinking about <p1> since an earlier incident
+> 1, 1500, 
+G <p1> laid out one of their best in an earlier game|<p2> has carried that around
+R <p2> had carried <p1>'s earlier hit on a star with him
+> 1, 1500, 
+G You can lose a game and forget it|You do not forget who hit your best player, and <p2> has not
+R <p2> had not forgotten who hit his team's best player
+> 1, 1500, 
+G It was a star who took the hit back then|It is <p2> standing in front of <p1> now
+R <p2> stood in front of <p1> over a hit from an earlier game
+> 1, 1500, 
+G That hit has not been forgotten in the <t2> room|<p2> gets the chance to do the talking
+R <p2> finally got to answer <p1>'s hit from an earlier game
+> 1, 1500, 
+G <t2> lost a man to <p1> in an earlier game|<p2> has kept that in mind
+R <p2> had kept an earlier injury in mind when he met <p1>
+> 1, 1500, 
+G <p2> lost a teammate the night <p1> finished his check|He has not let it go
+R <p2> had not let go of a teammate's injury
+> 1, 1500, 
+G This goes back to an earlier meeting|<t2> finished that one a man short, and <p1> was in the middle of it
+R <t2> had not forgotten the man they lost to <p1>'s play
+> 1, 1000, 
+G And <p1> goes down
+R <p1> went down
+> 1, 1000, 
+G <p1>'s skates go out from under him
+R <p1> lost his skates from under him
+> 1, 1000, 
+G Down goes <p1>, with <p2> still holding on to him
+R <p1> went down with <p2> still holding on
+> 1, 1000, 
+G <p1> cannot stay up any longer
+R <p1> could not stay on his feet
+> 1, 1000, 
+G <p1> hits the ice, and that is where it stops
+R <p1> hit the ice and it stopped there
+> 1, 1000, 
+G <p2> wants no part of it|He has covered up and <p1> is on top of him
+R <p2> covered up against <p1>
+> 1, 1000, 
+G <p2> has not thrown one|<p1> is doing this on his own
+R <p2> did not throw a punch back at <p1>
+> 1, 1000, 
+G There is only one man in this fight|<p2> keeps his head down
+R <p2> kept his head down and did not take part
+> 1, 1300, 
+G They pull <p1> away|<p2> never took his gloves off his face
+R <p1> was pulled away from <p2>, who never fought back
+> 1, 1300, 
+G That was not a fight, it takes two|The linesmen get to <p1>
+R The linesmen stopped <p1>, <p2> had not taken part
+@ 10328
+> 1, 900, cheers.wav
+G The linesmen dive in and pull them apart|Both are still yelling as they're led away
+R The linesmen pulled the players apart
+> 1, 900, cheers.wav
+G Linesmen in between them|<p1> gives a thumbs up as he heads to the box
+R The linesmen stepped in and the fight ended
+> 1, 900, cheers.wav
+G The officials move in and it's over|A good tilt, and the crowd loves it
+R The officials stepped in to end a good fight
+> 1, 900, cheers.wav
+G It's over|<p1> waves to the crowd on his way to the box
+R The fight ended with <p1> saluting the crowd
+> 1, 900, 
+G The officials sort it out|No penalties on the play
+R No penalties came from the scrum
+> 1, 900, 
+G They get untangled and that is all it amounts to
+R The scrum ended without penalties
+> 1, 900, 
+G Lots of talk, nothing called
+R Nothing was called
+> 1, 900, 
+G The referee lets them sort it out themselves
+R The referee let it go
+> 1, 900, 
+G The referee has seen enough|<p1> and <p2> are both going off for roughing
+R <p1> and <p2> took coincidental roughing minors
+> 1, 900, 
+G Only one arm goes up|<p2> is the one who pays for it
+R <p2> took the only penalty from the scrum
+> 1, 900, 
+G <p2> gets the extra two for the retaliation
+R <p2> took an extra minor for retaliating
+> 1, 900, 
+G <p3> jumps in to help his teammate
+R <p3> jumped in as the third man
+> 1, 900, 
+G <p3> comes in over the top|That will be a game misconduct
+R <p3> was ejected as the third man in
+> 1, 900, 
+G Everybody on the ice is in there now|The linesmen are not sorting this out quickly
+R A melee followed after <p1> went after <p2>
+> 1, 900, 
+G <p2> never had the chance to get his gloves off|Both benches are on their feet
+R <p2> was jumped by <p1> and both benches were up
+> 1, 900, 
+G The <t2> players are furious about that one|This game has just changed
+R <t2> were furious after <p1> went after <p2>
+> 1, 900, 
+G Bodies everywhere behind the play|<p1> did not wait for an answer
+R <p1> did not wait for <p2> to accept and a scrum broke out around them
+> 1, 1300, cheers.wav
+G No argument about that one|<p1> won it from start to finish
+R <p1> won the fight clearly over <p2>
+> 1, 1300, cheers.wav
+G The linesmen have seen enough|So has <p2>, that was <p1>'s fight
+R The linesmen stepped in with <p1> well on top
+> 1, 1300, cheers.wav
+G <p1> takes this one, and it was not close
+R <p1> took it and it was not close
+> 1, 1300, cheers.wav
+G Decision to <p1>|You will not need the judges
+R <p1> got the decision over <p2>
+> 1, 1300, cheers.wav
+G They get <p1> off him|A very good night's work with his hands
+R <p1> had to be pulled off <p2> after winning clearly
+> 1, 1300, cheers.wav
+G If this was a boxing card, <p1> goes home with the belt
+R <p1> would have won it on any card
+> 1, 1300, cheers.wav
+G <p1> was the stronger man, and it showed from about the middle on
+R <p1> was the stronger man in the end
+> 1, 1300, cheers.wav
+G <p2> stood in there, but <p1> had far too much for him
+R <p1> had too much for <p2>
+> 1, 1300, cheers.wav
+G One for <p1>, and he did not need any luck
+R <p1> won it without needing any luck
+> 1, 1300, cheers.wav
+G The stripes move in and <p1> lets go at once|His work is done
+R <p1> let go when the linesmen came, well ahead of <p2>
+> 1, 1300, cheers.wav
+G And that one ends it|<p2> has nothing left, the linesmen are in
+R A last punch from <p1> ended it
+> 1, 1300, cheers.wav
+G That is the finish|<p1> lands the last one and they jump in for <p2>
+R <p1> landed the last one before the linesmen jumped in for <p2>
+> 1, 1300, cheers.wav
+G One more from <p1> and the linesmen will not wait any longer
+R The linesmen did not wait after a last blow from <p1>
+> 1, 1300, cheers.wav
+G <p2> grabs a linesman for balance|<p1> had the last word
+R <p1> had the last word against <p2>
+> 1, 1300, cheers.wav
+G There, that was the one|<p2> sags and the linesmen catch him
+R <p2> sagged after a last punch from <p1>
+> 1, 1300, cheers.wav
+G <p1> finds one more|Everybody in stripes has the same idea now
+R The linesmen moved in after one more from <p1>
+> 1, 1300, cheers.wav
+G Full stop from <p1>|<p2> is happy to see the linesmen
+R <p2> was happy to see the linesmen after <p1>'s last one
+> 1, 1300, cheers.wav
+G If you have to pick one, you pick <p1>, just
+R <p1> shaded a close fight with <p2>
+> 1, 1300, cheers.wav
+G A close one, maybe a point for <p1>|<p2> will tell you something else
+R <p1> narrowly had the better of <p2>
+> 1, 1300, cheers.wav
+G Hard to separate them|<p1> comes out of it a little better
+R <p1> came out of it a little better than <p2>
+> 1, 1300, cheers.wav
+G Very little between them at the end|A slight edge to <p1>
+R <p1> had a slight edge over <p2> at the end
+> 1, 1300, cheers.wav
+G They come apart and shake their heads|<p1> by a whisker
+R <p1> beat <p2> by a whisker
+@ 10346
+> 1, 1250,
+G Pushing and shoving in front of the net|<p1> and <p2> trade facewashes until the linesmen arrive
+R <p1> and <p2> traded facewashes in front of the net
+> 1, 1250,
+G Everybody pairs off along the boards|<p1> has <p2> by the jersey but nobody drops the gloves
+R Players paired off along the boards and <p1> grabbed <p2>
+> 1, 1250, 
+G Whistle goes and <p2> is right in <p1>'s face about that hit
+R <p2> confronted <p1> after the hit
+> 1, 1250, 
+G <p1> gets a glove in the face from <p2> after the whistle
+R <p2> gave <p1> a facewash after the whistle
+> 1, 1250, 
+G Bodies pile in behind the play|<p2> has a handful of <p1>'s jersey
+R A scrum followed the hit, with <p2> grabbing <p1>
+> 1, 1250, 
+G <p2> did not like that one bit|He gives <p1> a shove from behind
+R <p2> shoved <p1> after the hit
+> 1, 1250, 
+G <t2> take exception to the hit by <p1>|Everybody finds a partner
+R <t2> took exception to <p1>'s hit and a scrum followed
+> 1, 1250, 
+G <p1> skates away from it and <p2> follows him all the way to the bench
+R <p2> followed <p1> to the bench after the hit
+> 1, 1250, 
+G Linesmen step in quickly between <p1> and <p2>
+R The linesmen separated <p1> and <p2>
+> 1, 1250, 
+G A crowd gathers along the boards|<p2> and <p1> are jawing at each other
+R <p1> and <p2> exchanged words after the hit
+> 1, 1250, 
+G Clean hit, but <p2> wants a word with <p1> anyway
+R <p2> went after <p1> following a clean hit
+> 1, 1250, 
+G <p2> comes in hot after the hit and grabs <p1> by the collar|Sticks are dropped and they're tangled up against the glass
+R <p2> grabbed <p1> by the collar after the hit and they tangled against the glass
+> 1, 1250, 
+G Both teams pile into the corner after that hit|<p2> is trying to get at <p1> over the top of a linesman
+R Both teams piled into the corner and <p2> tried to get at <p1> over a linesman
+> 1, 1250, 
+G <p2> skates over and cross-checks <p1> in the numbers|<p1> turns and they're face to face, helmets touching
+R <p2> cross-checked <p1> after the hit and they went face to face
+> 1, 1250, 
+G That was late from <p1> and <p2> lets him know about it
+R <p2> went after <p1> for the late hit
+> 1, 1250, 
+G <p2> cross-checks <p1> in the back after the whistle|Here we go
+R <p2> cross-checked <p1> after the whistle
+> 1, 1250, 
+G <p1> gets swarmed|<t2> are not letting that one go
+R <t2> players swarmed <p1> after the play
+> 1, 1250, 
+G Gloves in faces everywhere|<p2> has <p1> in a headlock
+R <p2> had <p1> in a headlock during the scrum
+> 1, 1250, 
+G <p3> comes off the bench side and gets a piece of <p1> as well
+R <p3> joined the scrum and got to <p1>
+> 1, 1250, 
+G <p2> is pointing at <p1> and telling the referee exactly what he saw
+R <p2> complained to the referee about <p1>
+> 1, 1250, 
+G Sticks are up|<p2> gives <p1> a slash on the way by
+R <p2> slashed <p1> after the whistle
+> 1, 1250, 
+G The referee has both arms out trying to calm this down
+R The referee had to calm both benches
+> 1, 1250, 
+G <p1> smirks his way through the pile and that makes it worse
+R <p1> skated through the scrum
+> 1, 1250, 
+G <p2> rips the helmet off <p1> in the pile
+R <p2> pulled the helmet off <p1> in the scrum
+> 1, 1250, 
+G Whistle, and <p2> shoves <p1> out of the crease
+R <p2> shoved <p1> out of the crease
+> 1, 1250, 
+G <p1> gets a little snow on the goalie|<p2> takes care of that right away
+R <p2> went after <p1> for snowing the goalie
+> 1, 1250, 
+G <p1> takes an extra whack at the puck and <t2> pile on top of him
+R <p1> was jumped by <t2> defenders after a late whack at the puck
+> 1, 1250, 
+G <p2> gives <p1> a facewash in the blue paint
+R <p2> gave <p1> a facewash in front of the net
+> 1, 1250, 
+G Pushing and shoving in front|Nobody is backing down
+R There was pushing and shoving in front of the net
+> 1, 1250, 
+G The goalie gets bumped and <p2> shoves <p1> into the net|The cage comes off its moorings and everybody piles in
+R <p2> shoved <p1> into the net after the goalie was bumped
+> 1, 1250, 
+G <p1> stays in the crease after the whistle|<p2> grabs him by the back of the helmet and drags him out
+R <p2> dragged <p1> out of the crease by the helmet
+> 1, 1250, 
+G <p2> wants <p1> to go|<p1> skates away
+R <p1> turned down a fight with <p2>
+> 1, 1250, 
+G <p1> keeps his gloves on and takes the shove
+R <p1> declined to fight <p2>
+> 1, 1250, 
+G <p1> is not interested|<p2> is not happy about it
+R <p1> would not fight <p2>
+> 1, 1250, 
+G <p1> laughs and heads to the bench|<p2> gets nothing for his trouble
+R <p1> ignored the challenge from <p2>
+@ 10364
+> 1, 900,
+G Everybody's paired off !|Gloves and sticks litter the ice from the blue line to the net
+R Every player on the ice paired off and gloves littered the ice
+> 1, 900,
+G This is a full line brawl !|The linesmen can't keep up
+R A full line brawl broke out and the linesmen couldn't keep up
+> 1, 900,
+G Both benches are on their feet|Five pairs of players going at it !
+R Five pairs of players fought as both benches stood
+> 1, 900, 
+G Everybody has a partner|This has been coming all night
+R A line brawl broke out
+> 1, 900, 
+G Gloves and sticks all over the ice|All ten skaters are involved
+R All ten skaters were involved in a brawl
+> 1, 900, 
+G The officials have lost control of this one
+R The officials struggled to restore order
+> 1, 900, 
+G <p1> and <p2> are going|So are <p3> and whoever he could find
+R Multiple fights broke out at once
+> 1, 900, 
+G Even the goalies are thinking about it
+R The goalies skated toward centre ice during the brawl
+> 1, 900, 
+G It is going to take a while to sort out the penalties
+R It took several minutes to sort out the penalties
+> 1, 900, 
+G <p1> gets a tap on the pads from every player on his bench
+R <p1> was saluted by his bench
+> 1, 900, 
+G The building is awake now
+R The crowd came alive
+> 1, 900, 
+G That settles it, for tonight anyway
+R The matter appeared settled for the night
+> 1, 900, 
+G <t> look like a different team after that
+R <t> picked up their play afterwards
+> 1, 900, 
+G The temperature in this game just went up
+R The game got noticeably chippier
+> 1, 900, 
+G <p2> points at <p1> from the penalty box|This is not over
+R <p2> made it clear from the penalty box that it was not over
+> 1, 1300, 
+G A tap on the back from <p1>, a nod from <p2>|That is how it is supposed to end
+R <p1> and <p2> showed each other respect afterwards
+> 1, 1300, 
+G Good fight, says <p1>|You too, says <p2>
+R <p1> and <p2> traded compliments on the way to the box
+> 1, 1300, 
+G They are smiling at each other through the glass|Strange game, this
+R <p1> and <p2> were smiling at each other from the two boxes
+> 1, 1300, 
+G <p2> picks up a glove and hands it to <p1>|No hard feelings
+R <p2> handed <p1> his glove
+> 1, 1300, 
+G They are in separate boxes and still going|<p1> has not finished with <p2>
+R <p1> was still shouting at <p2> from the box
+> 1, 1300, 
+G A linesman walks <p1> to the box and gets an earful on the way
+R <p1> gave the linesman an earful on the way to the box
+> 1, 1300, 
+G Did that settle anything?|Listening to <p1>, I would say no
+R <p1> did not sound as if it was settled
+> 1, 1300, 
+G <p1> bangs on the glass between the boxes|<p2> waves at him
+R <p1> banged on the glass at <p2>
+> 1, 1300, 
+G Sticks banging along the boards|The <t> bench liked that from <p1>
+R The <t> bench saluted <p1>
+> 1, 1300, 
+G Everybody on the <t> bench is standing for <p1>
+R The <t> bench stood for <p1>
+> 1, 1300, 
+G <p1> skates past his own bench the long way round|They all want a word
+R <p1> got a greeting from the whole <t> bench
+> 1, 1300, 
+G Listen to those sticks on the boards|<p1> has made some friends on his own team
+R <p1>'s teammates banged their sticks for him
+> 1, 1300, cheers.wav
+G Listen to this place|They are singing for <p1>
+R The home crowd was loud for <p1>
+> 1, 1300, cheers.wav
+G <p1> raises an arm to his own people|The roof is still on, only just
+R <p1> raised an arm to the home crowd
+> 1, 1300, cheers.wav
+G If you were getting a hot dog, you missed it|The home fans are up for <p1>
+R The home fans were on their feet for <p1>
+> 1, 1300, cheers.wav
+G Nobody is in his seat any more|The home side got that one, through <p1>
+R Nobody was sitting after <p1> won for the home side
+> 1, 1300, 
+G It has gone quiet in here|<p1> does not mind one bit
+R <p1> quieted the building
+> 1, 1300, 
+G <p1> grins at the front row on his way off|They are not grinning back
+R <p1> grinned at the front row on the way to the box
+> 1, 1300, 
+G They boo <p1> all the way to the box|I think he takes that as a compliment
+R <p1> took the boos as a compliment
+@ 10624
+> 1, 900, 
+G <p2> is down after the hit from <p1>
+R <p2> was hurt on a hit from <p1>
+> 1, 900, 
+G <p2> blocked that shot and he is in real pain
+R <p2> was hurt blocking a shot
+> 1, 900, 
+G <p2> took the worst of that fight and he is slow getting up
+R <p2> was hurt in the fight with <p1>
+> 1, 900, 
+G <p2> is favouring his leg after the knee from <p1>
+R <p2> was hurt on a knee-on-knee hit from <p1>
+> 1, 900, 
+G <p2> went awkwardly into the boards on that hit from <p1>
+R <p2> was hurt going into the boards on a hit from <p1>
+@ 10666
+> 1, 900, 
+G <t> are throwing everything at them now
+R <t> threw everything forward
+> 1, 900, 
+G All five <t> skaters are up ice|There will be room the other way
+R <t> pushed all five skaters up the ice
+> 1, 900, 
+G <t> have nothing to lose|The D are pinching on every puck
+R <t> pinched on every puck in search of a goal
+> 1, 900, ooh_excited.wav
+G The masks are off|<p1> and <p2> are going to do this
+R <p1> and <p2> took off their masks
+> 1, 900, ooh_excited.wav
+G Gloves, blockers, masks, all over the ice|<p1> and <p2>, a goalie fight
+R <p1> and <p2> dropped everything for a goalie fight
+> 1, 900, ooh_excited.wav
+G You may wait years to see this|<p1> and <p2> square off
+R <p1> and <p2> gave the crowd a rare goalie fight
+> 1, 900, ooh_excited.wav
+G Everybody else stops|This belongs to <p1> and <p2> now
+R All the others stopped to watch <p1> and <p2>
+> 1, 900, ooh_excited.wav
+G <p1> nods, <p2> nods|Off come the gloves
+R <p1> and <p2> agreed to go
+> 1, 900, ooh_excited.wav
+G Somebody please move those sticks|<p1> and <p2> need the room
+R <p1> and <p2> cleared the ice around them and went at it
+> 1, 900, 
+G <p1> had the better of that|<p2> picks up his mask and laughs about it
+R <p1> had the better of <p2>
+> 1, 900, 
+G <p1> gets the last one in|They go down together, pads and all
+R <p1> got the last punch in before they both went down
+> 1, 900, 
+G Both benches bang their sticks|<p1> and <p2> have earned it
+R Both benches saluted <p1> and <p2>
+> 1, 900, 
+G <p1> and <p2> give each other a tap|No hard feelings
+R <p1> and <p2> parted with a tap on the pads
+> 1, 900, 
+G It takes a while to find all that equipment|<p1> looks for his blocker, <p2> for his breath
+R It took a while to collect the equipment of <p1> and <p2>
+> 1, 900, 
+G They will show this one again tomorrow|<p1> against <p2>
+R The fight between <p1> and <p2> was the talk of the night
+> 1, 900, 
+G The crowd is still standing for <p1> and <p2>
+R The crowd stood for <p1> and <p2>
+@ 10711
+> 1, 900, 
+G <t> are sending their defensemen up in the rush now
+R <t> started sending their defensemen into the rush
+> 1, 900, 
+G The <t> D are jumping into every rush|They want to open this game up
+R <t> opened the game up with their D joining the rush
+> 1, 900, 
+G <t> have picked up the pace
+R <t> picked up the pace
+> 1, 900, 
+G Here he comes|<p1> is skating the length of the ice
+R <p1> skated the length of the ice to join the scrum
+> 1, 900, 
+G <p1> crosses the red line|The whole building is on its feet
+R <p1> crossed the red line with the crowd on its feet
+> 1, 900, 
+G Nobody stops <p1>|He goes straight for the crowd around <p2>
+R <p1> went straight for the crowd around <p2>
+> 1, 900, 
+G Forty pounds of gear at full speed|<p1> is coming down the ice
+R <p1> came down the ice in full gear
+> 1, 900, 
+G <p1> has seen enough|He is on his way to <p2>
+R <p1> made his way to <p2>
+> 1, 900, 
+G The linesmen are busy with the pile|Now <p1> arrives as well
+R <p1> arrived while the linesmen were busy with the pile
+> 1, 900, 
+G <p1> leaves his stick at the blue line and keeps coming
+R <p1> dropped his stick on the way and kept coming
+> 1, 900, 
+G One pile, twelve men|<p1> is the last to get there
+R <p1> was the last man to join the pile
+> 1, 900, 
+G <p1> and <p2> have each other by the collar|Two masks, nose to nose
+R <p1> and <p2> had each other by the collar
+> 1, 900, 
+G They push, they pull, they talk|<p1> and <p2> do not get any further than that
+R <p1> and <p2> pushed and pulled without a punch
+> 1, 900, 
+G <p1> gets a hand on <p2>{s} mask|<p2> gets one on his
+R <p1> and <p2> went for each other's masks
+> 1, 900, 
+G <p1> and <p2> turn in a slow circle|It looks like a dance in heavy shoes
+R <p1> and <p2> held on to each other in front of the net
+> 1, 900, 
+G A linesman squeezes in between <p1> and <p2>|He is the smallest man out there
+R A linesman got between <p1> and <p2>
+> 1, 900, 
+G <p1> says his piece to <p2>|Then they let each other go
+R <p1> and <p2> had words and let each other go
+> 1, 900, 
+G Two linesmen take <p1> by the arms and turn him round
+R Two linesmen led <p1> away from <p2>
+> 1, 900, 
+G <p1> still wants <p2>|The official holding him does not agree
+R <p1> was held back by an official
+@ 10744
+> 1, 900, 
+G <t> are keeping it simple|Red line, puck in deep, change
+R <t> kept it simple and put pucks in deep
+> 1, 900, 
+G Nothing fancy from <t> now|Off the glass and in behind <p2>
+R <t> played it off the glass and in deep
+> 1, 900, 
+G <t> are happy to chip it in and make <t2> come the full 200 feet
+R <t> chipped it in and made <t2> come the full length of the ice
+@ 10789
+> 1, 900, 
+G <t> have dropped back|One man in on the forecheck, four across the blue line
+R <t> dropped back to protect the lead
+> 1, 900, 
+G <t> are clogging up the middle now
+R <t> clogged up the middle to hold the lead
+> 1, 900, 
+G <t> are content to sit on this one|<p2> has nowhere to go through the neutral zone
+R <t> sat on the lead
+@ 10831
+> 1, 900, 
+G <t> have settled back into their usual game
+R <t> settled back into their usual game
+> 1, 900, 
+G <t> are rolling along again the way they started
+R <t> went back to the way they started
+> 1, 900, 
+G Five minutes each, and two for leaving the crease|<p1> and <p2> stay in the game
+R <p1> and <p2> got a major and a minor each and stayed in the game
+> 1, 900, 
+G Teammates will sit for them|<p1> and <p2> go back to their nets
+R Teammates served the penalties of <p1> and <p2>
+> 1, 900, 
+G <p1> puts the mask back on|<p2> does the same, and there is still hockey to play
+R <p1> and <p2> went back to work
+> 1, 900, 
+G Masks on, breath back|<p1> and <p2> have to stop pucks again
+R <p1> and <p2> had to get their breath back and play on
+> 1, 900, 
+G <p1> is done for tonight|The backup is already stretching
+R <p1> was thrown out and his backup had to come in
+> 1, 900, 
+G They send <p1> to the dressing room|He leaves to loud applause or loud boos, take your pick
+R <p1> was sent to the dressing room
+> 1, 900, 
+G There is a cold goalie coming in for <p1>
+R A cold backup came in for <p1>
+> 1, 900, 
+G <p1> packs up his things|His night ends in the corridor
+R <p1> had to leave the game
+> 1, 900, 
+G Two minutes for <p1> for leaving his crease|A teammate has to sit for it
+R <p1> got two minutes for leaving his crease and a teammate served it
+> 1, 900, 
+G That little trip costs <p1> two minutes
+R <p1> paid two minutes for his trip up the ice
+> 1, 900, 
+G <p1> finds his way home|There is a minor for leaving the crease waiting for him
+R <p1> was given a minor for leaving the crease
+> 1, 900, 
+G The rule book has a page for goalies who travel|Two minutes, <p1>
+R <p1> got the minor that goes with leaving the crease
+> 1, 900, 
+G <t> are giving the power play a different look|<p1> is out there instead of <p2>
+R <t> tried <p1> in place of <p2> on the power play
+> 1, 900, 
+G <p1> gets a chance on the power play|<p2> watches from the bench
+R <p1> took a power-play turn that usually goes to <p2>
+> 1, 900, 
+G Nothing has worked for this power play tonight|So <p1> takes over from <p2>
+R <t> changed the power play and sent out <p1> for <p2>
+> 1, 900, 
+G <p2> needs a rest|<p1> takes the power-play shift
+R <p1> filled in for a tired <p2> on the power play
+> 1, 900, 
+G Fresh legs for the <t> power play with <p1>
+R <t> used <p1> on the power play to give <p2> a breather
+@ 10867
+> 1, 900, 
+G <t> are skating away from everything after the whistle
+R <t> stayed away from the rough stuff
+> 1, 900, 
+G The <t> bench wants no part of the penalty box
+R <t> made a point of staying out of the box
+> 1, 900, 
+G <p2> has had enough|He is in the middle of the pile with both hands
+R <p2> got into the scrum in front of his net
+> 1, 900, 
+G Blocker, glove, elbow|<p2> is using all of it in there
+R <p2> fought back in the scrum with everything he had
+> 1, 900, 
+G There is a mask in the middle of that pile|It belongs to <p2>
+R <p2> was in the middle of the pile
+> 1, 900, 
+G <p2> shoves one man, then the next|Nobody comes near his crease for free
+R <p2> shoved his way through the crowd in his crease
+> 1, 900, 
+G <p2> has hold of a sweater and will not let go of it
+R <p2> grabbed a sweater and hung on
+> 1, 900, 
+G Somebody bumped <p2> once too often|He is swinging back
+R <p2> swung back after one bump too many
+> 1, 900, 
+G <p2> has left his stick somewhere|He needs both hands now
+R <p2> dropped his stick to join the scrum
+> 1, 900, 
+G His own defenders try to calm <p2> down|It is not working
+R <p2> could not be calmed down by his own defenders
+> 1, 900, 
+G Far down the ice <p1> is standing up straight|He is watching <p2> in that pile
+R <p1> watched the scrum from the far end
+> 1, 900, 
+G <p1> has left his crease|He is looking down the ice at the other end
+R <p1> left his crease to see what was going on
+> 1, 900, 
+G <p1> taps his posts and takes a few steps out|The crowd has seen it
+R <p1> came out of his net and the crowd noticed
+> 1, 900, 
+G Look at the other end|<p1> has his mask up and he is not happy
+R <p1> was not happy with what he saw at the other end
+> 1, 900, 
+G <p1> skates to the top of the circles and stops there
+R <p1> came out to the top of the circles
+> 1, 900, 
+G <p2> looks up from the pile|He has just seen <p1>
+R <p2> looked up and saw <p1>
+> 1, 900, 
+G There is some pointing between <p1> and <p2>|A whole rink apart
+R <p1> and <p2> pointed at each other from end to end
+> 1, 900, 
+G The benches are up|They are not looking at the pile, they are looking at <p1>
+R Both benches were up and looking at <p1>
+> 1, 900, 
+G <p1> comes as far as the red line|There he stops
+R <p1> came as far as the red line and stopped
+> 1, 900, 
+G <p1> stands at centre ice with his arms spread|<p2> does not take the invitation
+R <p1> waited at centre ice, but <p2> stayed where he was
+> 1, 900, 
+G A linesman has his eye on <p1>|One more stride and it gets expensive
+R A linesman kept <p1> from coming any further
+> 1, 900, 
+G <p1> gets to centre and thinks better of it|Back to work
+R <p1> turned back at centre ice
+> 1, 900, 
+G The crowd wants him to go on|<p1> stays on his side of the red line
+R <p1> stayed on his side of the red line
+> 1, 900, 
+G <p1> shouts something across the rink to <p2> and glides home again
+R <p1> shouted something at <p2> and went back to his net
+@ 10915
+> 1, 900, 
+G <t> are finishing every check now
+R <t> began finishing every check
+> 1, 900, 
+G Everybody in a <t> sweater is looking for a hit
+R <t> went looking for hits
+> 1, 900, 
+G Word has gone down the <t> bench|<p2> had better keep his head up
+R <t> turned up the physical play
+> 1, 900, 
+G <t> are down to three lines
+R <t> shortened their bench to three lines
+> 1, 900, 
+G The fourth line has not moved from the <t> bench in a while
+R <t> sat their fourth line
+> 1, 900, 
+G <p1> is right back out there|<t> are leaning on their best
+R <t> leaned on their best players down the stretch
+@ 10963
+> 1, 900, 
+G <t> are watching every <t2> change now|They want their checkers out there
+R <t> matched lines against the <t2> top line
+> 1, 900, 
+G Wherever <p2> goes, <p1> goes with him
+R <p1> shadowed <p2>
+> 1, 900, 
+G <t> hurry a change to get the match they want
+R <t> changed on the fly to get their matchup
+@ 10978
+> 1, 900, 
+G <p1> leans into it and the stick explodes|The puck barely moves
+R <p1> broke his stick on a shot that went nowhere
+> 1, 900, 
+G <p1> winds up, and all he has left is the handle
+R <p1> broke his stick in the middle of a shot
+> 1, 900, 
+G The shaft snaps on <p1>|He had the lane and nothing to shoot with
+R <p1> had the lane but his stick snapped
+> 1, 900, 
+G That was a real chance for <p1>|The stick gives out before the puck does
+R A broken stick cost <p1> a chance
+> 1, 900, 
+G <p1> puts all his weight on it|Crack, and the blade slides into the corner
+R <p1> snapped his stick, the blade ended up in the corner
+> 1, 900, 
+G <p1> lets it go, or tries to|Two pieces of stick and a puck that dribbles away
+R The stick of <p1> broke as he shot
+> 1, 900, 
+G You can hear that one upstairs|<p1> has broken his stick and the puck is loose
+R <p1> broke his stick and lost the puck
+> 1, 900, 
+G <p1> looks down at half a stick|A hundred miles an hour in the arms, nothing on the puck
+R <p1> was left with half a stick after a shot
+> 1, 900, 
+G The blade goes farther than the puck|<p1> throws the handle away in disgust
+R <p1> shot his blade farther than the puck
+> 1, 900, 
+G <p1> steps up and fans on it|No, he did not fan, the stick is gone
+R <p1> missed the puck when his stick broke
+> 1, 900, 
+G The shot got through but the stick did not|<p1> heads off without one
+R <p1> broke his stick on the follow-through
+> 1, 900, 
+G <p1> gets half a shot away and is left with the shaft
+R <p1> broke his stick as the shot left it
+> 1, 900, 
+G Pieces of <p1>{s} stick all over the circle
+R <p1> left his stick in pieces in the circle
+> 1, 900, 
+G <p1> drops what is left of his stick|He needs another one in a hurry
+R <p1> dropped a broken stick after his shot
+> 1, 900, 
+G That stick was done before the puck was gone|<p1> has nothing in his hands
+R <p1> lost his stick on the shot
+> 1, 900, 
+G <p1> got some of it|The rest went into breaking the stick
+R <p1> put more into the stick than into the puck
+> 1, 900, 
+G Splinters after the shot from <p1>|He lets go of it at once, as he has to
+R <p1> dropped his broken stick after the shot
+> 1, 900, 
+G Another stick for the pile|<p1> with that one
+R <p1> broke a stick shooting
+> 1, 900, 
+G <p1> chops down and <p2>{s} stick is in two pieces
+R <p1> broke the stick of <p2> with a slash
+> 1, 900, 
+G <p2> holds up the broken half and looks for the referee|<p1> looks the other way
+R <p2> showed the referee what was left of his stick
+> 1, 900, 
+G One hard whack from <p1>|<p2> is playing with a toothpick now
+R A whack from <p1> broke the stick of <p2>
+> 1, 900, 
+G <p1> gets the shaft and it goes right through|<p2> has to let it drop
+R <p1> chopped through the stick of <p2>
+> 1, 900, 
+G <p2> had the puck a second ago|<p1> has cut the stick right out of his hands
+R <p1> broke the stick of <p2> on the puck
+> 1, 900, 
+G That stick did not break by itself|<p1> on <p2>, right above the blade
+R <p1> snapped the stick of <p2> above the blade
+> 1, 900, 
+G <p1> with the lumberjack work|<p2> is left standing there with the handle
+R <p2> was left with the handle after a chop from <p1>
+> 1, 900, 
+G <p2> stares at <p1>, then at his stick|There is not much of it left
+R <p1> left <p2> without a stick
+> 1, 900, 
+G <p1> gets a stick on it and pays for it|The shaft is gone
+R <p1> broke his stick blocking a shot
+> 1, 900, 
+G The shot takes the blade clean off <p1>{s} stick
+R A shot took the blade off the stick of <p1>
+> 1, 900, 
+G <p1> is in the lane, the puck wins|He has to defend with his feet now
+R <p1> lost his stick in the shooting lane
+> 1, 900, 
+G Blocked, and the stick of <p1> goes with it
+R <p1> blocked a shot and broke his stick
+> 1, 900, 
+G <p1> kicks the broken blade aside and stays in front
+R <p1> stayed in front of his net with a broken stick at his feet
+> 1, 900, 
+G He stopped it all right|<p1> has half a stick to show for it
+R <p1> stopped a shot at the price of his stick
+> 1, 900, 
+G <p1> with a stick on the ice, the puck goes right through the shaft
+R A shot went right through the stick of <p1>

@@ -13,6 +13,10 @@ static int g_grd_on, g_grd_pct = 100, g_grd_hits = 1, g_grd_crowd = 100, g_grd_l
 typedef struct { unsigned char* eng; int day, t, club, clubs[2]; unsigned hits[2]; float z[2][23], hit[2][23], take[2][23], w[2][23]; double e[2]; unsigned n[2]; } grd_t;
 static grd_t g_grd[4]; static unsigned g_grd_turn;   /* replay.inc */
 static struct { int pid, day[2]; float w[2]; } g_grc[1024];   /* what a man carries: his last two playoff games. The game of today is never read, so a match played again starts the same */
+/* v2: four times as much as before (it was .0035 and .010, limit 6%). Best of seven, equal ability, very heavy against very skilled teams: the heavy side lost by 0.29 +-0.13 goals a game; now about even (0.09 +-0.09 behind, 1,482 games at three
+   and four times). At such a gap the limit holds it. Real series 2014-15 to 2023-24: the team with more hits won 49%, 53% in the last five years (out/HEAVY_MAP.md) */
+#define GRD_BATTLE .014f
+#define GRD_WEAR .040f
 #define GRD_HALF 3.5
 static float rp_phys(unsigned char* e, int k, int sd, int i, float now);   /* replay.inc */
 static float gr_c(float v, float a, float b) { return !(v > a) ? a : v > b ? b : v; }
@@ -37,7 +41,7 @@ static void grd_event(int ev, unsigned* a) { if (!g_grd_on) return; if (ev != 83
 /* roll2_wrap: how hard this shot is to stop */
 static int grd_shot(unsigned char* e, unsigned char* sh, int diff) { if (!g_grd_on || diff <= 0) return diff; grd_t* c = gr_ctx(e); if (!c) return diff; int s = sh[0x664] & 1; float z[2] = { 0, 0 }, w[2] = { 0, 0 }; int n[2] = { 0, 0 };
     for (int t = 0; t < 2; t++) for (int i = 1; i < 6; i++) { unsigned char* p = *(unsigned char**)(e + 0x24C8 + 0x18 * t + 4 * i); if (!p || !readable(p, 0x670) || (p[0x66A] & 1)) continue; int k = p[0x665]; if (k < 3 || k > 22) continue; z[t] += c->z[t][k]; w[t] += c->w[t][k]; n[t]++; }
-    float x = s ? -.012f : .012f; x *= g_grd_crowd / 100.0f; if (n[0] && n[1]) { int d = s ^ 1; x += g_grd_pct / 100.0f * gr_c(.0035f * (z[s] / n[s] - z[d] / n[d]) + .010f * (w[d] / n[d] - w[s] / n[s]), -.06f, .06f); } c->e[s] += x; c->n[s]++; return (int)(diff * (1 + (double)x)); }
+    float x = s ? -.012f : .012f; x *= g_grd_crowd / 100.0f; if (n[0] && n[1]) { int d = s ^ 1; x += g_grd_pct / 100.0f * gr_c(GRD_BATTLE * (z[s] / n[s] - z[d] / n[d]) + GRD_WEAR * (w[d] / n[d] - w[s] / n[s]), -.10f, .10f); } c->e[s] += x; c->n[s]++; return (int)(diff * (1 + (double)x)); }
 /* benchcalls.inc tg_check: a defending man in reach has chosen the stick; in the playoffs a man who likes to hit finishes the check instead now and then */
 static int grd_check(unsigned char* pl, unsigned char* tgt, int r) { if (!g_grd_on || !g_grd_hits || (r != 500 && r != 501 && r != 509) || !tgt || (tgt[0x66A] & 1) || pl[0x6C6]) return r; unsigned char* e = *(unsigned char**)(pl + 0x24); grd_t* c = gr_ctx(e); int s = pl[0x664], i = pl[0x665]; if (!c || s > 1 || i < 3 || i > 22 || tg_team(e, s)[4] < tg_team(e, s ^ 1)[4]) return r;
     return tg_rnd() % 1000 < (unsigned)gr_c(150 + 45 * (c->hit[s][i] - 11.3f), 30, 420) ? 600 : r; }

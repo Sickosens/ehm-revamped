@@ -26,7 +26,8 @@ static const ngn_t NG_T[] = {
 typedef struct { float mom; short rank; signed char lev[2]; unsigned short top, reg, came, ctop; short qt, qd; } ngs_t;    /* mom: results; top, reg made at the start; ctop, came: records that changed nation */
 typedef struct { int magic, size, base, year, seeded, T, debt; short cohort[NG_YRS]; ngs_t n[64]; } ngh_t;       /* cohort: NHL talents made at the start by birth year, to be taken off the big nations' new players */
 #define NG_MAGIC 0x31474E4E
-static ngh_t g_ngs; static int g_ng_on, g_ng_pct = 100, g_ng_limit = 1, g_ng_log = 1, g_ng_gen = -1, g_ng_day, g_ng_wire; static ngh_t g_ng_new; static int g_ng_pend;
+static ngh_t g_ngs; int ng_first(void) { return g_ngs.base > 1950 ? g_ngs.base : 2026; }
+static int g_ng_on, g_ng_pct = 100, g_ng_limit = 1, g_ng_log = 1, g_ng_gen = -1, g_ng_day, g_ng_wire; static ngh_t g_ng_new; static int g_ng_pend;
 static unsigned g_ng_r = 88172645u; static double ng_u(void) { g_ng_r ^= g_ng_r << 13; g_ng_r ^= g_ng_r >> 17; g_ng_r ^= g_ng_r << 5; return (g_ng_r & 0xFFFFFF) / 16777216.0; }
 static int ng_poi(double m) { if (m <= 0) return 0; if (m > 30) m = 30; double L = exp(-m), p = 1; int k = 0; do { k++; p *= ng_u(); } while (p > L); return k - 1; }
 static double ng_n01(void) { double s = 0; for (int i = 0; i < 6; i++) s += ng_u(); return (s - 3) * 1.41421356; }

@@ -1,0 +1,58 @@
+league;club;first_name;last_name;title;duties;season;confidence;source
+NHL;New York Rangers;John;Lilley;Director of Player Personnel & Director of Amateur Scouting;AMATEUR;2026-27;high;https://nhl.com/rangers/team/front-office
+NHL;New York Rangers;Kevin;Maxwell;Director of Player Personnel & Director of Professional Scouting;PRO;2026-27;high;https://nhl.com/rangers/team/front-office
+NHL;New York Rangers;Tanner;Glass;Director of Player Development;DEVDIR;2026-27;high;https://nhl.com/rangers/team/front-office
+NHL;New York Rangers;Derick;Brassard;Player Development Assistant;DEVCOACH;2026-27;high;https://nhl.com/rangers/team/front-office
+NHL;New York Rangers;Marc;Staal;Player Development Assistant;DEVCOACH;2026-27;high;https://nhl.com/rangers/team/front-office
+NHL;New York Rangers;Antti;Miettinen;Player Development Assistant - Europe;DEVCOACH;2026-27;high;https://nhl.com/rangers/team/front-office
+NHL;New York Rangers;Jonathan;Quick;Director of Goaltending Development;DEVGOAL;2026-27;high;https://nhl.com/rangers/team/front-office
+NHL;Philadelphia Flyers;Riley;Armstrong;Director, Player Development;DEVDIR;2026-27;high;https://nhl.com/flyers/team/staff/hockey-personnel
+NHL;Philadelphia Flyers;Mike;Eastwood;Director, Pro Scouting;PRO;2026-27;high;https://nhl.com/flyers/team/staff/hockey-personnel
+NHL;Philadelphia Flyers;Samuel;Morin;Player Development;DEVCOACH;2026-27;high;https://nhl.com/flyers/team/staff/hockey-personnel
+NHL;Vegas Golden Knights;Raphael;Pouliot;Director, Amateur Scouting;AMATEUR;2026-27;high;https://www.nhl.com/goldenknights/team/front-office
+NHL;Vegas Golden Knights;Jim;McKenzie;Director of Pro Scouting;PRO;2026-27;high;https://www.nhl.com/goldenknights/team/front-office
+NHL;Vegas Golden Knights;Wil;Nichol;Director, Player Development;DEVDIR;2026-27;high;https://www.nhl.com/goldenknights/team/front-office
+NHL;Vegas Golden Knights;Nick;Holden;Player Development;DEVCOACH;2026-27;high;https://www.nhl.com/goldenknights/team/front-office
+NHL;Vegas Golden Knights;Mike;Rosati;Manager of Goaltending Development and Scouting;DEVGOAL;2026-27;high;https://www.nhl.com/goldenknights/team/front-office
+NHL;Utah Mammoth;Darryl;Plandowski;Director of Amateur Scouting;AMATEUR;2026-27;high;https://www.nhl.com/utah/team/staff-directory
+NHL;Utah Mammoth;Lee;Stempniak;Director of Player Development;DEVDIR;2026-27;high;https://www.nhl.com/utah/team/staff-directory
+NHL;Utah Mammoth;Nathaniel;Brooks;Player Development Coach;DEVCOACH;2026-27;high;https://www.nhl.com/utah/team/staff-directory
+NHL;Utah Mammoth;Kurtis;Foster;Player Development Coach;DEVCOACH;2026-27;high;https://www.nhl.com/utah/team/staff-directory
+NHL;Utah Mammoth;Jeff;Shantz;Player Development Coach;DEVCOACH;2026-27;high;https://www.nhl.com/utah/team/staff-directory
+NHL;Utah Mammoth;Jeff;Hill;Goaltending Development Coach;DEVGOAL;2026-27;high;https://www.nhl.com/utah/team/staff-directory
+NHL;Edmonton Oilers;Bob;Green;Chief Amateur Scout;AMATEUR;2026-27;high;https://www.nhl.com/oilers/team/scouting-player-development
+NHL;Edmonton Oilers;Jeff;Salajko;Head of Goalie Scouting & Development;DEVGOAL;2026-27;high;https://www.nhl.com/oilers/team/scouting-player-development
+NHL;Tampa Bay Lightning;John;Rosso;Director of Amateur Scouting;AMATEUR;2026-27;high;https://www.nhl.com/lightning/team/hockey-staff
+NHL;Tampa Bay Lightning;Pierre-Edouard;Bellemare;Player Development Specialist;DEVCOACH;2026-27;high;https://www.nhl.com/lightning/team/hockey-staff
+NHL;Chicago Blackhawks;Mike;Doneghey;VP, Amateur Scouting & Player Personnel;AMATEUR;2026-27;high;https://www.nhl.com/blackhawks/team/frontoffice
+NHL;Chicago Blackhawks;Alex;Brooks;Head Pro Scout;PRO;2026-27;high;https://www.nhl.com/blackhawks/team/frontoffice
+NHL;Chicago Blackhawks;Brian;Keane;VP, Player Development;DEVDIR;2026-27;high;https://www.nhl.com/blackhawks/team/frontoffice
+NHL;Chicago Blackhawks;Andy;Delmore;Player Development Coach;DEVCOACH;2026-27;high;https://www.nhl.com/blackhawks/team/frontoffice
+NHL;Chicago Blackhawks;Yanic;Perreault;Player Development Coach;DEVCOACH;2026-27;high;https://www.nhl.com/blackhawks/team/frontoffice
+NHL;New Jersey Devils;Paul;Castron;Director, Amateur Scouting;AMATEUR;2026-27;high;https://nhl.com/devils/team/staff-directory
+NHL;New Jersey Devils;Mark;Voakes;Player Development Coach;DEVCOACH;2026-27;high;https://nhl.com/devils/team/staff-directory
+NHL;New Jersey Devils;Eric;Weinrich;Player Development Coach;DEVCOACH;2026-27;high;https://nhl.com/devils/team/staff-directory
+NHL;New Jersey Devils;Esa;Pirnes;European Development Coach;DEVCOACH;2026-27;high;https://nhl.com/devils/team/staff-directory
+NHL;Montreal Canadiens;Nikolai;Bobrov;Co-director of Amateur Scouting;AMATEUR;2026-27;high;https://www.nhl.com/canadiens/team/hockey-operations
+NHL;Montreal Canadiens;Eric;Crawford;Director of Pro Scouting;PRO;2026-27;high;https://www.nhl.com/canadiens/team/hockey-operations
+NHL;Montreal Canadiens;Francis;Bouillon;Coach, Player Development;DEVCOACH;2026-27;high;https://www.nhl.com/canadiens/team/hockey-operations
+NHL;Montreal Canadiens;Lauri;Korpikoski;European Player Development Coach;DEVCOACH;2026-27;high;https://www.nhl.com/canadiens/team/hockey-operations
+NHL;Montreal Canadiens;Trevor;Letowski;Player Development Coach;DEVCOACH;2026-27;high;https://www.nhl.com/canadiens/team/hockey-operations
+NHL;Montreal Canadiens;Paul;Byron;Player Development Consultant;DEVCOACH;2026-27;high;https://www.nhl.com/canadiens/team/hockey-operations
+NHL;Montreal Canadiens;Alexandre;Burrows;Player Development Consultant;DEVCOACH;2026-27;high;https://www.nhl.com/canadiens/team/hockey-operations
+NHL;Boston Bruins;Ryan;Nadeau;Director of Amateur Scouting;AMATEUR;2026-27;high;https://nhl.com/bruins/team/club-directory
+NHL;Boston Bruins;Adam;McQuaid;Director of Player Development;DEVDIR;2026-27;high;https://nhl.com/bruins/team/club-directory
+NHL;Boston Bruins;Parker;MacKay;Player Development Coordinator and College Scout;DEVCOACH;2026-27;high;https://nhl.com/bruins/team/club-directory
+NHL;Boston Bruins;Mike;Dunham;Goaltender Development Coach;DEVGOAL;2026-27;high;https://nhl.com/bruins/team/club-directory
+NHL;Toronto Maple Leafs;Nikolai;Antropov;Player Development;DEVCOACH;2026-27;high;https://www.nhl.com/mapleleafs/team/management
+NHL;Toronto Maple Leafs;Kyle;Clifford;Player Development;DEVCOACH;2026-27;high;https://www.nhl.com/mapleleafs/team/management
+NHL;Toronto Maple Leafs;Jake;Muzzin;Player Development;DEVCOACH;2026-27;high;https://www.nhl.com/mapleleafs/team/management
+NHL;Toronto Maple Leafs;Curtis;McElhinney;Director, Goaltending Development and Scouting;DEVGOAL;2026-27;high;https://www.nhl.com/mapleleafs/team/management
+NHL;Minnesota Wild;Alex;Goligoski;Player Development Coach;DEVCOACH;2026-27;high;https://www.nhl.com/wild/news/minnesota-wild-announces-updates-to-hockey-operations-staff-080326
+NHL;New York Islanders;Pascal;Dupuis;Director of Player Development;DEVDIR;2026-27;high;https://abc7ny.com/post/islanders-hire-pascal-dupuis-director-player-development/19364295/
+NHL;Carolina Hurricanes;Cam;Ward;Assistant goalie development coach;DEVGOAL;2026-27;high;https://www.nhl.com/hurricanes/news/canes-announce-staff-promotions-and-additions-090426
+NHL;Nashville Predators;Matt;Calvert;Forward Development Coach;DEVCOACH;2026-27;high;https://www.nhl.com/predators/news/predators-hire-matt-calvert-as-forward-development-coach-2026-07-17
+NHL;Detroit Red Wings;Steve;Yzerman;executive, listed as a scout in the database;NONE;2026-27;-;-
+NHL;Florida Panthers;Roberto;Luongo;executive, listed as a scout in the database;NONE;2026-27;-;-
+NHL;Pittsburgh Penguins;Ron;Francis;executive, listed as a scout in the database;NONE;2026-27;-;-
+NHL;Vancouver Canucks;Jim;Rutherford;executive, listed as a scout in the database;NONE;2026-27;-;-

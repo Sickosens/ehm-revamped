@@ -94,7 +94,7 @@ static const mr_wk1* mr_big(const mr_ctx* c, const mr_f* t, int won) { const mr_
 static void mr_line_pts(int v, char* o, int cap, int up) { if (v == 999) { o[0] = 0; return; } if (!v) snprintf(o, cap, "%s on", up ? "Exactly" : "exactly"); else snprintf(o, cap, "%s point%s %s", mr_num(v, up), abs(v) == 1 ? "" : "s", v > 0 ? "above" : "below"); }
 static int mr_iweeks(int d, int left, char* o, int cap) { if (d <= 0) return 0; if (d < 9) snprintf(o, cap, "for another week"); else if (d > 190 || (left < 12 && d > 25)) snprintf(o, cap, "for the rest of the season"); else if (d < 56) snprintf(o, cap, "for about %s weeks", mr_num((d + 3) / 7, 0)); else snprintf(o, cap, "for about %s months", mr_num((d + 15) / 30, 0)); return 1; }
 /* a sentence starts with a capital, also when it starts with a number in words */
-static void mr_caps(char* s) { for (int i = 0; s[i]; i++) if (s[i] >= 'a' && s[i] <= 'z' && (!i || (i > 1 && s[i - 1] == ' ' && (s[i - 2] == '.' || s[i - 2] == '!' || s[i - 2] == '?') && !(i > 3 && s[i - 3] == '.')))) s[i] -= 32; }
+static void mr_caps(char* s) { for (int i = 0; s[i]; i++) if (s[i] >= 'a' && s[i] <= 'z' && (!i || (i > 1 && s[i - 1] == ' ' && (s[i - 2] == '.' || s[i - 2] == '!' || s[i - 2] == '?') && !(i > 3 && s[i - 3] == '.') && !(i > 5 && !memcmp(s + i - 6, "Univ", 4))))) s[i] -= 32; }
 /* one name in braces; 0 = there is nothing to say, so the sentence cannot be used */
 static int mr_slot(const mr_ctx* c, int i, const char* k, char* o, int cap) { const mr_f* t = &c->f[i]; double gp = t->gp ? t->gp : 1; o[0] = 0;
 #define IS(x) (!strcmp(k, x))

@@ -65,8 +65,9 @@ static void uq_staff(const unsigned char* a, int r, int x0, int y0, int x1) { if
     int row = r + *(const int*)(a + 0x14); for (int i = 0; i < 4; i++) if (row > 0 && row == g_uq_st.at[i]) ui_fill(x0, y0 - 1, x1, y0, ui_mark()); }
 static void uq_row(const unsigned char* a, int r, int x0, int y0, int x1, int y1) { (void)y1; if (g_uq.staff && ui_table(a)) uq_staff(a, r, x0, y0, x1); }
 
-/* "11th" in a column too narrow for it: the number alone, instead of a cut word */
-static int uq_narrow(unsigned char* q, int a) { char* t = (char*)q + 0x2E4; int n = 0, *r = (int*)(q + 0x10); if (*t < '0' || *t > '9' || *(int*)(q + 0x20) || !uq_place(t) || uh_tw(1, 13, t) + 4 <= r[2] - r[0]) return 0; while (t[n] >= '0' && t[n] <= '9') n++; char c = t[n]; t[n] = 0; g_ui_item0(q, 0, a, 0); t[n] = c; return 1; }
+/* "11th" in a column too narrow for it (league overview, 1456 wide: 25 px): the engine cuts the word, "10" and "12" stood between "9th" and "11th" (P120). The whole column alike: smaller letters if "13th" fits then, else the numbers alone */
+static int uq_narrow(unsigned char* q, int a) { char* t = (char*)q + 0x2E4; int n = 0, *r = (int*)(q + 0x10), w = r[2] - r[0], s = 12; if (*t < '0' || *t > '9' || *(int*)(q + 0x20) || !uq_place(t) || uh_tw(1, 13, uh_tw(1, 13, t) > uh_tw(1, 13, "13th") ? t : "13th") + 4 <= w) return 0; while (s >= 10 && uh_tw(1, s, uh_tw(1, s, t) > uh_tw(1, s, "13th") ? t : "13th") + 1 > w) s--; while (t[n] >= '0' && t[n] <= '9') n++;
+    if (s < 10) { char c = t[n]; t[n] = 0; g_ui_item0(q, 0, a, 0); t[n] = c; return 1; } char c = t[0]; t[0] = 0; g_ui_item0(q, 0, a, 0); t[0] = c; pcd_ta(1, s, r[0] + (w - uh_tw(1, s, t)) / 2, (r[1] + r[3]) / 2 + 5, ui_unpack(*(unsigned short*)(q + 0x72)), t, 0, 0); return 1; }
 /* ---- one item. 1 = drawn here ---- */
 static int uq_item(unsigned char* q, int a, int img) { if (q[0x38] & 0x20) return 0; if (img && img != 22 && img != 215 && img != 32 && (img < 6 || img > 8)) return 0; unsigned char *s, *ar; int i; if (!ub_owner(q, &s, &i, &ar)) return 0;
     if (img == 22) return g_uq.marks && uq_mark(q, a, ar); if (img == 215) return g_uq.tree && uq_tree(q, a, img, ar); if (img == 32) return g_uq.lead && ar[0x1650] <= 1 && ub_n(ar) == 1 && uq_photo(q, a, s, i); if (img) return g_uq.dates && !(*(int*)(q + 0xC) & 2) && uq_strip(q, a, img, ar);
