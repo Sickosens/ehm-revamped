@@ -1,0 +1,38 @@
+/* ---- xmasbreak.inc: no NHL games on December 24, 25 and 26 (P234, out/ROSTERKEEP1_MAP.md) ----
+   The NHL's schedule is a list in the database (1344 games with a date). 0xB7EF50 makes the games of a season from it and moves the whole list by up to three days, so that the first game falls on the same day of the week every year (0xC5E910).
+   The three free days of the list (December 23 to 25) move with it: in 2028 to December 22 to 24, and nine games were played on the 25th.
+   Here the free days go back to their place before the games are made: the games between them and December 26 (or 24) change places with them, in their order, three days earlier or later. A club that would play three days in a row then gets one of
+   those games on another day. No game is added or lost, no club plays twice on a day; if that cannot be kept, the list stays as it is. When December 26 is a Saturday and the list has the 23rd to 25th free (as in 2026), it stays.
+   The list itself is put back as it was after the season is made. A season that is made already does not change.       [schedule] holiday_break=1. Log XMAS */
+/* begin xm_math */
+/* day[] counts from December 1 (0). free days wanted: 23, 24, 25. Returns 1 when something was moved, 0 nothing to do, -1 not possible (day[] is then as before) */
+#define XM_G 1600
+static int xm_on(const short* h, const short* a, const short* day, int n, int t, int d, int but) { for (int i = 0; i < n; i++) if (i != but && day[i] == d && (h[i] == t || a[i] == t)) return 1; return 0; }
+/* the longest row of days with a game around day d, if the club plays on d */
+static int xm_row(const short* h, const short* a, const short* day, int n, int t, int d, int but) { int r = 1; for (int k = 1; k < 5 && xm_on(h, a, day, n, t, d - k, but); k++) r++; for (int k = 1; k < 5 && xm_on(h, a, day, n, t, d + k, but); k++) r++; return r; }
+static int xm_plan(const short* h, const short* a, short* day, int n, int sat26, int* moved, int* fixed, int* rows) { static short was[XM_G]; int c[60] = { 0 }; *moved = *fixed = *rows = 0; if (n < 100 || n > XM_G) return -1; for (int i = 0; i < n; i++) if (day[i] >= 0 && day[i] < 60) c[day[i]]++;
+    if (!c[23] && !c[24] && !c[25]) return 0; if (sat26 && !c[22] && !c[23] && !c[24]) return 0; int s = -1; for (int d = 17; d <= 30; d++) if (!c[d] && !c[d + 1] && !c[d + 2] && (s < 0 || abs(d - 23) < abs(s - 23))) s = d; if (s < 0) return -1; memcpy(was, day, n * sizeof *day);
+    for (int i = 0; i < n; i++) { if (s < 23 && day[i] >= s + 3 && day[i] <= 25) { day[i] -= 3; ++*moved; } else if (s > 23 && day[i] >= 23 && day[i] < s) { day[i] += 3; ++*moved; } }
+    for (int i = 0; i < n; i++) { if (day[i] < 10 || day[i] > 40) continue; if (xm_row(h, a, day, n, h[i], day[i], i) < 3 && xm_row(h, a, day, n, a[i], day[i], i) < 3) continue; int b = -1, bs = 0;
+        for (int d = day[i] - 18; d <= day[i] + 18; d++) { if (d < 3 || d > 50 || d == day[i] || (d >= 23 && d <= 25) || !c[d < 60 ? d : 59] || xm_on(h, a, day, n, h[i], d, i) || xm_on(h, a, day, n, a[i], d, i)) continue; int r1 = xm_row(h, a, day, n, h[i], d, i), r2 = xm_row(h, a, day, n, a[i], d, i); if (r1 > 2 || r2 > 2) continue; int on = 0; for (int k = 0; k < n; k++) on += k != i && day[k] == d; if (on >= 15) continue;
+            int sc = abs(d - day[i]) + 3 * (r1 + r2 - 2) + (on > 11 ? 3 : 0); if (b < 0 || sc < bs) { b = d; bs = sc; } }
+        if (b >= 0) { day[i] = (short)b; ++*fixed; } else ++*rows; }
+    for (int i = 0; i < n; i++) if ((day[i] >= 23 && day[i] <= 25) || (day[i] != was[i] && (xm_on(h, a, day, n, h[i], day[i], i) || xm_on(h, a, day, n, a[i], day[i], i)))) { memcpy(day, was, n * sizeof *day); return -1; } return 1; }
+/* end xm_math */
+static void* g_xm_make0; static int g_xm_on;
+typedef int (__fastcall *xm_make_fn)(unsigned char*, void*, int, void*);
+static int xm_dnum(int d, int m, int y, int Y) { return y == 0 && m == 11 ? d - 1 : y == 1 && m == 0 ? 30 + d : -1000; }
+static int xm_ord(const unsigned char* r) { return (signed char)r[10] * 400 + r[9] * 32 + r[8]; }
+static int __fastcall __attribute__((force_align_arg_pointer)) xm_make(unsigned char* st, void* dx, int ix, void* p2) { (void)dx; static unsigned char* save[XM_G]; static unsigned char bytes[XM_G][3]; static short h[XM_G], a[XM_G], day[XM_G]; static int in; int n = 0; unsigned char** v = 0;
+    if (g_xm_on && !in && st && readable(st, 0x100) && *(unsigned char**)(st + 4) && readable(*(unsigned char**)(st + 4), 0x40) && *(int*)(*(unsigned char**)(st + 4) + 0xC) == 11000 && ix >= 0) { unsigned char* M = *(unsigned char**)VA(0xF815B0); unsigned char* tb = *(unsigned char**)(M + 0x58); int** q = *(int***)(tb + 8); int cnt = (int)(q[1] - q[0]); unsigned char *o = ix < cnt ? (unsigned char*)q[0][ix] : 0, *t = 0;
+        typedef unsigned char (__fastcall *alt_fn)(void*); typedef unsigned char* (__fastcall *tp_fn)(void*, void*, void*, int); int alt = ((alt_fn)VA(0xB80440))(st); t = o ? ((tp_fn)VA(0x9CB010))(M, 0, o, alt) : 0; if (!t && alt && o) t = ((tp_fn)VA(0x9CB010))(M, 0, o, 0);
+        if (t && readable(t, 0x2C)) { v = *(unsigned char***)(t + 0xC); n = (int)(*(unsigned char***)(t + 0x10) - v); if (n < 100 || n > XM_G || !readable(v, n * 4)) n = 0; for (int i = 0; i < n; i++) if (!v[i] || !readable(v[i], 11)) n = 0; }
+        if (n) { int Y = *(unsigned short*)(st + 0x44), K = 0, up = 1; typedef void* (__fastcall *dt_fn)(void*, void*, int, int, int, int); typedef int (__fastcall *df_fn)(void*, void*, void*); unsigned char d0[12] = { 0 }, d1[12] = { 0 }; unsigned char* f = v[0];
+            if (t[0x29] != 0xFF) { ((dt_fn)VA(0xC5E6B0))(d0, 0, f[8], f[9], (Y + (signed char)f[10]) & 0xFFFF, -1); ((dt_fn)VA(0xC5E6B0))(d1, 0, f[8], f[9], (Y + (signed char)f[10]) & 0xFFFF, (signed char)t[0x29] & 0xFFFF); K = (signed char)((df_fn)VA(0xC60DA0))(d1, 0, d0); }
+            for (int i = 0; i < n; i++) { save[i] = v[i]; memcpy(bytes[i], v[i] + 8, 3); h[i] = *(short*)(v[i] + 4); a[i] = *(short*)(v[i] + 6); int d = xm_dnum(v[i][8], v[i][9], (signed char)v[i][10], Y); day[i] = (short)(d < -500 ? -1000 : d + K); if (i && xm_ord(v[i]) < xm_ord(v[i - 1])) up = 0; }
+            unsigned char dd[12] = { 0 }; ((dt_fn)VA(0xC5E6B0))(dd, 0, 26, 11, Y, -1); int sat = (((int (__fastcall*)(void*))VA(0xC5E9F0))(dd) & 255) == 5, mv = 0, fx = 0, rw = 0, r = K < -3 || K > 3 ? -1 : xm_plan(h, a, day, n, sat, &mv, &fx, &rw);
+            logf_("XMAS season %d: list %s, %d games, moved by %d days: %s, %d games changed with the free days, %d more moved, rows of three days left %d", Y, alt ? "with the February break" : "normal", n, K, r > 0 ? "December 24-26 made free" : r ? "NOT possible, left as it is" : "nothing to do", mv, fx, rw);
+            if (r > 0) { for (int i = 0; i < n; i++) { if (day[i] < -500) continue; int z = day[i] - K; unsigned char* q8 = v[i] + 8; if (z < 0) continue; q8[0] = (unsigned char)(z < 31 ? z + 1 : z - 30); q8[1] = z < 31 ? 11 : 0; q8[2] = z < 31 ? 0 : 1; }
+                if (up) for (int i = 1; i < n; i++) { unsigned char* x = v[i]; int k = i, ox = xm_ord(x); if (i > 1 && v[0] == x) break; while (k > 1 && xm_ord(v[k - 1]) > ox) { v[k] = v[k - 1]; k--; } v[k] = x; } } else n = 0; } }
+    in = 1; int r = ((xm_make_fn)g_xm_make0)(st, 0, ix, p2); in = 0; for (int i = 0; i < n; i++) { v[i] = save[i]; memcpy(v[i] + 8, bytes[i], 3); } return r; }
+static void xmasbreak_install(void) { if (!g_ini[0]) return; static const unsigned char s[6] = { 0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8 }; g_xm_on = GetPrivateProfileIntA("schedule", "holiday_break", 1, g_ini) != 0; if (g_xm_on && !(g_xm_make0 = ed_front(0xB7EF50, s, 6, (void*)xm_make, "a season from a list 0xB7EF50"))) g_xm_on = 0; logf_("NHL holiday break December 24-26: %s", g_xm_on ? "on" : "off"); }

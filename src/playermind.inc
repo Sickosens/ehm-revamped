@@ -80,8 +80,9 @@ static const char* mi_line(unsigned char* P) { static char o[320]; o[0] = 0; if 
 const char* eg_read(unsigned char* P);   /* existinggm.inc: what the manager himself makes of him */
 const char* cpt_line(unsigned char* P);   /* captroom.inc */
 const char* ah_line(unsigned char* P);      /* afterhockey.inc */
+const char* wtg_line(unsigned char* P);     /* wheretogo.inc: the teams he would go to */
 static const char* mi_line3(unsigned char* P) { static char o[620]; const char *a = mi_line(P), *b = eg_read(P); if (!b[0]) return a; snprintf(o, sizeof o, "%s%s%s", a, a[0] ? " " : "", b); return o; }
-const char* mi_line2(unsigned char* P) { const char *c = cpt_line(P), *m = mi_line3(P), *h = ah_line(P); static char o[840], z[840]; if (h[0]) { snprintf(z, sizeof z, "%s%s%s", m, m[0] ? " " : "", h); m = z; } if (!c[0]) return m; snprintf(o, sizeof o, "%s%s%s", c, m[0] ? " " : "", m); return o; }
+const char* mi_line2(unsigned char* P) { const char *c = cpt_line(P), *m = mi_line3(P), *h = ah_line(P); static char o[1180], z[1180], y[960]; { const char* w = wtg_line(P); if (w[0]) { snprintf(y, sizeof y, "%s%s%s", m, m[0] ? " " : "", w); m = y; } } if (h[0]) { snprintf(z, sizeof z, "%s%s%s", m, m[0] ? " " : "", h); m = z; } if (!c[0]) return m; snprintf(o, sizeof o, "%s%s%s", c, m[0] ? " " : "", m); return o; }
 /* ---- steps ---- */
 int tk_waits(int pid); static const char* tk_told(const char* t);   /* talks.inc: he waits for what his manager has promised; how to talk to him */
 static void mi_set(unsigned char* P, unsigned char* club, mi_t* m, int st, int day) { int old = m->stage, up = st > old; m->stage = (unsigned char)st; m->sday = day; char n[48]; rl_nm(P, n, sizeof n);

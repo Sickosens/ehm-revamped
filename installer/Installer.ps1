@@ -87,7 +87,7 @@ function Steam-Libraries {
         $vdf = Join-Path (Join-Path $s "steamapps") "libraryfolders.vdf"
         if (Test-Path -LiteralPath $vdf) { foreach ($m in [regex]::Matches((Get-Content -LiteralPath $vdf -Raw), '"path"\s+"([^"]+)"')) { $libs += $m.Groups[1].Value.Replace('\\', '\') } }
     }
-    $out = @(); foreach ($l in $libs) { $f = [System.IO.Path]::GetFullPath($l).TrimEnd('\', '/'); if ($out -notcontains $f) { $out += $f } }
+    $out = @(); foreach ($l in $libs) { $f = [System.IO.Path]::GetFullPath($l).TrimEnd('\', '/'); if ([System.IO.Directory]::Exists($f) -and $out -notcontains $f) { $out += $f } }     # a library on a drive that is not there any more is left out (Join-Path would stop)
     return ,$out
 }
 function Find-Game($libs) {
@@ -313,7 +313,7 @@ function Install-Mod {
     $db = Db-Plan $libs $g
     Say ""
     if ($update) { Say "EHM Revamped is there already. Its files will be renewed. Careers and the settings you have changed stay." }
-    else { Say "What happens now: $($names.Count + 3) files are added to the folder of the game. No file of the game is changed. The game puts the new look into data\skins\rinkside at its first start." }
+    else { Say "What happens now: $($names.Count + 3) files are added to the folder of the game. No file of the game is changed. The new look goes into data\skins\rinkside, the trophy pictures into modern_trophies." }
     if ($CheckOnly) { Say "Check only: nothing was changed."; return }
     Say "IMPORTANT: copy your saves (Documents\Sports Interactive\EHM\games) to a safe place first, and start a new career with the mod."
     if (-not (Yes (Ask "Go on? (y/n)" "y"))) { Say "Nothing was changed."; return }
@@ -339,10 +339,51 @@ function Install-Mod {
     $c = Career-Folder
     if (Test-Path -LiteralPath $c) { $k = 0; foreach ($f in @(Career-Files $c)) { $t = Join-Path $g $f.Name; if (-not (Test-Path -LiteralPath $t)) { Copy-Item -LiteralPath $f.FullName -Destination $t; $k++ } }; if ($k) { Say "Career files of an earlier installation put back: $k" } }
     if ($db) { try { Db-Copy $g $db[0] $db[1] } catch { Say "Database: not copied ($($_.Exception.Message)). The mod itself is not affected." } }
+    Unpack-Pak $g "ehm_modern_skin.pak" "data\skins\rinkside\version.txt" $false "The new look"
+    Unpack-Pak $g "ehm_modern_trophies.pak" "modern_trophies\version.txt" $true "Trophy pictures"
     Copy-Item -LiteralPath (Join-Path $Mod "d3d9.dll") -Destination (Join-Path $g "d3d9.dll") -Force      # last: from now on the mod is on
     Say ""; Say "Done. Start Eastside Hockey Manager in your Steam library, as always."
     Say "Then choose the new look: Preferences, Display, Skins, Rinkside."
     Say "To play without the mod: 'Mod on or off.bat'. To remove it: Uninstall.bat. Questions: direct message to Celtic on the EHM community Discord."
+}
+
+# The new look and the trophy pictures: the same files, the same names and the same stamps as the mod itself uses, so that the skin is in the list at the first start already.
+# If anything goes wrong here nothing is lost: the mod does it at its first start. A trophy picture that is there already from the player himself stays.
+function Pak-Read($file, $act) {
+    $r = New-Object System.IO.BinaryReader([System.IO.File]::OpenRead($file))
+    try {
+        if ([System.Text.Encoding]::ASCII.GetString($r.ReadBytes(8)) -ne "EHMSKIN1") { throw "not readable" }
+        $v = $r.ReadUInt32(); $cnt = $r.ReadUInt32(); if ($cnt -gt 5000) { throw "not readable" }
+        for ($i = 0; $i -lt $cnt; $i++) {
+            $nl = $r.ReadUInt16(); $size = $r.ReadUInt32(); $name = [System.Text.Encoding]::ASCII.GetString($r.ReadBytes($nl)); $data = $r.ReadBytes([int]$size)
+            if ($name.Contains("..") -or $name.Contains(":") -or -not ($name.StartsWith("data\skins\rinkside") -or $name.StartsWith("data\fonts\SairaCondensed") -or $name.StartsWith("modern_trophies\"))) { throw "a name that does not belong there" }
+            & $act $name $data
+        }
+        return $v
+    } finally { $r.Close() }
+}
+function Unpack-Pak($g, $pak, $stamp, $keep, $what) {
+    try {
+        $script:PakN = 0; $t = Join-Path $g ($stamp.Replace("\", [string]$Sep)); $own = $keep -and -not (Test-Path -LiteralPath $t)
+        $v = Pak-Read (Join-Path $Mod $pak) {
+            param($name, $data)
+            $f = Join-Path $g ($name.Replace("\", [string]$Sep)); $d = Split-Path -Parent $f
+            if (-not (Test-Path -LiteralPath $d)) { New-Item -ItemType Directory -Path $d -Force | Out-Null }
+            if (-not ($own -and (Test-Path -LiteralPath $f))) { [System.IO.File]::WriteAllBytes($f, $data) }; $script:PakN++
+        }
+        [System.IO.File]::WriteAllText($t, ("" + $v + "`r`n"))
+        Say "${what}: $script:PakN files in place."
+    } catch { Say "$what will be put in place at the first start of the game ($($_.Exception.Message))." }
+}
+# takes out the trophy pictures that are still the ones of the mod; others stay
+function Remove-Trophies($g) {
+    $d = Join-Path $g "modern_trophies"; $pak = Join-Path $g "ehm_modern_trophies.pak"; if (-not (Test-Path -LiteralPath $d) -or -not (Test-Path -LiteralPath $pak)) { return }
+    if ((Get-Item -LiteralPath $d -Force).Attributes -band [System.IO.FileAttributes]::ReparsePoint) { return }
+    try {
+        $null = Pak-Read $pak { param($name, $data) $f = Join-Path $g ($name.Replace("\", [string]$Sep)); if ((Test-Path -LiteralPath $f) -and (Get-Item -LiteralPath $f).Length -eq $data.Length) { Remove-Item -LiteralPath $f -Force } }
+        $t = Join-Path $d "version.txt"; if (Test-Path -LiteralPath $t) { Remove-Item -LiteralPath $t -Force }
+        if (@(Get-ChildItem -LiteralPath $d -Force).Count -eq 0) { Remove-Item -LiteralPath $d -Force } else { Say "Your own pictures in modern_trophies stay." }
+    } catch { Say "The folder modern_trophies could not be taken out: $($_.Exception.Message)" }
 }
 
 # ---------- on and off ----------
@@ -373,6 +414,7 @@ function Uninstall-Mod {
         foreach ($k in $e) { $f = Join-Path $g $k; if (Test-Path -LiteralPath $f) { Copy-Item -LiteralPath $f -Destination (Join-Path $to $k); if ((Sha $f) -eq (Sha (Join-Path $to $k))) { Remove-Item -LiteralPath $f -Force } } }
         Say "Lists you have edited and their backups: moved to $to" }
     foreach ($k in @(Get-ChildItem -LiteralPath $g -File | Where-Object { $_.Name -match '^ehm_modern_.+\.(csv|cfg)\.new$' })) { Remove-Item -LiteralPath $k.FullName -Force }
+    Remove-Trophies $g
     $n = 0
     foreach ($k in @($had.Keys) + @("ehm_modern.log", "ehm_modern_prev.log", "ehm_modern_second.log", "ehm_modern_crash.txt", "ehm_modern_crash_tail.txt", "ehm_modern_loader.txt")) {
         if ($k -match '[\\/:]' -or $k -notmatch '^(ehm_modern|commentary_lines|d3d9\.dll$)') { continue }

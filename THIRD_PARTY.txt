@@ -27,5 +27,11 @@ to name them. The media outlets, their opinions, the player agents and the child
 players in a career are made up. What players, coaches and managers "say" in the game
 is written by the mod and is not a quotation.
 
-Drawings, trophies, the look "Rinkside" and all texts were made for this mod. No logo, no
-photo and no file of the game is in the download.
+TROPHY PICTURES
+Photos from Wikimedia Commons under Creative Commons licences (CC BY, CC BY-SA, CC0) or in
+the public domain, cut out and adjusted. Names, licences and links:
+modern_trophies\CREDITS.txt in the folder of the game. The changed pictures are under the
+same licence as the photo.
+
+The other drawings, the look "Rinkside" and all texts were made for this mod. No logo, no
+photo of a player and no file of the game is in the download.

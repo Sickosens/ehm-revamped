@@ -41,8 +41,10 @@ BOOL WINAPI DllMainCRTStartup(HINSTANCE h, DWORD why, LPVOID r) { (void)r; if (w
 enum { D_N = 15 };
 static const char* const FN[D_N] = { "Direct3DCreate9", "Direct3DCreate9Ex", "Direct3DShaderValidatorCreate9", "PSGPError", "PSGPSampleTexture", "D3DPERF_BeginEvent", "D3DPERF_EndEvent", "D3DPERF_GetStatus", "D3DPERF_QueryRepeatFrame", "D3DPERF_SetMarker", "D3DPERF_SetOptions", "D3DPERF_SetRegion", "DebugSetLevel", "DebugSetMute", "Direct3D9EnableMaximizedWindowedModeShim" };
 static void* g_f[D_N]; static HRESULT WINAPI none(void) { return 0; }
-void* __cdecl real_fn(int i, unsigned ra) __asm__("_real_fn");
-__attribute__((used, force_align_arg_pointer)) void* __cdecl real_fn(int i, unsigned ra) { static HMODULE m; if (!m) { WCHAR p[MAX_PATH + 20]; UINT n = GetSystemDirectoryW(p, MAX_PATH); if (n && n < MAX_PATH) { lstrcpyW(p + n, L"\\d3d9.dll"); m = LoadLibraryW(p); } }
-    if (!g_f[i] && m) g_f[i] = (void*)GetProcAddress(m, FN[i]); if (!i && !g_done) { g_exe = (unsigned char*)GetModuleHandleW(0); if (ra - (unsigned)g_exe == L_SITE && !InterlockedExchange(&g_done, 1)) start(); } return g_f[i] ? g_f[i] : (void*)none; }
-#define X(n, i) __attribute__((naked)) void n(void) { __asm__ volatile("pushl (%esp)\n\t pushl $" #i "\n\t call _real_fn\n\t addl $8,%esp\n\t jmp *%eax\n\t"); }
+/* is the game's own call of Direct3DCreate9 among those that wait on the stack? Steam's overlay puts itself between the game and this file, so the direct caller may be the overlay */
+static int from_game(const unsigned* sp) { NT_TIB* t = (NT_TIB*)NtCurrentTeb(); const unsigned *top = (const unsigned*)t->StackBase, want = (unsigned)g_exe + L_SITE; for (int i = 0; i < 4096 && sp + i < top; i++) if (sp[i] == want) return 1; return 0; }
+void* __cdecl real_fn(int i, const unsigned* sp) __asm__("_real_fn");
+__attribute__((used, force_align_arg_pointer)) void* __cdecl real_fn(int i, const unsigned* sp) { static HMODULE m; if (!m) { WCHAR p[MAX_PATH + 20]; UINT n = GetSystemDirectoryW(p, MAX_PATH); if (n && n < MAX_PATH) { lstrcpyW(p + n, L"\\d3d9.dll"); m = LoadLibraryW(p); } }
+    if (!g_f[i] && m) g_f[i] = (void*)GetProcAddress(m, FN[i]); if (!i && !g_done) { g_exe = (unsigned char*)GetModuleHandleW(0); if (from_game(sp) && !InterlockedExchange(&g_done, 1)) start(); } return g_f[i] ? g_f[i] : (void*)none; }
+#define X(n, i) __attribute__((naked)) void n(void) { __asm__ volatile("movl %esp,%eax\n\t pushl %eax\n\t pushl $" #i "\n\t call _real_fn\n\t addl $8,%esp\n\t jmp *%eax\n\t"); }
 X(p0,0) X(p1,1) X(p2,2) X(p3,3) X(p4,4) X(p5,5) X(p6,6) X(p7,7) X(p8,8) X(p9,9) X(p10,10) X(p11,11) X(p12,12) X(p13,13) X(p14,14)

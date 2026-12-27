@@ -1,0 +1,27 @@
+/* staffgrow.inc: how coaches, scouts, managers and the rest of the staff get better and older (out/LATEBLOOM1_MAP.md). [staff] growth=1
+   The engine (0x8AA110, asked at 0x8A865A, three times a year for every man of the staff) gives everybody with a club one or two points at every step until 45 + his professionalism (46 to 65), so all are at their potential after a few years, whatever they do;
+   three years later he loses 0 to 9 points at EVERY step, about 13 a year: a coach of 160 with 62 was at 80 with 68. At every step it also bends his attributes towards the average of his ability.
+   Here: he learns on the job until his own year between 54 and 61, at a pace of his own, quickly while he has much to learn, more slowly the closer he is; ambition and professionalism help, and a good record behind the bench or in the office (staff.inc's memory of the last ten seasons against what was expected)
+   makes it faster and takes him nearer to his potential, which nobody passes. Without a club nobody learns. Then he stays what he is until 65 to 68 (scouts and managers two years longer) and loses a point a year at first, five or six at 75. The attributes are touched only when the ability has changed.
+   All leagues, every club. The manager himself is left to the engine. Nothing is saved: age, number and birthday decide. Who hires whom is not decided here. After staff.inc */
+static int g_sg_on = 1; typedef char (__fastcall *sg_fn)(void*, int, unsigned char*); typedef void (__fastcall *sgfit_fn)(unsigned char*, int); static sg_fn g_sg_orig; static struct { unsigned n, up, down; double s; } g_sg_c[6]; static int g_sg_y;
+/*SG_CORE*/
+typedef struct { int pid, born, ca, pa, office, club; double age, rec; int amb, prof, pres; } sg_t;   /* rec = his record, -1 .. 1; office: scouts and managers */
+static double sg_cl(double v, double a, double b) { return v < a ? a : v > b ? b : v; }
+static double sg_u(const sg_t* p, int k) { return ((hash3((unsigned)p->pid * 37u + 5u, (unsigned)p->born, (unsigned)k * 101u + 7919u) & 0xFFFFF) + 0.5) / 1048576.0; }
+static double sg_peak(const sg_t* p) { return sg_cl(55.5 + 4.5 * sg_u(p, 1) + 0.12 * (p->prof - 12) + 0.08 * (p->pres - 12), 54, 61); }
+static double sg_hold(const sg_t* p) { return 65 + 3 * sg_u(p, 2) + (p->office ? 2 : 0); }
+static double sg_year(const sg_t* p) {   /* points a year */
+    double h = sg_hold(p), pk = sg_peak(p); if (p->age > h) { double y = p->age - h; if (p->ca <= p->pa / 2) return 0; return -(0.8 + 0.30 * y + 0.035 * y * y) * (0.7 + 0.6 * sg_u(p, 5)); }
+    if (p->age > pk || !p->club) return 0; double top = p->pa * (0.93 + 0.07 * sg_u(p, 3)) + 0.05 * p->pa * p->rec; if (top > p->pa) top = p->pa; double room = top - p->ca; if (room <= 0) return 0;
+    double g = (0.090 * room + 0.7) * (0.6 + 0.9 * sg_u(p, 4)) * (1 + 0.45 * p->rec) * sg_cl(1 + 0.02 * (p->amb - 12) + 0.02 * (p->prof - 12), 0.7, 1.3) * sg_cl(0.4 + (pk - p->age) / 8, 0.4, 1); g = sg_cl(g, 0, 7); return g > room ? room : g; }
+/*SG_CORE_END*/
+__attribute__((force_align_arg_pointer)) static char __fastcall sg_update(void* mgr, int e, unsigned char* P) { unsigned char* nd = P && readable(P, 0x84) ? *(unsigned char**)(P + 0x2C) : 0; int day, season; if (!g_sg_on || g_load_pending || !nd || !readable(nd, 0x40) || (*(unsigned*)(P + 0x40) & 0x20) || !(season = role_date(&day))) return g_sg_orig(mgr, e, P);
+    sg_t p; memset(&p, 0, sizeof p); p.pid = *(int*)(P + 8); int by = *(unsigned short*)(P + 0x52), d, y, lp, job = P[0x77]; p.ca = *(short*)(nd + 0xC); p.pa = *(short*)(nd + 0xE); cur_date(&d, &y, &lp); if (p.pid <= 0 || by < 1900 || by > y - 14 || by < y - 110 || p.ca < 1 || p.ca > 200 || p.pa < 1 || p.pa > 200) return g_sg_orig(mgr, e, P);
+    p.born = by * 400 + *(unsigned short*)(P + 0x50) % 400; p.age = y - by + (d - *(unsigned short*)(P + 0x50) % 400) / 365.0; p.club = *(void**)(P + 0x34) != 0; p.amb = P[0x79]; p.prof = P[0x7D]; p.pres = P[0x7C]; p.office = job == 5 || job == 6 || job == 9 || job == 15 || job == 16 || (job >= 1 && job <= 4);
+    if (g_st_on && (job == 5 || job == 7 || job == 8 || job == 16)) { int n = 0; double v = st_past(p.pid, job == 16 ? 5 : job, &n); if (n > 0) p.rec = sg_cl(3.0 * v, -1, 1); }
+    int nw = p.ca + (int)floor(sg_year(&p) / 3 + sg_u(&p, 100 + day)); if (nw > p.pa && nw > p.ca) nw = p.ca > p.pa ? p.ca : p.pa; if (nw < 1) nw = 1; if (nw > 200) nw = 200;
+    if (season != g_sg_y) { if (g_log && g_sg_y) { fprintf(g_log, "STAFFGROW %d", g_sg_y); static const char* const N[6] = { "to 39", "40-49", "50-59", "60-64", "65-69", "70 on" }; for (int k = 0; k < 6; k++) if (g_sg_c[k].n) fprintf(g_log, " | %s: steps %u up %u down %u, %+.2f a year", N[k], g_sg_c[k].n, g_sg_c[k].up, g_sg_c[k].down, 3 * g_sg_c[k].s / g_sg_c[k].n); fputc('\n', g_log); } memset(g_sg_c, 0, sizeof g_sg_c); g_sg_y = season; }
+    if (p.club) { int k = p.age < 40 ? 0 : p.age < 50 ? 1 : p.age < 60 ? 2 : p.age < 65 ? 3 : p.age < 70 ? 4 : 5; g_sg_c[k].n++; g_sg_c[k].up += nw > p.ca; g_sg_c[k].down += nw < p.ca; g_sg_c[k].s += nw - p.ca; }
+    if (nw != p.ca) { *(short*)(nd + 0xC) = (short)nw; ((sgfit_fn)VA(0x4C0CD0))(P, 0); } return 1; }
+static void staffgrow_install(void) { if (g_ini[0]) g_sg_on = GetPrivateProfileIntA("staff", "growth", 1, g_ini) != 0; g_sg_orig = (sg_fn)VA(0x8AA110); if (!patch_call((unsigned char*)g_exe_base, 0x4A865A, 0x4AA110, (void*)sg_update, "staff grow and age at their own pace (0x8A865A)")) g_sg_on = 0; logf_("staff grow until 55 to 60 and hold: %d", g_sg_on); }

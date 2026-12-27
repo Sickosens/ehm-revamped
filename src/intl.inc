@@ -83,6 +83,7 @@ void intl_saved(void) { if (!g_in_on || g_in_gen != g_sf_gen) return; FILE* f = 
 
 /* ---- the pick: 0x908AD0 thiscall(nations, nation, u20, date, fixture, ?) ret 0x14, and the solver call inside it at 0x9099DE ---- */
 typedef int (__fastcall *in_pick_fn)(void*, void*, unsigned char*, int, void*, unsigned char*, int); static in_pick_fn g_in_pick;
+static void nq_tell(unsigned char* club, unsigned char* nat);      /* natteam.inc */
 static unsigned char* in_club(unsigned char* nat, int jr) { typedef unsigned char* (__fastcall *nc_fn)(void*, void*, void*); unsigned char* db = *(unsigned char**)VA(0xF815B0); if (!db || !readable(db, 4)) return 0; unsigned char* c = ((nc_fn)(*(void***)db)[jr ? 10 : 9])(db, 0, nat); return c && readable(c, 0x258) ? c : 0; }
 static void in_note(unsigned char* nat, int jr, int uid) { unsigned char* c = g_in_c.club; int n = 0, g = 0, nhl = 0, fr = 0; double ca = 0, age = 0; static char b[1600]; int w = 0; b[0] = 0;
     for (int i = 0; i < 75; i++) { unsigned char *P = *(unsigned char**)(c + 0xAC + 4 * i), *pd = in_pd(P); if (!pd) continue; n++; g += pd[0x1F] >= 15 && pd[0x1F] <= 20; ca += *(short*)(pd + 0xC); age += in_age(P); unsigned char* k = *(unsigned char**)(P + 0x34); if (!k) fr++; else nhl += comp_uid_of_club(k) == 11000;
@@ -93,12 +94,13 @@ SEP_HOOK static int __fastcall in_pick(void* t, void* edx, unsigned char* nat, i
     if (g_in_c.club) { in_sync(); in_census(0); int n = 0, ci = fx && readable(fx, 0x20) ? *(short*)fx : -1; unsigned char** cv = in_comps(&n); g_in_c.uid = cv && ci >= 0 && ci < n ? in_uid(cv[ci]) : 0;
         for (int i = 0; i < 75; i++) { unsigned char* P = *(unsigned char**)(g_in_c.club + 0xAC + 4 * i); if (P && readable(P, 0x84)) g_in_c.prev[g_in_c.nprev++] = *(int*)(P + 8); }
         int d = in_day(); g_in_c.again = g_in_c.uid && g_in_last[k][jr].uid == g_in_c.uid && d - g_in_last[k][jr].day >= 0 && d - g_in_last[k][jr].day < 24; if (!g_in_c.again) g_in_last[k][jr].uid = g_in_c.uid; g_in_last[k][jr].day = d; }
-    int r = g_in_pick(t, edx, nat, u20, date, fx, x); if (g_in_c.club) { g_ins.picks++; in_note(nat, jr, g_in_c.uid); if (jr) u8_picked(g_in_c.club, j8_is(g_in_c.uid)); } g_in_c.club = 0; return r; }
+    int r = g_in_pick(t, edx, nat, u20, date, fx, x); if (g_in_c.club) { g_ins.picks++; in_note(nat, jr, g_in_c.uid); if (!g_in_c.again) nq_tell(g_in_c.club, nat); if (jr) u8_picked(g_in_c.club, j8_is(g_in_c.uid)); } g_in_c.club = 0; return r; }
 
 #define IN_CAND 128
 static struct { unsigned char* pd; short old; } g_in_sw[IN_CAND]; static int g_in_nsw;
 static int in_before(unsigned char*** vec, int n) __asm__("_in_before_c"); static void in_after(void) __asm__("_in_after_c");
 static int in_before1(unsigned char*** vec, int n); static double ns_pick(unsigned char* club, unsigned char* pd);   /* natstyle.inc */
+static int nq_live(void), nq_choose(unsigned char** v, unsigned char** pd, const double* s, const double* add, int n, unsigned char* club, int jr, const int* want, char* in);   /* natteam.inc: a squad that fits together */
 SEP_HOOK __attribute__((used)) static int in_before(unsigned char*** vec, int n) { int k = in_before1(vec, n); return k > 0 ? (n & ~0xFFFF) | k : n; }      /* how many men the solver looks at */
 static int in_before1(unsigned char*** vec, int n) { g_in_nsw = 0; if (!g_in_c.club || !vec || !readable(vec, 8)) return 0; n = (short)n; unsigned char** v = vec[0]; if (n < 1 || n > IN_CAND || n > (int)(vec[1] - vec[0]) || !readable(v, n * 4)) return 0; { int k = u8_solver(v, n); if (k) return k; }
     static double s[IN_CAND]; unsigned char* pd[IN_CAND]; int top[6], nt = 0, i; unsigned char *hc = *(unsigned char**)(g_in_c.club + 0xA4), *own = hc && readable(hc, 0x40) ? *(unsigned char**)(hc + 0x34) : 0;
@@ -110,6 +112,8 @@ static int in_before1(unsigned char*** vec, int n) { g_in_nsw = 0; if (!g_in_c.c
         for (int k = 0; k < nt; k++) if (top[k] != i && c && *(unsigned char**)(v[top[k]] + 0x34) == c) m++; add[i] += m > 2 ? 3 : m * 1.5; if (c && c == own) add[i] += 2;   /* club mates of the best, and the coach's own men */
         for (int k = 0; k < g_in_c.nprev; k++) if (g_in_c.prev[k] == *(int*)(v[i] + 8)) { add[i] += g_in_c.again ? 25 : 4; break; }                                       /* a team stays together during a tournament */
         if (g) continue; add[i] += ns_pick(g_in_c.club, pd[i]);   /* a tie-break, .6 at most */ double lim = d ? d6 : f12; if (s[i] > lim + 8 || s[i] < lim - 10) continue; int def = pd[i][0x1F + 7]; if (def < 13) continue; int *B = d ? bd : bf, nb = d ? 2 : 3, w = 0; for (int k = 1; k < nb; k++) if (B[k] < 0 || (B[w] >= 0 && pd[B[k]][0x1F + 7] < pd[B[w]][0x1F + 7])) w = k; if (B[w] < 0 || def > pd[B[w]][0x1F + 7]) B[w] = i; }
+    if (nq_live()) { static char in[IN_CAND]; static const int want[2] = { 15, 8 }; if (nq_choose(v, pd, s, add, n, g_in_c.club, g_in_c.jr, want, in)) { for (int k = 0; k < 3; k++) { int b = -1; for (i = 0; i < n; i++) if (pd[i] && pd[i][0x1F] >= 15 && !in[i] && (b < 0 || s[i] + add[i] > s[b] + add[b])) b = i; if (b >= 0) in[b] = 1; }
+        for (i = 0; i < n; i++) if (pd[i]) { double x = s[i] + add[i]; x = x < 0 ? 0 : x > 230 ? 230 : x; g_in_sw[g_in_nsw].pd = pd[i]; g_in_sw[g_in_nsw++].old = *(short*)(pd[i] + 0x10); *(short*)(pd[i] + 0x10) = (short)(in[i] ? 10200 + 5 * x : 10 + 8 * x); } return 0; } }      /* the men of the squad stand above all others, in their own order */
     for (i = 0; i < 3; i++) if (bf[i] >= 0) add[bf[i]] += 4; for (i = 0; i < 2; i++) if (bd[i] >= 0) add[bd[i]] += 4;
     for (i = 0; i < n; i++) if (pd[i]) { double x = (s[i] + add[i]) * 50; g_in_sw[g_in_nsw].pd = pd[i]; g_in_sw[g_in_nsw++].old = *(short*)(pd[i] + 0x10); *(short*)(pd[i] + 0x10) = (short)(x > 11500 ? 11500 : x); }  return 0; }
 SEP_HOOK __attribute__((used)) static void in_after(void) { while (g_in_nsw > 0) { g_in_nsw--; *(short*)(g_in_sw[g_in_nsw].pd + 0x10) = g_in_sw[g_in_nsw].old; } }

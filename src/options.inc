@@ -13,6 +13,8 @@ enum { FO_NOW, FO_GAME, FO_BOOT, FO_NEW };
 #define FO_D (-9999)           /* in the preset columns: as delivered */
 typedef struct { unsigned char page, when; const char *sec, *key; int def, relaxed, classic; int *live; const int *gate; const char *name, *help; int n; int v[5]; const char* s[5]; } fo_t;      /* n = 0: a switch */
 static int g_fo_daily, g_fo_edtick, g_fo_vstep;      /* gates: the daily pass, the event page by itself, the match that may wait */
+static int g_lnp_men, g_dr_full; /* linespage.inc */
+static int g_vsw_on; /* tactics_ui.inc */
 #include "optlist.inc"
 #define FO_N ((int)(sizeof FOL / sizeof *FOL))
 #define FO_ROWS 8

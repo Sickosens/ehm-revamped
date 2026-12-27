@@ -12,6 +12,10 @@ static int dg_backup(unsigned char* e, int sd) { unsigned char *T = *(unsigned c
 static float dg_will(unsigned char* g) { return dy_c(4 * dy_heat(g), 0.1f, 4); }   /* goalies are calmer than skaters: 4 puts their average at about 1 */
 /* leagues: how many goalie scrums and fights compared with the NHL; who may stay in the game */
 static float dg_league(const dylgt_t* l) { return l->fl & LGF_COLLEGE ? 0.05f : l->fl & LGF_TEN ? 0.12f : l->uid == 11005 || l->uid == 11129 ? 2.5f : l->uid == 11004 ? 1.6f : l->fl & LGF_JUNIOR ? 1.8f : l->uid == 11000 ? 1 : 0.8f; }
+/* P343: two goalie fights in ten weeks, and over the test runs about 5 to 10 a season in the NHL; real ones come once or twice, in some seasons never. The last step, from pushing to a fight, is as rare as that there; when a season has had two, it is rarer still.
+   The season's count is kept with the save (modern_dirty). Other leagues as before. [dirty] goalie_fight_nhl=8 (percent of what it was) */
+static int g_dg_nhl = 20; static struct { int season, n; } g_dgfs;
+static float dg_season(const dylgt_t* l) { if (l->fl & (LGF_COLLEGE | LGF_TEN)) return 0.1f;        /* P343b: who fights there is out for the next game too, goalies hardly ever do */ if (l->uid != 11000) return 1; if (g_dgfs.season != g_season_year) g_dgfs.season = g_season_year, g_dgfs.n = 0; return g_dg_nhl / 100.0f * (g_dgfs.n >= 2 ? 0.2f : 1); }
 static int dg_stay(const dylgt_t* l) { return !(l->fl & (LGF_COLLEGE | LGF_TEN)); }
 static void dg_say(dyc_t* c, int f, void* a, void* b) { dy_line(c, DP_N + f, DFP[f], a, b, -1); }
 static void dg_log(dyc_t* c, const char* w, const char* why, unsigned char* a, unsigned char* b, float x) { static unsigned n; if (g_log && g_dy_log && n++ < 3000) fprintf(g_log, "%s why=%s by=%d on=%d per=%d min=%d down=%d po=%d will=%.2f/%.2f x=%.3f league=%s\n", w, why, person_id(a), person_id(b), c->eng[0x1739], c->eng[0x1735], dy_behind(c->eng, a[0x664] & 1), c->po, dg_will(a), dg_will(b), x, dy_lg(comp_uid_by_index(c->comp))->name); }
@@ -32,7 +36,7 @@ static void dg_scrum(dyc_t* c, int sd, float pct, int brawl, const char* why) { 
     scene_push(V2_GOALIES, g, o, V2_AUTO, V2_AUTO, 0, 0);
 #endif
     c->gl.sd = (unsigned char)sd; c->gl.at = g_game_events; int can = dg_backup(e, 0) && dg_backup(e, 1) && !tight;
-    if (can && (g_dg_test || rnd(100000) < (unsigned)(100000 * dy_c((brawl ? 0.35f : 0.12f) * (0.4f + 0.6f * dy_c(wo * wg, 0, 3)), 0, 0.6f)))) if (dg_fight(c, o, g)) return;
+    if (can && (g_dg_test || rnd(100000) < (unsigned)(100000 * dy_c(dg_season(l) * (brawl ? 0.35f : 0.12f) * (0.4f + 0.6f * dy_c(wo * wg, 0, 3)), 0, 0.6f)))) if (dg_fight(c, o, g)) return;
     dg_say(c, DF_GTUSSLE, o, g); if (rnd(100) < 65) c->gl.minor = (unsigned char)((sd ^ 1) + 1); }
 /* every penalty on its way in. 1 = this one is not written up (the engine leaves at once for a man who is not in the game, 0xB215A1) */
 static int dg_assess(unsigned* a) { unsigned char* p = (unsigned char*)a[0]; if (!g_dy_on || !g_dg_on || !readable(p, 0x810) || !(p[0x66a] & 1) || p == g_dg_none) return 0; dyc_t* c = dy_ctx(*(void**)(p + 0x24)); if (!c || c->gl.step != 6 || (a[1] & 0xff) != 12) return 0; int mn = a[2] & 0xff, sd = p[0x664] & 1; const dylgt_t* l = dy_lg(comp_uid_by_index(c->comp)); if (mn < 10) return 0;
@@ -50,5 +54,5 @@ static void dg_event(dyc_t* c, int ev, unsigned* a) { unsigned char* e = c->eng;
             if (g_log && g_dy_log) fprintf(g_log, "GOALIEFIGHT end won=%d,%d out=%d in net now %d/%d\n", G[0][0x78f], G[1][0x78f], c->gl.out, dg_goalie(e, 0) ? dg_goalie(e, 0)[0x665] : -1, dg_goalie(e, 1) ? dg_goalie(e, 1)[0x665] : -1); } }
     if (c->gl.minor && (ev == 8176 || ev == 8122 || ev == 8124 || ev == 8390) && e[0x1734] && e[0x1745] == 7 && !e[0x259c] && !*(int*)(e + 0x25a0)) { int s = c->gl.minor - 1; c->gl.minor = 0; unsigned char *p = dg_goalie(e, s), *q = dg_goalie(e, s ^ 1), *T = *(unsigned char**)(e + 0x24f8 + 4 * s); if (p && q && readable(T, 8) && (signed char)T[4] >= 6 && !e[0x1874 + 0x72c]) { typedef void (__thiscall *as_fn)(void*, void*, int, int); e[0x1745] = 11; g_pest_gen = 1; ((as_fn)VA(0xB21590))(e + 0x1874, p, 13, 2); g_pest_gen = 0; e[0x1745] = 7; g_pc_gen += 1; dg_say(c, DF_GMINOR, p, q); } } }
 /* the counting run is over: remember it for the paper */
-static void dg_file(dyc_t* c, int day) { if (!c->gl.win || g_dg_nn >= 8) return; dgnews_t* n = &g_dg_news[g_dg_nn++]; n->a = c->gl.ids[0]; n->b = c->gl.ids[1]; n->win = c->gl.win; n->comp = c->comp; n->ca = c->clubs[0]; n->cb = c->clubs[1]; n->day = day; n->kind = c->gl.out; }
+static void dg_file(dyc_t* c, int day) { if (c->gl.win && comp_uid_by_index(c->comp) == 11000) { dg_season(dy_lg(11000)); g_dgfs.n++; if (g_log) fprintf(g_log, "GOALIEFIGHT NHL season %d: number %d\n", g_dgfs.season, g_dgfs.n); } if (!c->gl.win || g_dg_nn >= 8) return; dgnews_t* n = &g_dg_news[g_dg_nn++]; n->a = c->gl.ids[0]; n->b = c->gl.ids[1]; n->win = c->gl.win; n->comp = c->comp; n->ca = c->clubs[0]; n->cb = c->clubs[1]; n->day = day; n->kind = c->gl.out; }
 static void dg_stat(void) { fprintf(g_log, "GOALIESTAT pile=%u looks=%u redline=%u comes=%u fights=%u thrown out=%u\n", g_dgn.pile, g_dgn.look, g_dgn.red, g_dgn.come, g_dgn.fight, g_dgn.out); }

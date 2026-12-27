@@ -107,7 +107,11 @@ static int offer_assets(unsigned char* o) { static const int LO[4] = { 8, 0xC, 0
 static int offer_has(unsigned char* o, int pid) { unsigned char* l = *(unsigned char**)(o + 8); unsigned char* nd = l && readable(l, 8) ? *(unsigned char**)(l + 4) : 0; for (int g = 0; nd && g < 24 && readable(nd, 12); g++, nd = *(unsigned char**)(nd + 8)) { unsigned char* b = *(unsigned char**)nd; if (b && readable(b, 0x14) && *(int*)(b + 0x10) == pid) return 1; } return 0; }
 static int g_fd_on; static int fd_person(unsigned char* o, unsigned char* C, int r); static void fd_tell(unsigned char* o);   /* fairdeal.inc */
 static int ks_gain(unsigned char* o, unsigned char* C, pend_t* p);   /* keepsalary.inc: what pay kept by a person is worth to the club that gets the man */
-static int __fastcall dv_wrap(void* offer, void* edx, unsigned char* C, void* why, void* person, int a4, int a5) {
+/* P221: a deal between two computer clubs may be answered inside the call that files it (0x79F241 -> 0x7A7540 -> 0x7AB0B0). The engine judges its own copy then, and what belongs to the offer (pay kept, the price of a bad contract) was still tied to the sheet of the desk: "filed, state 2", every one of them.
+   So the first question about the copy takes it over. [retain] at_once=1 */
+static unsigned char* g_ps_src; static int g_ps_done, g_ps_on = 1, g_ps_n;
+static void pend_sync(void* offer) { unsigned char *o = offer, *s = g_ps_src; if (!s || g_ps_done || !o || o == s || !readable(o, 0x54) || !readable(s, 0x54) || o[0x34] != s[0x34] || memcmp(o + 0x1C, s + 0x1C, 12)) return; int n = 0; for (int i = 0; i < g_npend; i++) n += g_pend[i].offer == (void*)s; g_ps_done = 1; if (!n) return; pend_drop(o); for (int i = 0; i < g_npend; i++) if (g_pend[i].offer == (void*)s) g_pend[i].offer = offer; if (g_log && g_ps_n++ < 60) fprintf(g_log, "PENDSYNC %d -> %d for %d: %d records\n", *(int*)(o + 0x20), *(int*)(o + 0x1C), *(int*)(o + 0x24), n); }
+static int __fastcall dv_wrap(void* offer, void* edx, unsigned char* C, void* why, void* person, int a4, int a5) { if (g_ps_src) pend_sync(offer);
     unsigned long long t0 = __rdtsc(); int r = g_dv(offer, edx, C, why, person, a4, a5); g_cyc_dv += __rdtsc() - t0; g_cnt_dv++; if (g_fd_on && C && r != -1000000) r = fd_person(offer, C, r); { int stx_value(void*, int); r = stx_value(offer, r); } if (!g_ret_on || !g_npend || r == -1000000 || !C) return r;
     if (!offer_assets(offer)) return r > 0 ? 0 : r;   /* nothing in it: no relief, no yes */
     int cid = *(int*)(C + 8); for (int i = 0; i < g_npend; i++) if (g_pend[i].offer == offer) { if (!g_pend[i].kind) { if (!offer_has(offer, g_pend[i].pid)) continue; if (g_pend[i].retainer == cid) r -= g_pend[i].cost; else { if (g_pend[i].absorber == cid) r += g_pend[i].gain; if (g_ks_val) r += ks_gain(offer, C, &g_pend[i]); } } else if (g_pend[i].kind == 2) { if (g_pend[i].absorber == cid) r += g_pend[i].gain; } else if (g_pend[i].absorber == cid) r -= g_pend[i].cost; else if (g_pend[i].retainer == cid) r += g_pend[i].weekly; } return r; }
@@ -115,7 +119,7 @@ static int __fastcall dv_wrap(void* offer, void* edx, unsigned char* C, void* wh
 typedef int (__fastcall *sd_fn)(void*, void*, void*, int);
 static sd_fn g_sd;
 static int __fastcall sd_wrap(void* offer, void* edx, unsigned char* C, int u) {
-    int r = g_sd(offer, edx, C, u); if (!g_ret_on || !g_npend || !C) return r; int cid = *(int*)(C + 8);
+    if (g_ps_src) pend_sync(offer); int r = g_sd(offer, edx, C, u); if (!g_ret_on || !g_npend || !C) return r; int cid = *(int*)(C + 8);
     for (int i = 0; i < g_npend; i++) if (g_pend[i].offer == offer && (g_pend[i].kind || offer_has(offer, g_pend[i].pid)) && (!g_pend[i].kind || (g_pend[i].kind == 2 && g_pend[i].absorber == cid))) { int a = (int)((long long)g_pend[i].weekly * 52 * g_pend[i].pct / 100); r += (g_pend[i].retainer == cid) ? a : -a; } return r; }
 /* ---- 0x9A6E00 AI offer builder: retry a cap failure with retention ---- */
 typedef void (__fastcall *ob_fn)(void*, void*, void*, void*, void*, int, int);
@@ -137,7 +141,9 @@ static int g_vl_on = 1; static unsigned char* vl_rec(unsigned char* club) { unsi
 static int g_vl_keep = 1; static int club_keeps_men(unsigned char* club) { if (!g_vl_keep || !club_human(club) || !readable(club, 0x260)) return 0; unsigned char* r = vl_rec(club); return r && r[0x97971] && !r[0x97B62] && r[0x97B63] == 1; }
 static int club_roster_human(unsigned char* club) { if (!club_human(club)) return 0; unsigned char* r = g_vl_on && club && readable(club, 0x260) ? vl_rec(club) : 0; return !r || !r[0x97971] || r[0x97B62]; }
 int* su_lines(unsigned char* me, unsigned char* club, int* own);   /* qol.inc */
-static int club_lines_human(unsigned char* club) { if (!club_human(club)) return 0; unsigned char* r = g_vl_on && club && readable(club, 0x260) ? vl_rec(club) : 0; if (!r) return 1; int own = 1; const int* L = su_lines(*(unsigned char**)(club + 0x9C), club, &own); if (!own) return 0; if (!r[0x97971] || r[0x97B62] || !L) return 1; for (int s = 0; s < 64; s++) if (L[s] > 0) return 1; return 0; }
+/* whose lines are they? A manager who is there and coaches the games himself has made them himself, whatever "use current team selection" says. [lines] self_keeps=1 */
+static int g_vl_self = 1; static int vl_self(unsigned char* club) { unsigned char* r = g_vl_self && g_vl_on && club && readable(club, 0x260) && club_human(club) ? vl_rec(club) : 0; return r && !r[0x97971] && !r[0x97972] && !r[0x97B61]; }
+static int club_lines_human(unsigned char* club) { if (!club_human(club)) return 0; unsigned char* r = g_vl_on && club && readable(club, 0x260) ? vl_rec(club) : 0; if (!r) return 1; if (vl_self(club)) return 1; int own = 1; const int* L = su_lines(*(unsigned char**)(club + 0x9C), club, &own); if (!own) return 0; if (!r[0x97971] || r[0x97B62] || !L) return 1; for (int s = 0; s < 64; s++) if (L[s] > 0) return 1; return 0; }
 static void __fastcall ob_wrap0(unsigned char* offer, void* edx, unsigned char* bidder, unsigned char* seller, unsigned char* target, int a4, int a5);
 static int hu_coach(unsigned char* club), hu_self(unsigned char* club);   /* human.inc: his head coach chooses / the manager does */
 static int wv_room(unsigned char* club, int mn, int cap); static int club_is_nhl(unsigned char* club);
@@ -238,9 +244,9 @@ static void ret_begin(void) { if (g_load_pending && g_ret_on) career_begin(); }
 typedef int (__fastcall *add_fn)(void*, void*, void*, int);
 static add_fn g_addof;
 static int __fastcall addof_wrap(unsigned char* tm, void* edx, unsigned char* offer, int x) {
-    ret_begin(); cache_reset_now(); int r = g_addof(tm, edx, offer, x); if (!offer || !tm) return r;   /* also with no other share open: a person's request was only read when there was one */
+    { void ve_offer(unsigned char*); ve_offer(offer); } ret_begin(); cache_reset_now(); unsigned char* s0 = g_ps_src; int d0 = g_ps_done; g_ps_src = g_ps_on && g_npend ? offer : 0; g_ps_done = 0; int r = g_addof(tm, edx, offer, x), moved = g_ps_src && g_ps_done; g_ps_src = s0; g_ps_done = d0; if (!offer || !tm) return r;   /* also with no other share open: a person's request was only read when there was one */
     int id = *(int*)(offer + 0x38); unsigned char** arr = *(unsigned char***)tm; unsigned char* nw = (arr && id >= 0 && id < 100000 && readable(arr + id, 4)) ? arr[id] : 0;
-    if (nw && nw != offer) pend_drop(nw);   /* the engine's new copy may stand where an older offer was freed */
+    if (nw && nw != offer && !moved) pend_drop(nw);   /* the engine's new copy may stand where an older offer was freed */
     for (int i = 0; i < g_npend; i++) if (g_pend[i].offer == offer) { if (nw) g_pend[i].offer = nw; else g_pend[i] = g_pend[--g_npend], i--; }
     if (nw && g_ret_on && g_ini[0] && readable(nw, 0x54)) human_retention(nw);
     if (nw) fd_tell(nw); return r; }
@@ -249,7 +255,7 @@ static rm_fn g_rmof;
 static int __fastcall rmof_wrap(void* tm, void* edx, void* offer) { if (g_npend) pend_drop(offer); return g_rmof(tm, edx, offer); }
 /* ---- trade carried out (called from the H_TRADEDONE observer, before the engine moves players) ---- */
 static void ret_commit(unsigned char* offer) {
-    if (!offer) return; ret_begin(); if (!g_npend) return;
+    if (!offer) return; ret_begin(); if (g_ps_src) pend_sync(offer); if (!g_npend) return;
     for (int i = 0; i < g_npend; i++) { pend_t* pr = &g_pend[i]; if (pr->offer != offer || pr->kind == 1 || (!pr->kind && !offer_has(offer, pr->pid))) continue;
         if (pr->kind == 2) { unsigned char *k = pick_find(pr->absorber, pr->py, pr->pr, pr->po), *b = find_by_id(6, pr->retainer); if (!k || !b) { if (g_log) fprintf(g_log, "RETAIN third club: pick gone pid=%d\n", pr->pid); continue; } ((void (__stdcall*)(void*, void*))VA(0x6D1D30))(k, b); if (g_log) fprintf(g_log, "RETAIN third club=%d gets pick rd=%d yr=%d orig=%d from=%d\n", pr->retainer, pr->pr, pr->py, pr->po, pr->absorber); }
         unsigned char* club = find_by_id(6, pr->retainer); unsigned char* P = find_by_id(9, pr->pid); unsigned char* c = P ? main_contract(P) : 0;
@@ -263,7 +269,8 @@ static void ret_commit(unsigned char* offer) {
 static struct { int a, b, t, club, v; } g_au_dv[512]; static unsigned au_dv_h(unsigned char* o, int club) { return ((unsigned)*(int*)(o + 0x1C) * 31u + (unsigned)*(int*)(o + 0x20) * 17u + (unsigned)*(int*)(o + 0x24) * 2654435761u + (unsigned)club) % 512u; }
 static int au_dv_get(unsigned char* o, int club, int* v) { unsigned h = au_dv_h(o, club); if (g_au_dv[h].a != *(int*)(o + 0x1C) || g_au_dv[h].b != *(int*)(o + 0x20) || g_au_dv[h].t != *(int*)(o + 0x24) || g_au_dv[h].club != club) return 0; *v = g_au_dv[h].v; return 1; }
 static int ntdp_notrade(void* offer);      /* ntdp.inc */
-static int __fastcall dv_audit(void* offer, void* edx, unsigned char* C, void* why, void* person, int a4, int a5) { if (ntdp_notrade(offer)) { if (why) *(int*)why = 0x3A; if (person) *(int*)person = *(int*)((unsigned char*)offer + 0x24); return -1000000; } int r = dv_wrap(offer, edx, C, why, person, a4, a5); if (g_log && r != -1000000 && C && offer) { unsigned char* o = (unsigned char*)offer; int club = *(int*)(C + 8); unsigned h = au_dv_h(o, club);
+int jt_says(void* offer, unsigned char* C);   /* juniortrades.inc */
+static int __fastcall dv_audit(void* offer, void* edx, unsigned char* C, void* why, void* person, int a4, int a5) { if (ntdp_notrade(offer)) { if (why) *(int*)why = 0x3A; if (person) *(int*)person = *(int*)((unsigned char*)offer + 0x24); return -1000000; } { int j = jt_says(offer, C); if (j) { if (why) *(int*)why = 0; return j; } } int r = dv_wrap(offer, edx, C, why, person, a4, a5); if (g_log && r != -1000000 && C && offer) { unsigned char* o = (unsigned char*)offer; int club = *(int*)(C + 8); unsigned h = au_dv_h(o, club);
     g_au_dv[h].a = *(int*)(o + 0x1C); g_au_dv[h].b = *(int*)(o + 0x20); g_au_dv[h].t = *(int*)(o + 0x24); g_au_dv[h].club = club; g_au_dv[h].v = r; } return r; }
 static void retain_install(void) {
     if (!g_ini[0]) return; g_ret_on = GetPrivateProfileIntA("retain", "enabled", 1, g_ini); g_ret_ai = GetPrivateProfileIntA("retain", "ai_offers", 1, g_ini); g_ret_third = GetPrivateProfileIntA("retain", "third_club", 0, g_ini) != 0;
@@ -275,7 +282,7 @@ static void retain_install(void) {
     { unsigned char* t = VA(0x42596A); DWORD old; if (memcmp(t, s_wage, 6) == 0 && VirtualProtect(t, 6, PAGE_EXECUTE_READWRITE, &old)) { g_wage_back = VA(0x425970); t[0] = 0xE9; *(int*)(t + 1) = (int)((unsigned char*)wage_stub - (t + 5)); t[5] = 0x90; VirtualProtect(t, 6, old, &old); FlushInstructionCache(GetCurrentProcess(), t, 6); logf_("patch weekly pay 0x42596A (retained share): OK"); } else logf_("patch weekly pay: bytes differ, skipped"); }
     if (!g_b465) { g_ret_ai = 0; return; }
     g_pv = (pv_fn)detour(0x5AB490, s_pv, 6, (void*)pv_wrap, "player trade value 0x9AB490 (retained contract)");
-    g_dv = (dv_fn)detour(0x5A8C00, s_dv, 7, (void*)dv_audit, "deal value 0x9A8C00 (retention cost)");
+    g_ps_on = GetPrivateProfileIntA("retain", "at_once", 1, g_ini) != 0; g_dv = (dv_fn)detour(0x5A8C00, s_dv, 7, (void*)dv_audit, "deal value 0x9A8C00 (retention cost)");
     g_sd = (sd_fn)detour(0x5B1990, s_sd, 8, (void*)sd_wrap, "trade salary change 0x9B1990");
     g_addof = (add_fn)detour(0x39E7D0, s_add, 6, (void*)addof_wrap, "add trade offer 0x79E7D0");
     g_rmof = (rm_fn)detour(0x3BD750, s_rm, 7, (void*)rmof_wrap, "remove trade offer 0x7BD750");

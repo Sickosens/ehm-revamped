@@ -130,6 +130,12 @@ static double adv_finish(unsigned char* sh, int type) { static const short O[6] 
 static short g_adv_rep[ADV_KB];
 static double adv_khist(int slot, int cell, int d, int* n) { unsigned short* h = g_adv_kh[slot][cell]; double s = 0; int t = 0; for (int b = 0; b < ADV_KB; b++) if (h[b]) { if (!g_adv_rep[b]) g_adv_rep[b] = (short)adv_cl(pow(2.0, (b + 6.5) / 2.0), 1, 32000); s += h[b] * adv_pfail(g_adv_rep[b], d); t += h[b]; } *n = t; return t ? s / t : 0; }
 static void adv_kadd(int slot, int cell, int k) { unsigned short* h = g_adv_kh[slot][cell]; int b = k < 8 ? 0 : (int)(2.0 * log(k) / 0.69314718 - 6.0); if (b < 0) b = 0; if (b >= ADV_KB) b = ADV_KB - 1; if (++h[b] > 3000) for (int i = 0; i < ADV_KB; i++) h[i] >>= 1; }
+/* Expected goals is the chance a shot has by what it is (kind of shot, danger area), before it is known how well this one was hit. The raw value holds that as well (a wrist shot of the
+   same kind runs from .01 to .8), so two or three hard hit shots used to decide the number of a whole match (7.3 against 2.0 with even attempts and danger chances). The larger part is now the mean
+   of its class, over 6900 shots of the 2D engine; the sum over many matches stays the same. [stats] xg_class_pct=60 (0: as before) */
+static int g_adv_clp = 60;
+static double adv_2d_class(double raw, int tc, int hd) { static const float M[6][2] = { { .055f, .213f }, { .124f, .236f }, { .166f, .220f }, { .245f, .324f }, { .118f, .138f }, { .167f, .340f } };
+    if (hd < 0 || hd > 1 || tc < 0 || tc > 5 || g_adv_clp <= 0) return raw; return raw + (M[tc][hd] - raw) * g_adv_clp / 100; }
 static void adv_2d_roll(unsigned char* gk, int k, int d) { unsigned char* eng = *(unsigned char**)(gk + 0x24); if (!eng || !readable(eng, 0x2610) || eng[0x2600]) return; int type = AI32(eng, 0xae8), tc = adv_tclass(type); unsigned char* sh = *(unsigned char**)(eng + 0xae0);
     if (tc < 0 || !sh || !readable(sh, 0x828) || (sh[0x66a] & 1) || sh[0x664] == gk[0x664] || adv_so(eng)) return;   /* no live shot (the second control roll comes here too, with the shot already cleared) */
     ALOCK(); agame_t* g = adv_game(eng, 1); if (g) { acal_t* c = adv_calib(g->comp);
@@ -138,7 +144,7 @@ static void adv_2d_roll(unsigned char* gk, int k, int d) { unsigned char* eng = 
         if (!c->slot && g_adv_nk < ADV_KC && c != &g_adv_calg) c->slot = g_adv_nk++;
         adv_kadd(0, cell, k); if (c->slot) adv_kadd(c->slot, cell, k);
         int n1 = 0, n0 = 0; double p1 = c->slot ? adv_khist(c->slot, cell, da, &n1) : 0, p0 = adv_khist(0, cell, da, &n0), w1 = n1 / (n1 + 40.0), w0 = n0 / (n0 + 40.0), raw = w1 * p1 + (1 - w1) * (w0 * p0 + (1 - w0) * adv_pfail(k, da));
-        g_sl_hd = sl_hd2d(eng, sh); adv_shot(g, eng, sh, gk, adv_cl(raw * adv_factor(c, 1), 0, 0.98), raw, adv_pfail(k, d), 0); g_sl_hd = -1; }
+        g_sl_hd = sl_hd2d(eng, sh); raw = adv_2d_class(raw, tc, g_sl_hd); adv_shot(g, eng, sh, gk, adv_cl(raw * adv_factor(c, 1), 0, 0.98), raw, adv_pfail(k, d), 0); g_sl_hd = -1; }
     AUNLOCK(); }
 static roll2_fn g_adv_roll2;
 static unsigned __fastcall adv_roll2(void* pl, void* edx, int skill, int diff) { (void)edx; if (g_adv_ready && pl && readable(pl, 0x7B0) && (((unsigned char*)pl)[0x66a] & 1)) adv_2d_roll((unsigned char*)pl, (short)skill, (short)diff); return g_adv_roll2(pl, skill, diff); }
@@ -283,7 +289,7 @@ __attribute__((naked)) static void adv_qs_stub(void) { __asm__ volatile("pushal\
 __attribute__((naked)) static void adv_pen_stub(void) { __asm__ volatile("pushal\n\t pushl %ebp\n\t pushl 0x28(%esp)\n\t call _adv_drawn\n\t addl $8,%esp\n\t popal\n\t jmp *_g_adv_pen_next"); }                            /* call at 0xB20D76: first argument = offender, ebp = the man he fouled */
 static int adv_write(unsigned char* t, unsigned char op, void* to) { DWORD old; if (!VirtualProtect(t, 5, PAGE_EXECUTE_READWRITE, &old)) return 0; t[0] = op; *(int*)(t + 1) = (int)((unsigned char*)to - (t + 5)); VirtualProtect(t, 5, old, &old); FlushInstructionCache(GetCurrentProcess(), t, 5); return 1; }
 static void* adv_target(unsigned char* t) { return t + 5 + *(int*)(t + 1); }
-static void adv_install(void) { g_adv_on = !g_ini[0] || GetPrivateProfileIntA("stats", "advanced", 1, g_ini); if (!g_adv_on) { logf_("advanced stats: off"); return; } g_adv_rate = g_ini[0] ? GetPrivateProfileIntA("stats", "rating_pct", 100, g_ini) : 100; if (g_adv_rate < 0 || g_adv_rate > 200) g_adv_rate = 100;
+static void adv_install(void) { g_adv_on = !g_ini[0] || GetPrivateProfileIntA("stats", "advanced", 1, g_ini); if (!g_adv_on) { logf_("advanced stats: off"); return; } g_adv_rate = g_ini[0] ? GetPrivateProfileIntA("stats", "rating_pct", 100, g_ini) : 100; g_adv_clp = g_ini[0] ? GetPrivateProfileIntA("stats", "xg_class_pct", 60, g_ini) : 60; if (g_adv_clp > 100) g_adv_clp = 100; if (g_adv_rate < 0 || g_adv_rate > 200) g_adv_rate = 100;
     unsigned char *ev = VA(0xB051A0), *at = VA(0xAD8910), *qs = VA(0xB2C41C), *s0 = VA(0xB2BCC2), *s1 = VA(0xB2BD15);
     static const unsigned char s_at[5] = { 0xFE, 0x41, 0x14, 0xC3, 0xCC }, s_qs[6] = { 0x8B, 0x5C, 0x24, 0x60, 0x8B, 0xCD }, s_ev[6] = { 0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xF8 };
     if (!g_roll2_orig) { logf_("advanced stats: adv_install was called before the other hooks were placed - off"); return; }

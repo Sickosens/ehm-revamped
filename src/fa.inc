@@ -20,7 +20,7 @@ static unsigned char* g_fa_back;
 __attribute__((naked)) static void fa_date_stub(void) { __asm__ volatile(
     "pushal\n\t pushl 8(%%ebp)\n\t pushl %%esi\n\t call _fa_date_adj\n\t addl $8,%%esp\n\t popal\n\t movzwl 2(%%esi),%%eax\n\t cmpw %%ax,%%bx\n\t jmp *%0\n\t" :: "m"(g_fa_back)); }
 int mo_arb_wait(unsigned char* P, unsigned char* club);   /* money.inc */
-static int fa_entry(unsigned char* P, unsigned char* club); /* firstdeal.inc */ int f1d_stop(unsigned char* P, unsigned char* club); int f1d_want(unsigned char* P); /* limit50.inc */ int l50_stop(unsigned char* P, unsigned char* club); /* lastdeal.inc */ int ld_done(unsigned char* P, unsigned char* club);
+static int fa_entry(unsigned char* P, unsigned char* club); /* firstdeal.inc */ int f1d_stop(unsigned char* P, unsigned char* club); int f1d_want(unsigned char* P); /* reput.inc */ int repu_stop(unsigned char* P, unsigned char* club); /* limit50.inc */ int l50_stop(unsigned char* P, unsigned char* club); /* lastdeal.inc */ int ld_done(unsigned char* P, unsigned char* club);
 /* staffneed.inc */ int vs_stop(unsigned char* P, unsigned char* club, const char* w); /* youngkeep.inc */ int yk_stop(unsigned char* P, unsigned char* club, void* from); int yk_hold(unsigned char* P, unsigned char* rec); int yk_paths(void); double yk_raise(unsigned char* P, unsigned char* club); extern int g_yk_site;
 /* roots.inc */ int rt_stop(unsigned char* P, unsigned char* club); double rt_hold(unsigned char* P, unsigned char* rec); int rt_homeward(unsigned char* P, unsigned char* club); int rt_going(unsigned char* P); int rt_interest(unsigned char* P, unsigned char* club, double* x, unsigned* why); double rt_draft(unsigned char* P, unsigned char* club);
 static int nation_uid(void* nat) { return (nat && readable(nat, 0x10)) ? *(int*)((char*)nat + 0xC) : -1; }
@@ -65,6 +65,7 @@ static char __fastcall mkoff_wrap(void* cm, void* edx, unsigned char* P, unsigne
     if (P && club && plain_offer(tid) && ld_done(P, club)) return 0;   /* lastdeal.inc: he stops after the season */
     if (P && club && plain_offer(tid) && l50_stop(P, club)) return 0;   /* limit50.inc: 50 contracts */
     if (P && club && plain_offer(tid) && f1d_stop(P, club)) return 0;   /* firstdeal.inc: an AHL or ECHL club does not renew a man the NHL wants before July is half over */
+    if (P && club && plain_offer(tid) && repu_stop(P, club)) return 0;   /* reput.inc: far too good for this league, he waits */
     if (P && club && plain_offer(tid) && yk_stop(P, club, __builtin_return_address(0))) return 0;   /* youngkeep.inc: a club overseas and a man it does not get */
     if (P && club && readable(P, 0x80) && P[0x77] == 0xB && readable(club, 0x258) && club_is_nhl(club) && *(unsigned char**)(P + 0x34) != club && plain_offer(tid)) {
         unsigned char* c = main_contract(P); unsigned char* cur = *(unsigned char**)(P + 0x34); unsigned char* rc = rights_club(P, *(unsigned char**)VA(0xF7FA1C));

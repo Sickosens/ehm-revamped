@@ -165,6 +165,7 @@ static int ev_lines(char* b, int* n, char kind, unsigned char* hc, int max) { in
         else if (kind == 'D') ev_cat(b, n, " %s to %s from %s.", p, ev_cn(l->a, x), ev_cn(l->b, y)); else if (kind == 'T') ev_cat(b, n, " %s listening on %s, %s among the callers.", ev_cn(l->b, y), p, ev_cn(l->a, x)); }
     return c; }
 static int h3_deals(char* b, int* n, unsigned char* hc, int keep), h3_talks(char* b, int* n, unsigned char* hc, int max); static void h3_told(void), h3_same(void);        /* handtest3.inc: from the trade desk's record of the day */
+static const char* ed_part(int i, int R, int fr);   /* eventday.inc */
 static void ev_news(int k, int K, int closing) { static const char* SL[3] = { "morning", "afternoon", "evening" }; const char* sl = SL[g_ev.slot < 0 || g_ev.slot > 2 ? 0 : g_ev.slot];
     for (int a = 1; a < g_ev_ln; a++) { evl_t t = g_ev_l[a]; int r = ev_rep(t.pid), b = a; while (b > 0 && ev_rep(g_ev_l[b - 1].pid) < r) { g_ev_l[b] = g_ev_l[b - 1]; b--; } g_ev_l[b] = t; }   /* biggest names first */
     for (int i = 0; i < 30; i++) { unsigned char* h = ev_human(i); if (!h || !ev_here(h)) continue; unsigned char* hc = *(unsigned char**)(h + 0x34); int fl = ev_flag(*(int*)(hc + 8)); char b[512]; int n;
@@ -173,7 +174,7 @@ static void ev_news(int k, int K, int closing) { static const char* SL[3] = { "m
             if (!closing) { ev_cat(b, &n, " Deals:"); at = n; } { h3_same(); int nd = h3_deals(b, &n, hc, closing ? 0 : 100); nd += ev_lines(b, &n, 'D', hc, nd ? 3 : 8); (void)at; if (!nd) ev_cat(b, &n, " none."); }
             if (!closing) { ev_cat(b, &n, " Talks:"); int nt = h3_talks(b, &n, hc, 4); if (nt < 2) nt += ev_lines(b, &n, 'T', hc, nt ? 2 : 5); if (!nt) ev_cat(b, &n, " quiet for now."); }
             ev_send(h, "Deadline Day Insider", b); }
-        if (fl & 1) { if (k > 0) { n = 0; b[0] = 0; ev_cat(b, &n, "%s, %s (round %d of %d). Signed:", g_ev.july ? "July 1" : "Window opening day", sl, k + 1, K); if (!ev_lines(b, &n, 'S', hc, 8)) ev_cat(b, &n, " nobody this round."); ev_lines(b, &n, 'R', hc, 3); ev_lines(b, &n, 'W', hc, 3); ev_send(h, "Free Agency Insider", b); }
+        if (fl & 1) { char wv[24]; snprintf(wv, sizeof wv, "%s", ed_part(k + 1, K, 1)); wv[0] = (char)(wv[0] | 32); sl = wv;        /* P274: the names of the page: noon, afternoon ... midnight */ if (k > 0) { n = 0; b[0] = 0; ev_cat(b, &n, "%s, %s (wave %d of %d). Signed:", g_ev.july ? "July 1" : "Window opening day", sl, k + 1, K); if (!ev_lines(b, &n, 'S', hc, 8)) ev_cat(b, &n, " nobody this round."); ev_lines(b, &n, 'R', hc, 3); ev_lines(b, &n, 'W', hc, 3); ev_send(h, "Free Agency Insider", b); }
             n = 0; b[0] = 0; ev_cat(b, &n, "Still on the market, %s:", sl); int c = 0; char p[48], x[48];
             for (int j = 0; j < g_ev_pn && c < 7; j++) { evp_t* e = &g_ev_p[j]; if (e->done || !e->n) continue; int ok = 0; for (int q = 0; q < g_ev_on && !ok; q++) ok = g_ev_o[q].pid == e->pid && ev_rel(g_ev_o[q].club, hc); if (!ok) continue; c++;
                 ev_cat(b, &n, " %s%s: %d club%s in, top offer about $%.1fM x %d (%s)%s.", ev_pn(e->pid, p), h4_rfa(e->pid) ? " (RFA)" : "", e->n, e->n == 1 ? "" : "s", e->w * 52 / 1e6, e->y, ev_cn(e->club, x), e->hw ? ", you are in" : ""); }

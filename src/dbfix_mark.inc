@@ -1,0 +1,13 @@
+/* made by bench/dbcheck1/make.py */
+    { "Adam Fantilli", 2004, 285, 9 },
+    { "Adrian Kempe", 1996, 256, 16 },
+    { "Alex Tuch", 1996, 130, 10 },
+    { "Anders Lee", 1990, 183, 9 },
+    { "Anthony Mantha", 1994, 258, 10 },
+    { "Anton Frondell", 2007, 126, 16 },
+    { "Arber Xhekaj", 2001, 29, 9 },
+    { "Ben Hutton", 1993, 109, 10 },
+    { "Bobby McMann", 1996, 166, 10 },
+    { "Brandon Carlo", 1996, 330, 10 },
+    { "Brock Boeser", 1997, 55, 9 },
+    { "Brock Nelson", 1991, 287, 10 },

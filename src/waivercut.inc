@@ -22,7 +22,8 @@ static void wcc_reset(void); static void wc_reset(void) { g_wc_n = 0; memset(g_w
    with two or three men hurt it never is: the farm man came up and nobody went down. So the two tests ask here first. Only when the other one has really arrived ---- */
 static struct { int pid, up, cid; } g_wc_go = { -1, -1, -1 };
 static int wcc_go(unsigned char* P);
-__attribute__((used)) int __cdecl wc_go(unsigned char* P) { if (wcc_go(P)) return 2; if (g_wc_go.pid < 0 || !P || !readable(P, 0x80) || *(int*)(P + 8) != g_wc_go.pid) return 0; unsigned char *U = find_by_id(9, g_wc_go.up), *c = *(unsigned char**)(P + 0x38);
+int rk_keep(unsigned char* P);   /* rosterkeep.inc */
+__attribute__((used)) int __cdecl wc_go(unsigned char* P) { if (rk_keep(P)) return 0; if (wcc_go(P)) return 2; if (g_wc_go.pid < 0 || !P || !readable(P, 0x80) || *(int*)(P + 8) != g_wc_go.pid) return 0; unsigned char *U = find_by_id(9, g_wc_go.up), *c = *(unsigned char**)(P + 0x38);
     return U && readable(U, 0x80) && c && readable(c, 0x258) && *(int*)(c + 8) == g_wc_go.cid && *(unsigned char**)(P + 0x34) == c && *(unsigned char**)(U + 0x38) == c && !wv_held(g_wc_go.pid) && !nmc_in_force(P); }
 /* 0x7548F9: mov bh,[esp+36h]; cmp bh,[esp+30h]; the jg behind it goes to the waiver path */
 static unsigned char *g_wc_over, *g_wc_cmp;

@@ -1,12 +1,12 @@
 EHM REVAMPED
 An unofficial, free fan mod for Eastside Hockey Manager 1.5.0 (Steam, Windows).
-Version 2.39.
+Version 2.61.
 
 NOTICE
 EHM Revamped is an unofficial fan mod. It is free. It is not affiliated with or
 endorsed by Sports Interactive, SEGA, the original creator of the game, the NHL, or
-any other league or club. All names and marks belong to their owners. No logos, photos
-or files of the game are in this download. You must own Eastside Hockey Manager on
+any other league or club. All names and marks belong to their owners. No club logos,
+player photos or files of the game are in this download. You must own Eastside Hockey Manager on
 Steam.
 
 WHAT IT IS
@@ -46,7 +46,7 @@ signed. An antivirus program can warn about the small file d3d9.dll or about the
 files, because mods work in a similar way to things it watches for. Leave your antivirus
 on. If it stops a file, tell Celtic (see below) what it says.
 
-NEW 2.39, OFF, REMOVE
+NEW 2.61, OFF, REMOVE
 - A newer version: extract it and start its Install.bat. The settings you have changed
   stay, and so do your careers. Lists you have edited (the ehm_modern_*.csv files) stay
   too; a newer one is put beside yours with .new at the end of its name.
@@ -87,8 +87,12 @@ Hockey Manager and subscribe to a logo pack, for example "Logo Mega Pack - Premi
 Pivot Rosters", and to a player photo pack (facepack). Steam puts them in the right
 place, and the game and the mod use them by themselves. Without packs clubs have their
 letters on their colours instead.
-Pictures of trophies are our own drawings. If you have others, put them as .png files
-with the name of the trophy into a folder "modern_trophies" in the folder of the game.
+Trophies: photos from Wikimedia Commons where there is a free one, drawings of our own for
+the others. The names of the photographers are in modern_trophies\CREDITS.txt. Your own
+pictures: put them as .png files with the name of the trophy into the same folder.
+Faces of made-up players and staff are a second download, because it is large. Extract it
+into the folder of the game, so that the folder "modern_faces" lies beside ehm.exe. They
+are computer-made people. A real person never gets one unless you switch that on.
 
 WHERE TO FIND WHAT
 Start screen     EHM Revamped Options

@@ -36,7 +36,7 @@ static int __cdecl __attribute__((used, force_align_arg_pointer)) h4_expirec(int
 PUI_STUB(h4_expire, h4_expirec)
 static int __cdecl __attribute__((force_align_arg_pointer)) h4_title(char* o, const char* f, int a, int b, const char* nm, const char* club) { unsigned char* it = g_h4_it; int old_ = 0; if (it && *(int*)(it + 0x20) && *(int*)(it + 0x24)) for (int k = 8; k <= 0x1C && !old_; k += 4) { int id = *(int*)(it + k); if (id <= 0) continue; unsigned char* P = find_by_id(9, id); char w[48]; if (!P || !readable(P, 0x84)) continue; nm_who(P, w, sizeof w); if (w[0] && nm && !strcmp(w, nm)) old_ = person_age(P) >= 27 ? 2 : 1; }   /* the engine's flags are set for unrestricted men too (Oleksiak, 35) */
     if (old_ == 2) return g_h4_fmt(o, "<%s - player name> is an unrestricted free agent", (int)nm, 0, 0, 0);
-    if (it && *(int*)(it + 0x20) && *(int*)(it + 0x24)) { static int nl; if (g_log && nl++ < 60) fprintf(g_log, "RFAWORDS %s, %s\n", nm, club); return g_h4_fmt(o, "<%s - player name> is a restricted free agent", (int)nm, 0, 0, 0); } return g_h4_fmt(o, f, a, b, nm, club); }
+    if (it && *(int*)(it + 0x20) && *(int*)(it + 0x24) && *(int*)(it + 0x28)) { static int nl;   /* +0x28: his rights stay (0x7CCE5D). Without a qualifying offer he has left, and the text below says so */ if (g_log && nl++ < 60) fprintf(g_log, "RFAWORDS %s, %s\n", nm, club); return g_h4_fmt(o, "<%s - player name> is a restricted free agent", (int)nm, 0, 0, 0); } return g_h4_fmt(o, f, a, b, nm, club); }
 
 /* ---- July 1: a man whose yes is still on its way (0x6B7390 judges him now, the deal is signed later or falls through) is named when he has signed ---- */
 static struct { int pid, club, w, y, key; } g_h4_p[200]; static int g_h4_pn;

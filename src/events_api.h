@@ -25,7 +25,7 @@ typedef struct { evx_trade_t t; int id, serial;      /* the game's offer, good w
     int clause_pid, clause;                          /* his player with a clause in force in the deal, -1 none; clause as in evx_block_t */
     int counter;                                     /* 1: their answer to an offer of his; t = what they want now */
     int open; } evx_offer_t;                         /* 1: they ask him to name his price, there is nothing to accept yet */
-enum { EVX_WHY_RENTAL = 0, EVX_WHY_ASKED_OUT, EVX_WHY_SURPLUS, EVX_WHY_CAP };
+enum { EVX_WHY_RENTAL = 0, EVX_WHY_ASKED_OUT, EVX_WHY_SURPLUS, EVX_WHY_CAP, EVX_WHY_LISTEN };   /* LISTEN: a franchise man of a club that rebuilds, three in the league at most */
 typedef struct { int pid, club, pos, age, hit, until, why, clause; } evx_block_t;         /* pos: 0 G 1 LD 2 RD 3 LW 4 C 5 RW; until: year his deal ends; clause 0 none 1 NTC 2 NMC 3 list */
 typedef struct { int club, side, need, block, cap_room; } evx_club_t;                     /* side +1 buys, -1 sells, 0 neither; need: position group 0 G 1 D 2 F, -1 none; block: players on the block */
 enum { EVX_R_TALKS = 0, EVX_R_SHOPPING, EVX_R_REFUSED };                                  /* two clubs talked about him, his club offers him around, he said no to club2 */

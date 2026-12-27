@@ -188,6 +188,8 @@ void hof_loaded(void) { if (!g_hof.on || g_hof_gen == g_sf_gen || !*(void**)VA(0
 void hof_saved(void) { if (!g_hof.on || g_hof_gen != g_sf_gen) return; FILE* f = sf_create("modern_hof"); if (!f) return; int ok = fwrite(&g_hh, sizeof g_hh, 1, f) == 1 && ss_put(f, g_hcn, sizeof *g_hc, g_hc) && ss_put(f, g_hln, sizeof *g_hl, g_hl) && ss_put(f, g_hbn, sizeof *g_hb, g_hb) && ss_put(f, g_hbn, 0x50, g_hbe) && ss_put(f, g_hbn, 2, g_hbin) && ss_put(f, g_hkn, sizeof *g_hk, g_hk) && ss_put(f, 200, 8, g_hn); sf_commit(f, ok); }
 
 /* ================= for others (out/HOF_API.md) ================= */
+/* games, wins and Cups as a head coach (staff.inc) */
+int hof_book(unsigned char* P, int* games, int* wins, int* cups) { if (!g_hof.on || g_hof_gen != g_sf_gen || !P || !readable(P, 0x84)) return 0; hofb_t* b = hof_builder(P, 0); if (!b) return 0; *games = b->cg; *wins = b->cw; *cups = b->cc; return 1; }
 int hof_is_builder(int pid) { unsigned char* P = g_hof.on && g_hof_gen == g_sf_gen ? hof_person(pid) : 0; if (!P) return 0; for (int i = 0; i < g_hbn; i++) if (g_hb[i].year && g_hb[i].pid == pid && g_hb[i].born == *(short*)(P + 0x52)) return 1; return 0; }
 int hof_year(int pid) { unsigned char* P = g_hof.on && g_hof_gen == g_sf_gen ? hof_person(pid) : 0; if (!P) return 0; int b = *(short*)(P + 0x52), d = *(short*)(P + 0x50); for (int i = 0; i < g_hcn; i++) if (g_hc[i].c.year && g_hc[i].c.pid == pid && g_hc[i].c.born == b && g_hc[i].bday == d) return g_hc[i].c.year; for (int i = 0; i < g_hbn; i++) if (g_hb[i].year && g_hb[i].pid == pid && g_hb[i].born == b) return g_hb[i].year; return 0; }
 

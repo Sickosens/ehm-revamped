@@ -1,5 +1,5 @@
 # Commentary of EHM Revamped. "@ 100" = these lines stand behind line 100 of the commentary of the game.
-# sha256 of the result: FD837118246BA33A502F067659DB77CF2BD05BA3B1D6716180FCD108F7A01C53
+# sha256 of the result: C3621B02C7AD7CF660D0EDE0A845EC72A36B32A83543D69FF8BE6212CFF768E5
 @ 1310
 > 1, 900, 
 G <p1> falls down and <p2> has open ice
@@ -2952,10 +2952,10 @@ R <p2> saw <p1>'s punches coming
 G Tired arms from <p1>, that one never got there
 R <p1>'s punches no longer got there
 > 1, 1300, cheers.wav
-G Call it a draw|<p1> and <p2> have both run dry
+G Call it a draw between <p1> and <p2>|They have both run dry
 R <p1> and <p2> fought to a draw
 > 1, 1300, cheers.wav
-G Nobody won that, nobody lost it|The linesmen walk in without any trouble
+G <p1> and <p2>: nobody won that, nobody lost it|The linesmen walk in without any trouble
 R Nobody won between <p1> and <p2>
 > 1, 1300, cheers.wav
 G Even all the way|Neither <p1> nor <p2> will want to see the score cards
@@ -3391,7 +3391,7 @@ R <p1> only caught a shoulder
 G The other pair is done as well|<p1> got the better of <p2> over there
 R <p1> got the better of <p2> in the other fight
 > 1, 1100, 
-G That is the second pair apart|<p1> looks the happier of the two
+G That is <p1> and <p2> apart as well|<p1> looks the happier of the two
 R <p1> looked happier than <p2> when they were separated
 @ 10253
 > 1, 900,
@@ -3637,7 +3637,7 @@ R <p1> took <p2>'s sight away with the sweater
 G One tug from <p1> and <p2> is wearing it as a hood
 R <p1> turned <p2>'s jersey into a hood
 > 1, 1300, cheers.wav
-G <p1> lands on top, and that will go down as a win
+G <p1> lands on top of <p2>, and that will go down as a win
 R <p1> finished on top of <p2>
 > 1, 1300, cheers.wav
 G The linesmen pile in on top of <p2>|<p1> gets up first
@@ -3649,28 +3649,28 @@ R <p1> stopped as soon as <p2> was down
 G On the ice is where it ends for <p2>|<p1> is helped to his feet by a linesman
 R It ended with <p2> on the ice and <p1> over him
 > 1, 1300, cheers.wav
-G That is the takedown|<p1> had been working towards it
+G <p1> takes <p2> down|He had been working towards it
 R <p1> got the takedown on <p2>
 > 1, 1300, cheers.wav
 G Bad luck for <p2>, he was winning that|<p1> will take it anyway
 R <p2> was ahead when he went down against <p1>
 > 1, 1300, cheers.wav
-G The ice decided that one|<p2> had the better of it until his feet went
+G The ice decided that one for <p1>|<p2> had the better of it until his feet went
 R <p2> had the better of <p1> until his feet went
 > 1, 1300, cheers.wav
 G <p2> loses his footing and the fight with it|<p1> can call that a lucky escape
 R <p1> escaped when <p2> lost his footing
 > 1, 1300, cheers.wav
-G <p2> is somewhere inside that sweater|The linesmen go in and look for him
+G <p1> has <p2> somewhere inside that sweater|The linesmen go in and look for him
 R The linesmen had to get <p2> out of his own sweater
 > 1, 1300, cheers.wav
-G Hard to fight what you cannot see|<p1> has won this one with a handful of cloth
+G <p2> can not fight what he does not see|<p1> has won this one with a handful of cloth
 R <p1> won it by pulling <p2>'s sweater up
 > 1, 1300, cheers.wav
 G <p2> threw everything early and had nothing left|<p1> just waited it out
 R <p1> outlasted <p2>, who had thrown everything early
 > 1, 1300, cheers.wav
-G He was in trouble there, <p1>|At the end he is the one with something in the tank
+G <p1> was in trouble against <p2>|At the end he is the one with something in the tank
 R <p1> was in trouble but had more left at the end
 > 1, 1300, cheers.wav
 G <p2> had the better start, <p1> had the better finish
@@ -3679,13 +3679,13 @@ R <p2> started better and <p1> finished better
 G <p2> has punched himself out|<p1> gets the last of it, and the nod
 R <p2> punched himself out against <p1>
 > 1, 1300, cheers.wav
-G Over before it began|<p1> gets what there was to get
+G <p1> and <p2>, over before it began|<p1> gets what there was to get
 R It was short, with <p1> on top
 > 1, 1300, cheers.wav
-G That did not last|A couple from <p1> and the linesmen have them
+G <p1> and <p2>, that did not last|A couple from <p1> and the linesmen have them
 R <p1> landed a couple before the linesmen had them
 > 1, 1300, cheers.wav
-G Blink and you missed it|<p1> had the better of a very short one
+G <p1> and <p2>, blink and you missed it|<p1> had the better of a very short one
 R <p1> had the better of a very short fight
 > 1, 1300, cheers.wav
 G Well, how about that|<p1> has beaten <p2>, and I did not see it coming
@@ -3803,7 +3803,7 @@ R <p2> kept his head down and did not take part
 G They pull <p1> away|<p2> never took his gloves off his face
 R <p1> was pulled away from <p2>, who never fought back
 > 1, 1300, 
-G That was not a fight, it takes two|The linesmen get to <p1>
+G <p2> never fought back, it takes two|The linesmen get to <p1>
 R The linesmen stopped <p1>, <p2> had not taken part
 @ 10328
 > 1, 900, cheers.wav
@@ -3858,70 +3858,70 @@ R <t2> were furious after <p1> went after <p2>
 G Bodies everywhere behind the play|<p1> did not wait for an answer
 R <p1> did not wait for <p2> to accept and a scrum broke out around them
 > 1, 1300, cheers.wav
-G No argument about that one|<p1> won it from start to finish
+G <p1> beats <p2>, no argument|He won it from start to finish
 R <p1> won the fight clearly over <p2>
 > 1, 1300, cheers.wav
 G The linesmen have seen enough|So has <p2>, that was <p1>'s fight
 R The linesmen stepped in with <p1> well on top
 > 1, 1300, cheers.wav
-G <p1> takes this one, and it was not close
+G <p1> takes this one from <p2>, and it was not close
 R <p1> took it and it was not close
 > 1, 1300, cheers.wav
-G Decision to <p1>|You will not need the judges
+G Decision to <p1> over <p2>|You will not need the judges
 R <p1> got the decision over <p2>
 > 1, 1300, cheers.wav
-G They get <p1> off him|A very good night's work with his hands
+G They get <p1> off <p2>|A very good night's work with his hands
 R <p1> had to be pulled off <p2> after winning clearly
 > 1, 1300, cheers.wav
-G If this was a boxing card, <p1> goes home with the belt
+G If this was a boxing card, <p1> takes the belt from <p2>
 R <p1> would have won it on any card
 > 1, 1300, cheers.wav
-G <p1> was the stronger man, and it showed from about the middle on
+G <p1> was stronger than <p2>, and it showed from about the middle on
 R <p1> was the stronger man in the end
 > 1, 1300, cheers.wav
 G <p2> stood in there, but <p1> had far too much for him
 R <p1> had too much for <p2>
 > 1, 1300, cheers.wav
-G One for <p1>, and he did not need any luck
+G One for <p1> over <p2>, and he did not need any luck
 R <p1> won it without needing any luck
 > 1, 1300, cheers.wav
-G The stripes move in and <p1> lets go at once|His work is done
+G The stripes move in and <p1> lets go of <p2>|His work is done
 R <p1> let go when the linesmen came, well ahead of <p2>
 > 1, 1300, cheers.wav
-G And that one ends it|<p2> has nothing left, the linesmen are in
+G And that one from <p1> ends it|<p2> has nothing left, the linesmen are in
 R A last punch from <p1> ended it
 > 1, 1300, cheers.wav
 G That is the finish|<p1> lands the last one and they jump in for <p2>
 R <p1> landed the last one before the linesmen jumped in for <p2>
 > 1, 1300, cheers.wav
-G One more from <p1> and the linesmen will not wait any longer
+G One more from <p1> on <p2>, and the linesmen will not wait any longer
 R The linesmen did not wait after a last blow from <p1>
 > 1, 1300, cheers.wav
 G <p2> grabs a linesman for balance|<p1> had the last word
 R <p1> had the last word against <p2>
 > 1, 1300, cheers.wav
-G There, that was the one|<p2> sags and the linesmen catch him
+G There, that was the one from <p1>|<p2> sags and the linesmen catch him
 R <p2> sagged after a last punch from <p1>
 > 1, 1300, cheers.wav
-G <p1> finds one more|Everybody in stripes has the same idea now
+G <p1> finds one more on <p2>|Everybody in stripes has the same idea now
 R The linesmen moved in after one more from <p1>
 > 1, 1300, cheers.wav
 G Full stop from <p1>|<p2> is happy to see the linesmen
 R <p2> was happy to see the linesmen after <p1>'s last one
 > 1, 1300, cheers.wav
-G If you have to pick one, you pick <p1>, just
+G If you have to pick one, you pick <p1> over <p2>, just
 R <p1> shaded a close fight with <p2>
 > 1, 1300, cheers.wav
-G A close one, maybe a point for <p1>|<p2> will tell you something else
+G A close one, maybe a point for <p1> over <p2>|<p2> will tell you something else
 R <p1> narrowly had the better of <p2>
 > 1, 1300, cheers.wav
-G Hard to separate them|<p1> comes out of it a little better
+G Hard to separate <p1> and <p2>|<p1> comes out of it a little better
 R <p1> came out of it a little better than <p2>
 > 1, 1300, cheers.wav
-G Very little between them at the end|A slight edge to <p1>
+G Very little between <p1> and <p2>|A slight edge to <p1>
 R <p1> had a slight edge over <p2> at the end
 > 1, 1300, cheers.wav
-G They come apart and shake their heads|<p1> by a whisker
+G <p1> and <p2> come apart and shake their heads|<p1> by a whisker
 R <p1> beat <p2> by a whisker
 @ 10346
 > 1, 1250,

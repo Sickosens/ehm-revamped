@@ -2,7 +2,7 @@
    whom no NHL club wants any more and the best of the ECHL. From July 1 to the end of September every computer club of the AHL looks at the men without a club in North America, first for the position where it has fewest, and offers what they ask
    as long as its wage budget carries it. A man good enough for an NHL deal is left to the NHL until the middle of July (firstdeal.inc). Offer, filing and answer are the engine's (fm_offer): he may go to another club or to Europe.
    Persons' clubs are not touched. Nothing is saved. [free_agency] ahl_signings=1. Log: AHLFA. After firstdeal.inc, limit50.inc and worldpay.inc */
-static int g_ahf_on = 1, g_ahf_day = -1, g_ahf_n;
+static int g_ahf_on = 1, g_ahf_day = -1, g_ahf_n; static int ahf_is_on(void) { return g_ahf_on; }
 /* begin ahf_math */
 /* men of that kind (g_nhl_lvl - 58 and better) a club wants on contracts of its own when camp opens, and how many of them on day d after July 1 */
 static int ahf_want(double u) { return 9 + (int)(u * 3.99); }
