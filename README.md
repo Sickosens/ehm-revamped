@@ -2,7 +2,7 @@
 
 Unofficial, free fan mod for **Eastside Hockey Manager 1.5.0** (Steam, beta branch "public-beta"). No ties to Sports Interactive, SEGA, the NHL or any league or club.
 
-**State: 2.61, for review. Not released.** This repository is private. Please don't pass the files on.
+**State: 2.63, for review. Not released.** This repository is private. Please don't pass the files on.
 
 > **Before you try it: back up your saves** (Documents\Sports Interactive\EHM\games) **and start a new career.** Older careers can be opened, but they are tested much less. It has not been tested what happens when a career played with the mod is continued without it.
 
@@ -16,6 +16,7 @@ Unofficial, free fan mod for **Eastside Hockey Manager 1.5.0** (Steam, beta bran
 ## What is here
 | Folder or file | What it is |
 |---|---|
+| `download/` | the package players get, ready to install |
 | `src/` | the mod, `ehm_modern.dll`. `ehm_modern.c` is the main file and includes the `.inc` modules |
 | `loader/` | `d3d9.dll`, the small file that loads the mod |
 | `installer/` | installer, on/off switch and uninstaller, plain text (batch and PowerShell) |

@@ -122,7 +122,7 @@ typedef struct { unsigned short ev; unsigned char t1, i1, t2, i2; unsigned at; }
 static evrec g_ring[256]; static unsigned g_ring_n;
 static int g_accept_pct = 100; static void* g_acc_pl; static unsigned short g_acc_orig;
 static void* g_step_pl; static void* g_step_c; static void* g_jump_pl; static void* g_jump_tg; static int g_stepup_pct, g_jump_k, g_jump_anger = 12; static unsigned g_step_try, g_step_ok, g_jumps, g_step_at, g_jump_at; static void jump_started(void* eng, void* pl, void* tg);
-static int fight_starter(void* pl), g_start_others = 100;   /* roles.inc */ static int g_fight_go = 100; static int fg_go(unsigned char* fx);   /* fightstat.inc: of 100 times a man thinks of starting one, how often he goes on with it (with a score to settle from tonight: the root of it, 25 -> 50) */
+static int fight_starter(void* pl), g_start_others = 100;   /* roles.inc */ static int g_fight_go = 100; static int fg_go(unsigned char* fx), fg_drop(void);   /* fightstat.inc: of 100 times a man thinks of starting one, how often he goes on with it (with a score to settle from tonight: the root of it, 25 -> 50) */
 static int g_chal_pct = 100; static unsigned g_ret_answers; static int g_cool_pct = 100; static void* g_cool_pl; static unsigned short g_cool_orig; static unsigned g_chal_veto;
 static void* g_ret_pl; static unsigned short g_ret_orig, g_ret_set; static int g_ret_now = 100, g_ret_later = 100; static unsigned g_ret_lifts;   /* a player with a same-game score to settle: one-decision lift of his willingness, the way the engine itself doubles it for an angry team */   /* challenged player: temporary lift of his aggression roll */
 static void* g_pd_att; static void* g_pd_vic; static void* g_pd_eng; static unsigned g_pd_at; static int g_pd_code;   /* a dirty contact waiting to see if the referee calls it */
@@ -134,12 +134,12 @@ static int comp_uid_by_index(int i) { unsigned char* db = *(unsigned char**)((un
     unsigned char **b = v[0], **e = v[1]; if (!b || e < b || i >= e - b || !readable(b + i, 4)) return 0; unsigned char* c = b[i]; return c && readable(c, 0x10) ? *(int*)(c + 0xC) : 0; }
 static void league_fight_defaults(int uid, short* will, short* cool, short* chal) { int w = 0, c = 0, h = 0; switch (uid) {
     case 11004: w = 500; c = 55; h = 230; break; case 11005: w = 900; c = 35; h = 340; break; case 11129: w = 1100; c = 32; h = 390; break;
-    case 11006: case 11007: w = 500; c = 55; h = 230; break; case 11008: w = 130; c = 88; h = 115; break; case 11119: case 11123: w = 380; c = 62; h = 190; break;
+    case 11007: w = 500; c = 55; h = 230; break; case 11006: w = 900; c = 35; h = 340; break; case 11008: w = 340; c = 62; h = 190; break;   /* WHL and QMJHL: with the OHL's numbers and with 130 / 88 / 115 the factor of fightstat.inc stood at its floor and the leagues at .40 and .03 (real .63 and .12) */ case 11119: case 11123: w = 380; c = 62; h = 190; break;
     case 11120: case 11121: case 11124: case 11126: case 11283: case 11284: case 11285: case 11302: case 11311: w = 260; c = 72; h = 160; break; case 11065: w = 340; c = 65; h = 180; break;
     case 11001: case 11003: case 11014: case 11009: case 11010: case 11011: case 11015: case 11019: case 11027: w = 125; c = 90; h = 112; break; case 11029: case 11131: case 11012: case 11021: case 11022: case 11023: case 11132: case 11133: w = 25; c = 100; h = 100; break; default: return; }
     if (*will < 0) *will = (short)w; if (*cool < 0) *cool = (short)c; if (*chal < 0) *chal = (short)h; }
 /* ---- which save is loaded: watch the game opening *.sav files, keep one set of files per save ---- */
-#define EHM_VER "2.61"          /* the one place for the version: log and start screen */
+#define EHM_VER "2.63"          /* the one place for the version: log and start screen */
 #define MOD_NAME "EHM Revamped"  /* the one place for the name the player sees: start screen, options, menus, messages. The files keep their names (ehm_modern...), careers are tied to them */
 #include "genuine.h"
 #define MOD_LOG MOD_NAME " v"
@@ -1408,7 +1408,7 @@ __attribute__((force_align_arg_pointer)) static void __cdecl observer(int id, un
                 if (seen || r->nlook >= 12 || !fe_may(pl, o, r->vic, key & 1)) continue; r->looked[r->nlook++] = key;
                 if (r->kind <= 1 && rnd(100) >= (unsigned)(r->kind ? g_ret_hit_look + (100 - g_ret_hit_look) * 2 / 3 : g_ret_hit_look)) continue;   /* a clean hit does not get the whole bench looking for him */
                 *((unsigned char*)pl + 0x698) = 0; ret_fresh = 1; g_ret_fresh++; } }
-        if (g_drop_byte) { unsigned char want = (ret_fresh && g_fresh_drop < 70) ? (unsigned char)g_fresh_drop : 0x46; if (*g_drop_byte != want) *g_drop_byte = want; if (ret_fresh && g_fresh_drop < 70) g_drop_used++; }
+        if (g_drop_byte) { unsigned char want = (ret_fresh && g_fresh_drop < 70) ? (unsigned char)g_fresh_drop : (unsigned char)fg_drop(); if (*g_drop_byte != want) *g_drop_byte = want; if (ret_fresh && g_fresh_drop < 70) g_drop_used++; }
         if (g_heat_on && !tg && !ret_fresh && g_recent_damp < 100 && readable(pl, 0x800) && !PB(pl, 0x698) && !(PB(pl, 0x66a) & 1)) {   /* thinking about starting one: has he been in one lately? */
             void* eng = *(void**)((char*)pl + 0x24); int day = game_day(eng); int n = day ? mem_recent_fights(&g_mem, person_id(pl), day, g_recent_days) : 0;
             if (n > 0) { unsigned keep = 100; for (int i = 0; i < n && i < 8; i++) keep = keep * (unsigned)g_recent_damp / 100u;
