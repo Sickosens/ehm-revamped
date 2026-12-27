@@ -10,7 +10,7 @@ Expected for 2.63 (also in SHA256SUMS.txt):
 
 | File | SHA-256 |
 |---|---|
-| `ehm_modern.dll` | `5dbb0df811cf5142c16c84b5ad8e4bba9c7da26ca2b9cf9872402da40d2727b7` |
+| `ehm_modern.dll` | `a5b6a2b3b45e4d1f55a4db6b58cb668cd9527a5b16698e4fcffc473216cf79d8` |
 | `d3d9.dll` | `eb9a72e5e27286d22c4629985cc01b4c53dd1b5d4e0e1b44c3a9c12eea218c47` |
 
 Two builds in two different folders with separate compiler caches gave exactly these files. Both were made on the same Linux machine. A build on Windows, on another computer or with another compiler version has not been compared yet. **If yours differs, please say so and name your system and `python3 -m ziglang version`.**
