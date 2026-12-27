@@ -1,6 +1,10 @@
 # Check it yourself
 Nobody can prove that a program is safe. These steps let you check it without trusting the author.
 
+There are two ways to see that the download was made from this source. The first one is the stronger one, because the author has no part in it.
+- **Build it on your own computer**: step 1 below.
+- **Look at GitHub's build**: under [Actions, "Build check"](../../../actions), GitHub's own computers build both files after every change and compare them with the zip in `download/`. The log shows every line. The recipe is `.github/workflows/build-check.yml`.
+
 ## 1. Build it and compare
     pip install ziglang==0.17.1
     sh build.sh
@@ -15,7 +19,7 @@ Expected for 2.75 (also in SHA256SUMS.txt):
 
 Two builds in two different folders with separate compiler caches gave exactly these files. Both were made on the same Linux machine. A build on Windows, on another computer or with another compiler version has not been compared yet. **If yours differs, please say so and name your system and `python3 -m ziglang version`.**
 
-The version checked here is 2.75. For the release the same is done again with the released version, by somebody outside the project.
+The version checked here is 2.75. For the release we ask somebody outside the project to do the same with the released version.
 
 ## 2. Compare a download
 `SHA256SUMS.txt` lists every file of the 2.75 package. Windows: `certutil -hashfile FILE SHA256`.
