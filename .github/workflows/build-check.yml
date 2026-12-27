@@ -1,0 +1,31 @@
+# GitHub builds both files from this source on its own computer and compares them with the download.
+name: Build check
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install ziglang==0.17.1
+      - name: Build from source
+        run: sh build.sh
+      - name: Compare with the download
+        run: |
+          mkdir dl && unzip -q download/EHM_Revamped_*.zip -d dl
+          bad=0
+          for f in d3d9.dll ehm_modern.dll; do
+            a=$(sha256sum "out/$f" | cut -d' ' -f1)
+            b=$(sha256sum dl/*/files/mod/"$f" | cut -d' ' -f1)
+            if [ "$a" = "$b" ]; then r="SAME"; else r="DIFFERENT"; bad=1; fi
+            printf '%s: %s\n  built here:      %s\n  in the download: %s\n' "$f" "$r" "$a" "$b" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          exit $bad
