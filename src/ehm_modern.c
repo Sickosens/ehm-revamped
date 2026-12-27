@@ -139,7 +139,7 @@ static void league_fight_defaults(int uid, short* will, short* cool, short* chal
     case 11001: case 11003: case 11014: case 11009: case 11010: case 11011: case 11015: case 11019: case 11027: w = 125; c = 90; h = 112; break; case 11029: case 11131: case 11012: case 11021: case 11022: case 11023: case 11132: case 11133: w = 25; c = 100; h = 100; break; default: return; }
     if (*will < 0) *will = (short)w; if (*cool < 0) *cool = (short)c; if (*chal < 0) *chal = (short)h; }
 /* ---- which save is loaded: watch the game opening *.sav files, keep one set of files per save ---- */
-#define EHM_VER "2.74"          /* the one place for the version: log and start screen */
+#define EHM_VER "2.75"          /* the one place for the version: log and start screen */
 #define MOD_NAME "EHM Revamped"  /* the one place for the name the player sees: start screen, options, menus, messages. The files keep their names (ehm_modern...), careers are tied to them */
 #include "genuine.h"
 #define MOD_LOG MOD_NAME " v"

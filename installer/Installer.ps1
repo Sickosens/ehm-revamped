@@ -26,7 +26,6 @@ $ErrorActionPreference = "Stop"
 $AppId   = "301120"
 $ExeSize = 12959048
 $ExeSha  = "D62935F241959BBF6417D1A4A07C6748343138BD6B87793ECBFEC4298656509B"     # ehm.exe 1.5.0 as Steam delivers it
-$TextSha = "9B1BA0AFED4426A945366E3401A3EE283E7254C5EC3C8382924F1A68430B1385"     # its data\match events\events_eng.cfg
 $DbSha   = "9FA6FC853E1F233DB06B8FDDFB206DFDA4908D1A7F76E09DFC68F6CC6D1CC2C9"     # to say which found database is the version the lists of the mod fit exactly
 $DbVer   = "11.2"
 $DbMark  = "ehm_revamped_database.txt"                                            # list of the database files this script has copied, with check sums
@@ -113,7 +112,7 @@ function Check-Exe($g) {
     $exe = Join-Path $g "ehm.exe"
     if ((Get-Item -LiteralPath $exe).Length -ne $ExeSize -or (Sha $exe) -ne $ExeSha) {
         $old = Join-Path (Split-Path -Parent (Split-Path -Parent $g)) "appmanifest_$AppId.acf"; $beta = (Test-Path -LiteralPath $old) -and ((Get-Content -LiteralPath $old -Raw) -match '"BetaKey"\s+"public-beta"')
-        if (-not $beta) { Stop-Here "This is not Eastside Hockey Manager 1.5.0. Steam gives version 1.5.0 only as a public beta. In Steam: right click on the game, Properties, Betas, choose public-beta, wait for the download, then start this again. The mod works only with the original program from Steam." }
+        if (-not $beta) { Stop-Here "This is not Eastside Hockey Manager 1.5.0. Steam gives version 1.5.0 only as a public beta. In Steam: right click on the game, Properties, Game Versions & Betas, choose public-beta, wait for the download, then start this again. The mod works only with the original program from Steam." }
         Stop-Here "This is not the original Eastside Hockey Manager 1.5.0 from Steam. The mod works only with that. If you own the game: in Steam right click on it, Properties, Installed Files, Verify, then start this again."
     }
 }
@@ -242,21 +241,24 @@ function Can-Write($g) {
 # The game's own text file is only read. A new file beside it holds its lines and the mod's: "@ 1310" = the next lines stand behind line 1310.
 function Make-Text($g, $out) {
     $file = Join-Path (Join-Path (Join-Path $g "data") "match events") "events_eng.cfg"
-    if (-not (Test-Path -LiteralPath $file) -or (Sha $file) -ne $TextSha) { return $false }
+    if (-not (Test-Path -LiteralPath $file)) { return $false }; $have = Sha $file; $mine = $false
     $enc = [System.Text.Encoding]::GetEncoding(28591)          # one byte = one letter, so nothing is changed on the way
     $old = $enc.GetString([System.IO.File]::ReadAllBytes($file)) -split "`r`n"
     $new = $enc.GetString([System.IO.File]::ReadAllBytes((Join-Path $Mod "commentary_lines.txt"))) -split "`r`n"
-    $at = @{}; $where = -1; $want = ""
+    $at = @{}; $where = -1; $want = ""; $cut = @{}; $found = $false
     foreach ($l in $new) {
         if ($l -match '^# sha256 of the result: ([0-9A-Fa-f]{64})') { $want = $Matches[1].ToUpperInvariant(); continue }
-        if ($l.StartsWith("#")) { continue }
+        if ($l -match '^# base: ([0-9A-Fa-f]{64})') { $mine = $Matches[1].ToUpperInvariant() -eq $have; if ($mine) { $found = $true }; $where = -1; continue }
+        if (-not $mine -or $l.StartsWith("#")) { continue }
+        if ($l -match '^- (\d+)$') { $cut[[int]$Matches[1] - 1] = 1; continue }
         if ($l -match '^@ (\d+)$') { $where = [int]$Matches[1]; $at[$where] = New-Object System.Collections.Generic.List[string]; continue }
-        if ($where -ge 0) { $at[$where].Add($l) }
+        if ($where -ge 0) { if ($l -match '^& (\d+)$') { $l = $old[[int]$Matches[1] - 1] }; $at[$where].Add($l) }
     }
+    if (-not $found) { return $false }
     $r = New-Object System.Collections.Generic.List[string]
     for ($i = 0; $i -le $old.Length; $i++) {
         if ($at.ContainsKey($i)) { foreach ($l in $at[$i]) { $r.Add($l) } }
-        if ($i -lt $old.Length) { $r.Add($old[$i]) }
+        if ($i -lt $old.Length -and -not $cut.ContainsKey($i)) { $r.Add($old[$i]) }
     }
     Unlock $out; [System.IO.File]::WriteAllBytes($out, $enc.GetBytes([string]::Join("`r`n", $r.ToArray())))
     if ((Sha $out) -ne $want) { Remove-Item -LiteralPath $out; return $false }

@@ -1,5 +1,5 @@
 # Test status, December 27 2026
-"Done" means done on the author's PC (Windows 10, 1920 x 1080). Nothing here was tested on another computer.
+"Done" means done on the author's PC (Windows 10, 1920 x 1080) unless a line says otherwise.
 
 ## Public build with the Steam game
 | Test | State |
@@ -19,7 +19,7 @@
 | League rules: 3 overage players and 25 men in the OHL, also after a vacation | done |
 | Captains: years with the C count for loyalty and influence | read and tested for some days only. **Not** shown over several seasons |
 | Steam's "Verify integrity" with the mod in the folder | **not done** |
-| A clean PC that never had the mod | **not done** |
+| A second PC that never had the mod (Windows 11 laptop) | installer done: refuses the older game version with an explanation, installs on 1.5.0, installs again. It found that the extra commentary was left out on an untouched game; fixed in 2.75. Playing, switching off and uninstalling there: **not done yet** |
 
 ## Everything else
 | Test | State |
@@ -27,7 +27,7 @@
 | Private test version: Philadelphia 3 seasons, a Swedish club 2, Ottawa (OHL) 1 | done, partly on vacation |
 | Build from this source in two different folders | see CHECK_IT_YOURSELF.md |
 | Build by somebody outside the project, compared with the download | **not done** |
-| VirusTotal, a link for each file | **not done** |
+| VirusTotal | the 2.74 zip was flagged by 9 of 67 scanners on December 27 (seven of them with the same BitDefender name "Gen:Variant.Babar"), its small loader d3d9.dll too. We take it for a false alarm, that is not confirmed by the makers yet. Links for each file of the current version: **not done** |
 | Relaxed and Classic settings over a whole season | **not done** |
 | More than 15 seasons in one career | **not done** |
 | Network games | not tested; most pages of the mod are switched off there |
