@@ -2,7 +2,11 @@
 
 Unofficial, free fan mod for **Eastside Hockey Manager 1.5.0** (Steam, beta branch "public-beta"). No ties to Sports Interactive, SEGA, the NHL or any league or club.
 
-**State: 2.76, for review. Not released.** This repository is private. Please don't pass the files on.
+**State: 2.76, a beta for testers.** Expect bugs, some of them serious. Don't plan on a long save with this version.
+
+**Download:** [download/EHM_Revamped_2.76.zip](download/EHM_Revamped_2.76.zip) (open the link, then the download button). Check sums: [SHA256SUMS.txt](SHA256SUMS.txt). Scan results: [docs/VIRUSTOTAL.md](docs/VIRUSTOTAL.md).
+
+**Install:** Steam beta branch `public-beta` (version 1.5.0), extract the zip, close the game, open `EHM Revamped Setup.exe`, press Install. Then start the game in Steam.
 
 > **Before you try it: back up your saves** (Documents\Sports Interactive\EHM\games) **and start a new career.** Older careers can be opened, but they are tested much less. It has not been tested what happens when a career played with the mod is continued without it.
 
@@ -10,7 +14,7 @@ Unofficial, free fan mod for **Eastside Hockey Manager 1.5.0** (Steam, beta bran
 - **The code was written with AI** (Claude, by Anthropic), directed and play-tested by Celtic.
 - **It was developed on an unpacked private copy of the game.** That copy is not here and is not given to anybody. The public build does not contain it, does not need it and refuses to run on it: it accepts only the original Steam `ehm.exe`, compared by size and SHA-256.
 - **The mod is loaded by a DLL and changes the game's code in memory.** No file of the game is replaced. See [docs/HOW_IT_LOADS.md](docs/HOW_IT_LOADS.md).
-- **The public build has been installed, played, switched off and removed with the Steam game, on one PC only.** What is done and what is open: [docs/TEST_STATUS.md](docs/TEST_STATUS.md).
+- **The public build has been installed, updated, played, switched off and removed with the Steam game on two PCs.** What is done and what is open: [docs/TEST_STATUS.md](docs/TEST_STATUS.md).
 - **No roster database is included**, and the installer copies none. The lists were made next to xECK29x's Premier Pivot Database (version 11.2). They use its id numbers to find people, `src/realform_list.inc` holds the ratings it expects to find there, and some club records in `mod-files/ehm_modern_clubrecords.csv` come from its data (source column `db` or `db_rows`).
 
 ## What is here
