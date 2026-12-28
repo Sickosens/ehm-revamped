@@ -51,7 +51,7 @@ function Docs { $d = [Environment]::GetFolderPath("MyDocuments"); if (-not $d) {
 # ---------- the download ----------
 function Check-Package {
     $list = Join-Path $PSScriptRoot "files.txt"
-    if (-not (Test-Path -LiteralPath $list)) { Stop-Here "Files are missing. Right click on the zip, Extract All, then start Install.bat in the new folder." }
+    if (-not (Test-Path -LiteralPath $list)) { Stop-Here "Files are missing. Right click on the zip, Extract All, then start this again in the new folder." }
     $names = @()
     foreach ($line in (Get-Content -LiteralPath $list)) {
         if ($line -notmatch '^([0-9A-Fa-f]{64})\s+(\S.*)$') { continue }
@@ -356,7 +356,7 @@ function Install-Mod {
     Unpack-Pak $g "ehm_modern_trophies.pak" "modern_trophies\version.txt" $true "Trophy pictures"
     Put (Join-Path $Mod "d3d9.dll") (Join-Path $g "d3d9.dll")      # last: from now on the mod is on
     Say ""; Say "Done. Start Eastside Hockey Manager in your Steam library, as always."
-    Say "Then choose the new look: Preferences, Display, Skins, Rinkside."
+    Say "The new look comes on by itself at the first start. To change it: Preferences, Display, Skins."
     Say "To play without the mod: 'Mod on or off.bat'. To remove it: Uninstall.bat. Questions: direct message to Celtic on the EHM community Discord."
 }
 

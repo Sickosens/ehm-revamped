@@ -3,6 +3,7 @@ name: Build check
 on:
   push:
     branches: [main]
+    paths: ['src/**', 'loader/**', 'installer/**', 'download/**', 'build.sh', '.github/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,9 +23,10 @@ jobs:
         run: |
           mkdir dl && unzip -q download/EHM_Revamped_*.zip -d dl
           bad=0
-          for f in d3d9.dll ehm_modern.dll; do
+          for f in d3d9.dll ehm_modern.dll "EHM Revamped Setup.exe"; do
             a=$(sha256sum "out/$f" | cut -d' ' -f1)
-            b=$(sha256sum dl/*/files/mod/"$f" | cut -d' ' -f1)
+            case "$f" in *.dll) p="files/mod/$f";; *) p="$f";; esac
+            b=$(sha256sum dl/*/"$p" | cut -d' ' -f1)
             if [ "$a" = "$b" ]; then r="SAME"; else r="DIFFERENT"; bad=1; fi
             printf '%s: %s\n  built here:      %s\n  in the download: %s\n' "$f" "$r" "$a" "$b" | tee -a "$GITHUB_STEP_SUMMARY"
           done

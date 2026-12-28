@@ -1,6 +1,6 @@
 EHM REVAMPED
 An unofficial, free fan mod for Eastside Hockey Manager 1.5.0 (Steam, Windows).
-Version 2.75.
+Version 2.76.
 
 NOTICE
 EHM Revamped is an unofficial fan mod. It is free. It is not affiliated with or
@@ -34,25 +34,29 @@ WHAT YOU NEED
 
 INSTALL
 1. Right click on the zip, Extract All.
-2. Double-click Install.bat. It finds the game in your Steam libraries, says what it is
-   going to do, and asks.
+2. Double-click "EHM Revamped Setup.exe". A window opens. It finds the game in your Steam
+   libraries and says what it is going to do. Press Install.
 3. Start Eastside Hockey Manager in Steam, as always.
-4. In the game: Preferences, Display, Skins, choose "Rinkside".
+4. The new look comes on by itself at the first start. To change it: Preferences, Display, Skins.
 Files are only added to the folder of the game. No file of the game is changed or
-replaced, and your saves, databases and preferences are not touched. You can read what
-the installer does: open files\Installer.ps1 with Notepad.
+replaced, and your saves and databases are not touched. The one preference the mod
+changes is the skin, once, at the first start. "Details" in the
+window shows every step.
 Windows may say that the publisher is not known (SmartScreen), because the files are not
-signed. An antivirus program can warn about the small file d3d9.dll or about the .bat
-files, because mods work in a similar way to things it watches for. Leave your antivirus
+signed. An antivirus program can warn about the small file d3d9.dll or about the setup
+program, because mods work in a similar way to things it watches for. Leave your antivirus
 on. If it stops a file, tell Celtic (see below) what it says.
+You do not want to start the setup program? The folder "without the app" has Install.bat,
+Uninstall.bat and "Mod on or off.bat". They do the same in a text window. What they do can
+be read with Notepad in files\Installer.ps1.
 
-NEW 2.75, OFF, REMOVE
-- A newer version: extract it and start its Install.bat. The settings you have changed
-  stay, and so do your careers. Lists you have edited (the ehm_modern_*.csv files) stay
+NEW 2.76, OFF, REMOVE
+- A newer version: extract it, start its setup program and press Update. The settings you
+  have changed stay, and so do your careers. Lists you have edited (the ehm_modern_*.csv files) stay
   too; a newer one is put beside yours with .new at the end of its name.
-- "Mod on or off.bat" turns the mod off, and the game starts as it came from Steam.
-- Uninstall.bat takes everything out again. First choose the skin "Traditional" in
-  Preferences. What the mod remembers of your careers is moved to the folder
+- Turn off, in the setup program: the game starts as it came from Steam.
+- Uninstall, in the setup program, takes everything out again. First choose the skin
+  "Traditional" in Preferences. What the mod remembers of your careers is moved to the folder
   "EHM Revamped career files" in Documents.
 
 BY HAND

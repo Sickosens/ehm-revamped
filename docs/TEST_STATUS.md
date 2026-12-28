@@ -18,8 +18,16 @@
 | Real first years of the captains in a new career (2.73) | done, read on the pages |
 | League rules: 3 overage players and 25 men in the OHL, also after a vacation | done |
 | Captains: years with the C count for loyalty and influence | read and tested for some days only. **Not** shown over several seasons |
-| Steam's "Verify integrity" with the mod in the folder | **not done** |
-| A second PC that never had the mod (Windows 11 laptop) | installer done: refuses the older game version with an explanation, installs on 1.5.0, installs again. It found that the extra commentary was left out on an untouched game; fixed in 2.75. Playing, switching off and uninstalling there: **not done yet** |
+| Steam's "Verify integrity" with the mod in the folder (2.76, laptop) | done: all 2390 files of the game valid, and none of the mod's files changed by it |
+| A second PC that never had the mod (Windows 11 laptop, 2.76) | done by hand: setup app refuses the older game version with an explanation; update from 2.75; remove (the folder is as Steam made it); fresh install; two starts; new career with NHL and OHL, August to October 2026; one NHL game; save, quit, load; a career started on 2.75 loaded. It found that the notes for new players ("Tutorial Screens", on in a fresh install) hid the page and could block the lines page, and that the new look had to be chosen by hand; both fixed in 2.76 |
+
+## New in 2.76
+| Test | State |
+|---|---|
+| Notes for new players as cards, 25 of them clicked through on six pages | done by hand |
+| Heights and weights of young players | 425 simulated days over two summers, saved and loaded in between, no crash, nobody shrinks, grown men unchanged; the size curve also asked for 15 years ahead. **Not** several full seasons in one go; the September letter about prospects who have grown was never seen |
+| Junior clubs keep 3 overage players | two autumns simulated, 61 clubs: 2.9 to 3.0 a club on average; one or two clubs were over the limit for a day or more after new arrivals |
+| The staff of a manager's European club renews contracts in time | one summer simulated at one Swedish club: of 10 contracts that ended, 7 of the 8 men worth keeping stayed. Other European leagues and more summers **not** tested |
 
 ## Everything else
 | Test | State |

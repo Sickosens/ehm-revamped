@@ -147,6 +147,7 @@ static const fo_t FOL[] = {
     { FOP_LEAGUE, FO_NEW, "newgen", "pct", 100, FO_D, 0, 0, 0, "Talents from small nations", "Extra talents that a new career starts with.", 4, { 0, 50, 100, 200 }, { "None", "Few", "Normal", "Many" } },
     { FOP_LEAGUE, FO_NOW, "develop", "young_stars", 1, FO_D, 0, &g_dve_young, &g_dve_on, "Young stars", "The very best prospects reach the NHL sooner.", FO_SW },
     { FOP_LEAGUE, FO_NOW, "develop", "late_bloomers", 1, FO_D, 0, &g_dve_late, &g_dve_on, "Late bloomers", "Players develop at their own pace. Some get much better at 21 to 26, mostly hard workers and goalies.", FO_SW },
+    { FOP_LEAGUE, FO_BOOT, "develop", "body_growth", 1, FO_D, 0, 0, 0, "Young players grow", "Height until 17 to 20 and weight until 24, some early and some late.", FO_SW },
     { FOP_OFFICE, FO_BOOT, "scouting2", "enabled", 1, FO_D, 0, 0, 0, "Scouts have a field of their own", "Goalies, defense, centers or wingers, amateur or pro, and an area. They judge better there. For every club.", FO_SW },
     { FOP_OFFICE, FO_NOW, "scouting2", "meetings", 1, FO_D, 0, &g_sc2_meet, &g_sc2_on, "Letters from the scouts' meetings", "In January and before the draft: whom they like and where they do not agree.", FO_SW },
     { FOP_OFFICE, FO_NOW, "scouting2", "first_plan", 1, FO_D, 0, &g_sc2_first, &g_sc2_asgok, "Scouts go to work when you take over", "When none of them has a job, your head of scouting sends them out the first morning and writes to you.", FO_SW },

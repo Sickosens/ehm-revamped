@@ -3,26 +3,26 @@ Nobody can prove that a program is safe. These steps let you check it without tr
 
 There are two ways to see that the download was made from this source. The first one is the stronger one, because the author has no part in it.
 - **Build it on your own computer**: step 1 below.
-- **Look at GitHub's build**: under [Actions, "Build check"](../../../actions), GitHub's own computers build both files after every change and compare them with the zip in `download/`. The log shows every line. The recipe is `.github/workflows/build-check.yml`.
+- **Look at GitHub's build**: under [Actions, "Build check"](../../../actions), GitHub's own computers build the two DLLs and the setup app after every change to the code and compare them with the zip in `download/`. The log shows every line. The recipe is `.github/workflows/build-check.yml`.
 
 ## 1. Build it and compare
     pip install ziglang==0.17.1
     sh build.sh
     sha256sum out/ehm_modern.dll out/d3d9.dll
 
-Expected for 2.75 (also in SHA256SUMS.txt):
+Expected for 2.76 (also in SHA256SUMS.txt):
 
 | File | SHA-256 |
 |---|---|
-| `ehm_modern.dll` | `d1a376deb6a8f319d16a287ab85a3770a0290cfc07cdffb98b1b72c9f86668d5` |
+| `ehm_modern.dll` | `10d7e36f9200190fcc8833a0cce4e7ffabe138907c65c0a935de1c85dec567af` |
 | `d3d9.dll` | `47a35c7e5de1e28719c20e08d2ac81777ac28850878496b1efc85c17fbea9d3e` |
 
-Two builds in two different folders with separate compiler caches gave exactly these files. Both were made on the same Linux machine. A build on Windows, on another computer or with another compiler version has not been compared yet. **If yours differs, please say so and name your system and `python3 -m ziglang version`.**
+Two builds in two different folders with separate compiler caches gave exactly these files. GitHub's own computers get the same files too (Actions, "Build check"). A build on Windows or with another compiler version has not been compared yet. **If yours differs, please say so and name your system and `python3 -m ziglang version`.**
 
-The version checked here is 2.75. For the release we ask somebody outside the project to do the same with the released version.
+The version checked here is 2.76. For the release we ask somebody outside the project to do the same with the released version.
 
 ## 2. Compare a download
-`SHA256SUMS.txt` lists every file of the 2.75 package. Windows: `certutil -hashfile FILE SHA256`.
+`SHA256SUMS.txt` lists every file of the 2.76 package. Windows: `certutil -hashfile FILE SHA256`.
 
 ## 3. Look at the rest
 - installer: `installer/Installer.ps1` is plain text. `Installer.ps1 -CheckOnly` only shows what it would do; to see whether Windows allows writing there it makes and deletes one empty file in the game folder.

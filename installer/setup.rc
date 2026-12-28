@@ -1,0 +1,27 @@
+1 ICON "setup.ico"
+1 24 "setup.manifest"
+1 VERSIONINFO
+FILEVERSION 1,0,0,0
+PRODUCTVERSION 1,0,0,0
+FILEOS 0x4
+FILETYPE 0x1
+BEGIN
+  BLOCK "StringFileInfo"
+  BEGIN
+    BLOCK "040904B0"
+    BEGIN
+      VALUE "CompanyName", "EHM Revamped (unofficial fan mod)"
+      VALUE "FileDescription", "EHM Revamped Setup: installs, turns off and removes the free fan mod"
+      VALUE "FileVersion", "1.0"
+      VALUE "InternalName", "EHM Revamped Setup"
+      VALUE "LegalCopyright", "Made by Celtic. Not affiliated with Sports Interactive, SEGA, the NHL or any club"
+      VALUE "OriginalFilename", "EHM Revamped Setup.exe"
+      VALUE "ProductName", "EHM Revamped"
+      VALUE "ProductVersion", "1.0"
+    END
+  END
+  BLOCK "VarFileInfo"
+  BEGIN
+    VALUE "Translation", 0x409, 1200
+  END
+END

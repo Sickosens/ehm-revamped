@@ -139,7 +139,7 @@ static void league_fight_defaults(int uid, short* will, short* cool, short* chal
     case 11001: case 11003: case 11014: case 11009: case 11010: case 11011: case 11015: case 11019: case 11027: w = 125; c = 90; h = 112; break; case 11029: case 11131: case 11012: case 11021: case 11022: case 11023: case 11132: case 11133: w = 25; c = 100; h = 100; break; default: return; }
     if (*will < 0) *will = (short)w; if (*cool < 0) *cool = (short)c; if (*chal < 0) *chal = (short)h; }
 /* ---- which save is loaded: watch the game opening *.sav files, keep one set of files per save ---- */
-#define EHM_VER "2.75"          /* the one place for the version: log and start screen */
+#define EHM_VER "2.76"          /* the one place for the version: log and start screen */
 #define MOD_NAME "EHM Revamped"  /* the one place for the name the player sees: start screen, options, menus, messages. The files keep their names (ehm_modern...), careers are tied to them */
 #include "genuine.h"
 #define MOD_LOG MOD_NAME " v"
@@ -956,6 +956,7 @@ static int win_closing(void) { *VA(0xFA2C0F) = 0; unsigned char* s = *(unsigned 
 #include "view2d.inc"
 #include "livegame.inc"
 #include "mainmenu.inc"
+#include "tips.inc"
 #include "uiprofile.inc"
 #include "uioffer.inc"
 #include "uinews.inc"
@@ -1112,6 +1113,7 @@ void tactics_open(void);
 #include "goodmen.inc"   /* after feeder.inc, waivercut.inc, draftrec.inc */
 #include "juniortalk.inc"   /* after juniorkeep.inc, talks.inc, goodmen.inc */
 #include "eurodeal.inc"
+#include "eurorenew.inc"   /* after worldpay.inc, staffbudget.inc, lastdeal.inc, eurodeal.inc; before awayhelp.inc */
 #include "euromoney.inc"
 #include "talkprice.inc"   /* after payoffer.inc, playui.inc, staffbudget.inc, gmnews.inc: a person's club outside the NHL */
 #include "boardgoal.inc"   /* what the board asks: after staff.inc, staffrole.inc, cupday.inc, captains.inc and speed_week.inc */
@@ -1134,6 +1136,7 @@ void tactics_open(void);
 #include "sitout.inc"   /* after awayhelp.inc, officemail.inc */
 #include "qol5.inc"   /* after sitout.inc, broadcast.inc, askmail.inc, talkprice.inc */
 #include "rosterkeep.inc"   /* after awayhelp.inc, uicap.inc, roster.inc */
+#include "bodygrow.inc"   /* after rosterkeep.inc, captains.inc, tank.inc */
 #include "juniorcut.inc"   /* after rosterkeep.inc, goodmen.inc */
 #include "staffneed.inc"   /* after awayhelp.inc, nets.inc, youngkeep.inc, deskmail.inc */
 #include "staffend.inc"   /* after awayhelp.inc, farmstaff.inc, talks.inc, payoffer.inc, limit50.inc: staff contracts that end */
@@ -1849,7 +1852,7 @@ BOOL WINAPI DllMain(HINSTANCE hi, DWORD reason, LPVOID r) {
     reinjury_install(); injuryvol_install(); stories_install(); minds_install(); fachoice_install(); stars_install(); money_install(); floorfix_install(); recap_install(); coachmind_install(); genseason_install(); intl_install(); intl18_install(); intlwc_install(); intlev_install(); u18team_install();   /* in this order */
     photos_install(); faces_install(); skinpak_install(); editfix_install(); uiskin_install(); playercard_install(); uihead_install(); uibody_install(); uidialog_install(); eventday_install();
     events_day_install();
-    fin_install(); wp_install();
+    fin_install(); wp_install(); eurorenew_install();
     { unsigned char* t = base + 0x73275F; DWORD old; static const unsigned char pre[2] = { 0x80, 0xFA }; if (memcmp(t - 2, pre, 2) == 0 && *t == 0x46 && VirtualProtect(t, 1, PAGE_EXECUTE_READWRITE, &old)) { g_drop_byte = t; logf_("patch fight start random drop (0xB3275D): writable"); } else logf_("patch fight start random drop: bytes differ, skipped"); }
     g_ret_hit = GetPrivateProfileIntA("tune", "retaliation_hit_pct", 170, g_ini); if (g_ret_hit < 100 || g_ret_hit > 600) g_ret_hit = 170;
     g_big_hit = GetPrivateProfileIntA("tune", "big_hit_pct", 100, g_ini); if (g_big_hit < 0 || g_big_hit > 400) g_big_hit = 100;
@@ -1926,9 +1929,9 @@ BOOL WINAPI DllMain(HINSTANCE hi, DWORD reason, LPVOID r) {
     qol10_install();
     reset_install();   /* after roster_install and speed_squad_install */
     draftmen_install(); draftage_install();   /* after draftrec_install */
-    headline_install(); playui_install(); boardgoal_install(); tank_install(); gamewords_install(); askpaid_install(); farmsend_install(); juniorcut_install(); payoffer_install(); staff2_install(); repu_install(); wtg_install(); wire_install(); eurodeal_install(); goodmen_install(); euromoney_install(); talkprice_install(); future_install(); handtest2_install(); handtest3_install(); ohlfix_install(); tradefeel_install(); rfatrade_install(); hurtval_install(); startrade_install(); junior3_install(); awayhelp_install(); rosterkeep_install();
+    headline_install(); playui_install(); boardgoal_install(); tank_install(); gamewords_install(); askpaid_install(); farmsend_install(); juniorcut_install(); bodygrow_install(); payoffer_install(); staff2_install(); repu_install(); wtg_install(); wire_install(); eurodeal_install(); goodmen_install(); euromoney_install(); talkprice_install(); future_install(); handtest2_install(); handtest3_install(); ohlfix_install(); tradefeel_install(); rfatrade_install(); hurtval_install(); startrade_install(); junior3_install(); awayhelp_install(); rosterkeep_install();
     handtest4_install(); officemail_install(); { void sitout_install(void); sitout_install(); } { void qol5_install(void); qol5_install(); } { staffend_install(); } { void staffneed_install(void); staffneed_install(); } cc_install(); g_uo_lt = GetPrivateProfileIntA("ui", "ltir_text", 1, g_ini) != 0; g_qm_on = GetPrivateProfileIntA("qol", "roster_notes", 1, g_ini) != 0;
-    speed_july_install();
+    speed_july_install(); tips_install();
     speed_files_install();   /* last of all: it goes in front of whatever stands at these calls by now */
     speed_inline_install();   /* and this one looks at what is left of the engine's own small calls */
     return TRUE;

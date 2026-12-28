@@ -1,19 +1,20 @@
-# VirusTotal, version 2.75
-Every file of the package was sent on December 27, 2026. Each link leads to the result for exactly this file (its SHA-256 is in the link), so anybody can look and scan it again.
+# VirusTotal, version 2.76
+Every file of the package has a link that leads to the result for exactly this file (its SHA-256 is in the link), so anybody can look and scan it again. Sent on December 27, 2026.
 
-The two program files change a running game in memory and are not signed. A few scanners guess that this looks suspicious. No scanner names a known virus. The 2.74 zip was flagged by 9 of 67.
+The two DLLs change a running game in memory and are not signed. A few scanners guess that this looks suspicious.
 
-| File | Flagged on Dec 27 | Result |
+| File | Flagged | Result |
 |---|---|---|
-| `EHM_Revamped_2.75.zip` | 0 / 68 | [open](https://www.virustotal.com/gui/file/e197580ef0294f4b3c5344c42f6860df29fe00f25076827a3b6fe9f7029a9c42) |
-| `d3d9.dll` | 2 / 70 (Cynet, Symantec) | [open](https://www.virustotal.com/gui/file/47a35c7e5de1e28719c20e08d2ac81777ac28850878496b1efc85c17fbea9d3e) |
-| `ehm_modern.dll` | 1 / 70 (Skyhigh) | [open](https://www.virustotal.com/gui/file/d1a376deb6a8f319d16a287ab85a3770a0290cfc07cdffb98b1b72c9f86668d5) |
-| `Install.bat` | 0 | [open](https://www.virustotal.com/gui/file/a802d79263538c548af799836cbe61f6b69e73fbba355e641dd64230649adbf0) |
-| `Installer.ps1` | 0 / 62 | [open](https://www.virustotal.com/gui/file/3a317d247d1222aebd09a370949607cd3ea9b39f2c69634fb652da1fda9793ee) |
-| `Mod on or off.bat` | 0 | [open](https://www.virustotal.com/gui/file/fe69e14d2e0cecbec841e7147d144b35af12d05f6fa08eaf2570b8c185738c2e) |
-| `Uninstall.bat` | 0 | [open](https://www.virustotal.com/gui/file/7795ca5dd3914d05e5b111f40313469847daccda898eace2d2b97f8cae93c0f8) |
+| `EHM_Revamped_2.76.zip` | scan pending | [open](https://www.virustotal.com/gui/file/c315fba2321edda27d9059b422da33081c04375fe5f3b442fc07734d82aba7d8) |
+| `EHM Revamped Setup.exe` | scan pending | [open](https://www.virustotal.com/gui/file/3625a4674f78062867e36e640b025fc5ad627a07b64842aca7be3ff32b16f70c) |
+| `README.txt` | scan pending | [open](https://www.virustotal.com/gui/file/9e3d75acbe480ce4cfd09d6d554350f2076341256db014fef2b9f4e7b0e9f35c) |
+| `THIRD_PARTY.txt` | see link | [open](https://www.virustotal.com/gui/file/8d9eafdd74e48c2e386226a78a133d870163032ad1ca030b9f7cb5f258b5aaac) |
+| `Installer.ps1` | scan pending | [open](https://www.virustotal.com/gui/file/4883fb0ffe569ce5b47a7237fad6ac71c78447642d094c9b0ae74c926c71dc8f) |
+| `files.txt` | scan pending | [open](https://www.virustotal.com/gui/file/9919904284c30eb55aad89418880358c75599979a21338c7bc1999d52a712b44) |
 | `commentary_lines.txt` | 0 | [open](https://www.virustotal.com/gui/file/70441d2013f1e60c1c5fbaa0a22f5695c7f1f881f3f7a1d21260d39c2fda4e98) |
-| `ehm_modern.ini` | 0 | [open](https://www.virustotal.com/gui/file/ca347fc4dc7abf4f4e745bfc658010fa72468cef1b01cdc91259a898b540ba5b) |
+| `d3d9.dll` | 2 / 70 (Cynet, Symantec) | [open](https://www.virustotal.com/gui/file/47a35c7e5de1e28719c20e08d2ac81777ac28850878496b1efc85c17fbea9d3e) |
+| `ehm_modern.dll` | scan pending | [open](https://www.virustotal.com/gui/file/10d7e36f9200190fcc8833a0cce4e7ffabe138907c65c0a935de1c85dec567af) |
+| `ehm_modern.ini` | scan pending | [open](https://www.virustotal.com/gui/file/c9cc7977838dea68fdec3c8dff1f6ed13015a00ce00231c0e92fd57b503d6e5b) |
 | `ehm_modern_captains.csv` | 0 | [open](https://www.virustotal.com/gui/file/b51b4b34384e6943d2e11d3e1210b7e2a3f5402e61c3dd022b8a2db5f382cbc6) |
 | `ehm_modern_clauses.csv` | 0 | [open](https://www.virustotal.com/gui/file/432c933745acdd9b8e836f7b9798435036a34d48854225d6b656d57a75b1b333) |
 | `ehm_modern_clubrecords.csv` | 0 | [open](https://www.virustotal.com/gui/file/90423404ff5e2b418b4eeee922e2d882bf41b2290a1d00310c78949b4638377a) |
@@ -33,6 +34,6 @@ The two program files change a running game in memory and are not signed. A few 
 | `ehm_modern_skin.pak` | 0 | [open](https://www.virustotal.com/gui/file/d5f1096a90e4c499dc136ebdc66870b35fddfced877adf0dbb7d4a4de0c3c118) |
 | `ehm_modern_staffroles.csv` | see link | [open](https://www.virustotal.com/gui/file/301dbe3783ce9eb01a9db82057212d2dbba5aa4f3331ede5f6a2ea9be4b6cb2f) |
 | `ehm_modern_trophies.pak` | 0 | [open](https://www.virustotal.com/gui/file/19270df35cd88ddc55b3dfce722f133c1223b27cd668d9e97261705ad136a2c6) |
-| `files.txt` | see link | [open](https://www.virustotal.com/gui/file/6c9215437a835162c4779fb1537fba1154a7e8175db4bd22a7101f994923202a) |
-| `README.txt` | see link | [open](https://www.virustotal.com/gui/file/c35c77d9a6df523ae6a4c29f931838091f93b63c3c8c89674432f23338b8ff7c) |
-| `THIRD_PARTY.txt` | see link | [open](https://www.virustotal.com/gui/file/8d9eafdd74e48c2e386226a78a133d870163032ad1ca030b9f7cb5f258b5aaac) |
+| `Install.bat` | scan pending | [open](https://www.virustotal.com/gui/file/f806b589708d22acae9d05e79c7b52b2f29e5c707be0bd5bb5b4d20c7c360054) |
+| `Mod on or off.bat` | scan pending | [open](https://www.virustotal.com/gui/file/33b7fba029d6ebaf8e3bd252ddf28f09d20b9a339e191e1c2ba6cf50a1d87d8f) |
+| `Uninstall.bat` | scan pending | [open](https://www.virustotal.com/gui/file/39b53bc14c85a337755a8dee8e762277607de5deac7491b53703578bbfb6649c) |
