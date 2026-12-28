@@ -36,7 +36,7 @@
 | Private test version: Philadelphia 3 seasons, a Swedish club 2, Ottawa (OHL) 1 | done, partly on vacation |
 | Build from this source in two different folders | see CHECK_IT_YOURSELF.md |
 | Build by somebody outside the project, compared with the download | **not done** |
-| VirusTotal, a link for each file | done for 2.75: the zip 0 of 68, `d3d9.dll` 2 of 70, `ehm_modern.dll` 1 of 70, all links in [VIRUSTOTAL.md](VIRUSTOTAL.md). The 2.74 zip was flagged by 9 of 67 |
+| VirusTotal, a link for each file | done for 2.76, all 32 files: 28 without a flag; the zip 1 of 65, the setup program 2 of 70 (one of them Microsoft), `ehm_modern.dll` 1 of 70, `d3d9.dll` 2 of 70, all links in [VIRUSTOTAL.md](VIRUSTOTAL.md) |
 | Relaxed and Classic settings over a whole season | **not done** |
 | More than 15 seasons in one career | **not done** |
 | Network games | not tested; most pages of the mod are switched off there |
