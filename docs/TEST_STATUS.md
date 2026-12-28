@@ -25,9 +25,9 @@
 | Test | State |
 |---|---|
 | Notes for new players as cards, 25 of them clicked through on six pages | done by hand |
-| Heights and weights of young players | 425 simulated days over two summers, saved and loaded in between, no crash, nobody shrinks, grown men unchanged; the size curve also asked for 15 years ahead. **Not** several full seasons in one go; the September letter about prospects who have grown was never seen |
-| Junior clubs keep 3 overage players | two autumns simulated, 61 clubs: 2.9 to 3.0 a club on average; one or two clubs were over the limit for a day or more after new arrivals |
-| The staff of a manager's European club renews contracts in time | one summer simulated at one Swedish club: of 10 contracts that ended, 7 of the 8 men worth keeping stayed. Other European leagues and more summers **not** tested |
+| Heights and weights of young players | 425 simulated days over two summers with an earlier form of the height rules, saved and loaded in between, no crash, nobody shrinks, grown men unchanged. The final rules (the height in the database is the height he ends with, under 18 never below 5 ft 5) were checked on all 49,863 listed men and in about two weeks of play; the size curve also asked for 15 years ahead. **Not** several full seasons in one go; the September letter about prospects who have grown was never seen |
+| Junior clubs keep 3 overage players | two autumns simulated, 61 clubs: about 3.0 a club on average. In late September 1 club was still over the limit in each autumn; on October 10 none was (2 in an earlier run) |
+| The staff of a manager's European club renews contracts in time | two summers simulated at one Swedish club, with jumps in the calendar: 7 of 10 and 9 of 16 men whose contracts ended stayed. One man was overpaid, and one good young player left without an offer. Other European leagues **not** tested |
 
 ## Everything else
 | Test | State |
