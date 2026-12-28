@@ -5,15 +5,15 @@ The two DLLs change a running game in memory and are not signed. A few scanners 
 
 | File | Flagged | Result |
 |---|---|---|
-| `EHM_Revamped_2.76.zip` | scan pending | [open](https://www.virustotal.com/gui/file/495179ec1c9930a7204bcf40d39fad60e0f6a0e64b918bd3103f4ab7373ad772) |
+| `EHM_Revamped_2.76.zip` | scan pending | [open](https://www.virustotal.com/gui/file/34eb379f286163462b094be6fac6635253fc593bdeace3212c61b3bbb2d25f5b) |
 | `EHM Revamped Setup.exe` | scan pending | [open](https://www.virustotal.com/gui/file/3625a4674f78062867e36e640b025fc5ad627a07b64842aca7be3ff32b16f70c) |
 | `README.txt` | scan pending | [open](https://www.virustotal.com/gui/file/9e3d75acbe480ce4cfd09d6d554350f2076341256db014fef2b9f4e7b0e9f35c) |
 | `THIRD_PARTY.txt` | see link | [open](https://www.virustotal.com/gui/file/8d9eafdd74e48c2e386226a78a133d870163032ad1ca030b9f7cb5f258b5aaac) |
 | `Installer.ps1` | scan pending | [open](https://www.virustotal.com/gui/file/4883fb0ffe569ce5b47a7237fad6ac71c78447642d094c9b0ae74c926c71dc8f) |
-| `files.txt` | scan pending | [open](https://www.virustotal.com/gui/file/52ad7ba4de09435d8aa40c0cff5d00dcdbddc64a09f47b01b26762d8c903c3a1) |
+| `files.txt` | scan pending | [open](https://www.virustotal.com/gui/file/d5c5797e347e4699f51cecaccf82682dbfbf755800ccdac67c1ec30dd5b8982e) |
 | `commentary_lines.txt` | 0 | [open](https://www.virustotal.com/gui/file/70441d2013f1e60c1c5fbaa0a22f5695c7f1f881f3f7a1d21260d39c2fda4e98) |
 | `d3d9.dll` | 2 / 70 (Cynet, Symantec) | [open](https://www.virustotal.com/gui/file/47a35c7e5de1e28719c20e08d2ac81777ac28850878496b1efc85c17fbea9d3e) |
-| `ehm_modern.dll` | scan pending | [open](https://www.virustotal.com/gui/file/d4fde8fd621180148aa76ba9ca0b088a75788bf18eba511c9d7d6cc30202f043) |
+| `ehm_modern.dll` | scan pending | [open](https://www.virustotal.com/gui/file/3ee5f2226502cd4c68974e2a7328b346bfd240cd80f2552417eca5ceecf651b3) |
 | `ehm_modern.ini` | scan pending | [open](https://www.virustotal.com/gui/file/c9cc7977838dea68fdec3c8dff1f6ed13015a00ce00231c0e92fd57b503d6e5b) |
 | `ehm_modern_captains.csv` | 0 | [open](https://www.virustotal.com/gui/file/b51b4b34384e6943d2e11d3e1210b7e2a3f5402e61c3dd022b8a2db5f382cbc6) |
 | `ehm_modern_clauses.csv` | 0 | [open](https://www.virustotal.com/gui/file/432c933745acdd9b8e836f7b9798435036a34d48854225d6b656d57a75b1b333) |

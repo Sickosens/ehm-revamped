@@ -24,6 +24,7 @@
 ## New in 2.76
 | Test | State |
 |---|---|
+| "Quit to Start Screen" on a game day, after Continue and before the game | crashed until December 27, fixed; tried by hand at two moments, the career loaded again afterwards |
 | Notes for new players as cards, 25 of them clicked through on six pages | done by hand |
 | Heights and weights of young players | 425 simulated days over two summers with an earlier form of the height rules, saved and loaded in between, no crash, nobody shrinks, grown men unchanged. The final rules (the height in the database is the height he ends with, under 18 never below 5 ft 5) were checked on all 49,863 listed men and in about two weeks of play; the size curve also asked for 15 years ahead. **Not** several full seasons in one go; the September letter about prospects who have grown was never seen |
 | Junior clubs keep 3 overage players | two autumns simulated, 61 clubs: about 3.0 a club on average. In late September 1 club was still over the limit in each autumn; on October 10 none was (2 in an earlier run) |

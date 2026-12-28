@@ -957,6 +957,7 @@ static int win_closing(void) { *VA(0xFA2C0F) = 0; unsigned char* s = *(unsigned 
 #include "livegame.inc"
 #include "mainmenu.inc"
 #include "tips.inc"
+#include "leavefix.inc"
 #include "uiprofile.inc"
 #include "uioffer.inc"
 #include "uinews.inc"
@@ -1931,7 +1932,7 @@ BOOL WINAPI DllMain(HINSTANCE hi, DWORD reason, LPVOID r) {
     draftmen_install(); draftage_install();   /* after draftrec_install */
     headline_install(); playui_install(); boardgoal_install(); tank_install(); gamewords_install(); askpaid_install(); farmsend_install(); juniorcut_install(); bodygrow_install(); payoffer_install(); staff2_install(); repu_install(); wtg_install(); wire_install(); eurodeal_install(); goodmen_install(); euromoney_install(); talkprice_install(); future_install(); handtest2_install(); handtest3_install(); ohlfix_install(); tradefeel_install(); rfatrade_install(); hurtval_install(); startrade_install(); junior3_install(); awayhelp_install(); rosterkeep_install();
     handtest4_install(); officemail_install(); { void sitout_install(void); sitout_install(); } { void qol5_install(void); qol5_install(); } { staffend_install(); } { void staffneed_install(void); staffneed_install(); } cc_install(); g_uo_lt = GetPrivateProfileIntA("ui", "ltir_text", 1, g_ini) != 0; g_qm_on = GetPrivateProfileIntA("qol", "roster_notes", 1, g_ini) != 0;
-    speed_july_install(); tips_install();
+    speed_july_install(); tips_install(); leavefix_install();
     speed_files_install();   /* last of all: it goes in front of whatever stands at these calls by now */
     speed_inline_install();   /* and this one looks at what is left of the engine's own small calls */
     return TRUE;
