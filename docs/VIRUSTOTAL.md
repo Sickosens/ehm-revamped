@@ -3,20 +3,18 @@ Every file of the package has a link that leads to the result for exactly this f
 
 The two DLLs change a running game in memory and are not signed. A few scanners guess that this looks suspicious.
 
-The setup program is new and not signed either. Microsoft's scanner gives it `Trojan:Win32/Wacatac.B!ml`; names that end in `!ml` are a guess by machine learning, not a match with a known virus. Windows may therefore warn about it. Whoever does not want to use it finds the same steps as readable scripts in the folder `without the app`, and the source is in `installer`. A report as a false alarm to Microsoft has **not** been sent yet.
-
 | File | Flagged | Result |
 |---|---|---|
-| `EHM_Revamped_2.76.zip` | 1 / 65 (Elastic) | [open](https://www.virustotal.com/gui/file/34eb379f286163462b094be6fac6635253fc593bdeace3212c61b3bbb2d25f5b) |
+| `EHM_Revamped_2.76.zip` | scan pending | [open](https://www.virustotal.com/gui/file/cf61bcf24d35daf51512644fb9a1c910a871405743e372fe41229934f1f7e669) |
 | `EHM Revamped Setup.exe` | 2 / 70 (Elastic, Microsoft) | [open](https://www.virustotal.com/gui/file/3625a4674f78062867e36e640b025fc5ad627a07b64842aca7be3ff32b16f70c) |
 | `README.txt` | 0 / 61 | [open](https://www.virustotal.com/gui/file/9e3d75acbe480ce4cfd09d6d554350f2076341256db014fef2b9f4e7b0e9f35c) |
 | `THIRD_PARTY.txt` | 0 / 58 | [open](https://www.virustotal.com/gui/file/8d9eafdd74e48c2e386226a78a133d870163032ad1ca030b9f7cb5f258b5aaac) |
 | `Installer.ps1` | 0 / 63 | [open](https://www.virustotal.com/gui/file/4883fb0ffe569ce5b47a7237fad6ac71c78447642d094c9b0ae74c926c71dc8f) |
-| `files.txt` | 0 / 61 | [open](https://www.virustotal.com/gui/file/d5c5797e347e4699f51cecaccf82682dbfbf755800ccdac67c1ec30dd5b8982e) |
-| `commentary_lines.txt` | 0 / 61 | [open](https://www.virustotal.com/gui/file/70441d2013f1e60c1c5fbaa0a22f5695c7f1f881f3f7a1d21260d39c2fda4e98) |
+| `files.txt` | scan pending | [open](https://www.virustotal.com/gui/file/603e33c78c0da89e139aa2fad3944aea68c8af9fab0fbcbb2ebe4a2ae4579769) |
+| `commentary_lines.txt` | scan pending | [open](https://www.virustotal.com/gui/file/19979af27ab3e0ffc94f8cc57a48c0ac1cff9abccf8fe5facc2d503db59ee404) |
 | `d3d9.dll` | 2 / 70 (Cynet, Symantec) | [open](https://www.virustotal.com/gui/file/47a35c7e5de1e28719c20e08d2ac81777ac28850878496b1efc85c17fbea9d3e) |
-| `ehm_modern.dll` | 1 / 70 (Skyhigh) | [open](https://www.virustotal.com/gui/file/3ee5f2226502cd4c68974e2a7328b346bfd240cd80f2552417eca5ceecf651b3) |
-| `ehm_modern.ini` | 0 / 62 | [open](https://www.virustotal.com/gui/file/c9cc7977838dea68fdec3c8dff1f6ed13015a00ce00231c0e92fd57b503d6e5b) |
+| `ehm_modern.dll` | scan pending | [open](https://www.virustotal.com/gui/file/3afdb804009659d390857de8a89b70227e8633f2a53bb96df7ee99563192c04a) |
+| `ehm_modern.ini` | scan pending | [open](https://www.virustotal.com/gui/file/9a7cc9ca25bac7b9d021c67c3d4124bffccf9214e398b41aa1d9cd56ffdb0789) |
 | `ehm_modern_captains.csv` | 0 / 62 | [open](https://www.virustotal.com/gui/file/b51b4b34384e6943d2e11d3e1210b7e2a3f5402e61c3dd022b8a2db5f382cbc6) |
 | `ehm_modern_clauses.csv` | 0 / 62 | [open](https://www.virustotal.com/gui/file/432c933745acdd9b8e836f7b9798435036a34d48854225d6b656d57a75b1b333) |
 | `ehm_modern_clubrecords.csv` | 0 / 62 | [open](https://www.virustotal.com/gui/file/90423404ff5e2b418b4eeee922e2d882bf41b2290a1d00310c78949b4638377a) |
@@ -27,11 +25,11 @@ The setup program is new and not signed either. Microsoft's scanner gives it `Tr
 | `ehm_modern_gmcareers.csv` | 0 / 61 | [open](https://www.virustotal.com/gui/file/9a264b631f64c3666337a580314a3bcc010fd6c9d397adb51fd8aad0533bce62) |
 | `ehm_modern_hof.csv` | 0 / 60 | [open](https://www.virustotal.com/gui/file/9c4116525229af2e704a22ac4feac158aad4854171bfdc90fb5c768393f9df29) |
 | `ehm_modern_jerseys.csv` | 0 / 62 | [open](https://www.virustotal.com/gui/file/cce3979575d03192aff12cf3a3c8a0b6e6c74480fdbbe9fd708176df09c685d9) |
-| `ehm_modern_lines.idx` | 0 / 62 | [open](https://www.virustotal.com/gui/file/fb4f78a322c55607be07f765de1bab68b96d9b8f466d37168e5d505a04af1d8b) |
+| `ehm_modern_lines.idx` | scan pending | [open](https://www.virustotal.com/gui/file/596d02a02c476371fdac3731e069a10b66fc37560811be9e690709c697edee6b) |
 | `ehm_modern_markets.csv` | 0 / 60 | [open](https://www.virustotal.com/gui/file/4a5b1f176bf4702f9a93de0f4bf03485638870cb39bfb11138b73a5d4b1b97ed) |
 | `ehm_modern_media.cfg` | 0 / 61 | [open](https://www.virustotal.com/gui/file/787c3fc034e2b789b4b3e4731e8c8e13f161ed76db6b31b671bfdfc0e26b2529) |
 | `ehm_modern_prospects.csv` | 0 / 61 | [open](https://www.virustotal.com/gui/file/9a35d9c129106397471f869cd432860fc4dc371de3b0bf5a8290af855ec65385) |
-| `ehm_modern_rivals.csv` | 0 / 62 | [open](https://www.virustotal.com/gui/file/441134ad6da02fe91f6c54d5c623e66a7fe1f20089f9117fd0d1b3042328b614) |
+| `ehm_modern_rivals.csv` | scan pending | [open](https://www.virustotal.com/gui/file/2569bc5032d19703920a839dc1d97ebe4ad67308642c08ba956f7b0bc3edc942) |
 | `ehm_modern_situations.csv` | 0 / 61 | [open](https://www.virustotal.com/gui/file/70c1fb3676b81d5883ebe3713cf0eb68c359e4b77cf324bbdfad2154a7290fe3) |
 | `ehm_modern_skin.pak` | 0 / 62 | [open](https://www.virustotal.com/gui/file/d5f1096a90e4c499dc136ebdc66870b35fddfced877adf0dbb7d4a4de0c3c118) |
 | `ehm_modern_staffroles.csv` | 0 / 61 | [open](https://www.virustotal.com/gui/file/301dbe3783ce9eb01a9db82057212d2dbba5aa4f3331ede5f6a2ea9be4b6cb2f) |

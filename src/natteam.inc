@@ -8,7 +8,7 @@
 #define NQ_KD 6
 enum { NQF_SHOOT, NQF_PLAY, NQF_NET, NQF_DEF, NQF_GRIT, NQF_FO, NQF_PK, NQF_SPD };
 enum { NQD_MOVE, NQD_HOME, NQD_PK, NQD_GRIT, NQD_SPD, NQD_SHOT };
-static const struct { unsigned char top; float w; const char* why; } NQF[NQ_KF] = { { 4, .55f, "he can finish" }, { 4, .55f, "he sets up others" }, { 2, .90f, "he is strong in front of the net" }, { 4, .75f, "he can play against the best lines" }, { 3, .60f, "he wins battles along the boards" }, { 3, .80f, "he wins face-offs" }, { 4, .75f, "he kills penalties" }, { 4, .45f, "he has speed" } },
+static const struct { unsigned char top; float w; const char* why; } NQF[NQ_KF] = { { 4, .55f, "he can finish" }, { 4, .55f, "he sets up others" }, { 2, .90f, "he is strong in front of the net" }, { 4, .75f, "he can play against the best lines" }, { 3, .60f, "he wins battles along the boards" }, { 3, .80f, "he wins faceoffs" }, { 4, .75f, "he kills penalties" }, { 4, .45f, "he has speed" } },
     NQD[NQ_KD] = { { 3, .85f, "he moves the puck" }, { 4, .75f, "he defends his own zone" }, { 4, .65f, "he kills penalties" }, { 2, .55f, "he is hard to play against" }, { 3, .40f, "he skates well" }, { 2, .60f, "he has a shot for the power play" } };
 /* the depth: the men behind the first nine forwards and the first four defencemen. The best three of them in each skill */
 static const float NQF2[NQ_KF] = { .30f, .30f, .45f, .75f, .60f, .60f, .75f, .40f }, NQD2[NQ_KD] = { .40f, .70f, .60f, .50f, .30f, .30f };

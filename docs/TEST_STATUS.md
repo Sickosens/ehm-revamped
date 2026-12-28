@@ -1,4 +1,4 @@
-# Test status, December 27 2026
+# Test status, December 28 2026
 "Done" means done on the author's PC (Windows 10, 1920 x 1080) unless a line says otherwise.
 
 ## Public build with the Steam game
@@ -25,6 +25,23 @@
 | Test | State |
 |---|---|
 | "Quit to Start Screen" on a game day, after Continue and before the game | crashed until December 27, fixed; tried by hand at two moments, the career loaded again afterwards |
+| Highlights: the clips are recorded from the game itself, not looked up by a second run of it | test program, whole NHL games: Extended and Key Only show every goal and fight; None shows none. Changing Highlights during a clip keeps the goal. All Game not looked at for long, shoot-outs **not** tested |
+| Commentary to read again, Watch Again, the time left of a power play, the lines that are on the ice | test program, whole games in full screen and in the normal view |
+| Who takes a faceoff: the man chosen on Special Teams does | test program: right in about 95 of 100 draws, the rest is a man waved out of the circle |
+| Lines page: moves on the power play and penalty kill units | test program, 3,000 random moves; only men who are not dressed are refused, with a message |
+| Tactics saved for all careers | saved, everything changed, loaded: the same; also loaded into another save with another club |
+| All pages of the mod | test program: every tab opened and about 30,000 random clicks on 20 pages, no crash, every page closes with X, Done or Esc. "Odds" and the draft pages not in this run |
+| Trades between NHL clubs: a regular never goes for next to nothing, a star in his best years costs a real package | the summers of 2026 and 2027 and one deadline simulated and read |
+| Highlights: a clip plays until its play is over and both sides stand for the next faceoff, a "Simulating" screen in between, the last two minutes within two goals always | real game from Steam on a laptop, Extended, several NHL periods; test program, whole games |
+| Highlights of a finished game again, from the results page and from the box score | real game from Steam on a laptop |
+| Tactics of both teams, expected goals and the men's numbers of every line during a game | real game from Steam on a laptop |
+| Highlights: the clips are recorded from the game itself, not looked up by a second run of it | test program, whole NHL games: Extended and Key Only show every goal and fight; None shows none. Changing Highlights during a clip keeps the goal. All Game not looked at for long, shoot-outs **not** tested |
+| Commentary to read again, Watch Again, the time left of a power play, the lines that are on the ice | test program, whole games in full screen and in the normal view |
+| Who takes a faceoff: the man chosen on Special Teams does | test program: right in about 95 of 100 draws, the rest is a man waved out of the circle |
+| Lines page: moves on the power play and penalty kill units | test program, 3,000 random moves; only men who are not dressed are refused, with a message |
+| Tactics saved for all careers | saved, everything changed, loaded: the same; also loaded into another save with another club |
+| All pages of the mod | test program: every tab opened and about 30,000 random clicks on 20 pages, no crash, every page closes with X, Done or Esc. "Odds" and the draft pages not in this run |
+| Trades between NHL clubs: a regular never goes for next to nothing, a star in his best years costs a real package | the summers of 2026 and 2027 and one deadline simulated and read |
 | Notes for new players as cards, 25 of them clicked through on six pages | done by hand |
 | Heights and weights of young players | 425 simulated days over two summers with an earlier form of the height rules, saved and loaded in between, no crash, nobody shrinks, grown men unchanged. The final rules (the height in the database is the height he ends with, under 18 never below 5 ft 5) were checked on all 49,863 listed men and in about two weeks of play; the size curve also asked for 15 years ahead. **Not** several full seasons in one go; the September letter about prospects who have grown was never seen |
 | Junior clubs keep 3 overage players | two autumns simulated, 61 clubs: about 3.0 a club on average. In late September 1 club was still over the limit in each autumn; on October 10 none was (2 in an earlier run) |

@@ -194,7 +194,8 @@ static int pool_ready(const pool_t* q) { if (!q) return 0; unsigned short cnt = 
    A mod line (scrum, chirp, wide shot, grudge...) is kept on the bar for g_hold_ms before the view moves on to the next queued line. Engine lines are not touched. ---- */
 static int g_hold_ms; static unsigned char g_held[24]; static DWORD g_held_until; static unsigned g_hold_n; static void* g_held_h;
 typedef void* (__thiscall *deq_fn)(void* handler); static deq_fn g_deq_orig;
-static void* __fastcall deq_wrap(void* handler, void* edx_unused) { (void)edx_unused;
+static int g_hq_fast;   /* clips.inc: the match runs on unseen. A held line would stop the queue there, and after the clip the lines of a minute ago came first */
+static void* __fastcall deq_wrap(void* handler, void* edx_unused) { (void)edx_unused; if (g_hq_fast) { g_held_until = 0; return g_deq_orig(handler); }
     DWORD now = GetTickCount();
     if (g_held_until && handler == g_held_h && (int)(g_held_until - now) > 0) return g_held;
     g_held_until = 0;
@@ -508,9 +509,11 @@ typedef struct { void* eng; int actor, aclub, vclub; unsigned at; int kind; int 
 static int inc_find_club(void* eng, int aclub, int vclub, unsigned* age);
 static void inc_add(void* eng, int actor, int aclub, int vclub);
 static int inc_find(void* eng, int actor, int vclub, unsigned* age);
+/* the words of a line are drawn from dice of their own. With the match's dice (until 2.75) a line more on the screen than in the match that is played ahead for the highlights made two different games of it, and the clips showed moments that never came */
+static unsigned g_say_rng = 0x5EED1E55; static unsigned say_rnd(unsigned n) { unsigned x = g_say_rng; x ^= x << 13; x ^= x >> 17; x ^= x << 5; g_say_rng = x ? x : 1; return n ? (x >> 4) % n : 0; }
 static int pool_pick(const pool_t* q) {   /* a random line of the pool; lines written for a third player are left out because only two are known */
-    int v = q->first + (int)rnd(q->count);
-    if (!strcmp(q->name, "MOD_SCRUM_AFTER_DIRTY_PLAY") && v == q->first + 4) v = q->first + (int)rnd(4);
+    int v = q->first + (int)say_rnd(q->count);
+    if (!strcmp(q->name, "MOD_SCRUM_AFTER_DIRTY_PLAY") && v == q->first + 4) v = q->first + (int)say_rnd(4);
     return v; }
 static int fire_pool(void* eng, const char* name, void* p1, void* p2) { const pool_t* q = pool_find(name); if (!pool_ready(q)) return 0;
     fire_event_variant(eng, 8000 + q->ev, p1, p2, pool_pick(q)); return 1; }
@@ -598,6 +601,7 @@ static int pl_ca(void* pl, int* pa) { unsigned* st = staff_of(pl); if (pa) *pa =
 static int pl_protected(void* pl) { int pa, ca = pl_ca(pl, &pa); return ca >= g_star_ca || (pa >= 140 && pa - ca >= 20); }   /* a star, or a young player with a lot still to come */
 static unsigned level_lift(const inc_t* r, unsigned age) { if (!r) return (unsigned)(age < 300 ? g_ret_now : g_ret_later);
     switch (r->kind) { case 0: return (unsigned)g_ret_hit; case 1: return (unsigned)(g_ret_hit * 3 / 2); case 3: return (unsigned)((age < 300 ? g_ret_now : g_ret_later) * 5 / 3); default: return (unsigned)(age < 300 ? g_ret_now : g_ret_later); } }
+#include "hotgame_api.h"
 static void respond_scrum(void* eng, void* actor, void* victim, int level); static float dy_scrum_k(void* eng);   /* dirty.inc: league, playoffs, a lost game */
 /* research: where shots and goals come from, by position (forward / defenceman) and distance (engine units, same scale as the shot-choice code at 0xB18730: 66 = in close, 330 = around the point) */
 static int pl_pos(void* q) { unsigned* st = q ? staff_of(q) : 0; if (!readable(st, 0x84)) return -1; unsigned char* pd = (unsigned char*)st[9]; if (!readable(pd, 0x68)) return -1;
@@ -711,11 +715,11 @@ static void* __fastcall ask_wrap(void* tg, void* edx_unused, void* pl) { (void)e
 /* right after it happens somebody usually gets in the offender's face. Shown with the scrum lines; held back so it lands after the hit itself. */
 static void respond_scrum(void* eng, void* actor, void* victim, int level) { static const unsigned char chance[4] = { 12, 40, 50, 88 };
     if (!g_scrums || !g_resp_scrum || g_dfr_pool || !readable(eng, 0x2600) || !readable(actor, 0x800) || !readable(victim, 0x800) || level < 0 || level > 3) return;
-    if (rnd(1000) >= (unsigned)(chance[level] * 10.0f * dy_scrum_k(eng) * g_resp_scrum / 100)) return;
+    if (rnd(1000) >= (unsigned)(chance[level] * 10.0f * dy_scrum_k(eng) * (1 + hg_of(eng)->hot / 160.0f) * g_resp_scrum / 100)) return;
     int vt = PB(victim, 0x664) ? 1 : 0; void* best = 0; int bs = -1;
     for (int i = 1; i < 6; i++) { void* c = *(void**)((char*)eng + 0x24c8 + 0x18 * vt + 4 * i); if (!readable(c, 0x800) || (PB(c, 0x66a) & 1)) continue; int sc = PS(c, 0x710) + PS(c, 0x6fe) / 2 + (c == victim ? -80 : 0); if (sc > bs) { bs = sc; best = c; } }
     if (!best) return;
-    g_dfr_p1 = actor; g_dfr_p2 = best; g_dfr_eng = eng; g_dfr_at = g_game_events; g_dfr_pool = level >= 2 ? "MOD_SCRUM_AFTER_DIRTY_PLAY" : "MOD_SCRUM_AFTER_BIG_HIT"; g_resp_scrums++;
+    g_dfr_p1 = actor; g_dfr_p2 = best; g_dfr_eng = eng; g_dfr_at = g_game_events; g_dfr_pool = level >= 2 ? "MOD_SCRUM_AFTER_DIRTY_PLAY" : "MOD_SCRUM_AFTER_BIG_HIT"; g_resp_scrums++; hg_note(eng, 0);
     signed char* r0 = *(signed char**)((char*)eng + 0x24f8); signed char* r1 = *(signed char**)((char*)eng + 0x24fc);
     if (readable(r0, 32) && r0[13] < 12) anger_add(eng, 0, 1); if (readable(r1, 32) && r1[13] < 12) anger_add(eng, 1, 1);
     if (g_log) fprintf(g_log, "RESPSCRUM level=%d by=%d at=%d\n", level, person_id(best), person_id(actor)); }
@@ -813,6 +817,7 @@ static void skv_ini(void) { if (!g_ini[0]) return; int x = GetPrivateProfileIntA
 #include "gmmind_api.h"
 #include "rivalry_api.h"
 #include "research.inc"
+static int cs_refuses(void* offer);   /* careerstart.inc */
 #include "retain.inc"
 #include "clauses.inc"
 #include "brain.inc"
@@ -842,7 +847,9 @@ int adv_active(void); void adv_rating(unsigned char* eng);
 #include "pest.inc"
 #include "staff.inc"
 #include "events_day.inc"
+#include "careerstart.inc"
 #include "profile.inc"
+#include "stuck.inc"
 #include "crashlog.inc"
 #include "speed_wait.inc"
 #include "speed_season.inc"
@@ -946,6 +953,8 @@ int adv_active(void); void adv_rating(unsigned char* eng);
 /* our own pop-ups run their own loop: is the game's window being closed (WM_CLOSE writes command 0x402 into the present screen, 0xC62DCF)? 0xFA2C0F, which they asked before, is set by EVERY left
    click (WM_LBUTTONDOWN, 0xC630E7), so any click closed the player card, the event pages, the choice of statistics and the box before Continue. The click is ours here: the note of it is taken back */
 static int win_closing(void) { *VA(0xFA2C0F) = 0; unsigned char* s = *(unsigned char**)VA(0xFDD934 + *(short*)VA(0xFEA26C) * 0x690); return s && readable(s, 0x391AC4) && *(short*)(s + 0x391AC2) == 0x402; }
+#include "borderless.inc"
+#include "quickclick.inc"
 #include "playercard.inc"
 #include "junior3.inc"   /* after photos.inc, events_api.inc, advstats_ui.inc; before uihead.inc, eventday.inc, deskmail.inc */
 #include "uihead.inc"
@@ -1010,7 +1019,7 @@ static char __fastcall stype_wrap(void* pl, void* edx_unused, int type) { (void)
 /* v0.89 match highlights: fights and big hits switch the match view on like goals do (engine add_highlight 0xAE8500; type 2 = shown in Key Only
    and Extended, type 1 = Extended only). Fights at the start (before the punches), big hits for ~3 s of live play. [highlights] fights / big_hits */
 static int g_hl_fight = 1, g_hl_hit = 1; static unsigned g_hl_n;
-static void mark_highlight(void* eng, int type, int extra_ms) {
+static void mark_highlight(void* eng, int type, int extra_ms) { if (hq_live(eng)) { hq_want(eng, type, extra_ms, 0); return; }
     if (!eng || !readable(eng, 0x2A00) || *(int*)((char*)eng + 0x2998) < 0 || *((unsigned char*)eng + 0x2600)) return;
     int n = *(int*)((char*)eng + 0x2994); int* L = *(int**)((char*)eng + 0x2990); int now = *(int*)((char*)eng + 0x1730);
     if (n > 0 && L && readable(L + 3 * (n - 1), 12) && L[3 * (n - 1) + 1] >= now - 10000) { char t = (char)L[3 * (n - 1) + 2]; if ((t == 0 || t == 2 || t == 4) && !(type == 0 || type == 2 || type == 4)) type = 2; }
@@ -1073,11 +1082,13 @@ static void* g_fr_pl[FRN]; static short g_fr_v[FRN]; static int g_frust_pct = 0,
 #include "dbstaff.inc"  /* after realform.inc: real coaches, new careers only */
 #include "leaguerec.inc"   /* after clubrec.inc and history.inc: the records of a league */
 #include "rivalry.inc"   /* after history.inc, clubrec.inc and stories.inc */
+#include "hotgame.inc"   /* after rivalry.inc */
 #include "review.inc"
 #include "tacboard.inc"
 #include "tactext.inc"
 #include "tactics.inc"   /* even-strength systems, after systems.inc */
 #include "tactics2.inc"
+#include "tactics_live.inc"   /* what both teams play, in the view of the match */
 #include "human.inc"
 #include "specialteams.inc"
 #include "units3.inc"   /* third units, 4 on 4, 3 on 3, quick games */
@@ -1090,6 +1101,7 @@ static void* g_fr_pl[FRN]; static short g_fr_v[FRN]; static int g_frust_pct = 0,
 #include "milestones.inc"   /* after hof.inc, stories.inc and clubrec.inc */
 #include "msui.inc"   /* after trophies.inc */
 #include "rvpage.inc"   /* after trophies.inc and intlhub.inc */
+#include "aftergame.inc"
 #include "rivalry_ui.inc"
 #include "review_ui.inc"
 #include "scouting2.inc"   /* after rvpage.inc, history.inc and awards_ui.inc */
@@ -1247,9 +1259,9 @@ __attribute__((force_align_arg_pointer)) static void __cdecl observer(int id, un
         if (ev == 8115 && g_heat_on && readable(eng, 0x2600)) {   /* opening faceoff: bad blood between these two clubs warms the engine's own anger value */
             void* p0 = *(void**)((char*)eng + 0x24c8 + 4); void* p1 = *(void**)((char*)eng + 0x24e0 + 4); int c0 = club_id(p0), c1 = club_id(p1), day = game_day(eng);
             mem_switch_save();
-            if (c0 >= 0 && c1 >= 0 && day) { mem_rollback(day); mem_advance(&g_mem, day); short* fx0 = *(short**)((char*)eng + 0x17bc); float h = mem_team_heat(&g_mem, c0, c1) + (float)rv_seed(c0, c1, readable(fx0, 2) ? *fx0 : -1); int seed = (int)(h / 7.0f); if (seed > 12) seed = 12;
+            if (c0 >= 0 && c1 >= 0 && day) { mem_rollback(day); mem_advance(&g_mem, day); short* fx0 = *(short**)((char*)eng + 0x17bc); float h = mem_team_heat(&g_mem, c0, c1) + (float)rv_seed(c0, c1, readable(fx0, 2) ? *fx0 : -1); hg_begin(eng); int seed = (int)(h / 7.0f); if (seed < 0) seed = 0; seed += hg_opening(eng); if (seed > 14) seed = 14;
                 if (seed > 0) { anger_add(eng, 0, seed); anger_add(eng, 1, seed); g_heat_seed++; }
-                if (g_log) fprintf(g_log, "HEAT start clubs=%d,%d day=%d teamheat=%.1f seed=%d records=%d save=%s\n", c0, c1, day, h, seed, g_mem.n, g_save_tag); } }
+                if (g_log) fprintf(g_log, "HEAT start clubs=%d,%d day=%d teamheat=%.1f hot=%d seed=%d records=%d save=%s\n", c0, c1, day, h, hg_of(eng)->hot, seed, g_mem.n, g_save_tag); } }
         if (ev == 8115 && g_log && g_res && readable(eng, 0x2600)) {   /* opening faceoff: log identity candidates for the memory keys */
             for (int t = 0; t < 2; t++) { unsigned char* rec = *(unsigned char**)((char*)eng + 0x24f8 + 4 * t); if (!readable(rec, 32)) continue;
                 unsigned* cl = *(unsigned**)(rec + 28); fprintf(g_log, "TEAMID t=%d club=%08x", t, (unsigned)cl);
@@ -1274,16 +1286,18 @@ __attribute__((force_align_arg_pointer)) static void __cdecl observer(int id, un
                 if (g_game_events - r->at > 220) break;
                 if ((r->ev == 47 || r->ev == 48 || r->ev == 49) && r->i1 == vi && r->t1 == vt) cause = 1;
                 else if ((r->ev == 43 || r->ev == 44) && r->i2 == vi && r->t2 == vt) cause = 2; }
+            { void bc_hurt_note(void*, int, int, int); bc_hurt_note(eng, vt, vi, cause); }
             const char* nm = ev == 8098 ? (cause == 1 ? "MOD_INJ_ROOM_BLOCK" : cause == 2 ? "MOD_INJ_ROOM_HIT" : "MOD_INJ_ROOM_NOCONTACT") : (cause == 1 ? "MOD_INJ_ON_BLOCK" : cause == 2 ? "MOD_INJ_ON_HIT" : "MOD_INJ_ON_NOCONTACT");
             const pool_t* q = pool_find(nm);
-            if (pool_ready(q) && (cause || rnd(100) < 60)) { g_ovr_id = ev; g_ovr_variant = q->first + (int)rnd(q->count); g_ovr_engine_owned = 1; g_injctx++; if (g_log) fprintf(g_log, "INJCTX ev=%d cause=%d\n", ev - 8000, cause); } }
+            if (pool_ready(q) && (cause || say_rnd(100) < 60)) { g_ovr_id = ev; g_ovr_variant = q->first + (int)say_rnd(q->count); g_ovr_engine_owned = 1; g_injctx++; if (g_log) fprintf(g_log, "INJCTX ev=%d cause=%d\n", ev - 8000, cause); } }
+        if (g_chirps_on && ev == 8385 && g_game_detailed && readable(eng, 0x2600)) hg_lines(eng);
         if (g_chirps_on && g_heat_on && ev == 8385 && g_game_detailed && readable(eng, 0x2600)) {   /* stoppage: a pest may have something to say (Agitation rating, hotter games = more talk) */
             int t = (int)rnd(2); void* c = *(void**)((char*)eng + 0x24c8 + 0x18 * t + 4 * (1 + (int)rnd(5)));
             signed char* rec = *(signed char**)((char*)eng + 0x24f8 + 4 * t);
             if (readable(c, 0x800) && readable(rec, 32) && !(PB(c, 0x66a) & 1)) { int agit = PS(c, 0x712), ang = rec[13] > 0 ? rec[13] : 0;
-                if (rnd(100000) < (unsigned)(agit * (12 + 4 * ang) / 5)) { void* best = 0; float bh = -1; int my = club_id(c);
-                    for (int i = 1; i < 6; i++) { void* o = *(void**)((char*)eng + 0x24c8 + 0x18 * (t ? 0 : 1) + 4 * i); if (!readable(o, 0x800)) continue; float h = mem_pair_heat(&g_mem, person_id(c), person_id(o)) + mem_team_vs_player(&g_mem, my, person_id(o)) + (float)rnd(10); if (h > bh) { bh = h; best = o; } }
-                    if (best && fire_pool(eng, "MOD_CHIRP", c, best)) { g_chirped++; int day = game_day(eng);
+                if (rnd(100000) < (unsigned)(agit * (12 + 4 * ang) / 5 * (1 + hg_of(eng)->hot / 60.0f))) { void* best = 0; float bh = -1; int my = club_id(c);
+                    for (int i = 1; i < 6; i++) { void* o = *(void**)((char*)eng + 0x24c8 + 0x18 * (t ? 0 : 1) + 4 * i); if (!readable(o, 0x800)) continue; float h = mem_pair_heat(&g_mem, person_id(c), person_id(o)) + mem_team_vs_player(&g_mem, my, person_id(o)) + (float)rnd(10) + 25 * ((float)hg_nudge(eng, c, o) - 1); if (h > bh) { bh = h; best = o; } }
+                    if (best && fire_pool(eng, "MOD_CHIRP", c, best)) { g_chirped++; hg_note(eng, 2); int day = game_day(eng);
                         if (rnd(1000) >= (unsigned)PS(best, 0x714) * 2) { anger_add(eng, t ? 0 : 1, 1); if (day) { mem_add(&g_mem, MT_CHIRP, person_id(c), person_id(best), my, club_id(best), day, 0, 0, PB(eng, 0x1807), grudge_of(best)); g_mem_dirty = 1; } } } } } }
         if (g_scrums && g_heat_on && g_netfront && ev == 8176 && g_game_detailed && !g_dfr_pool && readable(eng, 0x2600) && PB(eng, 0x259c) == 0) {   /* goalie freezes it: the crowd in front may not break up politely */
             int gt = (int)a[3] & 0xff; if (gt == 0 || gt == 1) { int at = gt ? 0 : 1; void* fw = 0; void* df = 0; int bf = -1, bd = -1;
@@ -1293,7 +1307,7 @@ __attribute__((force_align_arg_pointer)) static void __cdecl observer(int id, un
                 if (fw && df && readable(r0, 32) && readable(r1, 32)) { int ang = (r0[13] > 0 ? r0[13] : 0) + (r1[13] > 0 ? r1[13] : 0);
                     unsigned chance = (unsigned)g_netfront * (unsigned)(PS(fw, 0x710) + PS(fw, 0x712) + PS(df, 0x710) * 2) / 1200u * (unsigned)(6 + (ang > 12 ? 12 : ang)) / 6u;   /* per 10,000 freezes; average players, calm game = the ini value */
                     if (PB(eng, 0x1807)) chance = chance * 3 / 2;                                                                                              /* rivalry game */
-                    chance = (unsigned)(chance * dy_scrum_k(eng)); if (rnd(10000) < chance) { g_dfr_p1 = fw; g_dfr_p2 = df; g_dfr_eng = eng; g_dfr_at = g_game_events; g_dfr_pool = "MOD_SCRUM_NET_FRONT"; g_netscrums++;
+                    chance = (unsigned)(chance * dy_scrum_k(eng) * hg_scrum(eng)); if (chance > 1500) chance = 1500; if (rnd(10000) < chance) { g_dfr_p1 = fw; g_dfr_p2 = df; g_dfr_eng = eng; g_dfr_at = g_game_events; g_dfr_pool = "MOD_SCRUM_NET_FRONT"; g_netscrums++; hg_note(eng, 0);
                         if (r0[13] < 3) anger_add(eng, 0, 1); if (r1[13] < 3) anger_add(eng, 1, 1);   /* warms a calm game a little; never feeds on itself (first test: 2.3 a game and a brawl) */
                         if (g_log) fprintf(g_log, "NETSCRUM chance=%u ang=%d\n", chance, ang); } } } }
         if ((ev == 8043 || ev == 8044) && g_big_hit > 0 && g_heat_on && g_game_detailed && readable(eng, 0x2600)) {   /* some hits are big ones: decided by the hitter (Hitting, Aggression, Strength) against the man he hits (Strength). The game has "crunching bodycheck" lines (events 41 / 42) it never uses; they are used for these. */
@@ -1312,8 +1326,9 @@ __attribute__((force_align_arg_pointer)) static void __cdecl observer(int id, un
                     if (g_log) fprintf(g_log, "BIGHIT by=%d on=%d score=%d vs=%d per1000=%d ev=%d prot=%d ca=%d\n", person_id(hb), person_id(ho), sc, vs, per1000, ev - 8000, prot, pl_ca(ho, 0)); } } }
         if ((ev == 8043 || ev == 8044) && readable(eng, 0x2600)) { g_hit_by = player_at(eng, (int)a[3] & 0xff, (int)a[2]); g_hit_on = player_at(eng, (int)a[5] & 0xff, (int)a[4]); g_hit_at = g_game_events; g_hit_eng = eng; }
         ev = ms_event(ev, a); pest_event(ev, a); tg_event(ev, a); dy_event(ev, a); grd_event(ev, a);
-        if (g_dfr_pool && (g_game_events - g_dfr_at > 40 || (g_dfr_eng == eng && ev == 8343))) g_dfr_pool = 0;   /* stale: too late, or game over */
-        if (g_dfr_pool && g_dfr_eng == eng && !g_dfr_busy) { const char* nm = g_dfr_pool; g_dfr_pool = 0; g_dfr_busy = 1;   /* a line held back so it lands after the event that caused it */
+        int hold = 0; { int after = g_dfr_pool && !strncmp(g_dfr_pool, "MOD_SCRUM_AFTER", 15); if (g_dfr_pool && (g_game_events - g_dfr_at > (after ? 70u : 40u) || (g_dfr_eng == eng && ev == 8343))) g_dfr_pool = 0;   /* stale: too late, or game over */
+        if (after && g_dfr_pool && g_dfr_eng == eng) { int w = hg_begins(eng, g_dfr_p1, &g_dfr_p2); if (w < 0) g_dfr_pool = 0; } if (!hold && g_dfr_pool && !g_dfr_busy && g_dfr_eng == eng && !strncmp(g_dfr_pool, "MOD_SCRUM_", 10) && strncmp(g_dfr_pool, "MOD_SCRUM_OUT", 13)) { hq_show(eng, 6); hq_who(eng, 6, person_id(g_dfr_p1), person_id(g_dfr_p2)); } }
+        if (!hold && g_dfr_pool && g_dfr_eng == eng && !g_dfr_busy) { const char* nm = g_dfr_pool; g_dfr_pool = 0; g_dfr_busy = 1;   /* a line held back so it lands after the event that caused it */
             if (readable(g_dfr_p1, 0x800) && readable(g_dfr_p2, 0x800)) { int ok = fire_pool(eng, nm, g_dfr_p1, g_dfr_p2); if (g_log && g_demo_scrum) fprintf(g_log, "DEMO %s fired=%d (deferred)\n", nm, ok); } g_dfr_busy = 0; }
         dy_foul_line(a);
         if (g_demo_scrum == 5 && !g_dfr_busy && ev == 8010 && readable(eng, 0x2600)) { static unsigned d5; void* p1 = *(void**)((char*)eng + 0x24c8 + 4); void* p2 = *(void**)((char*)eng + 0x24e0 + 4);   /* test only: control line / chirp / scrum in turn */
@@ -1364,6 +1379,9 @@ __attribute__((force_align_arg_pointer)) static void __cdecl observer(int id, un
         }
         if (!g_fl_busy && fl_never(ev, a)) fl_drop(a); else { fl_event(ev, a, fl_ask); if (!g_fl_busy) v2_event(ev, a); }
         if (ev == 8401 || ev == 8400) will_suspend(1); else if (ev == 8385 || ev == 8115) will_suspend(0);
+        if (ev == 8343 && g_game_detailed && readable(eng, 0x2600)) hg_end(eng);
+        { int hk = hq_kind(ev); if (hk >= 3) hq_show(eng, hk); if (hk >= 2 && hq_live(eng)) { void *x = player_at(eng, (int)a[3] & 255, (int)a[2] & 255), *z = player_at(eng, (int)a[5] & 255, (int)a[4] & 255); hq_who(eng, ev == 8412 || ev == 8413 ? 6 : hk, x ? person_id(x) : 0, z && z != x ? person_id(z) : 0); } }
+        if (ev == 8401 || ev == 8400) hg_note(eng, 1);
         if (ev == 8401 || ev == 8400) {   /* a fight starts: count fights that start close together */
             if (g_hl_fight) mark_highlight(eng, 2, 0);
             int n = 0; for (int k = 0; k < g_fight_n; k++) if (g_game_events - g_fight_at[k] < 120) g_fight_at[n++] = g_fight_at[k];
@@ -1483,7 +1501,7 @@ __attribute__((force_align_arg_pointer)) static void __cdecl observer(int id, un
         int idx = *(short*)(h + 0xbb8e); if (idx < 0 || idx >= 30) break;
         if (want < 0) { int e = id - 8000; if (e < 0 || e >= 445 || g_ev_orig[e] <= 0) break;
             short* v = (short*)(h + idx * 24 + 0xbbd2); if (*v >= 0 && *v < g_ev_orig[e]) break;
-            *v = (short)rnd(g_ev_orig[e]); break; }
+            *v = (short)say_rnd(g_ev_orig[e]); break; }
         unsigned short cnt = *(unsigned short*)((char*)g_exe_base + 0x131198C + (id - 8000) * 20);   /* variants loaded for this event */
         if (want >= cnt) { if (g_log) fprintf(g_log, "VARIANT skip ev=%d want=%d have=%d\n", id - 8000, want, cnt); break; }
         *(short*)(h + idx * 24 + 0xbbd2) = (short)want; g_ovr_done++;
@@ -1925,7 +1943,7 @@ BOOL WINAPI DllMain(HINSTANCE hi, DWORD reason, LPVOID r) {
         if (i == H_PLAYER_UPDATE && !g_dump_on) { logf_("hook %s skipped (research only)", HOOKS[i].name); continue; }
         if (i == H_ADD_INJURY && !g_log_events) { logf_("hook %s skipped (research only)", HOOKS[i].name); continue; }
         logf_("hook %s %s", HOOKS[i].name, install(base, i) ? "OK" : "FAILED"); }
-    adv_install(); shotloc_install(); statlog_install(); statlog2_install(); leagues_install(); leadmin_install(); staffrole_match_install(); pest_install(); fightstory_install(base); fightlead_install(); psguard_install(); fightfear_install(); tougher_install(); grind_install(); dirty_install(); benchslot_install(); benchexit_install(); mishaps_install(); tactics_install(); specialteams_install(); replay_install(); adv_ui_install(); adv_box_install(); livestats_install(); view2d_install(); livegame_install(); mainmenu_install(); uiprofile_install(); uioffer_install(); uinews_install(); uicap_install(); qol_install(); talks_install(); fairplay_install(); fairdeal_install(); keepsalary_install(); nets_install(); deskmail_install(); staffbudget_install(); awards_install(); months_install(); newsopen_install(); threestars_install(); history_install(); intlhub_install(); odds_ui_install(); campinv_install(); tradeview_install(); tradepage_install(); natstyle_install(); natteam_install(); natstaff_install(); trophies_install(); outdoor_install(); outdoor_ui_install(); broadcast_install(); showlot_install(); tv_today(shows_lottery); tv_today(shows_preview); lvshow_install(); awardshow_install(); allstar_install(); allstar_ui_install(); cupday_install(); cupday_ui_install(); afterhockey_install(); media_ui_install(); tradetree_install(); drafthist_install(); msui_install();   /* its tab after history_install, which needs the untouched call */ existinggm_install(); draftclock_install(); options_install(); tactics_ui_install(); specialteams_ui_install(); scouting2_ui_install(); rivalry_ui_install(); review_ui_install(); uifinance_install(); uitables_install(); uicomp_install(); uilines_install(); dress_install(); linespage_install(); uidraft_install(); draftclub_install(); live_install(); pf_install(hi); crashlog_install(hi); speed_wait_install(); speed_season_install(); speed_hot_install(); speed_days_install(); speed_needs_install(); speed_walk_install(); speed_index_install(); speed_eval_install(); speed_staff_install(); speed_parent_install(); speed_fixt_install(); speed_squad_install(); { void waivercamp_install(void); waivercamp_install(); } waiverpage_install(); speed_smm_install(); speed_sji_install(); speed_rgl_install(); cfgnames_install(); speed_newgame_install(); speed_start_install(); speed_shirts_install(); speed_pass_install(); transdate_install(); speed_parts_install(); speed_small_install(); speed_match_install(); matchask_install(); speed_way_install(); speed_week_install();
+    adv_install(); shotloc_install(); statlog_install(); statlog2_install(); leagues_install(); leadmin_install(); staffrole_match_install(); pest_install(); fightstory_install(base); fightlead_install(); psguard_install(); fightfear_install(); tougher_install(); grind_install(); dirty_install(); benchslot_install(); benchexit_install(); mishaps_install(); tactics_install(); specialteams_install(); replay_install(); adv_ui_install(); adv_box_install(); livestats_install(); view2d_install(); livegame_install(); mainmenu_install(); uiprofile_install(); uioffer_install(); uinews_install(); uicap_install(); qol_install(); talks_install(); fairplay_install(); fairdeal_install(); keepsalary_install(); nets_install(); deskmail_install(); staffbudget_install(); awards_install(); months_install(); newsopen_install(); threestars_install(); history_install(); intlhub_install(); odds_ui_install(); campinv_install(); tradeview_install(); tradepage_install(); natstyle_install(); natteam_install(); natstaff_install(); trophies_install(); outdoor_install(); outdoor_ui_install(); broadcast_install(); showlot_install(); tv_today(shows_lottery); tv_today(shows_preview); lvshow_install(); awardshow_install(); allstar_install(); allstar_ui_install(); cupday_install(); cupday_ui_install(); afterhockey_install(); media_ui_install(); tradetree_install(); drafthist_install(); msui_install();   /* its tab after history_install, which needs the untouched call */ existinggm_install(); draftclock_install(); options_install(); tactics_ui_install(); specialteams_ui_install(); scouting2_ui_install(); rivalry_ui_install(); aftergame_install(); review_ui_install(); uifinance_install(); uitables_install(); uicomp_install(); uilines_install(); dress_install(); linespage_install(); uidraft_install(); draftclub_install(); live_install(); stuck_install(hi); pf_install(hi); crashlog_install(hi); speed_wait_install(); speed_season_install(); speed_hot_install(); speed_days_install(); speed_needs_install(); speed_walk_install(); speed_index_install(); speed_eval_install(); speed_staff_install(); speed_parent_install(); speed_fixt_install(); speed_squad_install(); { void waivercamp_install(void); waivercamp_install(); } waiverpage_install(); speed_smm_install(); speed_sji_install(); speed_rgl_install(); cfgnames_install(); speed_newgame_install(); speed_start_install(); speed_shirts_install(); speed_pass_install(); transdate_install(); speed_parts_install(); speed_small_install(); speed_match_install(); matchask_install(); speed_way_install(); speed_week_install(); borderless_install(); quickclick_install();
     if (g_log) fflush(g_log);
     qol10_install();
     reset_install();   /* after roster_install and speed_squad_install */

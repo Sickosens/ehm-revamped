@@ -1,6 +1,9 @@
 # Commentary of EHM Revamped. "@ 100" = these lines stand behind line 100 of the commentary of the game, "- 100" = line 100 is left out, "& 100" = line 100 once more.
-# sha256 of the result: C3621B02C7AD7CF660D0EDE0A845EC72A36B32A83543D69FF8BE6212CFF768E5
+# sha256 of the result: 39DC2B73647BA58579EE05179A0B24C97C5DD05354C326DA009F302867D6EE36
 # base: A52A9B41D8BC182BBF751DF7412749742949579C38B360CCC02CFE686721ADEE
+- 9004
+- 9005
+- 9008
 - 9957
 - 9958
 - 9960
@@ -306,6 +309,45 @@ R <p1> counted the goals for <p2>
 > 1, 900, 
 G <p1> tells <p2> how the night is going|<p2> knows
 R <p1> rubbed it in with <p2>
+> 1, 900, 
+G The boos come down every time <p1> touches the puck
+R The crowd let <p1> hear it all night
+> 1, 900, 
+G They have not forgotten <p1> in this building
+R The crowd had not forgotten <p1>
+> 1, 900, 
+G <p1> used to play here, and the building lets him know it
+R The building let <p1> know it
+> 1, 900, 
+G The signs behind the glass are all about <p1>|None of them are kind
+R The signs behind the glass were all about <p1>
+> 1, 900, 
+G <p1> hears it from the crowd as he lines up for the faceoff
+R <p1> heard it from the crowd
+> 1, 900, 
+G <p2> tells <p1> what he thinks of the way he left
+R <p2> told <p1> what he thought of the way he left
+> 1, 900, 
+G <p2> has been waiting for <p1> since the day he left
+R <p2> had been waiting for <p1>
+> 1, 900, 
+G No warm greetings for <p1> from <p2> tonight
+R No warm greetings for <p1> from <p2>
+> 1, 900, 
+G The bench has sent <p1> after <p2>
+R The bench sent <p1> after <p2>
+> 1, 900, 
+G <p2> has no time out there|<p1> is on him every shift
+R <p1> was on <p2> every shift
+> 1, 900, 
+G <p1> makes sure <p2> knows he is there
+R <p1> made sure <p2> knew he was there
+> 1, 900, 
+G <p1> leans on <p2> before the faceoff
+R <p1> leaned on <p2>
+> 1, 900, 
+G <p2> looks over his shoulder for <p1>
+R <p2> looked over his shoulder for <p1>
 @ 1844
 > 1, 900, 
 G <p1> finishes his check on <p2> a full second late
@@ -3129,13 +3171,18 @@ R <p1> and <p2> had their own game going
 > 1, 900, 
 G <p2> starts counting|<p1> owes him more than one by now
 R <p2> had more than one score to settle with <p1>
-@ 8995
-& 8990
+@ 8996
 > 1, 900, 
 G The arm is up...|A penalty is coming against <t>
 & 8990
 > 1, 900, 
 G Delayed call against <t>...|<t2> can get the extra attacker on
+& 8990
+@ 9003
+G <p1> gets there first|That's icing
+R <p1> got there first and icing was called
+@ 9007
+R <p1> touched the puck and icing was called
 @ 9023
 > 1, 900, 
 G <p1> has <p2>{s} stick under his arm and keeps it there
@@ -3201,7 +3248,7 @@ R The incident between <p1> and <p2> was on everybody's mind
 G The referee has already had a word with both benches|It is about <p1> and <p2>
 R The referee warned both benches because of <p1> and <p2>
 > 1, 900, 
-G <p2> is in the lineup tonight|So is <p1>, and that is the story
+G <p1> and <p2> are both in the lineup tonight|Nobody has forgotten what happened last time
 R <p1> and <p2> were both in the lineup after the incident
 > 1, 900, 
 G <p1> has served his suspension|He is back in the lineup tonight
@@ -5740,6 +5787,9 @@ R <p1> was ejected with a match penalty
 G Match penalty to <p1>|His game is over
 R <p1> was given a match penalty
 # base: 9B1BA0AFED4426A945366E3401A3EE283E7254C5EC3C8382924F1A68430B1385
+- 9781
+- 9782
+- 9785
 @ 1310
 > 1, 900, 
 G <p1> falls down and <p2> has open ice
@@ -5956,6 +6006,45 @@ R <p1> counted the goals for <p2>
 > 1, 900, 
 G <p1> tells <p2> how the night is going|<p2> knows
 R <p1> rubbed it in with <p2>
+> 1, 900, 
+G The boos come down every time <p1> touches the puck
+R The crowd let <p1> hear it all night
+> 1, 900, 
+G They have not forgotten <p1> in this building
+R The crowd had not forgotten <p1>
+> 1, 900, 
+G <p1> used to play here, and the building lets him know it
+R The building let <p1> know it
+> 1, 900, 
+G The signs behind the glass are all about <p1>|None of them are kind
+R The signs behind the glass were all about <p1>
+> 1, 900, 
+G <p1> hears it from the crowd as he lines up for the faceoff
+R <p1> heard it from the crowd
+> 1, 900, 
+G <p2> tells <p1> what he thinks of the way he left
+R <p2> told <p1> what he thought of the way he left
+> 1, 900, 
+G <p2> has been waiting for <p1> since the day he left
+R <p2> had been waiting for <p1>
+> 1, 900, 
+G No warm greetings for <p1> from <p2> tonight
+R No warm greetings for <p1> from <p2>
+> 1, 900, 
+G The bench has sent <p1> after <p2>
+R The bench sent <p1> after <p2>
+> 1, 900, 
+G <p2> has no time out there|<p1> is on him every shift
+R <p1> was on <p2> every shift
+> 1, 900, 
+G <p1> makes sure <p2> knows he is there
+R <p1> made sure <p2> knew he was there
+> 1, 900, 
+G <p1> leans on <p2> before the faceoff
+R <p1> leaned on <p2>
+> 1, 900, 
+G <p2> looks over his shoulder for <p1>
+R <p2> looked over his shoulder for <p1>
 @ 1913
 > 1, 900, 
 G <p1> finishes his check on <p2> a full second late
@@ -8003,6 +8092,11 @@ R <p1> and <p2> had their own game going
 > 1, 900, 
 G <p2> starts counting|<p1> owes him more than one by now
 R <p2> had more than one score to settle with <p1>
+@ 9780
+G <p1> gets there first|That's icing
+R <p1> got there first and icing was called
+@ 9784
+R <p1> touched the puck and icing was called
 @ 9800
 > 1, 900, 
 G <p1> has <p2>{s} stick under his arm and keeps it there
@@ -8068,7 +8162,7 @@ R The incident between <p1> and <p2> was on everybody's mind
 G The referee has already had a word with both benches|It is about <p1> and <p2>
 R The referee warned both benches because of <p1> and <p2>
 > 1, 900, 
-G <p2> is in the lineup tonight|So is <p1>, and that is the story
+G <p1> and <p2> are both in the lineup tonight|Nobody has forgotten what happened last time
 R <p1> and <p2> were both in the lineup after the incident
 > 1, 900, 
 G <p1> has served his suspension|He is back in the lineup tonight

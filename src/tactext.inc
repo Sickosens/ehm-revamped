@@ -63,6 +63,6 @@ static const tcs_t TCS[TCS_N] = {
   { 7, "Passing", { "Very Safe", "Safe", "Normal", "Creative", "Adventurous" }, "Safe pass or difficult one.", "Tested: very safe costs 2 or 3 shots but saves 2 giveaways. Creative changes little." },
   { 8, "Shooting", { "Very Selective", "Selective", "Normal", "Heavy", "Barrage" }, "Wait for a good chance or shoot at once.", "Tested: only a small difference, less than one shot either way." },
   { 3, "Gap", { "Very Tight", "Tight", "Normal", "Relaxed", "Very Relaxed" }, "How far from his place a man may be drawn to check somebody.", "Tested: relaxed gives up a few more dangerous chances." },
-  { 5, "Hitting", { "Very Easy", "Easy", "Normal", "Hard", "Very Hard" }, "How often a man takes the body instead of the puck.", "Tested: very easy means 7 hits fewer. Harder than normal changes nothing." },
-  { 1, "Aggressiveness", { "Calm", "Easy", "Normal", "Aggressive", "Berserk" }, "How much risk a man takes in a check.", "Tested: calm means 7 hits and 4 penalty minutes fewer, easy 3 minutes fewer." },
+  { 5, "Hitting", { "Very Easy", "Easy", "Normal", "Hard", "Very Hard" }, "How often a man takes the body instead of the puck.", "Tested: very easy means 7 hits fewer, hard 3 more, very hard 5 more. The other team hits back." },
+  { 1, "Aggressiveness", { "Calm", "Easy", "Normal", "Aggressive", "Berserk" }, "How much risk a man takes in a check.", "Tested: calm means 7 hits and 4 penalty minutes fewer, berserk 2 hits more." },
 };

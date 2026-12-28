@@ -97,8 +97,9 @@ static int adv_es(unsigned char* eng) { int n[2] = { 0, 0 }; for (int s = 0; s <
 static void adv_onice(unsigned char* eng, agame_t* g, int side, int cf, int cfe, double x) { int es = adv_es(eng);
     for (int s = 0; s < 2; s++) for (int i = 0; i < 6; i++) { unsigned char* p = ASLOT(eng, s, i); int sd, ix; if (!p || (ix = adv_who(p, &sd)) < 0 || sd != s || (p[0x66a] & 1) || p[0x66c]) continue; int a = s != side;
         if (cf >= 0) g->c[s][ix][cf + a]++; if (cfe >= 0 && es) g->c[s][ix][cfe + a]++; if (x > 0) { g->f[s][ix][AF_XGF + a] += (float)x; if (es) g->f[s][ix][AF_XGFE + a] += (float)x; } } }
+void bc_xg(void* eng, int sd, double x, int hd);      /* benchcalls.inc: the lines */
 static void adv_shot(agame_t* g, unsigned char* eng, unsigned char* sh, unsigned char* gk, double x, double raw, double act, int sog) { int sd, ix = adv_who(sh, &sd); if (ix < 0) return; int hd = g_sl_hd >= 0 ? g_sl_hd : x >= 0.15;
-    g->f[sd][ix][AF_IXG] += (float)x; g->px[sd][ADV_PER(g)] += (float)x; g->c[sd][ix][AC_IHD] += hd; adv_onice(eng, g, sd, -1, sog ? AC_SF : -1, x); g->ls_side = sd; g->ls_hd = hd; g->ls_t = g->last_t; g->ls_gk = -1;
+    g->f[sd][ix][AF_IXG] += (float)x; g->px[sd][ADV_PER(g)] += (float)x; g->c[sd][ix][AC_IHD] += hd; if (!sog) bc_xg(eng, sd, x, hd); if (hd) { hq_show(eng, 1); hq_who(eng, 1, person_id(sh), 0); } adv_onice(eng, g, sd, -1, sog ? AC_SF : -1, x); g->ls_side = sd; g->ls_hd = hd; g->ls_t = g->last_t; g->ls_gk = -1;
     if (gk) { int gs, gi = adv_who(gk, &gs); if (gi >= 0 && gs != sd) { g->f[gs][gi][AF_GXGA] += (float)x; g->c[gs][gi][AC_HD] += hd; g->raw += (float)raw; g->act += (float)act; g->shots++; g->ls_gk = gi; } } }
 
 /* ---- quick sim ---- */
@@ -157,7 +158,7 @@ __attribute__((used, force_align_arg_pointer)) void __cdecl adv_event(int* a) { 
     int ix = a[2] & 0xff, sd = a[3] & 0xff; if (ix >= 24 || sd > 1 || !eng || !readable(eng, 0x2610)) return; if (adv_so(eng) || (rel && eng[0x2600])) return;
     ALOCK(); agame_t* g = adv_game(eng, 1); if (g) { unsigned char* gk = adv_net(eng, sd ^ 1);
         if (rel) { int tip = ev == 8142 && g->at_side == sd && g->last_t - g->at_t < 3000; g->c[sd][ix][AC_ATT]++;   /* a tip takes the attempt over from the first shooter, as the NHL counts it */
-            if (tip) { if (g->c[sd][g->at_ix][AC_ATT]) g->c[sd][g->at_ix][AC_ATT]--; } else { sl_shot2d(eng, adv_player(eng, sd, ix), 0); double x = 0; if (!gk) { x = adv_cl(g_adv_en_g / g_adv_en_n, 0.05, 0.9); g_adv_en_n++; g->f[sd][ix][AF_IXG] += (float)x; g->px[sd][ADV_PER(g)] += (float)x; } adv_onice(eng, g, sd, AC_CF, AC_CFE, x); }
+            if (tip) { if (g->c[sd][g->at_ix][AC_ATT]) g->c[sd][g->at_ix][AC_ATT]--; } else { sl_shot2d(eng, adv_player(eng, sd, ix), 0); double x = 0; if (!gk) { x = adv_cl(g_adv_en_g / g_adv_en_n, 0.05, 0.9); g_adv_en_n++; g->f[sd][ix][AF_IXG] += (float)x; g->px[sd][ADV_PER(g)] += (float)x; bc_xg(eng, sd, x, 0); } adv_onice(eng, g, sd, AC_CF, AC_CFE, x); }
             g->at_side = sd; g->at_ix = ix; g->at_t = g->last_t; }
         else { stat2_goal(g->comp, g->stage, ADV_PER(g)); sl_shot2d(eng, adv_player(eng, sd, ix), 2); int a1 = a[4] & 0xff, a2 = a[6] & 0xff; if (a1 < 24) g->c[sd][a1][AC_A1]++; if (a2 < 24) g->c[sd][a2][AC_A2]++; adv_onice(eng, g, sd, AC_GF, AC_GFE, 0);
             if (!gk) { if (!g->quick) g_adv_en_g++; if (g_adv_en_n > 2000) { g_adv_en_n /= 2; g_adv_en_g /= 2; } } else if (g->ls_side == sd && g->ls_hd && g->ls_gk >= 0 && g->last_t - g->ls_t < 10000) { g->c[sd ^ 1][g->ls_gk][AC_HDG]++; g->ls_hd = 0; } } }

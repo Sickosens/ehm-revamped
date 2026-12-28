@@ -6,11 +6,12 @@
       = nobody for now, a later shift will do. He who was hit may go himself when he is no worse. How many fights there are is not touched here.
    [highlights] fight_lead=1   [fights] answer=1.   Needs fightfear.inc (fightfear1.diff) before it; fe_t stands at inc_t. */
 #include "view2d_api.h"
+static int hq_spoils(void); static int hq_live(const void* E); static void hq_show(void* e, int lab); static void hq_who(void* e, int lab, int a, int b); static void hq_what(const char* t); static int hq_kind(int ev); static void hq_want(unsigned char* e, int type, int post, int lead);   /* clips.inc */
 static int person_age(unsigned char* p);
 static int fe_age(void* pl) { unsigned* st = staff_of(pl); return readable(st, 0x84) ? person_age((unsigned char*)st) : 27; }
 static int g_fe_on = 1, g_fe_ans = 1, g_fe_log; static unsigned g_fe_n[8];   /* 0 one clip, 1 clip of its own, 2 scrum, 3 faceoff, 4 earlier game, 5 nothing, 6 looks left to another man, 7 looks taken */
 /* a clip from s to t. What it touches becomes part of it */
-static void fe_clip(unsigned char* e, int s, int t, int type) { if (!readable(e, 0x2A00) || *(int*)(e + 0x2998) < 0 || e[0x2600] || *(int*)(e + 0x299C)) return; if (s < 0) s = 0; if (t < s) return; int n = *(int*)(e + 0x2994), *L = *(int**)(e + 0x2990);
+static void fe_clip(unsigned char* e, int s, int t, int type) { if (hq_live(e)) { int c = *(int*)(e + 0x1730); if (t >= c - 500) hq_want(e, type, 0, c - s); return; } if (!readable(e, 0x2A00) || *(int*)(e + 0x2998) < 0 || e[0x2600] || *(int*)(e + 0x299C)) return; if (s < 0) s = 0; if (t < s) return; int n = *(int*)(e + 0x2994), *L = *(int**)(e + 0x2990);
     if (!L || n >= *(int*)(e + 0x2998)) {   /* no room: the engine makes it (10 more) when it adds one; a clip far behind the end, taken off again */
         int c = *(int*)(e + 0x1730); *(int*)(e + 0x1730) = 0x20000000; ((void (__fastcall*)(void*, void*, int))((char*)g_exe_base + 0x6E8500))(e, 0, 3); *(int*)(e + 0x1730) = c; int m = *(int*)(e + 0x2994); L = *(int**)(e + 0x2990); if (m != n + 1 || !L) return; *(int*)(e + 0x2994) = n; }
     if (n < 0 || n >= *(int*)(e + 0x2998) || !readable(L, (unsigned)(n + 1) * 12)) return; int i = 0; while (i < n && L[3 * i + 1] < s) i++; int j = i;

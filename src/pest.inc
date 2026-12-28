@@ -118,7 +118,7 @@ static void pest_fill(pctx_t* c, int sd, int i, unsigned char* p, int goalie) { 
 static void pest_begin(unsigned char* e) { pctx_t* c = pest_ctx(e); if (!c) { for (int i = 0; i < 4 && !c; i++) if (!g_pc[i].used) c = &g_pc[i]; if (!c) c = &g_pc[g_pc_turn++ & 3]; }   /* a context left behind (match abandoned) is reused without touching its players: they are set up again for their next match */
     memset(c, 0, sizeof *c); if (!readable(e, 0x2600)) return; unsigned char* fx = *(unsigned char**)(e + 0x17bc); if (!fx) fx = rp_fixture(e); int stage = readable(fx, 0x26) ? *(short*)(fx + 0x24) : 0; c->eng = e; c->t = pest_clock(e); c->per = e[0x1739]; c->day = game_day(e);
     c->po = stage > 0 && (e[0x17b2] >= 10 || !(e[0x17b8] & 0x40)); int doy = *(unsigned short*)(e + 0x17d0), n = 0; c->goal_side = -1;
-    c->s = c->po ? 1.30f : (doy >= 45 && doy <= 112) ? 1.10f : (doy >= 225 && doy < 274) ? 0.85f : 1.0f; if (e[0x1807]) c->s *= 1.12f;   /* playoffs > the race > an ordinary night > preseason; rivalry on top */
+    c->s = c->po ? 1.30f : (doy >= 45 && doy <= 112) ? 1.10f : (doy >= 225 && doy < 274) ? 0.85f : 1.0f; if (e[0x1807]) c->s *= 1.12f; c->s *= 1 + hg_of(e)->hot / 220.0f;   /* playoffs > the race > an ordinary night > preseason; rivalry on top */
     { int v = *(short*)(e + 0x1874 + 0x738); c->strict = v >= 50 && v <= 600 ? pc(0.40f + v / 500.0f, 0.65f, 1.40f) : 1; }
     for (int sd = 0; sd < 2; sd++) { unsigned char* rec = *(unsigned char**)(e + 0x24f8 + 4 * sd); if (!readable(rec + 0x4c200, 0x60)) return;
         void* g = *(void**)(e + 0x24c8 + 0x18 * sd); if (readable(g, 0x810) && (PB(g, 0x66a) & 1) && PB(g, 0x665) < 3) pest_fill(c, sd, PB(g, 0x665), g, 1);
@@ -134,7 +134,10 @@ static void pest_begin(unsigned char* e) { pctx_t* c = pest_ctx(e); if (!c) { fo
         c->cool[sd] = pc((float)(rattr(hc, 9, 50) + rattr(hc, 10, 50)) / 200, 0, 1); }
     if (n >= 20) c->used = 1; }
 /* PESTSTAT */
+static int g_rw_pct = 100; static struct { unsigned look[3], let[3], min[3]; } g_rw[2];
+static int pest_score_of(unsigned char* e, int s); static int rw_seg(unsigned char* e) { int d = pest_score_of(e, 0) - pest_score_of(e, 1), per = e[0x1739]; return per < 3 || d > 1 || d < -1 ? 0 : per > 3 || e[0x1735] >= 15 ? 2 : e[0x1735] >= 10; }   /* 2 = the last five minutes or overtime of a game with one goal or none between them, 1 = from the 10th minute on */
 static void pest_stat(void) { if (!g_log) return; for (int k = 0; k < 2; k++) { unsigned a = g_ps[k].att, g = g_ps_g[k]; if (!g) continue; double G = g;
+        { int k_ = k; fprintf(g_log, "WHISTLE %s let go: %u of %u, tight 10-15 min %u of %u, last five and overtime %u of %u; minors %u, %u, %u\n", k_ ? "playoffs" : "regular", g_rw[k_].let[0], g_rw[k_].look[0], g_rw[k_].let[1], g_rw[k_].look[1], g_rw[k_].let[2], g_rw[k_].look[2], g_rw[k_].min[0], g_rw[k_].min[1], g_rw[k_].min[2]); }
         fprintf(g_log, "PESTSTAT %s games=%u att=%.2f onstars=%.2f ignored=%.2f own=%.2f drawn=%.2f both=%.2f stepup=%.2f rattled=%.2f fired=%.2f issued=%.2f notcalled=%.2f removed=%.2f enginemin=%.2f warned=%.2f through=%.2f boil=%.2f incidents=%.2f lowered=%.0f\n", k ? "playoffs" : "regular", g, a / G, g_ps[k].stars / G, g_ps[k].out[0] / G, g_ps[k].out[1] / G, g_ps[k].out[2] / G, g_ps[k].out[3] / G, g_ps[k].out[4] / G, g_ps[k].out[5] / G, g_ps[k].out[6] / G, g_ps[k].issued / G, g_ps[k].lost / G, g_ps[k].skip / G, g_ps[k].eng_min / G, g_ps[k].warn / G, g_ps[k].through / G, g_ps[k].boil / G, g_ps[k].inc / G, g_ps[k].dose / G); }
     fprintf(g_log, "PESTSTAT stars pts/game: vs pest-heavy %.3f (%u) vs others %.3f (%u) thin=%.3f gen=%.2f eng=%.2f moves", g_ps_stars[1] ? (double)g_ps_pts[1] / g_ps_stars[1] : 0, g_ps_stars[1], g_ps_stars[0] ? (double)g_ps_pts[0] / g_ps_stars[0] : 0, g_ps_stars[0], g_pest_thin, g_pcomp_g, g_pcomp_e);
     for (int i = 0; i < PMOVE_N; i++) fprintf(g_log, " %s:%u", PMOVE[i].tag, g_ps_move[i]); fprintf(g_log, "\n"); }
@@ -153,7 +156,7 @@ static int pest_score_of(unsigned char* e, int sd) { unsigned char* r = *(unsign
 /* who does he go after: the star first, then the short fuse, then the man he has history with; a much tougher man is left alone unless he has the nerve */
 static pslot_t* pest_target(pctx_t* c, int sd, pslot_t* p) { float w[6], sum = 0; pslot_t* o[6]; for (int i = 1; i < 6; i++) { o[i] = pest_onice(c, sd ^ 1, i); w[i] = 0; if (!o[i] || o[i]->goalie) continue;
         float h = g_heat_on ? mem_pair_heat(&g_mem, person_id(p->pl), person_id(o[i]->pl)) : 0; o[i]->t.grudge = pc(h / 60, 0, 1); float x = 0.10f + 1.50f * o[i]->t.star + 0.50f * o[i]->t.undisc * o[i]->t.susc + 0.45f * o[i]->t.grudge;
-        if (g_ff_on) x *= ff_shy(p->pl, o[i]->pl); else { int gap = PS(o[i]->pl, 0x6fe) - PS(p->pl, 0x6fe); if (gap > 120) x *= 0.35f + 0.5f * p->p.brav; } w[i] = x * x; sum += w[i]; }
+        if (g_ff_on) x *= ff_shy(p->pl, o[i]->pl); else { int gap = PS(o[i]->pl, 0x6fe) - PS(p->pl, 0x6fe); if (gap > 120) x *= 0.35f + 0.5f * p->p.brav; } x *= (float)hg_nudge(c->eng, p->pl, o[i]->pl); w[i] = x * x; sum += w[i]; }
     if (sum <= 0) return 0; float r = rnd(10000) / 10000.0f * sum; for (int i = 1; i < 6; i++) if (w[i] > 0 && (r -= w[i]) <= 0) return o[i]; return 0; }
 /* the teammate who will not have it: willing, tough, a team man */
 static pslot_t* pest_friend(pctx_t* c, int sd, pslot_t* t, float* spirit) { pslot_t* b = 0; float bs = 0; for (int i = 1; i < 6; i++) { pslot_t* s = pest_onice(c, sd, i); if (!s || s == t || s->goalie) continue; float x = 0.35f * s->p.aggr + 0.25f * s->p.brav + 0.20f * a20(s->pl, 0x6fe) + 0.20f * a20(s->pl, 0x720); if (x > bs) { bs = x; b = s; } } *spirit = 0.4f + 1.2f * bs; return b; }
@@ -167,7 +170,7 @@ static void pest_try(pctx_t* c, int sd, pslot_t* p, pslot_t* t, int sit, int for
     s.careful = (p->warned || (late && (lead == 0 || lead == 1 || lead == -1))) ? 1.0f : 0.0f; if (c->tilt[vs] > 30) s.spirit *= 1.25f;
     ptarg_t tt = t->t; if (t->goalie) tt.star = 0.8f; float I; int pm, day = c->day, o = pest_roll(m, &p->p, &tt, &s, rnd(1000), rnd(1000), rnd(1000), &I, &pm); if (o == PO_STEPUP && !fr) o = PO_IGNORED;
     if (t->goalie && (o == PO_DRAWN || o == PO_BOTH)) { if (fr) t = fr; else o = PO_IGNORED; }   /* it is the defenceman who answers for his goalie */
-    p->tries++; c->last_ev[sd] = g_game_events; g_ps[K].att++; g_ps[K].out[o]++; g_ps_move[mi]++; if (tt.star >= 0.5f) g_ps[K].stars++;
+    p->tries++; hg_note(e, 2); c->last_ev[sd] = g_game_events; g_ps[K].att++; g_ps[K].out[o]++; g_ps_move[mi]++; if (tt.star >= 0.5f) g_ps[K].stars++;
     int pid = person_id(p->pl), tid = person_id(t->pl), pcl = c->clubs[sd], tcl = c->clubs[vs], show = o == PO_OWN || o == PO_DRAWN || o == PO_BOTH || o == PO_STEPUP || rnd(100) < (unsigned)g_pest_lines; if (show) pest_line(c, m->pool, p, t);
     float hurt = m->tilt / 100.0f * I * (0.5f + tt.star); if (o != PO_IGNORED && o != PO_FIRED) pest_tilt(c, vs, 46.0f * hurt * (o == PO_OWN ? 0.6f : o == PO_RATTLED ? 1.0f : 1.3f));
     switch (o) {
@@ -200,20 +203,20 @@ static int g_pest_busy; static void pest_event_in(int ev, unsigned* a) { unsigne
     int sit = 0, base = 0, sd = -1, tries = 1; pslot_t *p = 0, *v = 0;
     if (ev == 8385 || ev == 8115) { pest_sync(c, 0); sit = PS_DRAW; tries = 2; if (rnd(100) < 25) sit = PS_CHANGE; if (c->goal_side >= 0 && g_game_events - c->goal_ev < 40) sit = PS_GOAL; base = sit == PS_GOAL ? 130 : 78; if (sit != PS_GOAL) c->goal_side = -1; }
     else if (ev == 8176) { int g = (int)a[3] & 0xff; if (g > 1) return; sd = g ^ 1; sit = PS_FREEZE; base = 62; }
-    else if (ev == 8043 || ev == 8044) { int hs = (int)a[3] & 0xff, hi = (int)a[2] & 0xff, os = (int)a[5] & 0xff, oi = (int)a[4] & 0xff; if (hs > 1 || os > 1 || hs == os || hi > 22 || oi > 22 || oi < 3) return; p = &c->sl[hs][hi]; v = &c->sl[os][oi]; if (!p->pl || !v->pl || !pest_ok(c, p) || !pest_ok(c, v)) return; sd = hs;
+    else if (ev == 8043 || ev == 8044) { int hs = (int)a[3] & 0xff, hi = (int)a[2] & 0xff, os = (int)a[5] & 0xff, oi = (int)a[4] & 0xff; if (hs > 1 || os > 1 || hs == os || hi > 22 || oi > 22 || oi < 3) return; hg_hit(e, hs, oi); p = &c->sl[hs][hi]; v = &c->sl[os][oi]; if (!p->pl || !v->pl || !pest_ok(c, p) || !pest_ok(c, v)) return; sd = hs;
         if (((int)(short)a[0] == 8041 || (int)(short)a[0] == 8042) && v->t.star >= 0.5f) pest_tilt(c, os, 5 * v->t.star);   /* somebody big just ran our best player */
         sit = PS_HIT; base = (int)(55 + 260 * v->t.star); }
     else if (ev == 8010) { if (rnd(12)) return; sd = (int)rnd(2); sit = PS_LIVE; base = 420; }
     else return;
     for (int k = 0; k < tries; k++) { int s = sd >= 0 ? sd : k; if (g_game_events - c->last_ev[s] < 30 && c->last_ev[s]) continue; pslot_t* q = p; int ch = 0;
         if (q) ch = (int)(base * q->app); else { int off = (int)rnd(5), nb = sit == PS_LIVE ? 1 : 5; float best = 0; for (int i = 0; i < nb; i++) { pslot_t* x = pest_onice(c, s, 1 + (off + i) % 5); if (!x || x->goalie) continue; float y = x->app * (0.6f + rnd(1000) / 1250.0f); if (y > best) { best = y; q = x; } } if (q) ch = (int)(base * q->app); }
-        if (!q || ch <= 0 || q->tries >= 6) continue; ch = (int)(ch * c->push[s] * c->s * (q->warned ? 0.6f : 1)) * g_pest_pct / 100;
+        if (!q || ch <= 0 || q->tries >= 6) continue; ch = (int)(ch * c->push[s] * c->s * (q->warned ? 0.6f : 1)) * g_pest_pct / 100; if (hg_onice(c->eng, s ^ 1, hg_target(c->eng, s))) ch = ch * 14 / 10;
         if (sit == PS_GOAL && c->goal_side != s) ch = ch * 3 / 4;
         if ((int)rnd(1000) < ch) pest_try(c, s, q, v, sit, -1); }
     if (c->t > c->thr_until[0]) c->thr[0] = 0; if (c->t > c->thr_until[1]) c->thr[1] = 0; if (c->goal_side >= 0 && sit == PS_GOAL) c->goal_side = -1; }
 static void pest_event(int ev, unsigned* a) { if (g_pest_busy || !g_pest_wired) return; if (ev != 8385 && ev != 8010 && ev != 8115 && ev != 8176 && ev != 8043 && ev != 8044 && ev != 8164 && ev != 8343) return; g_pest_busy = 1; pest_event_in(ev, a); g_pest_busy = 0; }
 /* assess-penalty hook: 1 = a penalty of this file (leave its name alone); otherwise count the engine's own minors */
-static int pest_assess(unsigned* a) { if (g_pest_gen) return 1; int mn = a[2] & 0xff; if (!g_pest_on || !g_game_detailed || (mn != 2 && mn != 4)) return 0; unsigned char* p = (unsigned char*)a[0]; if (!readable(p, 0x810)) return 0; pctx_t* c = pest_ctx(*(void**)(p + 0x24)); if (!c) return 0; g_ps[c->po].eng_min++; g_pc_eng += 100.0 / lgx_calls(c->eng);   /* the balance is the NHL's too: count what the engine would have called without the league's factor */
+static int pest_assess(unsigned* a) { if (g_pest_gen) return 1; int mn = a[2] & 0xff; if (!g_pest_on || !g_game_detailed || (mn != 2 && mn != 4)) return 0; unsigned char* p = (unsigned char*)a[0]; if (!readable(p, 0x810)) return 0; hg_note(*(void**)(p + 0x24), 3); pctx_t* c = pest_ctx(*(void**)(p + 0x24)); if (!c) return 0; g_ps[c->po].eng_min++; g_rw[c->po != 0].min[rw_seg(c->eng)]++; g_pc_eng += 100.0 / lgx_calls(c->eng);   /* the balance is the NHL's too: count what the engine would have called without the league's factor */
     int sd = p[0x664] & 1, i = p[0x665]; if (i < 23 && c->sl[sd][i].pl == p) { int d = c->sl[sd][i].add[15] - c->sl[sd][i].add[13]; if (d > 0) { double x = d / 600.0; g_pc_gen += x > 0.5 ? 0.5 : x; } }   /* part of this call is the tilt's doing */
     return 0; }
 
@@ -224,7 +227,8 @@ static int pest_can(unsigned char* e, void* pl, int id) { unsigned char* p = pl;
 /* the league's own number of calls (leagues.inc): below 1 some contacts are let go, above 1 the referee looks a second time if nothing came of the first look */
 static int g_pest_again, g_pest_dy;   /* g_pest_dy: dirty.inc stands between this file and the engine */
 static int pest_look(pctx_t* c, unsigned char* e, float t) { /*CNT*/int L = lgx_calls(e); if (L != 100) t = 1 - (1 - t) * L / 100.0f; if (t > 0 && rnd(10000) < (unsigned)(t * 10000)) { g_ps[c->po].skip++; return 1; } if (L > 100 && t < 0) { int k = (int)-t; g_pest_again = k + (rnd(10000) < (unsigned)((-t - k) * 10000)); } return 0; }
-static unsigned pest_judge(pfoul_fn fn, unsigned char* foul, void* off, int code, void* vic) { int again = readable(off, 0x810) ? g_pest_again : 0, pm = again ? PB(off, 0x764 + 0x18) : 0, pend = again ? foul[0x72c] : 0; g_pest_again = 0; unsigned r = fn(foul, off, code, vic);
+#include "whistle.inc"
+static unsigned pest_judge(pfoul_fn fn, unsigned char* foul, void* off, int code, void* vic) { if (rw_lets(foul)) { g_pest_again = 0; return 0; } int again = readable(off, 0x810) ? g_pest_again : 0, pm = again ? PB(off, 0x764 + 0x18) : 0, pend = again ? foul[0x72c] : 0; g_pest_again = 0; unsigned r = fn(foul, off, code, vic);
     while (again-- > 0 && PB(off, 0x764 + 0x18) == pm && foul[0x72c] == pend && !*(int*)(foul + 0x730) && PB(off, 0x666) != 0xFF) { unsigned* tol = (unsigned*)(foul + 0x734); unsigned was = *tol; unsigned char* st = (unsigned char*)off + 0x2b, stw = *st; *tol = 100u << 16 | 100u; if (stw < 0x80) *st = 0xff; r = fn(foul, off, code, vic); if (stw < 0x80 && *st == 0xff) *st = stw; *tol = was; }   /* he looks harder: under 150 of his tolerance (stick work, body work) the engine counts a contact a quarter heavier, and by a man who is off balance (+0x2b below 0, read once at 0xB1FEF2) more than twice as heavy. Without that nearly all contacts that came to nothing would do so again */
     return r; }
 static int pest_foul_pre(unsigned char* foul, int code, pq_t* out, unsigned char* off) { if (!g_game_detailed || !readable(foul, 0x750)) return 0; unsigned char* e = *(unsigned char**)(foul + 0x24); if (e != foul - 0x1874 || !readable(e, 0x2600) || e[0x2600]) return 0; pctx_t* c = pest_ctx(e); if (!c) return 0;
@@ -249,5 +253,5 @@ static void pest_install(void) { if (!g_ini[0] || !g_exe_base || !GetPrivateProf
     for (unsigned i = 0; i < sizeof CK / sizeof CK[0]; i++) if (memcmp(VA(CK[i].va), CK[i].sig, CK[i].n)) { logf_("pests: bytes differ at 0x%X, off", CK[i].va); return; }
     if (VA(0xB21590)[0] != 0x55 && VA(0xB21590)[0] != 0xE9) { logf_("pests: assess penalty differs, off"); return; }
     static const unsigned SITE[5] = { 0x6E106C, 0x6E1295, 0x6E3554, 0x6E3637, 0x73DAB0 }; g_pfoul_orig = (pfoul_fn)VA(0xB1FED0); int ok = 0; for (int i = 0; i < 5; i++) ok += patch_call(b, SITE[i], 0x71FED0, (void*)pest_foul_wrap, "contact judged by the referee");
-    if (!ok) { logf_("pests: no call site, off"); return; } g_pest_thin = 0; g_pest_wired = 1; g_pest_inigen = 0; g_pest_on = 1; pest_ini(); if (g_pest_comp) g_pest_thin = (float)(g_pcomp_g / g_pcomp_e); logf_("pests: on, pct=%d, %d of 5 referee sites", g_pest_pct, ok); }
+    if (!ok) { logf_("pests: no call site, off"); return; } g_pest_thin = 0; g_pest_wired = 1; g_pest_inigen = 0; g_pest_on = 1; pest_ini(); if (g_pest_comp) g_pest_thin = (float)(g_pcomp_g / g_pcomp_e); logf_("pests: on, pct=%d, %d of 5 referee sites", g_pest_pct, ok); g_rw_pct = GetPrivateProfileIntA("playoffs", "let_go_pct", 100, g_ini); if (g_rw_pct < 0 || g_rw_pct > 300) g_rw_pct = 100; }
 #endif

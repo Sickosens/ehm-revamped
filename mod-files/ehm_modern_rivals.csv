@@ -10,6 +10,8 @@ R|Montreal Canadiens|Toronto Maple Leafs|54||The two oldest clubs of the league,
 R|Boston Bruins|Montreal Canadiens|57||No pair has met more often in the playoffs, or played more seventh games.
 R|Boston Bruins|Toronto Maple Leafs|43||In 2013 Boston came back from 4-1 down in the third period of game seven.
 R|Montreal Canadiens|Ottawa Senators|27||In 2015 a slash broke Mark Stone's wrist in the first game of the series.
+R|Florida Panthers|Ottawa Senators|24||In November 2023 all ten skaters on the ice were sent off at once, 167 penalty minutes in all.
+R|Boston Bruins|Ottawa Senators|22||Ottawa knocked Boston out in six games in 2017.
 R|Buffalo Sabres|Toronto Maple Leafs|27||Neighbors across Lake Ontario.
 R|Boston Bruins|Buffalo Sabres|24||
 R|Detroit Red Wings|Toronto Maple Leafs|20||Twenty-three series, but none since 1993.
@@ -306,3 +308,15 @@ R|N:Canada|N:Finland|24||
 R|N:Russia|N:Sweden|27||
 R|N:Finland|N:Russia|30||
 R|N:Germany|N:Switzerland|38||
+# Stars who wanted out of a club, or left one that wanted to keep them: their old club and its people mind for years (hotgame.inc)
+# W|yyyy-mm-dd|first name|last name|born|old club|how much they mind 10..60|1 = he asked or would not sign, 0 = he left
+W|2026-06-21|Brady|Tkachuk|1999|Ottawa Senators|52|1
+W|2025-12-12|Quinn|Hughes|1999|Vancouver Canucks|46|1
+W|2025-06-30|Mitch|Marner|1997|Toronto Maple Leafs|50|0
+W|2025-06-30|Mitchell|Marner|1997|Toronto Maple Leafs|50|0
+W|2022-07-22|Matthew|Tkachuk|1997|Calgary Flames|55|1
+W|2021-11-04|Jack|Eichel|1996|Buffalo Sabres|55|1
+W|2026-07-01|Darnell|Nurse|1995|Edmonton Oilers|28|1
+W|2024-01-08|Cutter|Gauthier|2004|Philadelphia Flyers|50|1
+W|2023-06-27|Pierre-Luc|Dubois|1998|Winnipeg Jets|38|1
+W|2019-06-17|Jacob|Trouba|1994|Winnipeg Jets|30|1

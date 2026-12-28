@@ -59,7 +59,7 @@ typedef int (__fastcall *ls_team_fn)(int*, int*); typedef int (__fastcall *ls_up
 static int __fastcall ls_team(int* top, int* bot) { return ls_make(top, bot) ? 0 : ((ls_team_fn)VA(0x5F1030))(top, bot); }
 /* 0x5F67CB, many times a second: the numbers of a running game, twice a second. cl = all of them. The copy of the record is made every time, as the game does */
 static int __fastcall ls_update(int all, int edx) { static unsigned t0; static lsd_t d; int f = (short)bx_get(9); if (f > -2) return ((ls_upd_fn)VA(0x5F2410))(all, edx); unsigned char *obj = (unsigned char*)bx_get(0), *st = obj && readable(obj, 0x68) ? *(unsigned char**)(obj + 0x64) : obj ? 0 : (unsigned char*)bx_get(0x20); if (!bx_scr() || !st || !readable(st, 0x17F0)) return 0; ls_prev(st);
-    unsigned now = GetTickCount(); if (!obj || (!(all & 255) && now - t0 < 500)) return 0; t0 = now; int id = -f - 2, A = ls_left(), last = *(short*)((unsigned char*)bx_scr() + 0x3905B2); if (id + 3 * ls_count(g_ls_sel) > last || !ls_read(&d)) return 0;
+    unsigned now = GetTickCount(); if (hq_spoils() && !(all & 255)) return 0; if (!obj || (!(all & 255) && now - t0 < 500)) return 0; t0 = now; int id = -f - 2, A = ls_left(), last = *(short*)((unsigned char*)bx_scr() + 0x3905B2); if (id + 3 * ls_count(g_ls_sel) > last || !ls_read(&d)) return 0;
     for (int k = 0; k < LS_N; k++) if (g_ls_sel >> k & 1) { char t[24]; id++; for (int q = 0; q < 2; q++) { ls_val(t, &d, q ? !A : A, k); bx_text(0, &id, 0, 0, 0, 0, t); if (id < 0) return 0; } } return 0; }
 
 /* ---- the window ---- */

@@ -18,9 +18,9 @@ int bc_choice(void* eng, int menu);         /* what he has asked for; -1 = no be
 int bc_choose(void* eng, int menu, int k);  /* the manager's choice; 1 = changed (draw again), 0 = nothing to do or not his bench */
 
 /* tags of a man, bits of bcv_man_t.kind */
-enum { BVM_TIRED = 1, BVM_RATTLED = 2, BVM_HOT = 4, BVM_PEST = 8, BVM_RISK = 16 /* hurt easily tonight */, BVM_ANGRY = 32 };
+enum { BVM_TIRED = 1, BVM_RATTLED = 2, BVM_HOT = 4, BVM_PEST = 8, BVM_RISK = 16 /* hurt easily tonight */, BVM_ANGRY = 32, BVM_HURT = 64 };
 typedef struct { int pid; unsigned char side, ix /* 0-2 goalies, 3-22 skaters */, energy /* 0-100 */, level /* 1-3, how much */; int kind; char why[56]; } bcv_man_t;
-typedef struct { int pid[3]; int sec; short cf, ca, gf, ga; } bcv_line_t;   /* 5 on 5 tonight. CF% = 100 * cf / (cf + ca). pid 0 = empty place; a pair has two */
+typedef struct { int pid[3]; int sec; short cf, ca, gf, ga; float xf, xa; short hf, ha, hit; } bcv_line_t;   /* 5 on 5 tonight. CF% = 100 * cf / (cf + ca). pid 0 = empty place; a pair has two */
 typedef struct {
     int size;                               /* sizeof(bcview_t) of the DLL, set by bc_view */
     int club[2], per, min, sec, over;
