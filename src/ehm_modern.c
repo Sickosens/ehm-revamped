@@ -1061,6 +1061,7 @@ static void* g_fr_pl[FRN]; static short g_fr_v[FRN]; static int g_frust_pct = 0,
 #include "census.inc"
 #include "odds_ui.inc"
 #include "trophies.inc"   /* after intlhub.inc; reads history_api.h when it is there */
+#include "intlstats.inc"   /* after trophies.inc, statlog.inc, photos.inc */
 #include "broadcast.inc"   /* the show player; after trophies.inc */
 #include "showdata.inc"   /* after broadcast.inc and draftrec.inc */
 #include "showlot.inc"   /* the draft lottery and its show */
@@ -1866,7 +1867,7 @@ BOOL WINAPI DllMain(HINSTANCE hi, DWORD reason, LPVOID r) {
     roles_install();
     roles_ui_install();
     waivers_install();
-    tables_install(); camp_install(); preseason_install(); engerr_install(); benchboss_install(); human_install(); sit_install(); systems_install(); gap_install(); protect_install(); junior_install(); develop_install(); staffgrow_install(); devpath_install(); relations_install(); newgen_install(); office_install(); market_install(); yk_install(); f1d_install(); l50_install(); ld_install(); roots_install(); keepcore_install(); glue_install(); draftrec_install();
+    tables_install(); camp_install(); preseason_install(); engerr_install(); benchboss_install(); human_install(); sit_install(); systems_install(); intlstats_install(); gap_install(); protect_install(); junior_install(); develop_install(); staffgrow_install(); devpath_install(); relations_install(); newgen_install(); office_install(); market_install(); yk_install(); f1d_install(); l50_install(); ld_install(); roots_install(); keepcore_install(); glue_install(); draftrec_install();
     rating_install();
     staff_install(); staffrole_install(); staffrole_ui_install(); agents_install(); staffadvice_install(); styles_install(); gmsense_install(); scouts_install(); depts_install();
     reinjury_install(); injuryvol_install(); stories_install(); minds_install(); fachoice_install(); stars_install(); money_install(); floorfix_install(); recap_install(); coachmind_install(); genseason_install(); intl_install(); intl18_install(); intlwc_install(); intlev_install(); u18team_install();   /* in this order */
