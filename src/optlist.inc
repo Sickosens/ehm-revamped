@@ -27,6 +27,7 @@ static const fo_t FOL[] = {
     { FOP_DISPLAY, FO_GAME, "highlights", "fights", 1, FO_D, FO_D, 0, 0, "Show fights in the highlights", "Fights are shown like goals when you watch the key moments.", FO_SW },
     { FOP_DISPLAY, FO_BOOT, "highlights", "fight_lead", 1, FO_D, 0, 0, 0, "Show what led to a fight", "The clip of a fight begins with the hit, the dirty play, the scrum or the faceoff before it.", FO_SW },
     { FOP_DISPLAY, FO_GAME, "highlights", "big_hits", 1, FO_D, FO_D, 0, 0, "Show big hits in the highlights", "Big hits are shown in the extended highlights.", FO_SW },
+    { FOP_DISPLAY, FO_NOW, "highlights", "key_extras", 0, FO_D, FO_D, &g_hq_keyx, &g_hq_on, "Key Only shows more than goals and fights", "Also penalties, injuries, chances on the power play and the last two minutes of a close game. It takes longer.", FO_SW },
     { FOP_DISPLAY, FO_NOW, "highlights", "clip_speed", 100, FO_D, FO_D, &g_cl_pct, &g_clip_on, "Speed of the highlights", "Normal is the speed of Action in the game, the same as with All Game.", 4, { 60, 80, 100, 150 }, { "Slowest", "Slow", "Normal", "Fast" } },
     { FOP_DISPLAY, FO_NOW, "odds", "enabled", 0, FO_D, FO_D, &g_od_on, &g_od_up, "Odds page", "Who is the favorite in each game, who may score. For information only, nothing can be bet.", FO_SW },
     { FOP_DISPLAY, FO_NOW, "odds", "format", 0, FO_D, FO_D, &g_od_fmt, &g_od_up, "How odds are written", "Percent is the plain chance. The other two are the prices used in America and in Europe.", 3, { 0, 1, 2 }, { "Percent", "+150", "2.50" } },

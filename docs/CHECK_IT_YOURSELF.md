@@ -10,19 +10,19 @@ There are two ways to see that the download was made from this source. The first
     sh build.sh
     sha256sum out/ehm_modern.dll out/d3d9.dll
 
-Expected for 2.76 (also in SHA256SUMS.txt):
+Expected for 2.77 (also in SHA256SUMS.txt):
 
 | File | SHA-256 |
 |---|---|
-| `ehm_modern.dll` | `b69cb540c0b6bf0185397bf413775dd4a4fa41b1d6af0784b1df0ac0669dd389` |
+| `ehm_modern.dll` | `af35e94159164a0a4fa636aac72c315f242b82d6e46d5e7c1222e28d412a3c58` |
 | `d3d9.dll` | `47a35c7e5de1e28719c20e08d2ac81777ac28850878496b1efc85c17fbea9d3e` |
 
 Two builds in two different folders with separate compiler caches gave exactly these files. GitHub's own computers get the same files too (Actions, "Build check"). A build on Windows or with another compiler version has not been compared yet. **If yours differs, please say so and name your system and `python3 -m ziglang version`.**
 
-The version checked here is 2.76. For the release we ask somebody outside the project to do the same with the released version.
+The version checked here is 2.77. For the release we ask somebody outside the project to do the same with the released version.
 
 ## 2. Compare a download
-`SHA256SUMS.txt` lists every file of the 2.76 package. Windows: `certutil -hashfile FILE SHA256`.
+`SHA256SUMS.txt` lists every file of the 2.77 package. Windows: `certutil -hashfile FILE SHA256`.
 
 ## 3. Look at the rest
 - installer: `installer/Installer.ps1` is plain text. `Installer.ps1 -CheckOnly` only shows what it would do; to see whether Windows allows writing there it makes and deletes one empty file in the game folder.

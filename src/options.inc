@@ -78,7 +78,7 @@ static int fo_run(void) { int p, sw, sh, look = 0; unsigned* sf = ui_surface(&p,
     void** slot = (void**)VA(0xFD8B60); void* was = *slot; int head = g_pcd_head; if (!g_ui_f_state && g_ui_ok) ui_font_make(); if (g_ui_f_state == 1) *slot = g_ui_f_new; g_pcd_head = g_ui_f_state == 1; int hot = -1, down = 0, press = -1, draw = 1; *VA(0xFD80F6) = 0; *VA(0xFD8AC0) = 0;
     for (;;) { int p2, w2, h2; unsigned* s2 = ui_surface(&p2, &w2, &h2); if (s2 && (w2 != sw || h2 != sh)) break; if (*VA(0xFD8B16)) { *VA(0xFD8B16) = 0; draw = 1; }
         if (draw && s2) { draw = 0; for (int y = 0; y < sh; y++) for (int x = 0; x < sw; x++) { unsigned v = keep[y * sw + x]; s2[y * p2 + x] = 0xFF000000u | (((v & 0xFF00FF) * 97 >> 8) & 0xFF00FF) | (((v & 0xFF00) * 97 >> 8) & 0xFF00); } fo_draw(&l, hot); *VA(0xF7F9D2) = 1; su_call(VA(0xC646F0), 0, 0, 0, 0); }
-        su_call(VA(0xC62A60), 0, 0, 0, 0); if (win_closing()) break; int mx = *(int*)VA(0xFD8ACC), my = *(int*)VA(0xFD8AC4), now = fo_at(&l, mx, my), re = 0;
+        ui_pump(); if (win_closing()) break; int mx = *(int*)VA(0xFD8ACC), my = *(int*)VA(0xFD8AC4), now = fo_at(&l, mx, my), re = 0;
         if (*VA(0xFD8AC0)) { int c = *VA(0xFD8AC0); *VA(0xFD8AC0) = 0; if (c == 0x1B) break; }
         if (ui_press()) { if (!down) press = now; down = 1; } else if (down) { down = 0; if (now == press && now >= 0) { if (fo_do(now, &look)) break; re = 1; } }
         if ((re || now != hot) && s2) { hot = now; fo_draw(&l, hot); *VA(0xF7F9D2) = 1; su_call(VA(0xC646F0), 0, 0, 0, 0); }

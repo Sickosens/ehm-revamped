@@ -138,7 +138,7 @@ static void sq_faceoff(sqg_t* g, int side) { sqs_t* s = &g->s[side]; unsigned ch
     if (C) { int w = sq_find(s->m, C->fo[row][z][sd < 0 ? 0 : sd]); for (int i = 0; i < n; i++) if (on[i] == w && w != a) { b = a; a = w; } w = sq_find(s->m, C->fo2[row]); for (int i = 0; i < n; i++) if (on[i] == w && w != a) a2 = w; } if (a2 >= 0) b = a2; if (a < 0) return;
     if (sq_mix(sq_mix(g->key[0], *(int*)(e + 0x1730)), side + 77) % 100 < 4 && b >= 0) { a = b; g_sqt.waved++; }   /* waved out of the circle */
     T[0x4C71E + u] = (unsigned char)a; unsigned char* p = sq_obj(T, a); if (p && sd >= 0) { s->foix = (signed char)a; s->fowas = *(short*)(p + 0x7F0); int v = s->fowas + (s->fowas * (s->m[a].hand == sd ? 8 : -8)) / 100; *(short*)(p + 0x7F0) = (short)v; } g_sqt.fon++; g_sqt.fow += (*(unsigned short*)(p + 0x66A) & 0x24) != 0x24; }
-/* again when other men come out for the same draw: until 2.75 the man was picked for the unit that had just gone off, and the new one sent whom the game liked */
+/* again when other men come out for the same draw: until 2.76 the man was picked for the unit that had just gone off, and the new one sent whom the game liked */
 static void sq_dotcheck(sqg_t* g, int side) { sqs_t* s = &g->s[side]; unsigned char *e = g->eng, *T = *(unsigned char**)(e + 0x24F8 + 4 * side); int k = (signed char)T[0x695] + 1, up = *(int*)(e + 0x172C); for (int i = 0; i < 6; i++) { unsigned char* p = *(unsigned char**)(e + 0x24C8 + 0x18 * side + 4 * i); k = k * 31 + (p ? p[0x665] + 1 : 0); }
     if (s->up != up || s->upk != k) { s->up = up; s->upk = k; sq_faceoff(g, side); } }
 /* 0xB12E4D: a man on his way to a draw reads who takes it. The bench may have changed since the last look */

@@ -50,7 +50,7 @@ static double wv_appetite(double v, double over, int g, int age, int room_up, in
     double q = (v - (g_nhl_lvl - 32)) / 25.0, o = over * 0.012; if (q < 0) q = 0; if (o < 0) o = 0; if (o > 0.10) o = 0.10; double p = 0.03 + 0.7 * q * q + 1.4 * o + (shrt ? 0.14 : 0) + (bodies <= 21 ? 0.055 : 0) + (age <= 24 && room_up >= 10 ? 0.085 : 0);
     p *= age >= 34 ? 0.25 : age >= 31 ? 0.5 : age >= 29 ? 0.8 : 1; if (g == 0 && !shrt) p *= 0.7; p *= 0.6 + 0.8 * risk; return p > 0.9 ? 0.9 : p; }
 double fr_wire(unsigned char* P, unsigned char* club);   /* friends.inc: a close friend there puts in a word */
-static double g_wv_p; static int g_wv_app = 100;   /* the last answer; [waivers] appetite_pct */
+static double g_wv_p; static int g_wv_look = 40;   /* [waivers] look: chance in 1000 of one club, 0 = off */ static int g_wv_app = 100;   /* the last answer; [waivers] appetite_pct */
 static int g_wv_dry;   /* waivercut.inc: only ask, file nothing */
 static int wv_decide(void* dm, unsigned char* P, unsigned char* pd, unsigned char* c, unsigned char* club, double bar) {
     static const int LAST[3] = { 2, 7, 13 }, CORE[3] = { 1, 4, 9 };   /* goalie, defence, forward: last man carried; a top-9 / top-4 / starter job */
@@ -69,21 +69,21 @@ static int wv_decide(void* dm, unsigned char* P, unsigned char* pd, unsigned cha
     int camp = g_doy >= 250 && g_doy < 281, full = !camp && bodies >= 23; if (full) need += 1.5; if (need < 0.5) need = 0.5;
     int S = g_season_year < 2026 ? 2026 : g_season_year, cap, flo, mn, elc; fin_schedule(S, &cap, &flo, &mn, &elc);
     typedef int (__fastcall *hit_fn)(void*); int hit = ((hit_fn)VA(0x982FC0))(c) - 52 * ret_weekly_off(pid, cid); if (hit < 0) hit = 0; double yl = season_left_x100(c) / 100.0;
-    int cheap = hit <= mn * 1.35 || hit <= elc * 1.1, ca = *(short*)(pd + 12), pa = *(short*)(pd + 14), up = 0;
+    int cheap = hit <= mn * 1.35 || hit <= elc * 1.1, ca = *(short*)(pd + 12), pa = *(short*)(pd + 14), up = 0, look = g_wv_look > 0 && !camp && g && age <= 28 && cheap && win < 0.5 && v >= worst - 3;   /* from October on a man who is as good as the last on the roster, young and cheap finds a taker now and then: 51 men on waivers in five weeks of a test, not one taken; in the NHL about one in ten */
     if (v < worst + need) {   /* not an upgrade now: is he a young player worth waiting for? */
-        double wait = win < 0 ? 4.0 + 9.0 * -win * (0.5 + pl->patience) : 4.0 - 3.0 * win; if (age > (win < -0.25 ? 24 : 23) || !cheap || pa <= ca) return WV_NEED;
-        double paj = pa + ep; if (paj < core + 2.0 + (bar - g_wv_margin) || paj - ca < 12 || v < worst - wait) return WV_NEED; up = 1; }
+        double wait = win < 0 ? 4.0 + 9.0 * -win * (0.5 + pl->patience) : 4.0 - 3.0 * win; if (!look && (age > (win < -0.25 ? 24 : 23) || !cheap || pa <= ca)) return WV_NEED;
+        double paj = pa + ep; if (age > (win < -0.25 ? 24 : 23) || pa <= ca || paj < core + 2.0 + (bar - g_wv_margin) || paj - ca < 12 || v < worst - wait) { if (!look) return WV_NEED; } else look = 0, up = 1; } else look = 0;
     /* the contract: a little over market is fine for one year, not with term; term for a 31+ player only at depth money */
     double worth = market_value(P, cap) * exp(ea / 36.0); if (worth < mn) worth = mn; double tol = yl <= 1.05 ? 1.30 + (win > 0.25 ? 0.15 * win : 0) : yl <= 2.05 ? 1.12 : 0.95; double lim = worth * tol; if (lim < mn * 1.3) lim = mn * 1.3;
     if (hit > lim || (age >= 31 && yl > 2.05 && hit > mn * 1.35)) return WV_WORTH;
     if (win < -0.25 && !up && age >= 30 && yl > 1.05) return WV_WORTH;             /* a rebuild takes no veteran with term */
     int room = wv_room(club, mn, cap); if (hit >= room) return WV_CAP; if (nc >= g_wv_climit) return WV_CONTR;
-    g_wv_p = wv_appetite(v, up ? 0 : v - worst - need, g, age, pa - ca, n < k, bodies, pl->risk) * g_wv_app / 100.0 * fr_wire(P, club) * (1 + sns_fit(club, P, 0.35)); if (g_wv_p > 0.95) g_wv_p = 0.95;
+    g_wv_p = wv_appetite(v, up ? 0 : v - worst - need, g, age, pa - ca, n < k, bodies, pl->risk) * g_wv_app / 100.0 * fr_wire(P, club) * (1 + sns_fit(club, P, 0.35)) * (camp ? 0.6 : 1);   /* September 2026: about 250 on waivers, six taken; 22 of 250 in a test */ if (look) g_wv_p = g_wv_look / 1000.0 * (0.6 + 0.8 * pl->risk) * g_wv_app / 100.0; if (g_wv_p > 0.95) g_wv_p = 0.95;
     if (g_wv_dry) return WV_CLAIM;
     if ((hash3((unsigned)pid, (unsigned)cid, 400 + (unsigned)(g_day_seq / 30)) % 10000) >= (unsigned)(g_wv_p * 10000)) return WV_PASS;
     ((wv_add_fn)VA(0x6CBE40))(dm, 0, P, club); g_wv_claims++; sns_note("claims", club, P);
     if (g_log && g_wv_nlog++ < 600) fprintf(g_log, "WCLAIM pid=%d club=%d why=%s%s grp=%c age=%d value=%.1f worst=%.1f need=%.1f ca=%d pa=%d hit=%.2fM worth=%.2fM years=%.1f room=%.2fM contracts=%d roster=%d window=%.2f y=%d d=%d\n",
-        pid, cid, up ? "upside" : win > 0.25 ? "contender-depth" : "upgrade", n < k ? "+short" : full ? "+full" : "", "GDF"[g], age, v, worst, need, ca, pa, hit / 1e6, worth / 1e6, yl, room / 1e6, nc, bodies, win, *(unsigned short*)(VA(0xFDA046) + 2), *(unsigned short*)VA(0xFDA046));
+        pid, cid, look ? "a look" : up ? "upside" : win > 0.25 ? "contender-depth" : "upgrade", n < k ? "+short" : full ? "+full" : "", "GDF"[g], age, v, worst, need, ca, pa, hit / 1e6, worth / 1e6, yl, room / 1e6, nc, bodies, win, *(unsigned short*)(VA(0xFDA046) + 2), *(unsigned short*)VA(0xFDA046));
     return WV_CLAIM; }
 /* a claimed player gets a real look: his new club does not waive or demote him for three weeks (used by the keep test, clauses.inc) */
 static struct { int pid, day; } g_wv_hold[64]; static unsigned g_wv_holdn;
@@ -116,7 +116,7 @@ __attribute__((force_align_arg_pointer)) static char __stdcall wv_put1(unsigned 
 static int qo_callfront(unsigned va, void* to, void** was, const char* what);   /* qol.inc */
 static void waivers_install(void) {
     if (!g_ini[0] || !(g_wv_on = GetPrivateProfileIntA("waivers", "smart", 1, g_ini))) { g_wv_on = 0; logf_("waiver claims: stock"); return; }
-    g_wv_app = GetPrivateProfileIntA("waivers", "appetite_pct", 100, g_ini); if (g_wv_app < 0 || g_wv_app > 500) g_wv_app = 100; waivercut_install(); g_wv_margin = GetPrivateProfileIntA("waivers", "margin", 5, g_ini); g_wv_pct = GetPrivateProfileIntA("waivers", "claim_pct", 0, g_ini); g_wv_climit = GetPrivateProfileIntA("waivers", "contract_limit", 50, g_ini);
+    g_wv_app = GetPrivateProfileIntA("waivers", "appetite_pct", 100, g_ini); if (g_wv_app < 0 || g_wv_app > 500) g_wv_app = 100; waivercut_install(); g_wv_look = GetPrivateProfileIntA("waivers", "look", 40, g_ini); g_wv_margin = GetPrivateProfileIntA("waivers", "margin", 5, g_ini); g_wv_pct = GetPrivateProfileIntA("waivers", "claim_pct", 0, g_ini); g_wv_climit = GetPrivateProfileIntA("waivers", "contract_limit", 50, g_ini);
     if (g_wv_margin < 0 || g_wv_margin > 30) g_wv_margin = 5; if (g_wv_pct < 0 || g_wv_pct > 100) g_wv_pct = 0;   /* 0 = no steering: only the clubs' own judgement */ if (g_wv_climit < 30) g_wv_climit = 50;
     /* the skip goes in first: without it the wrapper must not run, or clubs would claim by both rules */
     if (!patch_call((unsigned char*)g_exe_base, 0x2CC296, 0x2CCDE0, (void*)wv_count_wrap, "waiver claims: NHL AI clubs leave the engine loop (0x6CC296)")) { g_wv_on = 0; return; }

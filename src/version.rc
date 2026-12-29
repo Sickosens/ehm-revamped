@@ -1,6 +1,6 @@
 1 VERSIONINFO
-FILEVERSION 2,76,0,0
-PRODUCTVERSION 2,76,0,0
+FILEVERSION 2,77,0,0
+PRODUCTVERSION 2,77,0,0
 FILEOS 0x4
 FILETYPE 0x2
 BEGIN
@@ -10,9 +10,9 @@ BEGIN
     BEGIN
       VALUE "CompanyName", "EHM Revamped (unofficial fan mod)"
       VALUE "FileDescription", "EHM Revamped: mod for Eastside Hockey Manager 1.5.0"
-      VALUE "FileVersion", "2.76"
+      VALUE "FileVersion", "2.77"
       VALUE "ProductName", "EHM Revamped"
-      VALUE "ProductVersion", "2.76"
+      VALUE "ProductVersion", "2.77"
     END
   END
   BLOCK "VarFileInfo"

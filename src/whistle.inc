@@ -1,4 +1,4 @@
-/* ---- whistle.inc (v2.76): how much a referee lets go in a big game.
+/* ---- whistle.inc (v2.77): how much a referee lets go in a big game.
    Real NHL: over a whole playoff year there are as many power plays as in the season or a few more, most of them in the first round, fewer in the later rounds; what changes is the end of a close game. So:
      playoffs         a few contacts more are let go, a little more with every round (by the date, 18 April to 20 June)
      third period     one goal or none between them: from the 10th minute on some, in the last five minutes and in overtime about half. In the season the same with less, more in the race for the playoffs and between rivals

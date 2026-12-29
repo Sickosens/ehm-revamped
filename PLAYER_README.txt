@@ -1,6 +1,6 @@
 EHM REVAMPED
 An unofficial, free fan mod for Eastside Hockey Manager 1.5.0 (Steam, Windows).
-Version 2.76.
+Version 2.77.
 
 NOTICE
 EHM Revamped is an unofficial fan mod. It is free. It is not affiliated with or
@@ -50,7 +50,7 @@ You do not want to start the setup program? The folder "without the app" has Ins
 Uninstall.bat and "Mod on or off.bat". They do the same in a text window. What they do can
 be read with Notepad in files\Installer.ps1.
 
-NEW 2.76, OFF, REMOVE
+NEW 2.77, OFF, REMOVE
 - A newer version: extract it, start its setup program and press Update. The settings you
   have changed stay, and so do your careers. Lists you have edited (the ehm_modern_*.csv files) stay
   too; a newer one is put beside yours with .new at the end of its name.

@@ -79,7 +79,8 @@ static int g_s2_shoot, g_s2_cut, g_s2_dshoot, g_s2_fcut, g_s2_gv, g_s2_tk, g_s2_
 static int s2_w(void* pl) { unsigned char* pd = s2_pd(pl); if (!pd) return 0;   /* per mille */
     if (pl_pos(pl) == 1) { int w = ((pd[80] + pd[72] + pd[61] + pd[51]) * 10 / 4 - 640) * 1000 / 260; return w < 0 ? 0 : w > 1000 ? 1000 : w; }
     int w = (*(short*)(pd + 12) - 155) * 25; return w < -600 ? -600 : w > 1000 ? 1000 : w; }
-static int s2_finish1(void* sh) { int d = pl_pos(sh); if (d == 1) return g_d_fin == 100 ? 100 : 100 + (g_d_fin - 100) * (350 + s2_w(sh) * 115 / 100) / 1000; if (d || (!g_s2_cut && !g_s2_fcut)) return 100; int w = s2_w(sh); return 100 - g_s2_fcut - (w > 0 ? g_s2_cut * w : g_s2_cut * w / 3) / 1000; }
+static int s2_finish1(void* sh) { int d = pl_pos(sh); if (d == 1) return g_d_fin == 100 ? 100 : 100 + (g_d_fin - 100) * (420 + s2_w(sh) * 55 / 100) / 1000;   /* 350 and 115 until Dec 29: with the tips on, three defencemen of a season had 31 to 40 goals */
+    if (d || (!g_s2_cut && !g_s2_fcut)) return 100; int w = s2_w(sh); return 100 - g_s2_fcut - (w > 0 ? g_s2_cut * w : g_s2_cut * w / 3) / 1000; }
 static int s2_finish(void* sh) { int a = s2_finish1(sh), k2 = s2_finish2((unsigned char*)sh); return k2 == 100 ? a : a * k2 / 100; }   /* the league's factor (leagues.inc) on top of it, not in its place: otherwise the defencemen of the other leagues lose their own finishing */
 static int lgx_shoot(unsigned char* e);   /* leagues.inc: a league that shoots more */
 __attribute__((used, force_align_arg_pointer)) int __cdecl s2_shoot(void* pl, int v) { v &= 0xffff; if (v <= 0 || v > 30000 || !readable(pl, 0x830)) return v; { int q = lgx_shoot(*(unsigned char**)((char*)pl + 0x24)); if (q != 100) { v = v * q / 100; if (v > 30000) v = 30000; } } int d = pl_pos(pl), p = d == 0 ? g_s2_shoot : d == 1 ? g_s2_dshoot : 0; if (!p) return v; v += v * p / 100 * s2_w(pl) / 1000; return v < 0 ? 0 : v > 30000 ? 30000 : v; }

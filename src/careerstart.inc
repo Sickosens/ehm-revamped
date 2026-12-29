@@ -1,4 +1,4 @@
-/* ---- careerstart.inc (v2.76): no trades before the first day of a career.
+/* ---- careerstart.inc (v2.77): no trades before the first day of a career.
    With leagues whose season begins in July the engine plays the weeks up to the chosen start (June 30 to August 11) while it makes the career, before anybody can say which club he takes. Our desk and star trades worked in those weeks:
    Ottawa sent Ullmark to Philadelphia for Bonk, a first and a second on July 4, and the person found Bonk on his team on day one (28 Dec 2026). The rosters of the database are the rosters of the first day.
    Nobody = none of the 30 places for persons is taken. A person on vacation, without a club or in a network game takes his place, so nothing changes in a running career. [trades] before_start=1 brings the old way back */

@@ -266,7 +266,7 @@ int tv_run(tv_show_t* s) {
         /* by itself */
         if (!z.pause && !z.fast) { if (q->n && z.line < q->n - 1) { if (z.ms_line >= tv_linems(q, z.line)) { z.line++; z.ms_line = 0; } } else if ((!q->n || z.ms_line >= tv_linems(q, z.line) + q->hold_ms) && z.ms >= q->min_ms && (q->n || z.ms >= 2500) && !(q->flags & (TV_F_WAIT | TV_F_RESULT))) go = z.scene + 1; }
         if (s2) { tv_frame(s, &z, w, h); if (wipe < 560 && !(q->flags & TV_F_CUT)) { unsigned a = s->c1, b = s->c2, k; if (q->club >= 0) tv_colours(q->club, &a, &b, &k); tv_wipe(old, w, h, wipe, a, b); } else if (wipe < 220) tv_soft(old, w, h, wipe); TV_FRAME_DONE(&z); *VA(0xF7F9D2) = 1; su_call(VA(0xC646F0), 0, 0, 0, 0); frames++; }
-        su_call(VA(0xC62A60), 0, 0, 0, 0); if (win_closing()) { out = TV_CLOSED; break; }
+        ui_pump(); if (win_closing()) { out = TV_CLOSED; break; }
         int mx = *(int*)VA(0xFD8ACC), my = *(int*)VA(0xFD8AC4), hot = -1, act = -1; for (int i = 0; i < TZV_N; i++) if (mx >= g_tvz[i].x0 && mx <= g_tvz[i].x1 && my >= g_tvz[i].y0 && my <= g_tvz[i].y1) hot = i; g_tvz_hot = hot; g_ed_wheel = 0;
         int key = *(int*)VA(0xFD8AD4); if (key) *(int*)VA(0xFD8AD4) = 0; int ch = *VA(0xFD8AC0); if (ch) *VA(0xFD8AC0) = 0;
         if (ui_press()) { if (!down) press = hot; down = 1; } else if (down) { down = 0; if (press == hot) act = hot < 0 ? 100 : hot; }

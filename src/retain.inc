@@ -97,7 +97,8 @@ static int __fastcall pv_wrap0(void* offer, void* edx, unsigned char* P, unsigne
     if (!g_ret_on || !g_npend || !P || !C || !(pr = pend_find(offer, *(int*)(P + 8))) || *(int*)(C + 8) == pr->retainer || !(c = main_contract(P))) return g_pv(offer, edx, P, C, why, cat, a5, a6);
     int save[12]; memcpy(save, c + 0x10, 48); int k = 100 - pr->pct; for (int i = 0; i < 12; i++) ((int*)(c + 0x10))[i] = (int)((long long)save[i] * k / 100);
     int r = g_pv(offer, edx, P, C, why, cat, a5, a6); memcpy(c + 0x10, save, 48); return r; }
-static int __fastcall pv_wrap(void* offer, void* edx, unsigned char* P, unsigned char* C, void* why, void* cat, int a5, int a6) { unsigned long long t0 = __rdtsc(); int r = pv_wrap0(offer, edx, P, C, why, cat, a5, a6); if (r > 1500) r = onet_price(offer, P, C, r); if (r > 0) r = rt_price(P, C, r); if (r > 0) r = hv_price(P, C, r); g_cyc_pv += __rdtsc() - t0; g_cnt_pv++; return r; }
+static int rvl_price(unsigned char* o, void* edx, unsigned char* P, unsigned char* C, int r);   /* youngprice.inc */
+static int __fastcall pv_wrap(void* offer, void* edx, unsigned char* P, unsigned char* C, void* why, void* cat, int a5, int a6) { unsigned long long t0 = __rdtsc(); int r = pv_wrap0(offer, edx, P, C, why, cat, a5, a6); if (r > 0) r = rvl_price(offer, edx, P, C, r); if (r > 1500) r = onet_price(offer, P, C, r); if (r > 0) r = rt_price(P, C, r); if (r > 0) r = hv_price(P, C, r); g_cyc_pv += __rdtsc() - t0; g_cnt_pv++; return r; }
 /* ---- 0x9A8C00 deal value for club C: the retaining club counts what it keeps ---- */
 typedef int (__fastcall *dv_fn)(void*, void*, void*, void*, void*, int, int);
 static dv_fn g_dv;

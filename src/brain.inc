@@ -85,7 +85,8 @@ int brain_draft_err_x1000(unsigned char* club, unsigned char* judge, unsigned ch
 typedef int (__fastcall *pickv_fn)(void*, void*, void*, void*, int);
 int protect_value(void* offer, unsigned char* pick, unsigned char* club, int v);
 static double g_td_pm; static unsigned char* g_td_ps;   /* deadline.inc, td_price. While the desk prices a good man in the season a pick has one price, what the seller sees in it: the engine lets the giver count his own first four times as high as the taker does */
-static int __fastcall pickv_wrap(void* offer, void* edx, void* pick, unsigned char* club, int a3) { if (g_td_pm > 0 && g_td_ps) club = g_td_ps; int v = ((pickv_fn)VA(0x9ACE60))(offer, edx, pick, club, a3); v = protect_value(offer, pick, club, v);
+static double rvl_pick(unsigned char* o, unsigned char* k, unsigned char* C, int a3, int v);   /* youngprice.inc */
+static int __fastcall pickv_wrap(void* offer, void* edx, void* pick, unsigned char* club, int a3) { if (g_td_pm > 0 && g_td_ps) club = g_td_ps; int v = ((pickv_fn)VA(0x9ACE60))(offer, edx, pick, club, a3); v = (int)rvl_pick((unsigned char*)offer, (unsigned char*)pick, club, a3, v); v = protect_value(offer, pick, club, v);
     if (g_win_pct <= 0 || v <= 0 || club_run_by_human(club, 1)) return v; plan_t* p = club_plan(club); if (!p) return v; double m = 1.0;
     if (p->window > 0.25) m -= 0.14 * p->window * (0.5 + p->risk); else if (p->window < -0.25) m += 0.16 * -p->window * (0.5 + p->patience);
     m = 1.0 + (m - 1.0) * g_win_pct / 100.0; int gmmind_pick(void*, unsigned char*, unsigned char*, int); double td_dear(void*, unsigned char*, unsigned char*); return (int)(gmmind_pick(offer, pick, club, (int)(v * m)) * td_dear(offer, pick, club)); }

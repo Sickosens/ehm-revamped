@@ -3,7 +3,7 @@
    Now a man whose contract ends and who is free in summer has a price of his own during the season (rnt_math below, in the points of the desk: second = 45, first = 100), for "offer to all", for the deals of computer clubs and as a limit for what a person can ask directly.
    Clubs in the race with a place for him pay it with picks and young men who are not among their best; nobody gives a regular for ten weeks. [trades] rental_market=1. Log OPENOFFER ... rental. Include after startrade.inc */
 /* a young man costs what he may become, not what he does today */
-static double rnt_asset(unsigned char* P) { unsigned char* pd = P && readable(P, 0x84) ? *(unsigned char**)(P + 0x24) : 0; if (!pd || !readable(pd, 0x60)) return 0; double v = td_man_pts(P); if (person_age(P) <= 23) { double u = (draft_seen_pa(P, .5) - g_reg_lvl + 6) * 2.6; if (u > 120) u = 120; if (u > v) v = u; } return v; }
+static double rnt_asset(unsigned char* P) { unsigned char* pd = P && readable(P, 0x84) ? *(unsigned char**)(P + 0x24) : 0; if (!pd || !readable(pd, 0x60)) return 0; double v = td_man_pts(P); if (!g_rvl_on && person_age(P) <= 23) { double u = (draft_seen_pa(P, .5) - g_reg_lvl + 6) * 2.6; if (u > 120) u = 120; if (u > v) v = u; } return v; }
 /* a chance in 100 that a club in the race with a place for him calls */
 /* begin rnt_call_math */
 static int rnt_call_math(double pts, double cup, int left) { double p = pts >= 85 ? 80 : pts >= 60 ? 62 : pts >= 45 ? 48 : pts >= 30 ? 30 : 16; p += cup > 0.5 ? 8 : cup < 0.2 ? -8 : 0; if (left < 1 || left > 28) p *= 0.5; return p < 0 ? 0 : (int)p; }

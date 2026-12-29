@@ -21,6 +21,16 @@
 | Steam's "Verify integrity" with the mod in the folder (2.76, laptop) | done: all 2390 files of the game valid, and none of the mod's files changed by it |
 | A second PC that never had the mod (Windows 11 laptop, 2.76) | done by hand: setup app refuses the older game version with an explanation; update from 2.75; remove (the folder is as Steam made it); fresh install; two starts; new career with NHL and OHL, August to October 2026; one NHL game; save, quit, load; a career started on 2.75 loaded. It found that the notes for new players ("Tutorial Screens", on in a fresh install) hid the page and could block the lines page, and that the new look had to be chosen by hand; both fixed in 2.76 |
 
+## New in 2.77
+|---|---|
+| The game view moves evenly | measured in the real game from Steam on a laptop, 1920 x 1080: pictures in which the men stood still during play went from 9.6% to 0.3%. Clips on Extended 0%, about 70 pictures a second. Key Only only in the test program |
+| Draft preview, Watch the Pick | real game from Steam on a laptop: 59 and 62 pictures a second (they waited for the mouse before) |
+| Draft clock when the draft is opened from the message | real game from Steam on a laptop: runs for every club, club after club picks by itself, "You are on the clock" at the manager's pick |
+| Fights between goalies | test program: 1 in about 1,700 simulated games; never more than two in an NHL season |
+| Trades between NHL clubs | the first months of a season simulated three times and every NHL trade read; the rule for a late pick in return for a regular who has to go came last |
+| One press of the button is one click | test program: tabs and buttons held for up to a quarter of a second, always once |
+| Staff Search crash | reported by a tester, **not** seen here; if it happens again we need ehm_modern_crash.txt |
+
 ## New in 2.76
 |---|---|
 | "Quit to Start Screen" on a game day, after Continue and before the game | crashed until December 27, fixed; tried by hand at two moments, the career loaded again afterwards |
