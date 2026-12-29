@@ -80,7 +80,7 @@ static int ls_run(unsigned* sel) { int p, sw, sh; unsigned* sf = ui_surface(&p, 
         if (draw && s2) { draw = 0; for (int y = 0; y < sh; y++) for (int x = 0; x < sw; x++) { unsigned v = keep[y * sw + x]; s2[y * p2 + x] = 0xFF000000u | (((v & 0xFF00FF) * 97 >> 8) & 0xFF00FF) | (((v & 0xFF00) * 97 >> 8) & 0xFF00); } ls_draw(&l, m, hot); *VA(0xF7F9D2) = 1; su_call(VA(0xC646F0), 0, 0, 0, 0); }
         su_call(VA(0xC62A60), 0, 0, 0, 0); if (win_closing()) break; int mx = *(int*)VA(0xFD8ACC), my = *(int*)VA(0xFD8AC4), now = ls_at(&l, mx, my), re = 0;
         if (*VA(0xFD8AC0)) { int c = *VA(0xFD8AC0); *VA(0xFD8AC0) = 0; if (c == 0x1B) break; }
-        if (*VA(0xFD80F6)) { if (!down) press = now; down = 1; } else if (down) { down = 0; if (now == press && now >= 0) { if (now == 102) { if (m) { out = 1; break; } } else if (now == 101) m = LS_DEF; else if (m >> now & 1) m &= ~(1u << now); else if (ls_count(m) < LS_MAX) m |= 1u << now; re = 1; } }
+        if (ui_press()) { if (!down) press = now; down = 1; } else if (down) { down = 0; if (now == press && now >= 0) { if (now == 102) { if (m) { out = 1; break; } } else if (now == 101) m = LS_DEF; else if (m >> now & 1) m &= ~(1u << now); else if (ls_count(m) < LS_MAX) m |= 1u << now; re = 1; } }
         if ((re || now != hot) && s2) { hot = now; ls_draw(&l, m, hot); *VA(0xF7F9D2) = 1; su_call(VA(0xC646F0), 0, 0, 0, 0); }
         Sleep(5); }
     *VA(0xFD80F6) = 0; *slot = was; { int w, h; unsigned* s = ui_surface(&p, &w, &h); if (s && w == sw && h == sh) { for (int y = 0; y < h; y++) memcpy(s + y * p, keep + y * w, w * 4); *VA(0xF7F9D2) = 1; } } free(keep); if (out) *sel = m; return out; }

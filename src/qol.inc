@@ -156,7 +156,7 @@ static int qp_run(int cont, int* v) { int p, sw, sh; unsigned* sf = ui_surface(&
         su_call(VA(0xC62A60), 0, 0, 0, 0); if (win_closing()) break;        /* the window is being closed: back to the game, it asks */
         int mx = *(int*)VA(0xFD8ACC), my = *(int*)VA(0xFD8AC4), now = -1; for (int i = 0; i < g_qzn; i++) if (mx >= g_qz[i].x0 && mx <= g_qz[i].x1 && my >= g_qz[i].y0 && my <= g_qz[i].y1) now = i; if (now != hot) { hot = now; draw = 1; }
         if (*VA(0xFD8AC0)) { int c = *VA(0xFD8AC0); *VA(0xFD8AC0) = 0; if (c == 0x1B) break; if (c == 0xD) { out = cont ? QZ_GO : QZ_STAY; break; } }        /* not Space: who taps it for Continue would never see the list */
-        if (*VA(0xFD80F6)) { if (!down) press = now; down = 1; } else if (down) { down = 0; if (now >= 0 && now == press) { out = g_qz[now].k; *v = g_qz[now].v; break; } }
+        if (ui_press()) { if (!down) press = now; down = 1; } else if (down) { down = 0; if (now >= 0 && now == press) { out = g_qz[now].k; *v = g_qz[now].v; break; } }
         Sleep(5); }
     *VA(0xFD80F6) = 0; *(int*)VA(0xFD8AD4) = 0; *slot = was; g_pcd_head = washead; { int w, h; unsigned* s = ui_surface(&p, &w, &h); if (s && w == sw && h == sh) { for (int y = 0; y < h; y++) memcpy(s + y * p, keep + y * w, w * 4); *VA(0xF7F9D2) = 1; } } free(keep); g_qo_run = 0; return out; }
 /* the buttons for qualifying offers: o = what the list answered */

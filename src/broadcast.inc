@@ -269,7 +269,7 @@ int tv_run(tv_show_t* s) {
         su_call(VA(0xC62A60), 0, 0, 0, 0); if (win_closing()) { out = TV_CLOSED; break; }
         int mx = *(int*)VA(0xFD8ACC), my = *(int*)VA(0xFD8AC4), hot = -1, act = -1; for (int i = 0; i < TZV_N; i++) if (mx >= g_tvz[i].x0 && mx <= g_tvz[i].x1 && my >= g_tvz[i].y0 && my <= g_tvz[i].y1) hot = i; g_tvz_hot = hot; g_ed_wheel = 0;
         int key = *(int*)VA(0xFD8AD4); if (key) *(int*)VA(0xFD8AD4) = 0; int ch = *VA(0xFD8AC0); if (ch) *VA(0xFD8AC0) = 0;
-        if (*VA(0xFD80F6)) { if (!down) press = hot; down = 1; } else if (down) { down = 0; if (press == hot) act = hot < 0 ? 100 : hot; }
+        if (ui_press()) { if (!down) press = hot; down = 1; } else if (down) { down = 0; if (press == hot) act = hot < 0 ? 100 : hot; }
         if (ch == 0x1B) act = TZV_SKIP; else if (ch == ' ' || ch == 13) act = 100; else if (ch == 'p' || ch == 'P') act = TZV_PAUSE; else if (ch == 's' || ch == 'S') act = TZV_SPEED; else if (key == 0x27) act = TZV_NEXT; else if (key == 0x25) act = 101;
         if (act == TZV_PAUSE) z.pause = !z.pause; else if (act == TZV_SPEED) g_tv_speed = (g_tv_speed + 1) % 3;
         else if (act == 100) { z.pause = 0; if (q->n && z.ms_line < q->ln[z.line].wait_ms + tv_typed(q->ln[z.line].text)) z.ms_line = q->ln[z.line].wait_ms + tv_typed(q->ln[z.line].text); else if (q->n && z.line < q->n - 1) { z.line++; z.ms_line = 0; } else if (z.ms < q->min_ms) z.ms = q->min_ms; else go = z.scene + 1; }

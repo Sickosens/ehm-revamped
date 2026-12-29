@@ -27,6 +27,7 @@ static int fo_waits(int i) { return !(fo_isface(i) && !g_mf_up) && FOL[i].when !
 static void fo_read(int* o) { for (int i = 0; i < FO_N; i++) o[i] = g_ini[0] ? GetPrivateProfileIntA(FOL[i].sec, FOL[i].key, FOL[i].def, g_ini) : FOL[i].def; }
 /* the live game's own screen: what happens on the ice stays as it is until the game is over, so that a replay of it is the same game */
 static int fo_match(void) { int u = *(short*)VA(0xFEA26C); if (u < 0 || u >= 30) return 0; unsigned char* d = *(unsigned char**)(VA(0xFDD91C) + u * 0x690); return d && readable(d, 12) && *(void**)(d + 8) == *(void**)(VA(0x5EAA43) + 1); }
+static int qk_match(void) { return fo_match(); }      /* quickclick.inc */
 static int fo_can(int i) { if (fo_isface(i)) return g_mf_up && (!strcmp(FOL[i].key, "enabled") || g_mf_want); if (FOL[i].page != FOP_DISPLAY && FOL[i].page != FOP_HISTORY && FOL[i].when <= FO_GAME && fo_match()) return 0; return 1; }
 static int fo_set(int i, int v) { if (g_fo_cur[i] == v) return 0; char b[16]; snprintf(b, sizeof b, "%d", v); int ok = g_ini[0] && WritePrivateProfileStringA(FOL[i].sec, FOL[i].key, b, g_ini); if (!ok) { g_fo_bad = 1; if (!fo_live(i)) return 0; }
     FO_LOG("%s.%s %d -> %d (%s)%s\n", FOL[i].sec, FOL[i].key, g_fo_cur[i], v, fo_live(i) ? "at once" : FOL[i].when == FO_GAME ? "next games" : "after a restart", ok ? "" : " the ini could not be written"); g_fo_cur[i] = v; if (fo_live(i)) *FOL[i].live = v; if (fo_isface(i)) faces_set(); return 1; }
@@ -79,7 +80,7 @@ static int fo_run(void) { int p, sw, sh, look = 0; unsigned* sf = ui_surface(&p,
         if (draw && s2) { draw = 0; for (int y = 0; y < sh; y++) for (int x = 0; x < sw; x++) { unsigned v = keep[y * sw + x]; s2[y * p2 + x] = 0xFF000000u | (((v & 0xFF00FF) * 97 >> 8) & 0xFF00FF) | (((v & 0xFF00) * 97 >> 8) & 0xFF00); } fo_draw(&l, hot); *VA(0xF7F9D2) = 1; su_call(VA(0xC646F0), 0, 0, 0, 0); }
         su_call(VA(0xC62A60), 0, 0, 0, 0); if (win_closing()) break; int mx = *(int*)VA(0xFD8ACC), my = *(int*)VA(0xFD8AC4), now = fo_at(&l, mx, my), re = 0;
         if (*VA(0xFD8AC0)) { int c = *VA(0xFD8AC0); *VA(0xFD8AC0) = 0; if (c == 0x1B) break; }
-        if (*VA(0xFD80F6)) { if (!down) press = now; down = 1; } else if (down) { down = 0; if (now == press && now >= 0) { if (fo_do(now, &look)) break; re = 1; } }
+        if (ui_press()) { if (!down) press = now; down = 1; } else if (down) { down = 0; if (now == press && now >= 0) { if (fo_do(now, &look)) break; re = 1; } }
         if ((re || now != hot) && s2) { hot = now; fo_draw(&l, hot); *VA(0xF7F9D2) = 1; su_call(VA(0xC646F0), 0, 0, 0, 0); }
         Sleep(5); }
     *VA(0xFD80F6) = 0; *slot = was; g_pcd_head = head; { int w, h; unsigned* s = ui_surface(&p, &w, &h); if (s && w == sw && h == sh) { for (int y = 0; y < h; y++) memcpy(s + y * p, keep + y * w, w * 4); *VA(0xF7F9D2) = 1; } } free(keep); return look; }
