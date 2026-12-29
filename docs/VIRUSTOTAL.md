@@ -1,4 +1,6 @@
 # VirusTotal, version 2.76
+
+> **December 28, 9:17 PM:** `ehm_modern.dll` and the zip were built again after these scans (photo fix, clickable names in the news). Their results below belong to the build before; a new scan follows.
 Every file of the package has a link that leads to the result for exactly this file (its SHA-256 is in the link), so anybody can look and scan it again. Sent on December 27 and 28, 2026.
 
 The two DLLs change a running game in memory and are not signed. A few scanners guess that this looks suspicious.
