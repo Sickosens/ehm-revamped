@@ -14,7 +14,7 @@ Expected for 2.76 (also in SHA256SUMS.txt):
 
 | File | SHA-256 |
 |---|---|
-| `ehm_modern.dll` | `221632f6b751eb3253538afee67cc5499b61d45441477162a5432b145e5f5e9e` |
+| `ehm_modern.dll` | `818acfe13f083dc98e95c852e183ab678956a5d424e51e1d4a51d94f14fdb2ed` |
 | `d3d9.dll` | `47a35c7e5de1e28719c20e08d2ac81777ac28850878496b1efc85c17fbea9d3e` |
 
 Two builds in two different folders with separate compiler caches gave exactly these files. GitHub's own computers get the same files too (Actions, "Build check"). A build on Windows or with another compiler version has not been compared yet. **If yours differs, please say so and name your system and `python3 -m ziglang version`.**

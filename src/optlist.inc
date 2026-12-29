@@ -21,7 +21,7 @@ static const fo_t FOL[] = {
     { FOP_DISPLAY, FO_BOOT, "livestats", "zoom_button", 1, FO_D, FO_D, 0, 0, "Large Rink button during games", "Changes the size of the rink with one click.", FO_SW },
     { FOP_DISPLAY, FO_NOW, "view2d", "officials", 1, FO_D, FO_D, &g_v2_off, &g_v2_on, "Referees on the ice", "Shows referees and linesmen in the 2D game.", FO_SW },
     { FOP_DISPLAY, FO_NOW, "view2d", "labels", 1, FO_D, FO_D, &g_v2_labels, &g_v2_on, "Short texts on the ice", "Says who does what in fights, scrums and breaks.", FO_SW },
-    { FOP_DISPLAY, FO_NOW, "view2d", "names", 1, FO_D, FO_D, &g_v2_names, &g_v2_on, "Names on the ice", "Last names under the players and the referee, in the full screen game.", FO_SW },
+    { FOP_DISPLAY, FO_NOW, "view2d", "names", 1, FO_D, FO_D, &g_v2_names, &g_v2_on, "Names on the ice", "Last names under the players and the referee, in every game you watch.", FO_SW },
     { FOP_DISPLAY, FO_NOW, "view2d", "new_rink", 1, FO_D, 0, &g_srk_on, 0, "New ice on the small rink", "The Highlights page and the small live rink get the ice of the full screen game. Off: the game's own picture.", FO_SW },
     { FOP_DISPLAY, FO_NOW, "view2d", "small_rink", 1, FO_D, FO_D, &g_v2_small, &g_v2_on, "2D scenes on the small rink too", "Off: fights, scrums and breaks are drawn in the full screen game only.", FO_SW },
     { FOP_DISPLAY, FO_GAME, "highlights", "fights", 1, FO_D, FO_D, 0, 0, "Show fights in the highlights", "Fights are shown like goals when you watch the key moments.", FO_SW },

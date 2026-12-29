@@ -3,7 +3,7 @@
    the screen never sees the button down and the click is lost. Here an "up" that comes in the same round as its "down" counts from the next round on. [ui] quick_click=1 */
 static unsigned g_qk_round, g_qk_down, g_qk_t, g_qk_seen, g_qk_tick; static int g_qk_up, g_qk_x, g_qk_y;   /* g_qk_tick: how often a screen has looked at the mouse. During a match several rounds of messages go by between two looks */
 static int qk_match(void);      /* below playercard.inc: a match is on */
-static int qk_kept(void) { return g_qk_down == g_qk_round || (g_qk_seen == g_qk_tick && GetTickCount() - g_qk_t < (qk_match() ? 300u : 60u)); }      /* until now a whole second everywhere: the game's own message boxes, which do not count their looks, waited that long after every tap */
+static int qk_kept(void) { return g_qk_down == g_qk_round || (g_qk_seen == g_qk_tick && g_qk_round - g_qk_down < (qk_match() ? 40u : 3u) && GetTickCount() - g_qk_t < (qk_match() ? 300u : 60u)); }      /* until now a whole second everywhere: the game's own message boxes, which do not count their looks, waited that long after every tap */
 __attribute__((used)) static void __cdecl qk_round(void) { bl_round(); g_qk_round++; if (g_qk_up && !qk_kept()) { g_qk_up = 0; *VA(0xFD80F6) = 0; } }
 __attribute__((used)) static void __cdecl qk_press(void) { *VA(0xFD80F6) = 1; g_qk_x = *(int*)VA(0xFD8ACC); g_qk_y = *(int*)VA(0xFD8AC4); g_qk_down = g_qk_round; g_qk_t = GetTickCount(); g_qk_seen = g_qk_tick; g_qk_up = 0; }
 __attribute__((used)) static void __cdecl qk_release(void) { if (*VA(0xFD80F6) && qk_kept() && g_qk_round) g_qk_up = 1; else { *VA(0xFD80F6) = 0; g_qk_up = 0; } }

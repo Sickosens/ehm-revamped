@@ -1,5 +1,5 @@
 # Commentary of EHM Revamped. "@ 100" = these lines stand behind line 100 of the commentary of the game, "- 100" = line 100 is left out, "& 100" = line 100 once more.
-# sha256 of the result: EED4E5FA41793EA5D189742E9CC580D6B065EE98CDBBDF522AA91DCF9AE47342
+# sha256 of the result: 063E402AA25BE2261A2778F6E6A6096B11474B3E421205096A6A4122696DDD29
 # base: A52A9B41D8BC182BBF751DF7412749742949579C38B360CCC02CFE686721ADEE
 - 9004
 - 9005
@@ -5120,6 +5120,36 @@ R <p1> would not fight <p2>
 > 1, 1250, 
 G <p1> laughs and heads to the bench|<p2> gets nothing for his trouble
 R <p1> ignored the challenge from <p2>
+> 1, 900, 
+G The horn goes, and nobody leaves|<p1> and <p2> have something to settle
+R <p1> and <p2> came together after the horn
+> 1, 900, 
+G That is the horn, but <p1> gives <p2> a shove|Here comes everybody else
+R <p1> shoved <p2> after the horn
+> 1, 900, 
+G <p2> has a word for <p1> after the horn|<p1> does not like it
+R <p1> and <p2> had words after the horn
+> 1, 900, 
+G Time is up, and <p1> goes looking for <p2>|The officials are right there
+R <p1> went after <p2> once time was up
+> 1, 900, 
+G The same men are out there again|<p1> and <p2> are at it right away
+R <p1> and <p2> went right back at it
+> 1, 900, 
+G Nobody changed after the last one|<p1> finds <p2> again
+R <p1> found <p2> again
+> 1, 900, 
+G You could see this coming|<p1> and <p2> pick up where they left off
+R <p1> and <p2> picked up where they left off
+> 1, 900, 
+G The referee has had enough|He tells both benches to change their lines
+R The referee told both teams to change their lines
+> 1, 900, 
+G The officials want new faces out there|<p1> and <p2> are sent to the bench
+R <p1> and <p2> were sent to the bench to cool off
+> 1, 900, 
+G The referee talks to both coaches|They get everybody off the ice
+R Both coaches had to change after a word from the referee
 @ 9434
 > 1, 900, 
 G Everybody has a partner out there !
@@ -9911,6 +9941,36 @@ R <p1> would not fight <p2>
 > 1, 1250, 
 G <p1> laughs and heads to the bench|<p2> gets nothing for his trouble
 R <p1> ignored the challenge from <p2>
+> 1, 900, 
+G The horn goes, and nobody leaves|<p1> and <p2> have something to settle
+R <p1> and <p2> came together after the horn
+> 1, 900, 
+G That is the horn, but <p1> gives <p2> a shove|Here comes everybody else
+R <p1> shoved <p2> after the horn
+> 1, 900, 
+G <p2> has a word for <p1> after the horn|<p1> does not like it
+R <p1> and <p2> had words after the horn
+> 1, 900, 
+G Time is up, and <p1> goes looking for <p2>|The officials are right there
+R <p1> went after <p2> once time was up
+> 1, 900, 
+G The same men are out there again|<p1> and <p2> are at it right away
+R <p1> and <p2> went right back at it
+> 1, 900, 
+G Nobody changed after the last one|<p1> finds <p2> again
+R <p1> found <p2> again
+> 1, 900, 
+G You could see this coming|<p1> and <p2> pick up where they left off
+R <p1> and <p2> picked up where they left off
+> 1, 900, 
+G The referee has had enough|He tells both benches to change their lines
+R The referee told both teams to change their lines
+> 1, 900, 
+G The officials want new faces out there|<p1> and <p2> are sent to the bench
+R <p1> and <p2> were sent to the bench to cool off
+> 1, 900, 
+G The referee talks to both coaches|They get everybody off the ice
+R Both coaches had to change after a word from the referee
 @ 10364
 > 1, 900,
 G Everybody's paired off !|Gloves and sticks litter the ice from the blue line to the net
