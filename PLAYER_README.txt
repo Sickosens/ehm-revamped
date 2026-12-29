@@ -88,15 +88,14 @@ LOGOS AND PHOTOS
 The mod shows the club logos and player photos that you have installed yourself. The
 installer tells you what it has found. Have none? Open the Steam Workshop of Eastside
 Hockey Manager and subscribe to a logo pack, for example "Logo Mega Pack - Premier
-Pivot Rosters", and to a player photo pack (facepack). Steam puts them in the right
+Pivot Rosters" by dani9, and to a player photo pack (facepack). Steam puts them in the right
 place, and the game and the mod use them by themselves. Without packs clubs have their
 letters on their colours instead.
 Trophies: photos from Wikimedia Commons where there is a free one, drawings of our own for
 the others. The names of the photographers are in modern_trophies\CREDITS.txt. Your own
 pictures: put them as .png files with the name of the trophy into the same folder.
-Faces of made-up players and staff are a second download, because it is large. Extract it
-into the folder of the game, so that the folder "modern_faces" lies beside ehm.exe. They
-are computer-made people. A real person never gets one unless you switch that on.
+AI-made faces for made-up players and staff are not in this download. They will be put on
+the Steam Workshop. They are computer-made people. A real person never gets one unless you switch that on.
 
 WHERE TO FIND WHAT
 Start screen     EHM Revamped Options
@@ -115,6 +114,8 @@ Coach            Actions: Position, Duties
 Your team        Manager menu, Board Confidence: set the team status (Contend, Playoffs,
                  Retool, Rebuild) and see what the owner thinks of it
 Lines            the page Set Lines is new; the old one is in More Actions
+                 Save / Load: keep lines and tactics under a name of your own and
+                 load them in another season or another career
 Tactics          button menu of the tactics page: Tactics, Special Teams
 A game you watch F11 or Full Screen, Large Rink, Choose Stats; Plan, Tone and Bench
 Draft            All Staff, the clock, Watch the Pick

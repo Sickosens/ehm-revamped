@@ -31,7 +31,27 @@ Unofficial, free fan mod for **Eastside Hockey Manager 1.5.0** (Steam, beta bran
 | `docs/` | how it loads, how to check it, test status |
 | `PLAYER_README.txt` | the README players get |
 
-**Second, optional download: faces of made-up people** (`modern_faces`, about 550 MB, not in this repository). They were made on the author's PC with the open image model FLUX.2 klein 4B (Apache 2.0). They show nobody real. The mod works without them.
+## Logos and photos
+- **Trophy photos: here and in the download.** 57 pictures, all from Wikimedia Commons, each photographer named with licence and link.
+- **AI-made faces: not here. They will be put on the Steam Workshop.** They are for made-up players and staff, show nobody real, and were made with the open image model FLUX.2 klein 4B (Apache 2.0). The mod works without them.
+- **Club and league logos: not here.** The mod shows the logo pack you have installed. Subscribe to [Logo Mega Pack - Premier Pivot Rosters](https://steamcommunity.com/sharedfiles/filedetails/?id=1720743334) by dani9 on the Steam Workshop.
+- **Photos of real players: not here.** The mod shows the facepack you have installed.
+
+## Credits
+| Who | For what |
+|---|---|
+| Celtic | EHM Revamped: idea, direction, testing |
+| Claude, by Anthropic | the code, written with AI |
+| Risto "Riz" Remes and Sports Interactive | Eastside Hockey Manager itself |
+| xECK29x | [Premier Pivot Database](https://steamcommunity.com/sharedfiles/filedetails/?id=1428241604), which the mod was made and tested with. Some club records come from it |
+| dani9 | Logo Mega Pack on the Steam Workshop, the logos the mod was tested with |
+| archibalduk | EHM Editor, EHM_DAL and the site [The Blue Line](https://www.ehmtheblueline.com) |
+| garfild | [EHM Assistant](https://ehmtheblueline.com/assistant) |
+| Photographers on Wikimedia Commons | trophy photos, all named in `modern_trophies\CREDITS.txt` of the game folder |
+| The Saira Project Authors | the font Saira Condensed (SIL Open Font License) |
+| The EHM community Discord | ideas and reports |
+
+Being named here does not mean that someone has checked or approved this mod. Logos, names and trophies belong to their clubs, leagues and owners. All sources: [THIRD_PARTY.txt](THIRD_PARTY.txt).
 
 ## Is this everything?
 Everything that goes into the public build is here. The private test version has two more parts, and they are not compiled into the public build: a link for a separate editor on the author's PC, and a research data file. They were cut out where the source says `#ifndef MOD_PUBLIC`. Some comments name notes and test folders (`out/...`, `bench/...`) that are not here.

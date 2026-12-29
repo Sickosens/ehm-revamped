@@ -28,6 +28,8 @@
 | Commentary to read again, Watch Again, the time left of a power play, the lines that are on the ice | test program, whole games in full screen and in the normal view |
 | Who takes a faceoff: the man chosen on Special Teams does | test program: right in about 95 of 100 draws, the rest is a man waved out of the circle |
 | Lines page: moves on the power play and penalty kill units | test program, 3,000 random moves; only men who are not dressed are refused, with a message |
+| Save / Load on the lines page | real game from Steam on a laptop: lines saved under a name, three places changed and a man swapped in, loaded: all back, the hurt man named; tactics saved and loaded |
+| Classic and modern view | the same lines in both, looked at after changes and after a load. Tactics set in the classic view and for one line in the modern view: each line played exactly that in the next game |
 | Tactics saved for all careers | saved, everything changed, loaded: the same; also loaded into another save with another club |
 | All pages of the mod | test program: every tab opened and about 30,000 random clicks on 20 pages, no crash, every page closes with X, Done or Esc. "Odds" and the draft pages not in this run |
 | Trades between NHL clubs: a regular never goes for next to nothing, a star in his best years costs a real package | the summers of 2026 and 2027 and one deadline simulated and read |

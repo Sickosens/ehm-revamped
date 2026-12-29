@@ -1,5 +1,23 @@
 EHM Revamped: what comes from others
 
+CREDITS
+- Celtic: EHM Revamped, idea, direction and testing. The code was written
+  with AI, the GitHub page of the project says which
+- Risto "Riz" Remes and Sports Interactive: Eastside Hockey Manager itself
+- xECK29x: Premier Pivot Rosters. The mod was made and tested with this database, and some
+  of the club records in ehm_modern_clubrecords.csv come from it. The database is not in
+  this download: subscribe to it on the Steam Workshop
+- dani9: Logo Mega Pack on the Steam Workshop, the club and league logos the mod was tested
+  with. The logos are not in this download: subscribe to the pack. The logos themselves
+  belong to the clubs and leagues
+- archibalduk: EHM Editor, EHM_DAL and the site The Blue Line (ehmtheblueline.com)
+- garfild: the saved game editor for EHM (ehmtheblueline.com/assistant)
+- Trophy photos: photographers on Wikimedia Commons, each one named with licence
+  and link in modern_trophies\CREDITS.txt
+- Everyone on the EHM community Discord who has sent ideas and reports
+Being named here does not mean that someone has checked or approved this mod.
+Somebody missing? Send Celtic a message.
+
 FONT
 Saira Condensed Bold, Copyright 2016 The Saira Project Authors
 (omnibus.type@gmail.com), with reserved font name "Saira". SIL Open Font License,
@@ -32,6 +50,9 @@ Photos from Wikimedia Commons under Creative Commons licences (CC BY, CC BY-SA, 
 the public domain, cut out and adjusted. Names, licences and links:
 modern_trophies\CREDITS.txt in the folder of the game. The changed pictures are under the
 same licence as the photo.
+
+AI-MADE FACES
+Faces for made-up players are not in this download. They will be put on the Steam Workshop.
 
 The other drawings, the look "Rinkside" and all texts were made for this mod. No logo, no
 photo of a player and no file of the game is in the download.
