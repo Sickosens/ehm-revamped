@@ -1,0 +1,19 @@
+/* names in the mod's own messages are links to the man's page, as in the game's own news. [news] links=1
+   The free-text message (type 0x86) puts its text into the text object at 0x9199D7 (0xC76250, ECX = the object); the game's 0xC76310 makes a part of such a text a link: text, event 0x7D7, person, 0, 0 */
+#define NL_MAX 24
+typedef struct { unsigned key, gen; int n; int pid[NL_MAX]; char nm[NL_MAX][64]; } nl_t; static nl_t g_nl[32]; static int g_nl_at, g_nl_on;
+static int nl_letter(unsigned char c) { return (c | 32) >= 'a' && (c | 32) <= 'z' ? 1 : c >= 0xC0; }
+/* where the name stands as a whole word */
+static const char* nl_at(const char* t, const char* nm) { int l = (int)strlen(nm); for (const char* p = t; (p = strstr(p, nm)); p++) if ((p == t || !nl_letter((unsigned char)p[-1])) && !nl_letter((unsigned char)p[l])) return p; return 0; }
+/* two men of the same name: the one with a club, then a player, then the better known */
+static int nl_worth(unsigned char* P) { unsigned char* pd = *(unsigned char**)(P + 0x24); int w = pd && readable(pd, 16) ? 1000 + *(short*)(pd + 12) : 0; if (*(void**)(P + 0x34) || *(void**)(P + 0x38)) w += 5000; return w; }
+static void nl_find(const char* t, nl_t* c) { static unsigned char W[256][32]; memset(W, 0, sizeof W); c->n = 0; int w[NL_MAX], np = 0; for (int i = 0; t[i] && t[i + 1]; i++) { unsigned char a = t[i], b = t[i + 1]; if (nl_letter(a) && !(i && nl_letter((unsigned char)t[i - 1]))) W[a][b >> 3] |= 1 << (b & 7); }
+    unsigned char** v = tbl_vec(9, &np); if (!v) return;
+    for (int i = 0; i < np; i++) { unsigned char* P = v[i]; if (!P || !readable(P, 0x84) || !P[0x80]) continue; unsigned char* r = *(unsigned char**)(P + 0x48); if (!r || !readable(r, 0x14)) continue; unsigned char* s = *(unsigned char**)(r + 0x10); if (!s || !readable(s, 8) || s[1] < 2) continue;
+        unsigned short a = *(unsigned short*)(s + 4), b = *(unsigned short*)(s + 6); if (a < 128 && b < 128 && !(W[a][b >> 3] >> (b & 7) & 1)) continue;
+        char nm[64]; name_ascii(P, nm, sizeof nm); int l = (int)strlen(nm); if (l < 5 || !strchr(nm, ' ') || !nl_at(t, nm)) continue; int k = 0, z = nl_worth(P); while (k < c->n && strcmp(c->nm[k], nm)) k++; if (k == NL_MAX || (k < c->n && w[k] >= z)) continue; if (k == c->n) c->n++; strcpy(c->nm[k], nm); c->pid[k] = *(int*)(P + 8); w[k] = z; } }
+static char __fastcall __attribute__((force_align_arg_pointer)) nl_append(void* ct, void* edx, const char* t) { char ok = ((char (__fastcall*)(void*, void*, const char*))VA(0xC76250))(ct, edx, t); if (!ok || !g_nl_on || !t || !t[0]) return ok; static char b[2100]; snprintf(b, sizeof b, "%s", t);
+    unsigned key = 2166136261u; for (const char* p = b; *p; p++) key = (key ^ (unsigned char)*p) * 16777619u; nl_t* c = 0; for (int i = 0; i < 32; i++) if (g_nl[i].key == key && g_nl[i].gen == g_sf_gen + 1u) c = &g_nl[i];
+    if (!c) { c = &g_nl[g_nl_at++ & 31]; c->key = key; c->gen = g_sf_gen + 1u; LARGE_INTEGER t0, t1, q; QueryPerformanceCounter(&t0); nl_find(b, c); QueryPerformanceCounter(&t1); QueryPerformanceFrequency(&q); static int said; if (g_log && said++ < 40) fprintf(g_log, "NEWSLINK %d names, %.1f ms\n", c->n, (double)(t1.QuadPart - t0.QuadPart) * 1000.0 / q.QuadPart); }
+    for (int i = 0; i < c->n; i++) { unsigned char* P = find_by_id(9, c->pid[i]); char nm[64]; if (!P || !readable(P, 0x84)) continue; name_ascii(P, nm, sizeof nm); if (strcmp(nm, c->nm[i])) continue; ((char (__fastcall*)(void*, void*, const char*, int, void*, int, int))VA(0xC76310))(ct, 0, c->nm[i], 0x7D7, P, 0, 0); } return ok; }
+static void newslink_install(void) { g_nl_on = GetPrivateProfileIntA("news", "links", 1, g_ini) != 0; if (g_nl_on) g_nl_on = patch_call((unsigned char*)g_exe_base, 0x5199D7, 0x876250, (void*)nl_append, "names in messages (0x9199D7)"); logf_("names in messages are links: %d", g_nl_on); }

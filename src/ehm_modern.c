@@ -946,6 +946,7 @@ int adv_active(void); void adv_rating(unsigned char* eng);
 #include "benchboss.inc"
 #include "injuryvol.inc"
 #include "photos.inc"
+#include "newslink.inc"   /* names in messages are links */
 #include "faces.inc"
 #include "editfix.inc"
 #include "uiskin.inc"
@@ -1869,7 +1870,7 @@ BOOL WINAPI DllMain(HINSTANCE hi, DWORD reason, LPVOID r) {
     rating_install();
     staff_install(); staffrole_install(); staffrole_ui_install(); agents_install(); staffadvice_install(); styles_install(); gmsense_install(); scouts_install(); depts_install();
     reinjury_install(); injuryvol_install(); stories_install(); minds_install(); fachoice_install(); stars_install(); money_install(); floorfix_install(); recap_install(); coachmind_install(); genseason_install(); intl_install(); intl18_install(); intlwc_install(); intlev_install(); u18team_install();   /* in this order */
-    photos_install(); faces_install(); skinpak_install(); editfix_install(); uiskin_install(); playercard_install(); uihead_install(); uibody_install(); uidialog_install(); eventday_install();
+    photos_install(); newslink_install(); faces_install(); skinpak_install(); editfix_install(); uiskin_install(); playercard_install(); uihead_install(); uibody_install(); uidialog_install(); eventday_install();
     events_day_install();
     fin_install(); wp_install(); eurorenew_install();
     { unsigned char* t = base + 0x73275F; DWORD old; static const unsigned char pre[2] = { 0x80, 0xFA }; if (memcmp(t - 2, pre, 2) == 0 && *t == 0x46 && VirtualProtect(t, 1, PAGE_EXECUTE_READWRITE, &old)) { g_drop_byte = t; logf_("patch fight start random drop (0xB3275D): writable"); } else logf_("patch fight start random drop: bytes differ, skipped"); }
