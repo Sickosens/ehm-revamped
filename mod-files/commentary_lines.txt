@@ -1,5 +1,5 @@
 # Commentary of EHM Revamped. "@ 100" = these lines stand behind line 100 of the commentary of the game, "- 100" = line 100 is left out, "& 100" = line 100 once more.
-# sha256 of the result: 39DC2B73647BA58579EE05179A0B24C97C5DD05354C326DA009F302867D6EE36
+# sha256 of the result: EED4E5FA41793EA5D189742E9CC580D6B065EE98CDBBDF522AA91DCF9AE47342
 # base: A52A9B41D8BC182BBF751DF7412749742949579C38B360CCC02CFE686721ADEE
 - 9004
 - 9005
@@ -2913,6 +2913,30 @@ R <p1> was patched up and returned
 > 1, 900, 
 G Hockey players|<p1> misses a few shifts for a cut like that
 R <p1> missed only a few minutes with his cut
+> 1, 900, 
+G <p1> has no stick|He kicks the puck to a teammate
+R <p1> had no stick and kicked the puck to a teammate
+> 1, 900, 
+G No stick for <p1>|He uses his skate to move the puck
+R <p1> moved the puck with his skate, his stick was gone
+> 1, 900, 
+G <p1> gets it away with his feet|That is all he can do without a stick
+R <p1> got it away with his feet
+> 1, 900, 
+G <p1> passes with his skate|It wobbles, but it is on its way
+R <p1> passed with his skate, without a stick
+> 1, 900, 
+G Soccer from <p1>|His stick is gone, so he plays it with his boot
+R <p1> played the puck with his boot, his stick was gone
+> 1, 900, 
+G <p1> tries to kick it to a teammate|Without a stick it goes nowhere
+R <p1> tried to pass without a stick and lost the puck
+> 1, 900, 
+G <p1> has no stick|He pokes at the puck with his skate and loses it
+R <p1> lost the puck, he had no stick
+> 1, 900, 
+G <p1> cannot do much with his feet|The puck gets away from him
+R The puck got away from <p1>, who had no stick
 @ 7989
 > 1, 2000, buzzer.wav
 G That's the game !
@@ -7986,6 +8010,30 @@ R <p1> was patched up and returned
 > 1, 900, 
 G Hockey players|<p1> misses a few shifts for a cut like that
 R <p1> missed only a few minutes with his cut
+> 1, 900, 
+G <p1> has no stick|He kicks the puck to a teammate
+R <p1> had no stick and kicked the puck to a teammate
+> 1, 900, 
+G No stick for <p1>|He uses his skate to move the puck
+R <p1> moved the puck with his skate, his stick was gone
+> 1, 900, 
+G <p1> gets it away with his feet|That is all he can do without a stick
+R <p1> got it away with his feet
+> 1, 900, 
+G <p1> passes with his skate|It wobbles, but it is on its way
+R <p1> passed with his skate, without a stick
+> 1, 900, 
+G Soccer from <p1>|His stick is gone, so he plays it with his boot
+R <p1> played the puck with his boot, his stick was gone
+> 1, 900, 
+G <p1> tries to kick it to a teammate|Without a stick it goes nowhere
+R <p1> tried to pass without a stick and lost the puck
+> 1, 900, 
+G <p1> has no stick|He pokes at the puck with his skate and loses it
+R <p1> lost the puck, he had no stick
+> 1, 900, 
+G <p1> cannot do much with his feet|The puck gets away from him
+R The puck got away from <p1>, who had no stick
 @ 9755
 > 1, 900, 
 G <p2> does not even look at <p1>

@@ -53,7 +53,7 @@ enum { VT_STICK = 1, VT_HALF, VT_GLOVE, VT_HELMET, VT_HAT, VT_GLASS, VT_NET, VT_
 typedef struct { short kind, team; float x, y, ang, t, fade; } v2th_t;
 static struct { unsigned char *eng, *view; int on, tick, clk, st, dead, nid, moved, holding, skip; float pend, T, rate, x0, x1, y0, y1, cx, cy, net[2], hold, dead_t; unsigned rng, wall, steps, waited, scenes; int fastn; unsigned tickwall;
     v2man_t m[V2_MEN]; v2man_t o[V2_NX]; v2sc_t s[V2_NS]; v2fx_t f[24]; v2th_t th[56]; int raw[V2_MEN][2]; unsigned char rv[V2_MEN], ron[V2_MEN], box[V2_MEN], real[V2_MEN][24]; int shown[V2_MEN][2]; unsigned char sv[V2_MEN]; float old[V2_MEN][2], pold[3], lv[V2_MEN][2]; int praw[3], pok; double at, ms; } g_v2;
-static int g_v2_on = 1, g_v2_grp[VG_N], g_v2_off = 1, g_v2_labels = 1, g_v2_smooth = 1, g_v2_small = 1, g_v2_wait = 8000, g_v2_log = 1, g_v2_logn, g_v2_force;
+static int g_v2_on = 1, g_v2_grp[VG_N], g_v2_off = 1, g_v2_labels = 1, g_v2_names = 1, g_v2_smooth = 1, g_v2_small = 1, g_v2_wait = 8000, g_v2_log = 1, g_v2_logn, g_v2_force;
 static unsigned v2_rnd(unsigned n) { unsigned x = g_v2.rng ? g_v2.rng : 0x2D2D2D; x ^= x << 13; x ^= x >> 17; x ^= x << 5; g_v2.rng = x; return n ? (x >> 3) % n : 0; }
 static float v2_f(float a, float b) { return a + (b - a) * (float)v2_rnd(1000) / 1000.0f; }
 static float v2_c(float v, float lo, float hi) { return v < lo ? lo : v > hi ? hi : v; }

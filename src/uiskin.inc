@@ -125,6 +125,10 @@ static int g_tip_due, g_tip_up;        /* 1 = the page has been drawn and is sti
 static int ui_veil(const unsigned char* q) { if (!ui_is_veil(q, *(int*)VA(0xFD8ADC), *(int*)VA(0xFD8AE0))) return 0; g_tip_due |= 3; return 1; }
 /* a tip is up: no light row under the mouse, the page cannot be used */
 static int ui_tip_up(const unsigned char* s) { int n = *(short*)(s + 0x3905B2), w = *(int*)VA(0xFD8ADC), h = *(int*)VA(0xFD8AE0); if (n <= 0 || n > 0x7D0) return 0; for (int i = n - 1; i >= 0 && i >= n - 4; i--) if (ui_is_veil(s + 0x169930 + i * UI_ITEM, w, h)) return 1; return 0; }
+/* the calendar of a club (seven columns, one item 130 under the day of today, which the pictures of a game day cover): a gold frame and the word */
+static int cal_today(const unsigned char* q) { const unsigned char* base = *(unsigned char* const*)q; int n = *(const short*)(q + 0x74); if (!base || n < 0 || n > 249 || *(const int*)(q + 0x84) || !q[0x2E4]) return 0; const unsigned char* a = base + n * UI_AREA; if (a[0x1650] != 7 || a[0x1651] < 4 || a[0x1651] > 8) return 0; int m = *(const short*)a; const unsigned char* it = *(unsigned char* const*)(a + 0x66C); if (m <= 0 || m > 400 || !it) return 0;
+    for (int k = 0; k < m; k++) { int ix = *(const short*)(a + 0x676 + k * 2); if (ix < 0 || ix > 2000) break; const unsigned char* o = it + ix * UI_ITEM; if (*(const int*)(o + 0x84) == 130 && *(const int*)(o + 0x20) == *(const int*)(q + 0x20) && *(const int*)(o + 0x24) == *(const int*)(q + 0x24)) return 1; } return 0; }
+static void cal_mark(const int* r);        /* playercard.inc */
 static void __fastcall __attribute__((force_align_arg_pointer)) ui_item(unsigned char* q, int dx, int a, int b) { (void)dx; ui_unhover(); ud_shift(q); if (!g_uisk_on || (char)b) { g_ui_item0(q, 0, a, b); return; } if (ui_veil(q)) { ui_keep(q, a); return; } if (tip_item(q, a)) return;
     int img = *(int*)(q + 0x84); unsigned* tint = (unsigned*)(q + 0x88); unsigned* tf = (unsigned*)(q + 0x3C); unsigned short* col = (unsigned short*)(q + 0x72); int style = *(short*)(q + 0x70);
     if (img == 29 || img == 143 || img == 144 || (img >= 211 && img <= 213)) {       /* title bar and the thin one drawn over it: two items next to each other */
@@ -135,7 +139,7 @@ static void __fastcall __attribute__((force_align_arg_pointer)) ui_item(unsigned
     if (ud_item(q, a, b)) return; if (uq_item(q, a, img)) return; if (ub_item(q, a, b, img)) return; if (g_uic.block && uh_item(q, a, b, img)) return; if (g_uic.block && !img && ui_match_name(q, a)) return; if (g_uic.logos && img == 32 && ui_logo(q, a)) return;
     if (g_uic.title && style >= 11 && style <= 14 && !img && *(int*)(q + 0x14) >= 30 && *(int*)(q + 0x1C) <= 130 && (*(int*)(q + 0x10) == 0x90 || (*(int*)(q + 0x14) >= 0x30 && *(int*)(q + 0x1C) <= 0x68) || ui_ratio(ui_unpack(*col), UI_BODY) < 4.5)) {
         unsigned short keep = *col; unsigned t = *tint; *col = ui_pack(0xFFFFFF); *tint = 0; g_ui_item0(q, 0, a, b); *col = keep; *tint = t; ui_seen(UI_S_TITLE, "title"); return; }
-    if (ut_item(q, a)) return; g_ui_item0(q, 0, a, b); }
+    if (ut_item(q, a)) return; g_ui_item0(q, 0, a, b); if (cal_today(q)) cal_mark((const int*)(q + 0x10)); }
 /* the mark is for one row among others (standings). Where most rows are his own men (Team Leaders, his roster) there is nothing to pick out */
 /* two or more games stand side by side in one table (Scores): the same headings come again some columns further on ("Inf  Team  1st" and again "Inf  Team  1st"). n = how far, first = first column, len = columns of one block.
    A mark belongs to one block. Only rows of words count, never figures, and three headings must agree (or two that are nearly all there are) */
