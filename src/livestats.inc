@@ -83,7 +83,7 @@ static int ls_run(unsigned* sel) { int p, sw, sh; unsigned* sf = ui_surface(&p, 
         if (ui_press()) { if (!down) press = now; down = 1; } else if (down) { down = 0; if (now == press && now >= 0) { if (now == 102) { if (m) { out = 1; break; } } else if (now == 101) m = LS_DEF; else if (m >> now & 1) m &= ~(1u << now); else if (ls_count(m) < LS_MAX) m |= 1u << now; re = 1; } }
         if ((re || now != hot) && s2) { hot = now; ls_draw(&l, m, hot); *VA(0xF7F9D2) = 1; su_call(VA(0xC646F0), 0, 0, 0, 0); }
         Sleep(5); }
-    *VA(0xFD80F6) = 0; *slot = was; { int w, h; unsigned* s = ui_surface(&p, &w, &h); if (s && w == sw && h == sh) { for (int y = 0; y < h; y++) memcpy(s + y * p, keep + y * w, w * 4); *VA(0xF7F9D2) = 1; } } free(keep); if (out) *sel = m; return out; }
+    *VA(0xFD80F6) = 0; *slot = was; { int w, h; unsigned* s = ui_surface(&p, &w, &h); if (s && w == sw && h == sh) { for (int y = 0; y < h; y++) memcpy(s + y * p, keep + y * w, w * 4); *VA(0xF7F9D2) = 1; g_ui_stale = 1; } } free(keep); if (out) *sel = m; return out; }
 static int ls_choose(void) { if (!pcd_alone()) return 0; unsigned m = g_ls_sel; int r = ls_run(&m); char l[200]; ls_list(m, l, sizeof l); if (g_log && g_ls_log) fprintf(g_log, "LIVESTATS window: %s %s\n", r ? "chosen" : "closed", l); if (!r || m == g_ls_sel) return 0; g_ls_sel = m; if (g_ini[0] && !WritePrivateProfileStringA("livestats", "stats", l, g_ini)) logf_("choose stats: the ini could not be written, the choice holds until the game is closed"); return 1; }
 
 /* ---- the button in the menu bar: the game's own Zoom ---- */

@@ -233,7 +233,7 @@ static int eg_run(int mode, unsigned char* H, int comp) { int p, sw, sh, out = 0
         ui_pump(); if (win_closing()) break; int now = eg_find(*(int*)VA(0xFD8ACC), *(int*)VA(0xFD8AC4)), re = 0; if (*VA(0xFD8AC0)) { int c = *VA(0xFD8AC0); *VA(0xFD8AC0) = 0; if (c == 0x1B && eg_do(EGC_CLOSE)) break; if (c == 0x1B) re = 1; }
         { int z = *(int*)VA(0xFD8AD4); if (z) { *(int*)VA(0xFD8AD4) = 0; if (W_.page == EGW_LIST && g_egin > EG_ROWS) { W_.top += z > 0 ? -3 : 3; if (W_.top > g_egin - EG_ROWS) W_.top = g_egin - EG_ROWS; if (W_.top < 0) W_.top = 0; re = 1; } } }
         if (ui_press()) { if (!down) press = now; down = 1; } else if (down) { down = 0; if (now == press && now > 0) { int d = eg_do(now); if (d) { out = d == 1; break; } re = 1; } } if ((re || now != W_.hot) && s2) { W_.hot = now; eg_draw(); *VA(0xF7F9D2) = 1; su_call(VA(0xC646F0), 0, 0, 0, 0); } Sleep(5); }
-    *VA(0xFD80F6) = 0; *slot = was; g_pcd_head = head; { int w, h; unsigned* s = ui_surface(&p, &w, &h); if (s && w == sw && h == sh) { for (int y = 0; y < h; y++) memcpy(s + y * p, keep + y * w, w * 4); *VA(0xF7F9D2) = 1; } } free(keep); free(W_.ph.px); free(W_.logo.px); memset(&W_.ph, 0, sizeof W_.ph); memset(&W_.logo, 0, sizeof W_.logo); if (out) g_eg = W_.s; return out; }
+    *VA(0xFD80F6) = 0; *slot = was; g_pcd_head = head; { int w, h; unsigned* s = ui_surface(&p, &w, &h); if (s && w == sw && h == sh) { for (int y = 0; y < h; y++) memcpy(s + y * p, keep + y * w, w * 4); *VA(0xF7F9D2) = 1; g_ui_stale = 1; } } free(keep); free(W_.ph.px); free(W_.logo.px); memset(&W_.ph, 0, sizeof W_.ph); memset(&W_.logo, 0, sizeof W_.logo); if (out) g_eg = W_.s; return out; }
 
 /* ---- the page "Add General Manager" ---- */
 #define EG_EVN 0x6A1

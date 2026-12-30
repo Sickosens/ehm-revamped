@@ -194,7 +194,7 @@ static int tro_run(int* v) { int p, sw, sh; unsigned* sf = ui_surface(&p, &sw, &
         if (d && g_ntrt) { int *a = mx >= g_tro_px && g_tro_yrmax ? &g_tro_yr : &g_tro_top, m = a == &g_tro_yr ? g_tro_yrmax : g_tro_max, b = *a + (d < 0 ? 1 : -1); if (b >= 0 && b <= m) { *a = b; now = -1; draw = 1; } } if (now != g_tro_hot) { g_tro_hot = now; draw = 1; }
         if (ui_press()) { if (!down) { press = now; if (my >= 0 && my < top) { pass = 1; break; } } down = 1; } else if (down) { down = 0; if (now >= 0 && now == press) { trz_t z = g_trz[now]; draw = 1; if (z.k == TZ_PIC) { if (z.v != g_tro_sel) g_tro_yr = 0; g_tro_sel = z.v; } else { out = z.k; *v = z.v; break; } } }
         Sleep(5); }
-    if (!pass) *VA(0xFD80F6) = 0; *slot = was; g_pcd_head = washead; { int w, h; unsigned* s = ui_surface(&p, &w, &h); if (s && w == sw && h == sh) { for (int y = 0; y < h; y++) memcpy(s + y * p, keep + y * w, w * 4); *VA(0xF7F9D2) = 1; } } free(keep); g_tro_run = g_nth_run = 0; return out; }
+    if (!pass) *VA(0xFD80F6) = 0; *slot = was; g_pcd_head = washead; { int w, h; unsigned* s = ui_surface(&p, &w, &h); if (s && w == sw && h == sh) { for (int y = 0; y < h; y++) memcpy(s + y * p, keep + y * w, w * 4); *VA(0xF7F9D2) = 1; g_ui_stale = 1; } } free(keep); g_tro_run = g_nth_run = 0; return out; }
 
 /* ================= opening it ================= */
 static unsigned char* tro_man(int pid) { int n = 0; if (!tbl_vec(9, &n) || pid < 0 || pid >= n - IN_VIRT) return 0; unsigned char* P = find_by_id(9, pid); return P && readable(P, 0x84) && *(int*)(P + 8) == pid && (*(void**)(P + 0x24) || *(void**)(P + 0x2C) || (P[0x40] >> 5 & 1)) ? P : 0; }        /* the last: a human manager, his titles are in the same list */

@@ -1,3 +1,4 @@
+static int g_ui_stale;      /* a page of ours has gone and the picture below it is back, but the game sends it to the window only when something on it changes: qk_idle (quickclick.inc) sends it */
 /* v0.95 contract screen: NMC and modified NTC as real checkboxes, vanilla look. The offer screen draws a checkbox for each clause 0..6 the club is
    allowed (0x98CA00) with the name from 0xA9FF30. Two clauses never apply to NHL clubs: 0 "Foreign Offer Release" (+0xC8) and 5 "Relegation Clause"
    (+0xCD). For NHL clubs they are shown as "No-Movement Clause" and "Modified No-Trade Clause" and the human ticks them like any clause.

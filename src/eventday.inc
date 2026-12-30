@@ -179,7 +179,7 @@ static int ed_run(int* v) { int p, sw, sh; unsigned* sf = ui_surface(&p, &sw, &s
                 else { out = z.k; *v = z.v; break; } } }
         Sleep(5); }
     if (g_log && g_ed_log && g_ed_nl++ < 200) { fprintf(g_log, "EVENTPAGE closes: out=%d pass=%d fr=%d zones=%d press=%d hot=%d top=%d mouse=%d,%d leave=%d\n", out, pass, g_ed.fr, g_ed.nz, press, g_ed.hot, g_ed.top, *(int*)VA(0xFD8ACC), *(int*)VA(0xFD8AC4), *VA(0xFA2C0F)); fflush(g_log); }
-    if (!pass) *VA(0xFD80F6) = 0; *slot = was; { int w, h; unsigned* s = ui_surface(&p, &w, &h); if (s && w == sw && h == sh) { for (int y = 0; y < h; y++) memcpy(s + y * p, keep + y * w, w * 4); *VA(0xF7F9D2) = 1; } } free(keep); g_ed_run = 0; return out; }
+    if (!pass) *VA(0xFD80F6) = 0; *slot = was; { int w, h; unsigned* s = ui_surface(&p, &w, &h); if (s && w == sw && h == sh) { for (int y = 0; y < h; y++) memcpy(s + y * p, keep + y * w, w * 4); *VA(0xF7F9D2) = 1; g_ui_stale = 1; } } free(keep); g_ed_run = 0; return out; }
 
 /* ---- what he wants, done by the game. -4 = a new screen is open, 0 = nothing, otherwise the answer of the game's Continue ---- */
 static unsigned char* ed_row(void) { int u = *(short*)VA(0xFEA26C); return u < 0 || u >= 30 ? 0 : VA(0xFDD908) + u * 0x690; }        /* the user's row: +0x14 the screen in front, +0x18 windows over it, +0x1C has to be drawn, +0x2C its items */

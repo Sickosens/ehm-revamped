@@ -21,6 +21,12 @@
 | Steam's "Verify integrity" with the mod in the folder (2.76, laptop) | done: all 2390 files of the game valid, and none of the mod's files changed by it |
 | A second PC that never had the mod (Windows 11 laptop, 2.76) | done by hand: setup app refuses the older game version with an explanation; update from 2.75; remove (the folder is as Steam made it); fresh install; two starts; new career with NHL and OHL, August to October 2026; one NHL game; save, quit, load; a career started on 2.75 loaded. It found that the notes for new players ("Tutorial Screens", on in a fresh install) hid the page and could block the lines page, and that the new look had to be chosen by hand; both fixed in 2.76 |
 
+## New in 2.79
+|---|---|
+| A page of the mod (Milestones and others) no longer stays on the screen after it is closed | found in the real game from Steam on a laptop with 2.78 |
+| Alt+Tab while a page of the mod is open: the page is there again when you come back | found in the real game with 2.78: the game's own page was drawn over it |
+| A fight is over after about half a minute | found in the real game with 2.78, where one went on for nearly two minutes. Test program, two weeks simulated: 14 fights, the longest 32 seconds |
+
 ## New in 2.78
 |---|---|
 | Penalty kill places on the lines page: nobody stands in two units any more | test program, about 2,900 random moves: every man went where he was put, nobody twice |

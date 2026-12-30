@@ -83,7 +83,7 @@ static int fo_run(void) { int p, sw, sh, look = 0; unsigned* sf = ui_surface(&p,
         if (ui_press()) { if (!down) press = now; down = 1; } else if (down) { down = 0; if (now == press && now >= 0) { if (fo_do(now, &look)) break; re = 1; } }
         if ((re || now != hot) && s2) { hot = now; fo_draw(&l, hot); *VA(0xF7F9D2) = 1; su_call(VA(0xC646F0), 0, 0, 0, 0); }
         Sleep(5); }
-    *VA(0xFD80F6) = 0; *slot = was; g_pcd_head = head; { int w, h; unsigned* s = ui_surface(&p, &w, &h); if (s && w == sw && h == sh) { for (int y = 0; y < h; y++) memcpy(s + y * p, keep + y * w, w * 4); *VA(0xF7F9D2) = 1; } } free(keep); return look; }
+    *VA(0xFD80F6) = 0; *slot = was; g_pcd_head = head; { int w, h; unsigned* s = ui_surface(&p, &w, &h); if (s && w == sw && h == sh) { for (int y = 0; y < h; y++) memcpy(s + y * p, keep + y * w, w * 4); *VA(0xF7F9D2) = 1; g_ui_stale = 1; } } free(keep); return look; }
 
 /* ---- the line in the gear menu ---- */
 /* 0x905299: ecx = the menu, the separator behind Preferences. 0x9031A0(menu, text; event, value, 0, 0) makes the game's own lines, the caller cleans */
