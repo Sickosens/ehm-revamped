@@ -204,7 +204,8 @@ static int qk_key(unsigned char* s) { int c = *VA(0xFD8AC0); if (c != 0x1B && (c
     if (c != 0x1B) { *VA(0xFD8AC0) = 0; if (!qk_may(s)) return -1; int i = qk_tab(s, c - '1'); if (i >= 0) { su_call(VA(0xC67C50), 0, 0, 0, 0); QO_LOG("key %c: tab, item %d\n", c, i); } return i; }        /* the answer is as if he had clicked it */
     if (*(short*)(s + 0x391958) != -1) return -1;        /* the screen has its own Esc */
     *VA(0xFD8AC0) = 0; if (!qk_back(s)) return -1; QO_LOG("key Esc: back\n"); return -2; }        /* -2: the screen under the mouse is gone, nobody may look at it now */
-static unsigned __fastcall __attribute__((force_align_arg_pointer)) qo_tick(unsigned char* s, int dx) { EF_MARK(); if (g_pcz_scr && s && s == (unsigned char*)bx_scr() && pcz_mouse(s)) { *VA(0xFD80F6) = 0; unsigned r = ((qo_tick_fn)g_qo_tick0)(s, dx); (void)r; return 0xFFFFu; } if (g_qo.keys && *VA(0xFD8AC0) && s && s == (unsigned char*)bx_scr()) { int i = qk_key(s); if (i >= 0) return (unsigned)i; if (i == -2) return 0xFFFFu; } return ((qo_tick_fn)g_qo_tick0)(s, dx); }
+static void stp_go(void);
+static unsigned __fastcall __attribute__((force_align_arg_pointer)) qo_tick(unsigned char* s, int dx) { EF_MARK(); if (g_pcl.id && s && s == (unsigned char*)bx_scr()) pcd_latergo(); stp_go(); if (g_pcz_scr && s && s == (unsigned char*)bx_scr() && pcz_mouse(s)) { *VA(0xFD80F6) = 0; unsigned r = ((qo_tick_fn)g_qo_tick0)(s, dx); (void)r; return 0xFFFFu; } if (g_qo.keys && *VA(0xFD8AC0) && s && s == (unsigned char*)bx_scr()) { int i = qk_key(s); if (i >= 0) return (unsigned)i; if (i == -2) return 0xFFFFu; } return ((qo_tick_fn)g_qo_tick0)(s, dx); }
 
 /* ================= the right-click menu of a player (playercard.inc calls both) ================= */
 /* 0x6B4460, free agent status when the contract ends: the engine takes his age at that day but his NHL seasons of today. A star of 20 with a contract to 2032 was called a restricted free agent although he has eight seasons by then.
@@ -229,7 +230,7 @@ static int qv_goalie(int f) { return f == 1 || f == -3 || f == -8 || f == -9; }
 static void __fastcall __attribute__((force_align_arg_pointer)) qo_stats(unsigned char* st, int dx) { if (g_qo.stats && st && readable(st, 8) && pcd_alone()) { unsigned char* comp = *(unsigned char**)(st + 4); int id = comp && readable(comp, 0xC) ? *(int*)(comp + 8) : -1, i = 0, s = qv_get(0x23), f = (short)qv_get(0x33); while (i < g_qvn && g_qv[i].comp != id) i++;
         if (id >= 0) { if (qv_get(0xC5) != 1) { qv_put(0xC5, 1); if (i < g_qvn && s == 15 && f == -1 && !qv_get(0x34) && !qv_get(0x24) && (g_qv[i].sort != 15 || g_qv[i].list != -1)) { qv_put(0x33, g_qv[i].list); qv_put(0x23, g_qv[i].sort); QO_LOG("player stats of league %d: list %d, column %d again\n", id, g_qv[i].list, g_qv[i].sort); } }
             else if (!qv_goalie(f)) { if (i == g_qvn) { if (g_qvn < 64) g_qvn++; else i = 0; } g_qv[i].comp = id; g_qv[i].sort = s; g_qv[i].list = f; } } }
-    ((void (__fastcall*)(unsigned char*, int))g_qo_stats0)(st, dx); }
+    ((void (__fastcall*)(unsigned char*, int))g_qo_stats0)(st, dx); if (g_av_on) av_tabs((short)qv_get(0x33)); }
 
 /* a call that may have been changed already: ours goes in front, *was is what it called */
 static int qo_callfront(unsigned va, void* to, void** was, const char* what) { unsigned char* t = VA(va); DWORD o; int rel; if (t[0] != 0xE8) { logf_("qol: %s differs", what); return 0; } memcpy(&rel, t + 1, 4); *was = t + 5 + rel; if (!VirtualProtect(t, 5, PAGE_EXECUTE_READWRITE, &o)) return 0; rel = (int)((unsigned char*)to - (t + 5)); memcpy(t + 1, &rel, 4); VirtualProtect(t, 5, o, &o); FlushInstructionCache(GetCurrentProcess(), t, 5); return 1; }

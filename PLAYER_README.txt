@@ -1,6 +1,6 @@
 EHM REVAMPED
 An unofficial, free fan mod for Eastside Hockey Manager 1.5.0 (Steam, Windows).
-Version 2.77.
+Version 2.78.
 
 NOTICE
 EHM Revamped is an unofficial fan mod. It is free. It is not affiliated with or
@@ -50,7 +50,7 @@ You do not want to start the setup program? The folder "without the app" has Ins
 Uninstall.bat and "Mod on or off.bat". They do the same in a text window. What they do can
 be read with Notepad in files\Installer.ps1.
 
-NEW 2.77, OFF, REMOVE
+NEW 2.78, OFF, REMOVE
 - A newer version: extract it, start its setup program and press Update. The settings you
   have changed stay, and so do your careers. Lists you have edited (the ehm_modern_*.csv files) stay
   too; a newer one is put beside yours with .new at the end of its name.
@@ -109,15 +109,18 @@ League page      Information, View: Season Recap, Awards Voting, Three Stars
 Team page        Actions or right click: Power Rankings, Rivalries, Trade Trees,
                  Trophies, Banners
 Player           right click on the name: Player Card, contract, Compare Players,
-                 Talk to Him, Talk to His Agent, Trade Tree, Trophies, Milestones
-Coach            Actions: Position, Duties
+                 Talk to Him, Talk to His Agent, Trade Tree, Trophies, Milestones,
+                 Minutes Target (your own players)
+Coach            Actions: Position And Duties, Find a Coach
 Your team        Manager menu, Board Confidence: set the team status (Contend, Playoffs,
                  Retool, Rebuild) and see what the owner thinks of it
 Lines            the page Set Lines is new; the old one is in More Actions
                  Save / Load: keep lines and tactics under a name of your own and
                  load them in another season or another career
 Tactics          button menu of the tactics page: Tactics, Special Teams
-A game you watch F11 or Full Screen, Large Rink, Choose Stats; Plan, Tone and Bench
+A game you watch F11 or Full Screen, Large Rink, Choose Stats; Plan, Tone, Bench and
+                 Target. If your head coach runs the bench he hears it between the
+                 periods. Tone has Send a Message: somebody drops the gloves
 Draft            All Staff, the clock, Watch the Pick
 New career       Add General Manager: Create a GM, Existing GM
 Gold button      in the menu bar when something can be watched: draft lottery, draft

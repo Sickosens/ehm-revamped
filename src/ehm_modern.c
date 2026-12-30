@@ -139,7 +139,7 @@ static void league_fight_defaults(int uid, short* will, short* cool, short* chal
     case 11001: case 11003: case 11014: case 11009: case 11010: case 11011: case 11015: case 11019: case 11027: w = 125; c = 90; h = 112; break; case 11029: case 11131: case 11012: case 11021: case 11022: case 11023: case 11132: case 11133: w = 25; c = 100; h = 100; break; default: return; }
     if (*will < 0) *will = (short)w; if (*cool < 0) *cool = (short)c; if (*chal < 0) *chal = (short)h; }
 /* ---- which save is loaded: watch the game opening *.sav files, keep one set of files per save ---- */
-#define EHM_VER "2.77"          /* the one place for the version: log and start screen */
+#define EHM_VER "2.78"          /* the one place for the version: log and start screen */
 #define MOD_NAME "EHM Revamped"  /* the one place for the name the player sees: start screen, options, menus, messages. The files keep their names (ehm_modern...), careers are tied to them */
 #include "genuine.h"
 #define MOD_LOG MOD_NAME " v"
@@ -713,7 +713,7 @@ static void* __fastcall ask_wrap(void* tg, void* edx_unused, void* pl) { (void)e
             if (roll < p) { *(void**)((char*)tg + 0x694) = pl; g_jump_pl = pl; g_jump_tg = tg; g_jump_at = g_game_events; g_jumps++; } } }
     return r; }
 /* right after it happens somebody usually gets in the offender's face. Shown with the scrum lines; held back so it lands after the hit itself. */
-static void respond_scrum(void* eng, void* actor, void* victim, int level) { static const unsigned char chance[4] = { 12, 40, 50, 88 };
+static void respond_scrum(void* eng, void* actor, void* victim, int level) { static const unsigned char chance[4] = { 17, 52, 62, 90 };
     if (!g_scrums || !g_resp_scrum || g_dfr_pool || !readable(eng, 0x2600) || !readable(actor, 0x800) || !readable(victim, 0x800) || level < 0 || level > 3) return;
     if (rnd(1000) >= (unsigned)(chance[level] * 10.0f * dy_scrum_k(eng) * (1 + hg_of(eng)->hot / 160.0f) * g_resp_scrum / 100)) return;
     int vt = PB(victim, 0x664) ? 1 : 0; void* best = 0; int bs = -1;
@@ -899,6 +899,7 @@ int adv_active(void); void adv_rating(unsigned char* eng);
 #include "styles.inc"
 #include "scouts.inc"
 #include "depts.inc"
+#include "asstroom.inc"      /* a full list of assistants: who makes room */
 #include "farmstaff.inc"   /* after depts.inc and staffrole_ui.inc */
 #include "savestate.inc"
 #include "agents.inc"
@@ -944,6 +945,7 @@ int adv_active(void); void adv_rating(unsigned char* eng);
 #include "roots.inc"   /* after worldpay, fachoice, honest and preseason.inc (sep_offer) */
 #include "engerr.inc"   /* after preseason.inc (sep_away) */
 #include "benchboss.inc"
+#include "injcause.inc"      /* how, by whom and when a man was hurt */
 #include "injuryvol.inc"
 #include "photos.inc"
 #include "newslink.inc"   /* names in messages are links */
@@ -1035,6 +1037,9 @@ static void* g_fr_pl[FRN]; static short g_fr_v[FRN]; static int g_frust_pct = 0,
 #include "benchslot.inc"
 #include "grind.inc"
 #include "mishaps.inc"   /* after dirty.inc, before replay.inc */
+#include "toughdress.inc"   /* fighters and hard men dress when a hard night is expected */
+#include "tonefight.inc"    /* Send a Message */
+#include "minutes.inc"      /* minutes targets */
 #include "intl.inc"
 #include "intl18.inc"
 #include "intlwc.inc"
@@ -1105,6 +1110,7 @@ static void* g_fr_pl[FRN]; static short g_fr_v[FRN]; static int g_frust_pct = 0,
 #include "rvpage.inc"   /* after trophies.inc and intlhub.inc */
 #include "aftergame.inc"
 #include "rivalry_ui.inc"
+#include "staffpage.inc"     /* coaching staff on one page, coaches by job */
 #include "review_ui.inc"
 #include "scouting2.inc"   /* after rvpage.inc, history.inc and awards_ui.inc */
 #include "scouting2_ui.inc"
@@ -1282,6 +1288,7 @@ __attribute__((force_align_arg_pointer)) static void __cdecl observer(int id, un
             else if (!((e >= 136 && e <= 146) || e == 441 || e == 442)) { void* sh = g_wide_sh; g_wide_sh = 0;
                 if (g_game_events - g_wide_at < 12 && readable(sh, 0x800)) { unsigned r = rnd(100); g_wide_shown++; fire_event(eng, r < 60 ? 8150 : r < 85 ? 8153 : 8147, sh, 0); } } }
         { evrec* r = &g_ring[g_ring_n++ & 255]; r->ev = (unsigned short)(ev - 8000); r->i1 = (unsigned char)a[2]; r->t1 = (unsigned char)a[3]; r->i2 = (unsigned char)a[4]; r->t2 = (unsigned char)a[5]; r->at = g_game_events; }
+        if ((ev == 8098 || ev == 8099) && g_game_detailed && readable(eng, 0x2600)) { int vi = a[2] & 255, vt = a[3] & 255, cs = 0, bt = 9, bi = 0, ft = 0; for (unsigned k = 1; k <= 220 && k <= g_ring_n && !cs && !ft; k++) { evrec* r = &g_ring[(g_ring_n - k) & 255]; if (g_game_events - r->at > 220) break; if (r->ev >= 400 && r->ev <= 410 && ((r->i1 == vi && r->t1 == vt) || (r->i2 == vi && r->t2 == vt))) { ft = 1; int me1 = r->i1 == vi && r->t1 == vt; bt = me1 ? r->t2 : r->t1; bi = me1 ? r->i2 : r->i1; } else if ((r->ev == 47 || r->ev == 48 || r->ev == 49) && r->i1 == vi && r->t1 == vt) cs = 1; else if ((r->ev == 43 || r->ev == 44) && r->i2 == vi && r->t2 == vt) cs = 2, bt = r->t1, bi = r->i1; } ic_match((unsigned char*)eng, vt, vi, cs, bt, bi, ft); }
         if (g_injctx_on && (ev == 8098 || ev == 8099) && g_ovr_variant < 0 && g_game_detailed) {   /* a player is hurt: say why, from what really happened to him in the last couple of shifts */
             unsigned char vi = (unsigned char)a[2], vt = (unsigned char)a[3]; int cause = 0;     /* 1 blocked a shot, 2 took a hit */
             for (unsigned k = 2; k <= 220 && k <= g_ring_n && !cause; k++) { evrec* r = &g_ring[(g_ring_n - k) & 255];
@@ -1441,7 +1448,7 @@ __attribute__((force_align_arg_pointer)) static void __cdecl observer(int id, un
                 if (rnd(100) >= keep) { *((unsigned char*)pl + 0x698) = 1; g_chal_veto++; } } }   /* the engine's own "already had his look this shift" flag; needed because players in the enforcer role skip the willingness roll entirely */
         if (g_fight_go < 100 && !tg && readable(pl, 0x800) && !PB(pl, 0x698) && !(PB(pl, 0x66a) & 1) && rnd(100) >= (unsigned)(ret_fresh ? 10 * sqrt((double)g_fight_go) : g_fight_go)) *((unsigned char*)pl + 0x698) = 1;
         if (g_start_others < 100 && !tg && !ret_fresh && readable(pl, 0x800) && !PB(pl, 0x698) && !(PB(pl, 0x66a) & 1) && !fight_starter(pl) && rnd(100) >= (unsigned)(g_fight_go > 100 ? g_start_others * g_fight_go / 100 : g_start_others)) *((unsigned char*)pl + 0x698) = 1;   /* grinders and power forwards answer, they seldom go looking for one; after something dirty tonight (ret_fresh) anybody may */
-        if (!tg && readable(pl, 0x800) && !PB(pl, 0x698) && ff_look(pl, ret_fresh)) *((unsigned char*)pl + 0x698) = 1;
+        if (!tg && readable(pl, 0x800) && !PB(pl, 0x698) && (ff_stop(pl) || ff_look(pl, ret_fresh))) *((unsigned char*)pl + 0x698) = 1;
         if (g_chal_pct > 100 && !tg && !g_acc_pl && readable(pl, 0x800) && !g_w_susp && !(PB(pl, 0x66a) & 1)) { unsigned short* ag = (unsigned short*)((char*)pl + 0x710); unsigned v = (unsigned)*ag * (unsigned)g_chal_pct / 100u; if (v > 900) v = 900;   /* the one thinking about starting something: the engine asks for an Aggression roll; lift it a little so it is not only the 18+ Aggression players who ever start one */
             if (v > *ag) { g_acc_pl = pl; g_acc_orig = *ag; *ag = (unsigned short)v; } }
         if (g_cool_pct < 100 && tg && !g_cool_pl && readable(pl, 0x800) && !g_w_susp) {   /* challenged: the engine lets him keep his cool on a Temperament roll (about 4 in 5 do). Shade that roll; hot-heads still accept most, calm players least */
@@ -1869,7 +1876,7 @@ BOOL WINAPI DllMain(HINSTANCE hi, DWORD reason, LPVOID r) {
     waivers_install();
     tables_install(); camp_install(); preseason_install(); engerr_install(); benchboss_install(); human_install(); sit_install(); systems_install(); intlstats_install(); gap_install(); protect_install(); junior_install(); develop_install(); staffgrow_install(); devpath_install(); relations_install(); newgen_install(); office_install(); market_install(); yk_install(); f1d_install(); l50_install(); ld_install(); roots_install(); keepcore_install(); glue_install(); draftrec_install();
     rating_install();
-    staff_install(); staffrole_install(); staffrole_ui_install(); agents_install(); staffadvice_install(); styles_install(); gmsense_install(); scouts_install(); depts_install();
+    staff_install(); staffrole_install(); staffrole_ui_install(); agents_install(); staffadvice_install(); styles_install(); gmsense_install(); scouts_install(); depts_install(); asstroom_install();
     reinjury_install(); injuryvol_install(); stories_install(); minds_install(); fachoice_install(); stars_install(); money_install(); floorfix_install(); recap_install(); coachmind_install(); genseason_install(); intl_install(); intl18_install(); intlwc_install(); intlev_install(); u18team_install();   /* in this order */
     photos_install(); newslink_install(); faces_install(); skinpak_install(); editfix_install(); uiskin_install(); playercard_install(); uihead_install(); uibody_install(); uidialog_install(); eventday_install();
     events_day_install();
@@ -1945,7 +1952,7 @@ BOOL WINAPI DllMain(HINSTANCE hi, DWORD reason, LPVOID r) {
         if (i == H_PLAYER_UPDATE && !g_dump_on) { logf_("hook %s skipped (research only)", HOOKS[i].name); continue; }
         if (i == H_ADD_INJURY && !g_log_events) { logf_("hook %s skipped (research only)", HOOKS[i].name); continue; }
         logf_("hook %s %s", HOOKS[i].name, install(base, i) ? "OK" : "FAILED"); }
-    adv_install(); shotloc_install(); statlog_install(); statlog2_install(); leagues_install(); leadmin_install(); staffrole_match_install(); pest_install(); fightstory_install(base); fightlead_install(); psguard_install(); fightfear_install(); tougher_install(); grind_install(); dirty_install(); benchslot_install(); benchexit_install(); mishaps_install(); tactics_install(); specialteams_install(); replay_install(); adv_ui_install(); adv_box_install(); livestats_install(); view2d_install(); livegame_install(); mainmenu_install(); uiprofile_install(); uioffer_install(); uinews_install(); uicap_install(); qol_install(); talks_install(); fairplay_install(); fairdeal_install(); keepsalary_install(); nets_install(); deskmail_install(); staffbudget_install(); awards_install(); months_install(); newsopen_install(); threestars_install(); history_install(); intlhub_install(); odds_ui_install(); campinv_install(); tradeview_install(); tradepage_install(); natstyle_install(); natteam_install(); natstaff_install(); trophies_install(); outdoor_install(); outdoor_ui_install(); broadcast_install(); showlot_install(); tv_today(shows_lottery); tv_today(shows_preview); lvshow_install(); awardshow_install(); allstar_install(); allstar_ui_install(); cupday_install(); cupday_ui_install(); afterhockey_install(); media_ui_install(); tradetree_install(); drafthist_install(); msui_install();   /* its tab after history_install, which needs the untouched call */ existinggm_install(); draftclock_install(); options_install(); tactics_ui_install(); specialteams_ui_install(); scouting2_ui_install(); rivalry_ui_install(); aftergame_install(); review_ui_install(); uifinance_install(); uitables_install(); uicomp_install(); uilines_install(); dress_install(); linespage_install(); uidraft_install(); draftclub_install(); live_install(); stuck_install(hi); pf_install(hi); crashlog_install(hi); speed_wait_install(); speed_season_install(); speed_hot_install(); speed_days_install(); speed_needs_install(); speed_walk_install(); speed_index_install(); speed_eval_install(); speed_staff_install(); speed_parent_install(); speed_fixt_install(); speed_squad_install(); { void waivercamp_install(void); waivercamp_install(); } waiverpage_install(); speed_smm_install(); speed_sji_install(); speed_rgl_install(); cfgnames_install(); speed_newgame_install(); speed_start_install(); speed_shirts_install(); speed_pass_install(); transdate_install(); speed_parts_install(); speed_small_install(); speed_match_install(); matchask_install(); speed_way_install(); speed_week_install(); borderless_install(); quickclick_install(); idle_install();
+    adv_install(); shotloc_install(); statlog_install(); statlog2_install(); leagues_install(); leadmin_install(); staffrole_match_install(); pest_install(); fightstory_install(base); fightlead_install(); psguard_install(); fightfear_install(); tougher_install(); grind_install(); dirty_install(); benchslot_install(); benchexit_install(); mishaps_install(); tactics_install(); specialteams_install(); replay_install(); adv_ui_install(); adv_box_install(); livestats_install(); view2d_install(); livegame_install(); mainmenu_install(); uiprofile_install(); uioffer_install(); uinews_install(); uicap_install(); qol_install(); talks_install(); fairplay_install(); fairdeal_install(); keepsalary_install(); nets_install(); deskmail_install(); staffbudget_install(); awards_install(); months_install(); newsopen_install(); threestars_install(); history_install(); intlhub_install(); odds_ui_install(); campinv_install(); tradeview_install(); tradepage_install(); natstyle_install(); natteam_install(); natstaff_install(); trophies_install(); outdoor_install(); outdoor_ui_install(); broadcast_install(); showlot_install(); tv_today(shows_lottery); tv_today(shows_preview); lvshow_install(); awardshow_install(); allstar_install(); allstar_ui_install(); cupday_install(); cupday_ui_install(); afterhockey_install(); media_ui_install(); tradetree_install(); drafthist_install(); msui_install();   /* its tab after history_install, which needs the untouched call */ existinggm_install(); draftclock_install(); options_install(); tactics_ui_install(); specialteams_ui_install(); scouting2_ui_install(); rivalry_ui_install(); staffpage_install(); aftergame_install(); review_ui_install(); uifinance_install(); uitables_install(); uicomp_install(); uilines_install(); dress_install(); linespage_install(); uidraft_install(); draftclub_install(); live_install(); stuck_install(hi); pf_install(hi); crashlog_install(hi); speed_wait_install(); speed_season_install(); speed_hot_install(); speed_days_install(); speed_needs_install(); speed_walk_install(); speed_index_install(); speed_eval_install(); speed_staff_install(); speed_parent_install(); speed_fixt_install(); speed_squad_install(); { void waivercamp_install(void); waivercamp_install(); } waiverpage_install(); speed_smm_install(); speed_sji_install(); speed_rgl_install(); cfgnames_install(); speed_newgame_install(); speed_start_install(); speed_shirts_install(); speed_pass_install(); transdate_install(); speed_parts_install(); speed_small_install(); speed_match_install(); matchask_install(); speed_way_install(); speed_week_install(); borderless_install(); quickclick_install(); idle_install();
     if (g_log) fflush(g_log);
     qol10_install();
     reset_install();   /* after roster_install and speed_squad_install */

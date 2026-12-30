@@ -137,9 +137,10 @@ static char __fastcall av_p_short(int t, char* b) { return b && av_is(t) ? av_pu
 static void av_row(int flag, int style, int ev, const char* text, int val, int menu) { typedef short (__thiscall *row_fn)(void*, int, int, int, int, int, int, int, int, int, int, int, int, const char*, int, int, int, int, int, int, int, int, int, int, int);
     int u = *(short*)VA(0xFEA26C); if (u < 0 || u >= 30) return; void* scr = *(void**)(VA(0xFDD934) + u * 0x690); if (!scr) return;
     ((row_fn)VA(0xC7FED0))(scr, flag, 0, 0, 0, 0, 0, 0, style, av_u16(VA(0xFD8C44)), 1, 3, av_u16(VA(0xFD8CC8)), text, 0, ev, val, menu, 0, 0, 0, 0, 0, 0, 0); }
+static void av_tabs(int cur);   /* payoffer.inc: the same lists as buttons */
 __attribute__((used)) void __cdecl av_menu(int menu, int cur, const char* stage, const char* type, char* title) { if (!g_av_on) return; menu &= 0xFFFF;
     av_row(1, 0x800000, 0, 0, 0, menu);                                                                 /* the separator line drawn before " Special Teams" */
-    for (int i = 0; i < 4; i++) { int on = (short)cur == g_avf[i].f; av_row(on ? 0x1001 : 2, 0, 0x1A, g_avf[i].line, g_avf[i].f, menu); if (on) snprintf(title, 200, "%.60s - %.60s (%s)", stage, type, g_avf[i].title); } }
+    for (int i = 0; i < 4; i++) { int on = (short)cur == g_avf[i].f; av_row(on ? 0x1001 : 2, 0, 0x1A, g_avf[i].line, g_avf[i].f, menu); if (on) snprintf(title, 200, "%.60s - %.60s (%s)", stage, type, g_avf[i].title); }   }
 static void* g_av_fmt;
 __attribute__((naked)) static void av_menu_stub(void) { __asm__ volatile(   /* two arguments pushed + return address = 0xC; frame: title +0xB8, type name +0x208, stage name +0x460; EDI = filter, ESI = the dropdown's row */
     "leal 0xc4(%%esp),%%eax\n\t leal 0x214(%%esp),%%ecx\n\t leal 0x46c(%%esp),%%edx\n\t pushl %%eax\n\t pushl %%ecx\n\t pushl %%edx\n\t pushl %%edi\n\t pushl %%esi\n\t call _av_menu\n\t addl $20,%%esp\n\t jmp *%0\n\t" :: "m"(g_av_fmt)); }

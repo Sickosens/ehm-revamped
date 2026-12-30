@@ -49,6 +49,7 @@ enum {
   V2_SKATE,      /* a has lost an edge or a blade: he limps off, marked */
   V2_PUCK_OUT,   /* puck over the glass at x, y */
   V2_LINES,      /* officials confer at x, y */
+  V2_RUN,        /* a skates to the bench for a new stick (x, y = his bench) and back into the play */
   V2_KINDS };
 #define V2F_LIVE     0x01   /* it happens while play goes on: only marks, nobody is moved (set by itself while the clock runs) */
 #define V2F_NOHOLD   0x02   /* never keep the match waiting for it */

@@ -81,6 +81,8 @@ static void rl_said(unsigned char* P, char* o, int cap) { name_ascii(P, o, cap);
 static int rl_key(unsigned char* P) { return *(unsigned short*)(P + 0x52) * 400 + *(unsigned short*)(P + 0x50) % 400; }
 static unsigned char* rl_p(unsigned char** pv, int n, int pid) { if (!pv || pid <= 0 || pid >= n || pid >= RL_P) return 0; unsigned char* P = pv[pid]; return P && readable(P, 0x84) && *(int*)(P + 8) == pid && *(unsigned short*)(P + 0x52) > 1900 ? P : 0; }
 static int rl_player(unsigned char* P) { unsigned char* pd = *(unsigned char**)(P + 0x24); return P[0x77] == 0xB && pd && readable(pd, 0x60); }
+/* where he plays today: the farm team if he is there, for the words of a message */
+static unsigned char* rl_now(unsigned char* P) { unsigned char* c = *(unsigned char**)(P + 0x38); if (c && readable(c, 0x260) && c[0x257] != 5 && c[0x257] != 6) return c; c = *(unsigned char**)(P + 0x34); return c && readable(c, 0x260) ? c : 0; }
 static unsigned char* rl_club(unsigned char* P) { unsigned char* c = *(unsigned char**)(P + 0x34); return c && readable(c, 0x260) ? c : 0; }
 static int rl_live(void) { return g_rl_on && g_rl_gen == g_sf_gen && !g_load_pending; }
 int rl_affects(void) { if (!g_rl_on) return 1;   /* feature off: the stock game */ unsigned char* c = *(unsigned char**)VA(0xFA25A8); unsigned f = c && readable(c, 0x20) ? *(unsigned*)(c + 8) : 0; return f & RL_OFF ? 0 : f & RL_ON ? 1 : g_rl_def; }

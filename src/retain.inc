@@ -58,10 +58,12 @@ static int ret_base(int pid, unsigned char* c) { int w = *(int*)(c + 0x3C) - ret
 static int ret_rule(unsigned char* P, unsigned char* c, unsigned char* club, int pct) { int pid = *(int*)(P + 8), sid = *(int*)(club + 8), tot = 0, cap = ret_capnow(); if (!club_is_nhl(club)) return RR_NHL; if (pct > 50) return RR_HALF; if (ret_count(sid, &tot) >= 3) return RR_SLOTS;
     if ((tot + (double)ret_base(pid, c) * pct / 100) * 52 > cap * 0.15) return RR_CAP; int t = ret_times(pid); if (t >= 2) return RR_TWICE; if (t) { int n = 0; unsigned char* a = dc_list(&n); for (int i = 0; a && i < n; i++) if (a[i * 16] == 1 && dc_pid(a + i * 16) == pid && *(int*)(a + i * 16 + 4) == sid) return RR_TWICE; if (ret_days(P) < 75) return RR_DAYS; } return RR_OK; }
 typedef int (__fastcall *b465_fn)(void*, void*, void*, void*, int, void*, void*);
-static b465_fn g_b465;
+static int rule_get(unsigned char* rec, int id); /* finance.inc */ static b465_fn g_b465; static int g_bury2 = 1;
 static int __fastcall b465_wrap(void* rules, void* edx, void* person, void* club, int buried, void* contract, void* why) {
     unsigned long long t0 = __rdtsc(); int r = g_b465(rules, edx, person, club, buried, contract, why); g_cyc_b465 += __rdtsc() - t0; g_cnt_b465++;
     if (rules && readable(rules, 0x34)) { int cap = *(int*)((char*)rules + 0x30); if (cap > 20000000 && cap < 400000000) g_ret_cap = cap; }
+    /* 2.78: a two-way deal in the minors cost nothing at all, whatever its cap hit. In the CBA (50.5(d)(i)(B)(6)) every contract above the minimum + 375,000 counts for the rest, one-way or two-way */
+    if (r <= 0 && buried && g_bury2 && person && club && readable(person, 0x84) && *(void**)((char*)person + 0x38) && *(void**)((char*)person + 0x38) != club && readable(club, 0x258) && club_is_nhl((unsigned char*)club)) { int full = g_b465(rules, edx, person, club, 0, contract, 0), al = rules && readable(rules, 4) && readable(*(void**)rules, 0x2C) ? rule_get(*(unsigned char**)rules, 121) : 0; if (al > 0 && full > al / 52) r = full - al / 52; }
     if (g_ret_on && r > 0 && person && club && readable(person, 12) && readable(club, 12)) { int off = ret_weekly_off(*(int*)((char*)person + 8), *(int*)((char*)club + 8)); if (off) { r -= off; if (r < 0) r = 0; } }
     return r; }
 /* ---- pay: at 0x42596A ESI = weekly salary charged, EBP = person ---- */

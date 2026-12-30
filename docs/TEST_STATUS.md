@@ -21,6 +21,27 @@
 | Steam's "Verify integrity" with the mod in the folder (2.76, laptop) | done: all 2390 files of the game valid, and none of the mod's files changed by it |
 | A second PC that never had the mod (Windows 11 laptop, 2.76) | done by hand: setup app refuses the older game version with an explanation; update from 2.75; remove (the folder is as Steam made it); fresh install; two starts; new career with NHL and OHL, August to October 2026; one NHL game; save, quit, load; a career started on 2.75 loaded. It found that the notes for new players ("Tutorial Screens", on in a fresh install) hid the page and could block the lines page, and that the new look had to be chosen by hand; both fixed in 2.76 |
 
+## New in 2.78
+|---|---|
+| Penalty kill places on the lines page: nobody stands in two units any more | test program, about 2,900 random moves: every man went where he was put, nobody twice |
+| Fights, scrums and brawls in a highlight | the scene was missing when it happened while the game was "Simulating"; test program, whole NHL games: the clips have the scene now, with four times as many steps |
+| Scrums: mostly everybody holds on to somebody, tougher men step in, small ones are short; also after goals, after the horn and after a shot into the empty net | test program, whole NHL games, pictures looked at |
+| Coaches of other NHL clubs can be asked | test program: open or closed for 161 coaches as intended; a whole signing was **not** played through |
+| Coaching Staff page (right click on a coach): positions and duties on one page, coaches of all leagues by job | test program: opened, positions changed, a man's profile opened from the list |
+| A club in or near a playoff place seldom lets its coach go in the middle of a season | the rule read against one table; **not** shown over a season |
+| How a man was hurt, by whom and when, on the card and the profile | test program, one week: practice and games come out; "by whom" was **not** seen on a page yet |
+| Goals saved above expected and the other advanced numbers for the whole league in Player Stats | test program, one season |
+| Trades by position need, no-move clauses, length of contracts for older free agents | test program, one season and one summer simulated and read |
+| Finished games are watched again in the full screen view | test program |
+| Minutes Target (right click on a player) | test program, whole NHL games: men set to 14 minutes had between 11:30 and 16:00 after 56 minutes. Penalties, injuries and special teams can keep a man from his number |
+| Plan, Tone, Bench and Target when your head coach runs the bench: he acts on it from the next period on, never in the middle of one. He can say no | test program, NHL games: said at 6:00 of the first period, used from 0:00 of the second |
+| In a clip a man who comes on or takes up another place skates there instead of jumping | test program, one whole NHL game before and after: jumps of more than nine feet in a fifth of a second went from 107 to 36 of about 160,000 steps |
+| Send a Message (in the Tone list): your toughest man asks for a fight at a faceoff | test program, three NHL games: asked, once refused, fought in all three |
+| A full staff of assistants: the offer page asks who makes room | test program: the page opened, the list looked at, the change of places tried directly in both ways (he signs, he does not); a whole signing over days was **not** played through |
+| Coaches who drive a hard, structured team play the system "pressure" (Ottawa, Carolina); a good coach counts for more, more still when the men believe in him | test program: the numbers of all 32 clubs read; no full season of standings |
+| A tough man is dressed when a rough game is coming | test program, two and a half months simulated |
+| A man with a broken stick goes to the bench for a new one when the play allows it | test program, whole NHL games |
+
 ## New in 2.77
 |---|---|
 | The game view moves evenly | measured in the real game from Steam on a laptop, 1920 x 1080: pictures in which the men stood still during play went from 9.6% to 0.3%. Clips on Extended 0%, about 70 pictures a second. Key Only only in the test program |

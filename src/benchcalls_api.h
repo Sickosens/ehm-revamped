@@ -13,6 +13,11 @@ const char* bc_hint(int menu, int k);       /* a few words: "D joins the rush" *
 const char* bc_title(int menu);             /* "Plan", "Tone", "Bench" */
 
 /* eng = the match object (live game object +0x5C) */
+#define BM_FIGHT 4                          /* "Send a Message": 1 = somebody drops the gloves at the next faceoff he gets */
+int bc_seat(void* eng);                     /* as bc_side, but also the manager's club when his head coach runs the bench: then a call is what the coach is told, and it holds from the next period on */
+int bc_coach(void* eng);                    /* 1 = the head coach runs that bench */
+int bc_next(void* eng, int menu);           /* 1 = what he asked for waits for the next period */
+int bc_said(void* eng, int menu);           /* 1 = the coach has just said no to this */
 int bc_side(void* eng);                     /* side (0 home, 1 away) whose bench the manager in front of this screen runs himself; -1 = none, so no menus */
 int bc_choice(void* eng, int menu);         /* what he has asked for; -1 = no bench of his. The team takes it up at its next faceoff or line change */
 int bc_choose(void* eng, int menu, int k);  /* the manager's choice; 1 = changed (draw again), 0 = nothing to do or not his bench */

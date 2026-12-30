@@ -1,5 +1,5 @@
 # Commentary of EHM Revamped. "@ 100" = these lines stand behind line 100 of the commentary of the game, "- 100" = line 100 is left out, "& 100" = line 100 once more.
-# sha256 of the result: 063E402AA25BE2261A2778F6E6A6096B11474B3E421205096A6A4122696DDD29
+# sha256 of the result: 1EFC785D87252EE3D1D9EF9E5DC3A4EB623A99AECE6BE642BBF15BD4E6915D5D
 # base: A52A9B41D8BC182BBF751DF7412749742949579C38B360CCC02CFE686721ADEE
 - 9004
 - 9005
@@ -5150,6 +5150,24 @@ R <p1> and <p2> were sent to the bench to cool off
 > 1, 900, 
 G The referee talks to both coaches|They get everybody off the ice
 R Both coaches had to change after a word from the referee
+> 1, 900, 
+G The horn has gone, and <p1> fires the puck into the empty net|<p2> goes straight for him
+R <p1> shot into the empty net after the horn and <p2> went after him
+> 1, 900, 
+G <p1> puts it in the empty net after the final horn|<p2> did not like that, and here they all come
+R <p1> put the puck in the empty net after the horn and a scrum broke out
+> 1, 900, 
+G That was after the horn !|<p1> shoots into the empty net and <p2> grabs him
+R <p2> grabbed <p1> for a shot into the empty net after the horn
+> 1, 900, 
+G <p1> gives <p2> a shove after the goal|Everybody grabs somebody
+R <p1> and <p2> started a scrum after the goal
+> 1, 900, 
+G They celebrate, and <p1> has had enough|He goes for <p2>
+R <p1> went for <p2> after the goal
+> 1, 900, 
+G <p2> says something on the way past|<p1> has him by the sweater
+R <p1> and <p2> had hold of each other after the goal
 @ 9434
 > 1, 900, 
 G Everybody has a partner out there !
@@ -9971,6 +9989,24 @@ R <p1> and <p2> were sent to the bench to cool off
 > 1, 900, 
 G The referee talks to both coaches|They get everybody off the ice
 R Both coaches had to change after a word from the referee
+> 1, 900, 
+G The horn has gone, and <p1> fires the puck into the empty net|<p2> goes straight for him
+R <p1> shot into the empty net after the horn and <p2> went after him
+> 1, 900, 
+G <p1> puts it in the empty net after the final horn|<p2> did not like that, and here they all come
+R <p1> put the puck in the empty net after the horn and a scrum broke out
+> 1, 900, 
+G That was after the horn !|<p1> shoots into the empty net and <p2> grabs him
+R <p2> grabbed <p1> for a shot into the empty net after the horn
+> 1, 900, 
+G <p1> gives <p2> a shove after the goal|Everybody grabs somebody
+R <p1> and <p2> started a scrum after the goal
+> 1, 900, 
+G They celebrate, and <p1> has had enough|He goes for <p2>
+R <p1> went for <p2> after the goal
+> 1, 900, 
+G <p2> says something on the way past|<p1> has him by the sweater
+R <p1> and <p2> had hold of each other after the goal
 @ 10364
 > 1, 900,
 G Everybody's paired off !|Gloves and sticks litter the ice from the blue line to the net

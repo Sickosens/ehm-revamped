@@ -125,3 +125,8 @@ static double ct_missed(unsigned char* P) { unsigned char *c = *(unsigned char**
 /* reinjury.inc keeps his last injury: 45 days and more, over for not more than 200 days */
 static int ct_longhurt(unsigned char* P) { ri_t* r = g_ri_on ? ri_of(P) : 0; return r && r->days >= 45 && g_ri_day - r->ret <= 200; }
 static int ct_pace(unsigned char* P, double* o) { so_yr y[32]; int n = so_career(P, *(int*)VA(0xF7FA1C), y, 32); if (n <= 0) return 0; so_yr s = so_year(y, n, 0); if (s.gp < 40) return 0; double a = 0, w = 0; for (int b = 1; b < 3; b++) { so_yr t = so_year(y, n, b); if (t.gp < 40) continue; double k = b == 1 ? 0.65 : 0.35; a += k * (t.g + t.a) / t.gp; w += k; } if (w <= 0) return 0; o[0] = (double)(s.g + s.a) / s.gp; o[1] = a / w; o[2] = s.gp; return 1; }
+/* the same lists as buttons in the empty left part of the header line: at the end of the Filter menu nobody found them (P392) */
+static void av_tabs(int cur) { static const struct { short f; const char* t; } T[5] = { { -1, "Skaters" }, { 1, "Goalies" }, { -6, "Advanced" }, { -9, "Advanced Goalies" }, { -8, "Per 60" } }; static const unsigned char w[5] = { 17, 17, 20, 30, 16 };
+    int tab = pay_area(12, 176, 502, 196, 5, w, 1); if (tab < 0) return;
+    for (int i = 0; i < 5; i++) { int on = cur == T[i].f || (i == 0 && avf_find(cur) < 0 && cur != 1 && cur != -3) || (i == 1 && cur == -3) || (i == 2 && cur == -7), a[24] = { 2, 0, 0, 0, 0, i, 0, 0x40, 0, 0xC, 3, *(unsigned short*)VA(on ? 0xFD8C5C : 0xFD8CC0), (int)T[i].t, 0, 0x1A, T[i].f, tab, 0, 0, 0, 0, 0, 0, 0 };
+        int it = (short)su_call(VA(0xC7FED0), (int)bx_scr(), 0, 24, a); if (it >= 0) *(int*)(bx_scr() + 0x169930 + it * 0x468 + 0x84) = on ? 0x64 : 0x44; } }

@@ -11,6 +11,7 @@
    league and does not. No balance to pay it back: no new injury.
    AI clubs leave a risky man out when he does not have to play (condition in the engine's rating 0x8F1300). A human club decides alone; its profile and news lines say so.
    [reinjury] enabled=1 log=1 pct=100 (0..200) rest=1 (AI coaches hold risky players out) text=1 */
+static int g_ic_dpid, g_ic_ours; static unsigned char* g_ic_fx; static void ic_load(void), ic_save(void);      /* injcause.inc: practice, the same place again, the game */
 static int g_ri_play, g_ri_on, g_ri_log, g_ri_pct = 100, g_ri_rest = 1, g_ri_text = 1, g_ri_hub;
 #define RI_N 16384
 #define RI_BIT 262144
@@ -54,8 +55,8 @@ static void ri_load(void) { memset(g_ri, 0, sizeof g_ri); memset(g_ri_last, 0, s
         for (int i = 0; i < RI_LG; i++) { ril_t* l = &g_ril[i]; if (!(l->dn >= -50 && l->dn <= 50) || !(l->dd >= -2000 && l->dd <= 2000) || !(l->mean >= 0 && l->mean <= 200)) memset(l, 0, sizeof *l); }
         for (int i = 0; i < h[2] && fread(&r, sizeof r, 1, f) == 1; i++) { if (r.pid <= 0 || r.part > 13 || r.wear > 6 || r.days < 0 || r.inj > g_ri_day) continue; ri_t* e = ri_rec(r.pid, 1); if (e) *e = r; } } fclose(f); }
 static int ri_sync(int* day) { int s = role_date(day); if (!s) return 0; if (g_ri_gen != g_sf_gen) { g_ri_gen = g_sf_gen; g_ri_day = *day; ri_load(); ri_bits(*day); if (g_log) { int n = 0; for (int i = 0; i < RI_N; i++) n += g_ri[i].pid > 0; fprintf(g_log, "REINJ save tag=%s day=%d players=%d\n", g_save_tag, *day, n); } } g_ri_day = *day; return s; }
-void reinjury_loaded(void) { int d; if (g_ri_hub && ri_sync(&d)) iv_loaded(d); }
-void reinjury_saved(void) { iv_saved(); if (!g_ri_hub || g_ri_gen != g_sf_gen) return; FILE* f = sf_create("modern_reinjury"); if (!f) return; int h[4] = { RI_MAGIC, sizeof(ri_t), 0, g_ri_season }; for (int i = 0; i < RI_N; i++) h[2] += g_ri[i].pid > 0;
+void reinjury_loaded(void) { int d; if (g_ri_hub && ri_sync(&d)) iv_loaded(d); ic_load(); }
+void reinjury_saved(void) { ic_save(); iv_saved(); if (!g_ri_hub || g_ri_gen != g_sf_gen) return; FILE* f = sf_create("modern_reinjury"); if (!f) return; int h[4] = { RI_MAGIC, sizeof(ri_t), 0, g_ri_season }; for (int i = 0; i < RI_N; i++) h[2] += g_ri[i].pid > 0;
     int ok = fwrite(h, sizeof h, 1, f) == 1 && fwrite(g_ril, sizeof g_ril, 1, f) == 1; for (int i = 0; i < RI_N && ok; i++) if (g_ri[i].pid > 0) ok = fwrite(&g_ri[i], sizeof(ri_t), 1, f) == 1; sf_commit(f, ok); }
 
 /* ================= the risk ================= */
@@ -79,7 +80,7 @@ static int ri_give(unsigned char* P, ri_t* r, unsigned char* fx, unsigned char* 
     typedef int (__fastcall *kind_fn)(void*, void*, int, int, void*, int, int); typedef void (__fastcall *heal_fn)(void*, void*, void*, int); typedef int (__fastcall *add_fn)(void*, void*, int, int, void*, void*, int, int, int, int, int);
     int part = r->part, was = r->type, hurt = r->hurt, since = day - r->ret, wear = r->wear, type = rnd(100) < 65 ? was : ((kind_fn)VA(0x4DA1D0))(m, 0, part, -1, P, 0, 0); if (ri_part(type) != part) type = was; if (ri_part(type) != part) return 0; unsigned char* row = ri_row(pid); if (!row) return 0;
     unsigned char* e = ri_cur(row); int left = 0; if (e) { if (ri_part(*(int*)e) != part) return 0; left = ri_begun(e) + *(short*)(e + 0x2A) - day; ((heal_fn)VA(0x4DD130))(m, 0, P, 0); }
-    ((add_fn)VA(0x4DA530))(m, 0, type, 0, P, fx && *(short*)fx != -2 ? fx : 0, 1, -1, 0, 0, 0); e = ri_cur(ri_row(pid)); if (!e || ri_begun(e) != day) { if (g_log) fprintf(g_log, "REINJ pid=%d type=%d: the engine refused\n", pid, type); return 0; }
+    g_ic_ours = 1; ((add_fn)VA(0x4DA530))(m, 0, type, 0, P, fx && *(short*)fx != -2 ? fx : 0, 1, -1, 0, 0, 0); g_ic_ours = 0; e = ri_cur(ri_row(pid)); if (!e || ri_begun(e) != day) { if (g_log) fprintf(g_log, "REINJ pid=%d type=%d: the engine refused\n", pid, type); return 0; }
     int days = *(short*)(e + 0x2A); ri_note(P, e, 1); L->dn += 1; L->dd += days - (left > 0 ? left : 0); L->re++; L->red += days;
     if (g_log && g_ri_log && g_ri_seen++ < 1500) { char a[48], c[48]; name_ascii(P, a, sizeof a); club_short(club, c, sizeof c); fprintf(g_log, "REINJ day=%d %s (%d, %s) part=%d type=%d->%d out=%d since=%d hurt=%d wear=%d risk=%.3f debt=%.1f/%.0f\n", day, a, pid, c, part, was, type, days, since, hurt, wear, h, L->dn, L->dd); } return 1; }
 
@@ -94,11 +95,11 @@ static void ri_after(unsigned char* fx, unsigned char* st, int day) { for (int s
         ri_t* r = ri_of(P); if (!r) continue; double h = ri_same(r, P, club, day); if (r->wear > 1 && day - r->ret > 14) h += .00035 * (r->wear - 1) * g_ri_pct / 100.0;   /* what often broke breaks a little sooner */
         if (h > 0 && rnd(100000) < (unsigned)(h * 100000)) ri_give(P, r, fx, club, day, h); } }
 static void __fastcall ri_match(void* mgr, void* edx, unsigned char* fx, unsigned char* st) { int day = 0, ok = fx && st && readable(fx, 0x54) && readable(st, 0x17F0) && !g_load_pending && ri_sync(&day); if (ok) ri_before(st, day);
-    ((ri_match_fn)VA(0x4D83E0))(mgr, edx, fx, st); if (!ok) return; iv_match(fx, st, day); dyl_match(fx, day); if (g_ri_on) ri_after(fx, st, day); stories_match(fx, st); ts_match(fx, st); intl_match(fx, st); { void rivalry_match(unsigned char* fx, unsigned char* st); rivalry_match(fx, st); } { void review_match(unsigned char* fx, unsigned char* st); review_match(fx, st); } { void cup_match(unsigned char* fx, unsigned char* st); cup_match(fx, st); } }
+    g_ic_dpid = 0; g_ic_fx = ok ? fx : 0; ((ri_match_fn)VA(0x4D83E0))(mgr, edx, fx, st); if (!ok) return; iv_match(fx, st, day); dyl_match(fx, day); if (g_ri_on) ri_after(fx, st, day); g_ic_fx = 0; stories_match(fx, st); ts_match(fx, st); intl_match(fx, st); { void rivalry_match(unsigned char* fx, unsigned char* st); rivalry_match(fx, st); } { void review_match(unsigned char* fx, unsigned char* st); review_match(fx, st); } { void cup_match(unsigned char* fx, unsigned char* st); cup_match(fx, st); } }
 /* 0x4D9B30(person): "no injury for him" in the daily generator, asked when everything else has said yes. Here the balance is paid back */
 typedef char (__fastcall *ri_no_fn)(void*, void*, void*);
-static char __fastcall ri_daily_no(void* c, void* edx, unsigned char* P) { char r = ((ri_no_fn)VA(0x4D9B30))(c, edx, P); if (r || !g_ri_on || !P || !readable(P, 0x84) || g_load_pending) return r; unsigned char* club = ri_club(P); int li = club && club_plan(club) ? ri_lgidx(club) : -1; if (li < 0) return r;
-    ril_t* L = &g_ril[li]; double mean = L->mean > 3 ? L->mean : 14, owe = .5 * L->dn + .5 * L->dd / mean; if (owe < .5 || rnd(100) >= (unsigned)ri_c(25 + 15 * owe, 0, 70)) return r; L->dn -= 1; L->dd -= (float)mean; L->skip++; return 1; }
+static char __fastcall ri_daily_no(void* c, void* edx, unsigned char* P) { char r = ((ri_no_fn)VA(0x4D9B30))(c, edx, P); if (!r && P && readable(P, 0x84)) g_ic_dpid = *(int*)(P + 8); if (r || !g_ri_on || !P || !readable(P, 0x84) || g_load_pending) return r; unsigned char* club = ri_club(P); int li = club && club_plan(club) ? ri_lgidx(club) : -1; if (li < 0) return r;
+    ril_t* L = &g_ril[li]; double mean = L->mean > 3 ? L->mean : 14, owe = .5 * L->dn + .5 * L->dd / mean; if (owe < .5 || rnd(100) >= (unsigned)ri_c(25 + 15 * owe, 0, 70)) return r; L->dn -= 1; L->dd -= (float)mean; L->skip++; g_ic_dpid = 0; return 1; }
 
 /* ================= who plays ================= */
 /* able to practice but not healed (engine status 1), or back for a day or two: does he play? The coach and the physio weigh the risk of tonight against what the game is worth. Never a man with a head injury before he is

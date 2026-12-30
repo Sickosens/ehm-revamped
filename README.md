@@ -2,9 +2,9 @@
 
 Unofficial, free fan mod for **Eastside Hockey Manager 1.5.0** (Steam, beta branch "public-beta"). No ties to Sports Interactive, SEGA, the NHL or any league or club.
 
-**State: 2.77, a beta for testers.** Expect bugs, some of them serious. Don't plan on a long save with this version.
+**State: 2.78, a beta for testers.** Expect bugs, some of them serious. Don't plan on a long save with this version.
 
-**Download:** [download/EHM_Revamped_2.77.zip](download/EHM_Revamped_2.77.zip) (open the link, then the download button). Check sums: [SHA256SUMS.txt](SHA256SUMS.txt). Scan results: [docs/VIRUSTOTAL.md](docs/VIRUSTOTAL.md).
+**Download:** [download/EHM_Revamped_2.78.zip](download/EHM_Revamped_2.78.zip) (open the link, then the download button). Check sums: [SHA256SUMS.txt](SHA256SUMS.txt). Scan results: [docs/VIRUSTOTAL.md](docs/VIRUSTOTAL.md).
 
 **Install:** Steam beta branch `public-beta` (version 1.5.0), extract the zip, close the game, open `EHM Revamped Setup.exe`, press Install. Then start the game in Steam.
 

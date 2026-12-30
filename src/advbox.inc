@@ -151,7 +151,14 @@ typedef int (__fastcall *bx_team_fn)(int*, int*);
 static int __fastcall bx_team_live(int* top, int* bot) { int y = *top, r = ((bx_team_fn)VA(0x5F1030))(top, bot); if (g_bx_team) bx_panel(y, 0x247); return r; }
 static int __fastcall bx_team_done(int* top, int* bot) { int y = *top, r = ((bx_team_fn)VA(0x5F1030))(top, bot); if (g_bx_team) bx_panel(y, 0x25E); return r; }
 
-static void adv_box_install(void) {
+/* ---- the head of a finished game: "2  0:00  2" after a shoot-out looked like a tie. The winner of the shoot-out gets his goal as in every league's scores, and the clock says Final. [stats] so_score=1 ---- */
+static void* g_bxh0; static int bxh_get(int n) { int a = n; return ((int (__thiscall*)(void*, int))VA(0xC6BEE0))(VA(0xFDD130), a); }
+static void __cdecl __attribute__((force_align_arg_pointer)) bxh_draw(void) { ((void (__cdecl*)(void))g_bxh0)(); unsigned char *s = bx_scr(), *f = (unsigned char*)bxh_get(0x1F), *r = (unsigned char*)bxh_get(0x20); if (!s || !f || !readable(f, 0x40) || !r || !readable(r, 0x20) || f[0x35] == 0xFF || f[0x36] == 0xFF) return;
+    int W = *(int*)(s + 0x391944), n = *(short*)(s + 0x3905B2), ot = f[0x37] != 0xFF && f[0x38] != 0xFF, so = f[0x39] != 0xFF && f[0x3A] != 0xFF && f[0x39] != f[0x3A], a = ot ? f[0x37] : f[0x35], b = ot ? f[0x38] : f[0x36], same = f[0x35] == f[0x36]; if (a > 40 || b > 40) return;
+    for (int i = 0; i < n && i < 60; i++) { unsigned char* q = s + 0x169930 + i * 0x468; const int* c = (const int*)(q + 0x10); char *t = (char*)q + 0x2E4, w[8]; if (c[1] < 25 || c[3] > 100 || c[0] < W / 4 || c[2] > W * 3 / 4) continue;
+        if (!strcmp(t, "0:00") && c[0] < W / 2 && c[2] > W / 2) { strcpy(t, so ? "F/SO" : same ? "F/OT" : "Final"); continue; }
+        if (!so || a != b || c[3] - c[1] < 30) continue; snprintf(w, sizeof w, "%d", a); if (!strcmp(t, w)) { int left = c[2] < W / 2; if (left ? f[0x3A] > f[0x39] : f[0x39] > f[0x3A]) snprintf(t, 8, "%d", a + 1); } } }      /* the home team, first in the fixture, stands on the right */
+static void adv_box_install(void) { if (GetPrivateProfileIntA("stats", "so_score", 1, g_ini) && *(unsigned char**)VA(0x5ED771) == VA(0x5ED9C0)) { void* f = (void*)bxh_draw; g_bxh0 = VA(0x5ED9C0); av_poke(0x5ED771, &f, 4); }
     if (!g_adv_ready) { logf_("box score: needs advanced stats, off"); return; } if (g_ini[0] && !GetPrivateProfileIntA("stats", "boxscore", 1, g_ini)) { logf_("box score: off"); return; } g_bx_team = !g_ini[0] || GetPrivateProfileIntA("stats", "boxscore_team", 1, g_ini);
     static const unsigned char s_ar[6] = { 0x84, 0xC0, 0x0F, 0x85, 0x0C, 0x01 }, s_pg[6] = { 0x3C, 0x02, 0x75, 0x0B, 0x6A, 0x01 }, s_cell[6] = { 0x55, 0x8B, 0xEC, 0x83, 0xE4, 0xC0 }; unsigned char* e = (unsigned char*)g_exe_base;
     if (memcmp(VA(0x6453CD), s_ar, 6) || memcmp(VA(0x6454E1), s_pg, 6) || memcmp(VA(0x645A20), s_cell, 6) || !av_call_ok(0x5F6CE1, 0x6452D0) || !av_call_ok(0x5F6D13, 0x5F6D30) || !av_call_ok(0x5F6F26, 0x5F6D30)) { logf_("box score: bytes differ, off"); return; }
